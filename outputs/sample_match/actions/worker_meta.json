@@ -1,0 +1,60 @@
+{
+  "status": "SUCCESS",
+  "task_family": "TEAM_BALL_ACTION_SPOTTING",
+  "backend": "T-DEED",
+  "pinned_repo_url": "https://github.com/SoccerNet/sn-teamspotting",
+  "pinned_commit": "091fed2fc35c33f7489f3596958a2fe385e37d65",
+  "repo_license": "GPL-3.0",
+  "checkpoint_filename": "SoccerNetTeamBall_baseline.pt",
+  "checkpoint_sha256": "ed7c558d575eba1918be8f67813571723962eeff807dba68a12a2d794dd1c72a",
+  "input_video": "data\\test\\sample_match.mp4",
+  "input_video_frames": 750,
+  "input_video_fps": 25.0,
+  "input_video_duration_s": 30.0,
+  "raw_model_scores": {
+    "path": "outputs/sample_match/actions/raw_model_scores.npz",
+    "sha256": "d6646c98d00ffe282481c96fe958f563ee92def0175651774a3ed0bc457785ac",
+    "shape": [
+      375,
+      25
+    ],
+    "unthresholded": true
+  },
+  "candidates": {
+    "path": "outputs/sample_match/actions/candidate_predictions_ge_0p02.jsonl",
+    "candidate_count": 1138,
+    "candidate_export_threshold": 0.02
+  },
+  "preprocessing": {
+    "target_resolution": [
+      796,
+      448
+    ],
+    "sample_fps": 25.0,
+    "stride": 2,
+    "clip_len": 100,
+    "step": 25,
+    "normalization": "imagenet_mean_std",
+    "augmentation_disabled": true
+  },
+  "environment": {
+    "isolation_path": "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-teamspotting",
+    "junction_shared_environment": true,
+    "physical_environment_target": "C:\\\\Users\\\\user\\\\Downloads\\\\REPLAY\\\\external\\\\replay-det",
+    "description": "shared isolated CUDA environment with replay-det",
+    "python_version": "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_mb": 4095.5
+  },
+  "peak_vram_mb": 4000.38,
+  "runtime_breakdown_s": {
+    "read_preprocess_s": 5.006,
+    "inference_s": 54.041,
+    "postprocessing_s": 0.089,
+    "total_s": 61.179
+  },
+  "inference_fps": 13.88
+}

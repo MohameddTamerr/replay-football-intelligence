@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+external/replay-*/
+external/replay-*/**
+
+# Environment Variables & Local Configs
+.env
+configs/local.yaml
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE & Editor settings
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Data, Models, and Media (Strict rule: no weights or datasets committed)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+
+# Checkpoints and temporary runs
+T-DEED checkpoints/
+scratch/
+
+# Temporary and bulky outputs
+outputs/sample_match_*
+outputs/synthetic_*
+outputs/sample_match/identity/crops/
+outputs/sample_match/identity/roi_crops/
+outputs/sample_match/tracking/*embeddings_cache.npz
+outputs/validation/*/event_clips/
+
+# Video and Checkpoint extensions
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.ts
+*.pt
+*.pth
+*.onnx
+*.engine
+*.weights
+*.h5
+*.tflite
+*.parquet
+*.zarr
+
+# OS specific
+.DS_Store
+Thumbs.db
+desktop.ini

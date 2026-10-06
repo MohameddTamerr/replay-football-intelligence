@@ -1,0 +1,110 @@
+{
+  "comparison_title": "RE:PLAY Stage 2 Calibration Backend Comparison",
+  "timestamp": "2026-10-05 14:58:30",
+  "source_video": "C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+  "total_sampled_frames": 63,
+  "selected_backend": "learned_yolo_pitch_baseline",
+  "baseline_status": "Baseline A retained for regression/debugging",
+  "selection_reason": "Baseline B reduced median independent projected-line distance by approximately 75% and showed substantially better manual visual alignment.",
+  "benchmark_table": [
+    {
+      "backend": "Baseline A (replay_pitch_line_baseline)",
+      "solution_coverage": "100.0%",
+      "independent_line_overlap": "0.204",
+      "median_independent_line_distance_px": "30.56 px",
+      "p90_independent_line_distance_px": "101.19 px",
+      "runtime_per_frame_ms": "89.4 ms",
+      "compute_device": "CPU",
+      "manual_visual_status": "Approximate baseline (center circle shift)"
+    },
+    {
+      "backend": "Baseline B (learned_yolo_pitch_baseline)",
+      "solution_coverage": "100.0%",
+      "independent_line_overlap": "0.220",
+      "median_independent_line_distance_px": "7.51 px",
+      "p90_independent_line_distance_px": "25.86 px",
+      "runtime_per_frame_ms": "1278.1 ms",
+      "compute_device": "CPU / CUDA compatible (seq b=1)",
+      "manual_visual_status": "Substantially improved (aligns with field markings)"
+    }
+  ],
+  "improvement_summary": {
+    "median_line_distance_reduction_percent": "75.4%",
+    "p90_line_distance_reduction_percent": "74.4%",
+    "line_overlap_increase_percent": "7.8%",
+    "baseline_a_median_dist_px": 30.56,
+    "baseline_b_median_dist_px": 7.51,
+    "baseline_a_overlap": 0.204,
+    "baseline_b_overlap": 0.22
+  },
+  "licensing": {
+    "model_license": "AGPL-3.0",
+    "base_family": "Ultralytics YOLOv8x Pose",
+    "task": "32 football pitch keypoints",
+    "weights_source": "https://huggingface.co/martinjolif/yolo-football-pitch-detection",
+    "weights_sha256": "06623b51f77f51695cde731da146596e6df73c95a5b4776f6afe7094389ed209",
+    "legal_note": "Model and weights are published under AGPL-3.0. Isolated subprocess boundary preserves modular architecture."
+  },
+  "isolated_environment_record": {
+    "environment_name": "replay-calib",
+    "environment_path": "external/replay-calib",
+    "python_version": "3.11.0",
+    "pytorch_version": "2.14.1+cpu",
+    "cuda_driver_version": "13.4 (NVIDIA RTX 3050 Laptop GPU 4GB)",
+    "backend_version": "ultralytics 8.4.173",
+    "weights_name": "yolo_pitch_detection.pt",
+    "weights_source": "https://huggingface.co/martinjolif/yolo-football-pitch-detection",
+    "weights_sha256": "06623b51f77f51695cde731da146596e6df73c95a5b4776f6afe7094389ed209",
+    "inference_device": "cpu",
+    "precision": "fp32"
+  },
+  "synchronization_validation": {
+    "status": "PASS",
+    "verified_total_video_frames": 750,
+    "video_frames_synchronized": true,
+    "comparison_video_fps": 25.0,
+    "comparison_video_duration_seconds": 30.0,
+    "contact_sheet_samples": [
+      {
+        "sample_fraction": 0.0,
+        "source_frame_id": 0,
+        "source_timestamp_ms": 0,
+        "baseline_a_result_frame_id": 0,
+        "baseline_b_result_frame_id": 0,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.25,
+        "source_frame_id": 188,
+        "source_timestamp_ms": 7520,
+        "baseline_a_result_frame_id": 188,
+        "baseline_b_result_frame_id": 188,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.5,
+        "source_frame_id": 375,
+        "source_timestamp_ms": 15000,
+        "baseline_a_result_frame_id": 375,
+        "baseline_b_result_frame_id": 375,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.75,
+        "source_frame_id": 563,
+        "source_timestamp_ms": 22520,
+        "baseline_a_result_frame_id": 563,
+        "baseline_b_result_frame_id": 563,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.95,
+        "source_frame_id": 713,
+        "source_timestamp_ms": 28520,
+        "baseline_a_result_frame_id": 713,
+        "baseline_b_result_frame_id": 713,
+        "all_ids_agree": true
+      }
+    ]
+  }
+}

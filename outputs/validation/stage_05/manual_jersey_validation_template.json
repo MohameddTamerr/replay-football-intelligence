@@ -1,0 +1,435 @@
+{
+  "disclaimer": "NOT GROUND TRUTH. Automated assessments for manual verification only.",
+  "stage": "stage_05_identity_jersey",
+  "sample_video": "data\\test\\sample_match.mp4",
+  "total_cases_sampled": 20,
+  "instructions": "Inspect crops and evidence montages. Verify if any digit is human-readable. Enter ground truth in user_* fields.",
+  "cases": [
+    {
+      "track_id": 149,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "CONFLICTING",
+      "evidence_frames": [
+        582,
+        596,
+        600,
+        604
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0149_frame_00582.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0149_frame_00596.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0149_frame_00600.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0149_frame_00604.jpg"
+      ],
+      "automated_confidence": 0.267,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 110,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        320,
+        344,
+        355,
+        369
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0110_frame_00320.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0110_frame_00344.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0110_frame_00355.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0110_frame_00369.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 121,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        368,
+        377,
+        381,
+        390
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0121_frame_00368.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0121_frame_00377.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0121_frame_00381.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0121_frame_00390.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 160,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        583,
+        584,
+        585,
+        586
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0160_frame_00583.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0160_frame_00584.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0160_frame_00585.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0160_frame_00586.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 184,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        705,
+        709,
+        713,
+        729
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0184_frame_00705.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0184_frame_00709.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0184_frame_00713.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0184_frame_00729.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 43,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        76,
+        92,
+        96,
+        102
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0043_frame_00076.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0043_frame_00092.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0043_frame_00096.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0043_frame_00102.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 5,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "CONFLICTING",
+      "evidence_frames": [
+        47,
+        58,
+        82,
+        86
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0005_frame_00047.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0005_frame_00058.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0005_frame_00082.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0005_frame_00086.jpg"
+      ],
+      "automated_confidence": 0.326,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 38,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        55,
+        93,
+        113,
+        143
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0038_frame_00055.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0038_frame_00093.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0038_frame_00113.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0038_frame_00143.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 30,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        29,
+        40,
+        52,
+        61
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0030_frame_00029.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0030_frame_00040.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0030_frame_00052.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0030_frame_00061.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 10,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        55,
+        92,
+        97,
+        102
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0010_frame_00055.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0010_frame_00092.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0010_frame_00097.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0010_frame_00102.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 2,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0002_frame_00000.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0002_frame_00001.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0002_frame_00002.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0002_frame_00003.jpg"
+      ],
+      "automated_confidence": 0.007,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 7,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        0,
+        1,
+        4,
+        31
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0007_frame_00000.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0007_frame_00001.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0007_frame_00004.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0007_frame_00031.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 24,
+      "class_name": "goalkeeper",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        0,
+        1
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0024_frame_00000.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0024_frame_00001.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 25,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        0,
+        7,
+        11,
+        91
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0025_frame_00000.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0025_frame_00007.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0025_frame_00011.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0025_frame_00091.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 29,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        51,
+        60,
+        69,
+        78
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0029_frame_00051.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0029_frame_00060.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0029_frame_00069.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0029_frame_00078.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 33,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        7,
+        11,
+        16,
+        20
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0033_frame_00007.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0033_frame_00011.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0033_frame_00016.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0033_frame_00020.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 44,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        92,
+        96,
+        100,
+        121
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0044_frame_00092.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0044_frame_00096.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0044_frame_00100.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0044_frame_00121.jpg"
+      ],
+      "automated_confidence": 0.198,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 45,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        92,
+        96,
+        101,
+        105
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0045_frame_00092.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0045_frame_00096.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0045_frame_00101.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0045_frame_00105.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 48,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [
+        80,
+        85,
+        89,
+        98
+      ],
+      "crop_paths": [
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0048_frame_00080.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0048_frame_00085.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0048_frame_00089.jpg",
+        "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\crops\\track_0048_frame_00098.jpg"
+      ],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    },
+    {
+      "track_id": 50,
+      "class_name": "player",
+      "candidate_number": null,
+      "status": "UNKNOWN",
+      "evidence_frames": [],
+      "crop_paths": [],
+      "automated_confidence": 0.0,
+      "user_number": null,
+      "user_readable": null,
+      "user_notes": null
+    }
+  ]
+}

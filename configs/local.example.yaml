@@ -1,0 +1,18 @@
+# RE:PLAY v2 - Local Override Template
+# Copy this file to configs/local.yaml to customize settings for your local machine.
+# configs/local.yaml is ignored by Git.
+
+device:
+  preferred: "cpu"  # Set to "cpu" if developing without an active NVIDIA GPU
+  allow_cpu_fallback: true
+
+paths:
+  # Optional custom paths (relative to workspace or absolute)
+  # data_dir: "D:/datasets/football"
+  # outputs_dir: "outputs"
+
+pipeline:
+  resume: true
+
+logging:
+  level: "DEBUG"

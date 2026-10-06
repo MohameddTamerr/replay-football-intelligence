@@ -1,0 +1,53 @@
+{
+  "stage": "STAGE_07_TEAM_BALL_ACTION_SPOTTING",
+  "gate_status": "USER_VALIDATION_PENDING",
+  "user_approved": false,
+  "team_mapping_policy": {
+    "max_local_ball_distance_m": 2.5,
+    "boundary": "INCLUSIVE (distance <= 2.50m with agreeing team yields MAPPED)",
+    "local_evidence_rule": "Distance > 2.50m or nearest player team N/A yields local evidence UNAVAILABLE -> AMBIGUOUS (null). Screen-side alone cannot produce MAPPED.",
+    "f126_status": "AMBIGUOUS (null) due to nearest player distance 2.52m > 2.50m"
+  },
+  "artifacts": {
+    "baseline_b_all_events_audit.jpg": {
+      "path": "outputs/validation/stage_07\\baseline_b_all_events_audit.jpg",
+      "size_bytes": 2130237,
+      "sha256": "5d53a8a9ccbabe4bf40c6cf8a412d18c7a1d81964f5298a3d29aace5c14fb8fe"
+    },
+    "baseline_b_action_overlay.mp4": {
+      "path": "outputs/validation/stage_07\\baseline_b_action_overlay.mp4",
+      "size_bytes": 60834545,
+      "sha256": "68adb2ed5341da5c2bb4fd622cb1af76ff5f13a62ac96978bba75daed0717bfc"
+    },
+    "baseline_b_team_mapping_audit.jpg": {
+      "path": "outputs/validation/stage_07\\baseline_b_team_mapping_audit.jpg",
+      "size_bytes": 1884885,
+      "sha256": "af27efeccf0b0d13046eecbdb7f8f606d3e1a963445d80326d6b60cd46b5e8a7"
+    },
+    "baseline_b_ball_action_zoom_audit.jpg": {
+      "path": "outputs/validation/stage_07\\baseline_b_ball_action_zoom_audit.jpg",
+      "size_bytes": 2447955,
+      "sha256": "008018d9aa11a33d5b5c9724b152bce976d9ff1ecc1857f976f93753b790294f"
+    },
+    "baseline_b_ball_action_zoom_slowmo.mp4": {
+      "path": "outputs/validation/stage_07\\baseline_b_ball_action_zoom_slowmo.mp4",
+      "size_bytes": 8005550,
+      "sha256": "88a9dd70a762789e900a775b79e56e8158aebc0b1b82bce70390e0c4576f6aa8"
+    },
+    "baseline_a_near_threshold_ball_zoom_audit.jpg": {
+      "path": "outputs/validation/stage_07\\baseline_a_near_threshold_ball_zoom_audit.jpg",
+      "size_bytes": 2247384,
+      "sha256": "b5ec493560e8342afee8df2dcbdfee8249c7ad9b5361f21b5db79a55cba56108"
+    },
+    "baseline_a_only_stratified_audit.jpg": {
+      "path": "outputs/validation/stage_07\\baseline_a_only_stratified_audit.jpg",
+      "size_bytes": 4582183,
+      "sha256": "cdc8cc5eb47fc2c0ed4b00db90497df78568ab5f64d354c454a11990c02ff7b2"
+    },
+    "baseline_a_only_top_events.json": {
+      "path": "outputs/validation/stage_07\\baseline_a_only_top_events.json",
+      "size_bytes": 3886,
+      "sha256": "fa3ede80649cb642c473ed119c207ad85a416d1c1c4b33d6185c3696b7c48fd1"
+    }
+  }
+}

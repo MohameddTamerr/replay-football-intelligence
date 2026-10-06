@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0.0",
+  "stage": "stage_05_identity",
+  "status": "PASS",
+  "user_approved": true,
+  "team_substage_status": "PASS",
+  "team_user_approved": true,
+  "jersey_substage_status": "PASS",
+  "jersey_user_approved": true,
+  "team_backend": {
+    "name": "TorsoKit_KMeans_Deterministic",
+    "status": "SELECTED / USER APPROVED",
+    "feature": "turf_filtered_torso_hsv_32bin",
+    "clustering": "cv2.kmeans(k=2, KMEANS_PP_CENTERS)",
+    "goalkeeper_strategy": "spatial_goal_proximity_and_defending_outfield_cluster",
+    "referee_strategy": "strict_role_isolation",
+    "license": "Apache 2.0 (OpenCV / RE:PLAY)"
+  },
+  "jersey_baselines": {
+    "baseline_a": {
+      "name": "EasyOCR_Generic_Scene_Text",
+      "status": "FAILED MANUAL VALIDATION",
+      "defects": [
+        "Weak visual evidence accepted as valid numbers",
+        "Unreadable single-frame fabric fold hallucinations (T110->#1, T121->#5, T160->#9, T184->#1)",
+        "Forced winner on conflicting temporal evidence (T149 #1 vs #4, #4)",
+        "Zero confident predictions reached"
+      ]
+    },
+    "baseline_b": {
+      "name": "Precision_BackTorso_ROI_Enhanced_Consensus",
+      "status": "SELECTED / USER APPROVED",
+      "roi_localization": "Upper/mid-back region [0.14-0.65 H, 0.16-0.84 W]",
+      "preprocessing": "Bilateral denoising + CLAHE luminance contrast + unsharp sharpening + 3x cubic upscaling",
+      "orientation_ranking": "Back-side prioritization (1.8x weight multiplier)",
+      "conflict_logic": "Audited conflict resolution to null (T149 resolved to null/#?)",
+      "display_policy": "Strict policy: only CONFIDENT displays #<num>, all others display #?",
+      "license": "Apache 2.0",
+      "environment": "external/replay-track (Python 3.11, PyTorch 2.6.0+cu124, CUDA 12.4)"
+    }
+  },
+  "team_metrics": {
+    "substage_status": "TEAM_SUBSTAGE_PASS",
+    "player_tracks_total": 157,
+    "team_a_tracks": 79,
+    "team_b_tracks": 75,
+    "team_unknown_tracks": 3,
+    "team_assignment_coverage": 0.981,
+    "median_team_confidence": 0.847,
+    "low_confidence_team_tracks": 5,
+    "cluster_balance": 0.949,
+    "goalkeeper_team_assigned": 6,
+    "goalkeeper_team_unknown": 1,
+    "referee_tracks_isolated": 27
+  },
+  "jersey_metrics": {
+    "backend": "Baseline B: Back-Torso Precision ROI + Contrast Enhancement + Audited Consensus",
+    "eligible_player_tracks": 164,
+    "tracks_with_any_jersey_evidence": 143,
+    "tracks_with_confident_jersey": 1,
+    "tracks_low_confidence_jersey": 6,
+    "tracks_unknown_jersey": 152,
+    "tracks_conflicting_jersey": 5,
+    "jersey_prediction_coverage": 0.006,
+    "median_evidence_frames_per_prediction": 4.0,
+    "supporting_frames_distribution": {
+      "1_frame": 0,
+      "2_frames": 0,
+      "3_or_more_frames": 1
+    }
+  },
+  "timing": {
+    "team_feature_extraction_sec": 0.025473600006080233,
+    "team_clustering_sec": 0.03449249999539461,
+    "jersey_crop_selection_sec": 82.95775409998896,
+    "ocr_inference_sec": 20.04750889999559,
+    "aggregation_sec": 0.026833700001589023,
+    "total_stage_5_sec": 103.2393149999989
+  },
+  "automated_tests": {
+    "status": "PASS",
+    "passed": 177,
+    "failed": 0
+  },
+  "artifacts": {
+    "track_attributes": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\track_attributes.json",
+    "jersey_evidence": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\identity\\jersey_evidence.jsonl",
+    "team_overlay_video": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\team_overlay.mp4",
+    "identity_overlay_video": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\identity_overlay.mp4",
+    "team_contact_sheet": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\team_contact_sheet.jpg",
+    "team_track_montage": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\team_track_montage.jpg",
+    "team_cluster_audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\team_cluster_audit.jpg",
+    "team_low_confidence_montage": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\team_low_confidence_montage.jpg",
+    "jersey_roi_montage": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_roi_montage.jpg",
+    "jersey_best_crops_montage": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_best_crops_montage.jpg",
+    "jersey_baseline_comparison": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_baseline_comparison.jpg",
+    "jersey_evidence_montage_v2": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_evidence_montage_v2.jpg",
+    "jersey_conflicting_montage_v2": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_conflicting_montage_v3.jpg",
+    "jersey_conflicting_montage_v3": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_conflicting_montage_v3.jpg",
+    "jersey_confident_T162_audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_confident_T162_audit.jpg",
+    "jersey_confident_T192_audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_confident_T192_audit.jpg",
+    "jersey_confident_predictions_audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_confident_predictions_audit.jpg",
+    "jersey_unknown_montage_v2": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\jersey_unknown_montage_v2.jpg",
+    "manual_jersey_validation_template": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_05\\manual_jersey_validation_template.json"
+  }
+}

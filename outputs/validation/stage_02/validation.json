@@ -1,0 +1,124 @@
+{
+  "stage": "stage_02",
+  "stage_name": "Camera Calibration Baselines",
+  "status": "PASS",
+  "timestamp": "2026-10-05 14:59:16",
+  "user_approved": true,
+  "selected_backend": "learned_yolo_pitch_baseline",
+  "baseline_status": "Baseline A retained for regression/debugging",
+  "selection_reason": "Baseline B reduced median independent projected-line distance by approximately 75% and showed substantially better manual visual alignment.",
+  "primary_backend": "learned_yolo_pitch_baseline",
+  "comparison_backend": "replay_pitch_line_baseline",
+  "licensing": {
+    "model_license": "AGPL-3.0",
+    "base_family": "Ultralytics YOLOv8x Pose",
+    "task": "32 football pitch keypoints",
+    "weights_source": "https://huggingface.co/martinjolif/yolo-football-pitch-detection",
+    "weights_sha256": "06623b51f77f51695cde731da146596e6df73c95a5b4776f6afe7094389ed209",
+    "legal_note": "Model and weights are published under AGPL-3.0. Runtime isolation in external/replay-calib subprocess ensures clean modular replacement."
+  },
+  "synchronization_validation": {
+    "status": "PASS",
+    "verified_total_video_frames": 750,
+    "video_frames_synchronized": true,
+    "comparison_video_fps": 25.0,
+    "comparison_video_duration_seconds": 30.0,
+    "contact_sheet_samples": [
+      {
+        "sample_fraction": 0.0,
+        "source_frame_id": 0,
+        "source_timestamp_ms": 0,
+        "baseline_a_result_frame_id": 0,
+        "baseline_b_result_frame_id": 0,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.25,
+        "source_frame_id": 188,
+        "source_timestamp_ms": 7520,
+        "baseline_a_result_frame_id": 188,
+        "baseline_b_result_frame_id": 188,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.5,
+        "source_frame_id": 375,
+        "source_timestamp_ms": 15000,
+        "baseline_a_result_frame_id": 375,
+        "baseline_b_result_frame_id": 375,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.75,
+        "source_frame_id": 563,
+        "source_timestamp_ms": 22520,
+        "baseline_a_result_frame_id": 563,
+        "baseline_b_result_frame_id": 563,
+        "all_ids_agree": true
+      },
+      {
+        "sample_fraction": 0.95,
+        "source_frame_id": 713,
+        "source_timestamp_ms": 28520,
+        "baseline_a_result_frame_id": 713,
+        "baseline_b_result_frame_id": 713,
+        "all_ids_agree": true
+      }
+    ]
+  },
+  "duration_verification": {
+    "overlay_frame_count": 750,
+    "overlay_fps": 25.0,
+    "overlay_duration_seconds": 30.0,
+    "source_duration_seconds": 30.0,
+    "is_continuous": true,
+    "duration_matches": true
+  },
+  "overlay_frame_count": 750,
+  "overlay_fps": 25.0,
+  "overlay_duration_seconds": 30.0,
+  "source_duration_seconds": 30.0,
+  "benchmark_summary": {
+    "baseline_a": {
+      "backend": "replay_pitch_line_baseline",
+      "solution_coverage_percent": 100.0,
+      "visible_line_median_dist_px": 30.56,
+      "visible_line_p90_dist_px": 101.19,
+      "visible_line_overlap_ratio": 0.204,
+      "average_runtime_per_frame_ms": 89.4
+    },
+    "baseline_b": {
+      "backend": "learned_yolo_pitch_baseline",
+      "solution_coverage_percent": 100.0,
+      "visible_line_median_dist_px": 7.51,
+      "visible_line_p90_dist_px": 25.86,
+      "visible_line_overlap_ratio": 0.22,
+      "average_runtime_per_frame_ms": 1278.1
+    },
+    "median_distance_improvement_percent": "75.4%",
+    "p90_distance_improvement_percent": "74.4%"
+  },
+  "canonical_migration": {
+    "status": "COMPLETED",
+    "migration_timestamp": "2026-10-06 01:15:00",
+    "selected_backend": "learned_yolo_pitch_baseline",
+    "canonical_calibration_artifact": "outputs/validation/stage_02/calibration_learned_selected.json",
+    "canonical_calibration_sha256": "53997f288bcccdc4bddd4a058f8618dafe8617dee6e9a723b2c8d8b905a7a924",
+    "historical_heuristic_calibration_sha256": "0253819fdce70d7531a485c5ee4089aadc1618e344266834e5f7bf0da20629ec",
+    "model_weights": "models/calibration/yolo_pitch_detection.pt",
+    "model_weights_sha256": "06623b51f77f51695cde731da146596e6df73c95a5b4776f6afe7094389ed209"
+  },
+  "artifacts": {
+    "canonical_calibration_artifact": "outputs/validation/stage_02/calibration_learned_selected.json",
+    "backend_comparison_contact_sheet": "outputs/validation/stage_02/backend_comparison_contact_sheet.jpg",
+    "backend_comparison_video": "outputs/validation/stage_02/backend_comparison.mp4",
+    "calibration_overlay_video": "outputs/validation/stage_02/calibration_overlay.mp4",
+    "calibration_contact_sheet": "outputs/validation/stage_02/calibration_contact_sheet.jpg",
+    "topdown_contact_sheet": "outputs/validation/stage_02/topdown_contact_sheet.jpg",
+    "calibration_metrics_baseline_a": "outputs/validation/stage_02/calibration_metrics_baseline_a.json",
+    "calibration_metrics_baseline_b": "outputs/validation/stage_02/calibration_metrics_baseline_b.json",
+    "calibration_backend_comparison": "outputs/validation/stage_02/calibration_backend_comparison.json",
+    "calibration_samples_baseline_a": "outputs/validation/stage_02/calibration_samples_baseline_a.csv",
+    "calibration_samples_baseline_b": "outputs/validation/stage_02/calibration_samples_baseline_b.csv"
+  }
+}

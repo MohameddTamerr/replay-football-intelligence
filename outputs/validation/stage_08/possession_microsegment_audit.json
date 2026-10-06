@@ -1,0 +1,100 @@
+{
+  "total_segments_count": 128,
+  "duration_stats_seconds": {
+    "minimum": 0.04,
+    "median": 0.12,
+    "p75": 0.28,
+    "p90": 0.56,
+    "p95": 0.84,
+    "maximum": 2.16
+  },
+  "threshold_breakdowns": {
+    "<=0.08s": {
+      "total_count": 57,
+      "by_state_type": {
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 14,
+        "LOOSE_BALL": 26,
+        "IN_FLIGHT": 10,
+        "PLAYER_CONTROLLED": 7
+      }
+    },
+    "<=0.16s": {
+      "total_count": 84,
+      "by_state_type": {
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 24,
+        "LOOSE_BALL": 32,
+        "IN_FLIGHT": 17,
+        "PLAYER_CONTROLLED": 11
+      }
+    },
+    "<=0.24s": {
+      "total_count": 92,
+      "by_state_type": {
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 25,
+        "LOOSE_BALL": 34,
+        "IN_FLIGHT": 20,
+        "PLAYER_CONTROLLED": 13
+      }
+    },
+    "<=0.40s": {
+      "total_count": 107,
+      "by_state_type": {
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 28,
+        "PLAYER_CONTROLLED": 17,
+        "LOOSE_BALL": 39,
+        "IN_FLIGHT": 23
+      }
+    },
+    "<=0.80s": {
+      "total_count": 120,
+      "by_state_type": {
+        "LOOSE_BALL": 44,
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 29,
+        "PLAYER_CONTROLLED": 19,
+        "IN_FLIGHT": 28
+      }
+    }
+  },
+  "top_transition_pairs": [
+    {
+      "pair": "LOOSE_BALL -> IN_FLIGHT",
+      "count": 29
+    },
+    {
+      "pair": "IN_FLIGHT -> LOOSE_BALL",
+      "count": 28
+    },
+    {
+      "pair": "TEAM_CONTROLLED_UNRESOLVED_PLAYER -> LOOSE_BALL",
+      "count": 18
+    },
+    {
+      "pair": "LOOSE_BALL -> TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "count": 14
+    },
+    {
+      "pair": "PLAYER_CONTROLLED -> TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "count": 14
+    },
+    {
+      "pair": "TEAM_CONTROLLED_UNRESOLVED_PLAYER -> PLAYER_CONTROLLED",
+      "count": 11
+    },
+    {
+      "pair": "LOOSE_BALL -> PLAYER_CONTROLLED",
+      "count": 5
+    },
+    {
+      "pair": "IN_FLIGHT -> TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "count": 2
+    },
+    {
+      "pair": "TEAM_CONTROLLED_UNRESOLVED_PLAYER -> IN_FLIGHT",
+      "count": 1
+    },
+    {
+      "pair": "PLAYER_CONTROLLED -> LOOSE_BALL",
+      "count": 1
+    }
+  ]
+}

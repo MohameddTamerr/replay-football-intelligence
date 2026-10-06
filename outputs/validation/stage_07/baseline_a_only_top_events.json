@@ -1,0 +1,182 @@
+[
+  {
+    "event_id": "act_a_0036",
+    "class": "PASS",
+    "timestamp_ms": 14560,
+    "timestamp_s": 14.56,
+    "frame_id": 364,
+    "score": 0.242371,
+    "raw_team_side": "RIGHT"
+  },
+  {
+    "event_id": "act_a_0041",
+    "class": "PASS",
+    "timestamp_ms": 16320,
+    "timestamp_s": 16.32,
+    "frame_id": 408,
+    "score": 0.239189,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0072",
+    "class": "DRIVE",
+    "timestamp_ms": 24240,
+    "timestamp_s": 24.24,
+    "frame_id": 606,
+    "score": 0.164469,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0061",
+    "class": "HIGH_PASS",
+    "timestamp_ms": 22480,
+    "timestamp_s": 22.48,
+    "frame_id": 562,
+    "score": 0.152913,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0001",
+    "class": "PASS",
+    "timestamp_ms": 0,
+    "timestamp_s": 0.0,
+    "frame_id": 0,
+    "score": 0.145874,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0031",
+    "class": "HIGH_PASS",
+    "timestamp_ms": 12000,
+    "timestamp_s": 12.0,
+    "frame_id": 300,
+    "score": 0.112132,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0046",
+    "class": "PASS",
+    "timestamp_ms": 18080,
+    "timestamp_s": 18.08,
+    "frame_id": 452,
+    "score": 0.09201,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0013",
+    "class": "DRIVE",
+    "timestamp_ms": 3840,
+    "timestamp_s": 3.84,
+    "frame_id": 96,
+    "score": 0.090714,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0063",
+    "class": "PASS",
+    "timestamp_ms": 22720,
+    "timestamp_s": 22.72,
+    "frame_id": 568,
+    "score": 0.081665,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0078",
+    "class": "PASS",
+    "timestamp_ms": 26800,
+    "timestamp_s": 26.8,
+    "frame_id": 670,
+    "score": 0.079261,
+    "raw_team_side": "RIGHT"
+  },
+  {
+    "event_id": "act_a_0074",
+    "class": "DRIVE",
+    "timestamp_ms": 25200,
+    "timestamp_s": 25.2,
+    "frame_id": 630,
+    "score": 0.069661,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0088",
+    "class": "PASS",
+    "timestamp_ms": 29920,
+    "timestamp_s": 29.92,
+    "frame_id": 748,
+    "score": 0.069458,
+    "raw_team_side": "RIGHT"
+  },
+  {
+    "event_id": "act_a_0070",
+    "class": "HIGH_PASS",
+    "timestamp_ms": 23840,
+    "timestamp_s": 23.84,
+    "frame_id": 596,
+    "score": 0.068521,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0010",
+    "class": "DRIVE",
+    "timestamp_ms": 2400,
+    "timestamp_s": 2.4,
+    "frame_id": 60,
+    "score": 0.062866,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0053",
+    "class": "DRIVE",
+    "timestamp_ms": 20880,
+    "timestamp_s": 20.88,
+    "frame_id": 522,
+    "score": 0.059601,
+    "raw_team_side": "RIGHT"
+  },
+  {
+    "event_id": "act_a_0027",
+    "class": "PASS",
+    "timestamp_ms": 10240,
+    "timestamp_s": 10.24,
+    "frame_id": 256,
+    "score": 0.058365,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0071",
+    "class": "PASS",
+    "timestamp_ms": 23920,
+    "timestamp_s": 23.92,
+    "frame_id": 598,
+    "score": 0.055832,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0042",
+    "class": "DRIVE",
+    "timestamp_ms": 16800,
+    "timestamp_s": 16.8,
+    "frame_id": 420,
+    "score": 0.051176,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0056",
+    "class": "PASS",
+    "timestamp_ms": 21200,
+    "timestamp_s": 21.2,
+    "frame_id": 530,
+    "score": 0.051125,
+    "raw_team_side": "LEFT"
+  },
+  {
+    "event_id": "act_a_0016",
+    "class": "DRIVE",
+    "timestamp_ms": 5360,
+    "timestamp_s": 5.36,
+    "frame_id": 134,
+    "score": 0.047689,
+    "raw_team_side": "LEFT"
+  }
+]

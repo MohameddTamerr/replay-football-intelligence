@@ -1,0 +1,21 @@
+{
+  "match_id": "demo_pipeline",
+  "schema_version": "2.0.0",
+  "updated_at": "2026-10-05T08:14:53.493717+00:00",
+  "artifacts": {
+    "demo_dummy/dummy.json": {
+      "stage_name": "demo_dummy",
+      "artifact_type": "json",
+      "filename": "dummy.json",
+      "path": "demo_dummy/dummy.json",
+      "schema_version": "2.0.0",
+      "created_at": "2026-10-05T08:14:53.493717+00:00",
+      "source_hash": "655e94392b06b9de7e881a5a0541aff70089f978e56fd22abbbd7c1fe07e0c75",
+      "config_hash": null,
+      "file_size_bytes": 17,
+      "metadata": {
+        "test": true
+      }
+    }
+  }
+}

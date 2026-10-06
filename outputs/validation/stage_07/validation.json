@@ -1,0 +1,152 @@
+{
+  "stage": "07_team_ball_action_spotting",
+  "status": "PASS",
+  "user_approved": true,
+  "manual_visual_validation": "PASS",
+  "reliability_semantics_approved": true,
+  "operational_uncertainty_contract_approved": true,
+  "task_family": "TEAM_BALL_ACTION_SPOTTING",
+  "primary_reference_backend": {
+    "name": "Baseline A — Official T-DEED + Official SNMS",
+    "architecture": "T-DEED (Temporal-Discriminability Enhancer Encoder-Decoder)",
+    "official_repo": "https://github.com/SoccerNet/sn-teamspotting",
+    "pinned_commit": "091fed2fc35c33f7489f3596958a2fe385e37d65",
+    "license": "GPL-3.0",
+    "checkpoint_filename": "SoccerNetTeamBall_baseline.pt",
+    "checkpoint_sha256": "ed7c558d575eba1918be8f67813571723962eeff807dba68a12a2d794dd1c72a",
+    "candidate_extraction_threshold": 0.01,
+    "postprocessing": "SNMS (Soft Non-Maximum Suppression)",
+    "snms_window_steps": 12,
+    "status": "PRIMARY_REFERENCE_BACKEND / APPROVED"
+  },
+  "comparison_baseline": {
+    "name": "Baseline B — REPLAY Conservative Hard-NMS",
+    "status": "HIGH_SCORE_REFERENCE_FILTER / APPROVED",
+    "candidate_export_threshold": 0.02,
+    "confidence_threshold": 0.25,
+    "nms_window_s": 1.0,
+    "threshold_provenance": "The value 0.25 was introduced after inspecting candidate counts on sample_match. Recorded as provisional application threshold for Baseline B; NOT official."
+  },
+  "environment_provenance": {
+    "isolation_path": "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-teamspotting",
+    "junction_shared_environment": true,
+    "physical_environment_target": "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-det",
+    "description": "shared isolated CUDA environment with replay-det",
+    "clean_main_venv_untouched": true,
+    "python_version": "3.11.0",
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "vram_mb": 4095.5
+  },
+  "raw_model_scores_preservation": {
+    "artifact_path": "outputs/sample_match/actions/raw_model_scores.npz",
+    "sha256": "d6646c98d00ffe282481c96fe958f563ee92def0175651774a3ed0bc457785ac",
+    "unthresholded": true,
+    "matrix_shape": [375, 25],
+    "preserved_arrays": [
+      "model_time_indices",
+      "original_frame_ids",
+      "original_timestamps_ms",
+      "action_scores",
+      "support",
+      "raw_displ_feat",
+      "raw_team_feat",
+      "class_names",
+      "stride",
+      "fps"
+    ]
+  },
+  "candidate_layer": {
+    "artifact_path": "outputs/sample_match/actions/candidate_predictions_ge_0p02.jsonl",
+    "candidate_export_threshold": 0.02,
+    "candidate_count": 1138
+  },
+  "taxonomy": {
+    "task": "SoccerNet Team Ball Action Spotting (SN-BAS 2025)",
+    "classes": [
+      "PASS",
+      "DRIVE",
+      "HEADER",
+      "HIGH_PASS",
+      "OUT",
+      "CROSS",
+      "THROW_IN",
+      "SHOT",
+      "BALL_PLAYER_BLOCK",
+      "PLAYER_SUCCESSFUL_TACKLE",
+      "FREE_KICK",
+      "GOAL"
+    ],
+    "legacy_17_class_status": "EXPLICITLY_REJECTED"
+  },
+  "baseline_comparison_metrics": {
+    "raw_score_source_sha256": "d6646c98d00ffe282481c96fe958f563ee92def0175651774a3ed0bc457785ac",
+    "baseline_a_selected_count": 88,
+    "baseline_b_selected_count": 9,
+    "matched_events_count": 9,
+    "events_only_in_baseline_a_count": 79,
+    "events_only_in_baseline_b_count": 0,
+    "baseline_a_class_counts": {
+      "PASS": 33,
+      "DRIVE": 33,
+      "HIGH_PASS": 7,
+      "HEADER": 6,
+      "THROW_IN": 4,
+      "OUT": 2,
+      "CROSS": 1,
+      "BALL_PLAYER_BLOCK": 1,
+      "PLAYER_SUCCESSFUL_TACKLE": 1
+    },
+    "baseline_b_class_counts": {
+      "PASS": 5,
+      "DRIVE": 4
+    },
+    "baseline_a_team_sides": {
+      "LEFT": 68,
+      "RIGHT": 20
+    },
+    "baseline_b_team_sides": {
+      "LEFT": 6,
+      "RIGHT": 3
+    },
+    "comparison_artifact": "outputs/sample_match/actions/action_baseline_comparison.json"
+  },
+  "canonical_artifacts": {
+    "raw_model_scores": "outputs/sample_match/actions/raw_model_scores.npz",
+    "candidate_predictions": "outputs/sample_match/actions/candidate_predictions_ge_0p02.jsonl",
+    "action_spots_baseline_a": "outputs/sample_match/actions/action_spots_baseline_a.jsonl",
+    "action_spots_baseline_b": "outputs/sample_match/actions/action_spots_baseline_b.jsonl",
+    "canonical_action_spots": "outputs/sample_match/actions/action_spots.jsonl",
+    "action_reliability": "outputs/sample_match/actions/action_reliability.jsonl",
+    "operational_action_spots": "outputs/sample_match/actions/operational_action_spots.jsonl",
+    "action_baseline_comparison": "outputs/sample_match/actions/action_baseline_comparison.json",
+    "action_spotting_run": "outputs/sample_match/actions/action_spotting_run.json"
+  },
+  "validation_artifacts": {
+    "action_timeline": "outputs/validation/stage_07/action_timeline.jpg",
+    "action_event_contact_sheet": "outputs/validation/stage_07/action_event_contact_sheet.jpg",
+    "action_spotting_overlay_video": "outputs/validation/stage_07/action_spotting_overlay.mp4",
+    "team_action_mapping_audit": "outputs/validation/stage_07/team_action_mapping_audit.jpg",
+    "official_snms_audit": "outputs/validation/stage_07/action_official_snms_audit.jpg",
+    "baseline_comparison_visual": "outputs/validation/stage_07/action_baseline_comparison.jpg",
+    "low_confidence_montage": "outputs/validation/stage_07/action_low_confidence_montage.jpg",
+    "temporal_nms_audit": "outputs/validation/stage_07/action_temporal_nms_audit.jpg",
+    "event_clips_dir": "outputs/validation/stage_07/event_clips/",
+    "manual_validation_template": "outputs/validation/stage_07/manual_action_validation_template.json"
+  },
+  "downstream_contract_compliance": {
+    "tactical_human_filter": "tactical_analysis_eligible == True (strictly enforced)",
+    "tracker_active_forbidden": true,
+    "ball_is_predicted_preserved": true,
+    "ball_ground_plane_approximation_preserved": true,
+    "no_possession_sequences": true,
+    "no_player_actor_fabrication": true
+  },
+  "known_limitations": [
+    "Validation clip is 30.0 seconds; rare events (GOAL, CORNER, RED_CARD) are naturally absent.",
+    "Model raw team output indicates broadcast camera screen side (LEFT vs RIGHT); reconciliation maps to persistent TEAM_A / TEAM_B conservatively.",
+    "Visual audit complete; team mapping reconciliation adheres to local 2.50m kinematic proximity policy.",
+    "Neither Baseline A nor Baseline B is labeled ground truth; operational action spots require explicit uncertainty triage."
+  ]
+}

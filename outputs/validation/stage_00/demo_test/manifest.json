@@ -1,0 +1,21 @@
+{
+  "match_id": "demo_test",
+  "schema_version": "2.0.0",
+  "updated_at": "2026-10-06T10:01:31.802511+00:00",
+  "artifacts": {
+    "demo_stage/sample.json": {
+      "stage_name": "demo_stage",
+      "artifact_type": "json",
+      "filename": "sample.json",
+      "path": "demo_stage/sample.json",
+      "schema_version": "2.0.0",
+      "created_at": "2026-10-06T10:01:31.778546+00:00",
+      "source_hash": "8dd5d399d4160a0364fdf6d4d760f01ad6ca5f834dfb6253d0edaa726c0ef602",
+      "config_hash": null,
+      "file_size_bytes": 17,
+      "metadata": {
+        "demo": true
+      }
+    }
+  }
+}

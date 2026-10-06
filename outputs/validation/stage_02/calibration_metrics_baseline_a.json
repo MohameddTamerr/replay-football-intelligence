@@ -1,0 +1,21 @@
+{
+  "backend": "replay_pitch_line_baseline",
+  "calibration_fps": 2.0,
+  "total_sampled_frames": 63,
+  "successful_frames": 63,
+  "failed_frames": 0,
+  "solution_coverage_percent": 100.0,
+  "median_correspondence_count": 5,
+  "median_fitted_correspondence_residual_px": 0.0,
+  "p95_fitted_correspondence_residual_px": 0.0,
+  "median_independent_line_marking_overlap_ratio": 0.157,
+  "median_independent_line_alignment_distance_px": 35.34,
+  "visible_projected_line_overlap_ratio": 0.204,
+  "visible_projected_line_median_distance_px": 30.56,
+  "visible_projected_line_p90_distance_px": 101.19,
+  "longest_failure_streak": 0,
+  "total_runtime_seconds": 4.33,
+  "average_runtime_per_frame_ms": 89.4,
+  "metric_semantics_notes": "fitted_correspondence_residual_px measures numerical self-consistency with fitted landmarks, NOT ground-truth calibration accuracy. solution_coverage_percent measures percentage of frames with structurally valid homographies, NOT 100% calibration accuracy. independent_line_alignment evaluates geometric overlap with detected field markings. visible_projected_line metrics evaluate projected lines strictly restricted to detected turf region.",
+  "hardware": "Intel Core i5-12500 CPU"
+}

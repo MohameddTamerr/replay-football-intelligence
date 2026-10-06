@@ -1,0 +1,283 @@
+{
+  "stage": "08_ball_possession_and_trajectory",
+  "timestamp_utc": "2026-10-06T09:41:25Z",
+  "runtime_seconds": 59.41,
+  "input_provenance": {
+    "video": "077985a55b61fe2ca413221c082711655b7ba736a3bbd8ff97b4dfc0e5b03c57",
+    "gamestate": "3be51e8b668bd829d7b45e4ab9c0f405124af6c2ff753c1219c74b459c7e7f82",
+    "operational_action_spots": "ed299d7467673e18fd63dfef1b14429e5ae37795a2d2762598f8fd38aaad6e00",
+    "action_reliability": "760373504589dafaeb3b7ca2177421c0d9f72b7d3aa64738ef461b74ccc287ed"
+  },
+  "configuration": {
+    "distance_zones": {
+      "very_close_dist_m": 1.0,
+      "close_dist_m": 2.0,
+      "near_dist_m": 3.0,
+      "max_candidate_dist_m": 3.5
+    },
+    "control_score_thresholds": {
+      "player_control_threshold": 0.58,
+      "team_control_threshold": 0.4,
+      "player_lead_margin": 0.12,
+      "team_conflict_margin": 0.1,
+      "loose_ball_separation_speed_mps": 8.0,
+      "stationary_ball_max_speed_mps": 1.5
+    },
+    "temporal_hysteresis": {
+      "hysteresis_window_frames": 4,
+      "max_prediction_gap_bridge": 3,
+      "min_segment_duration_frames": 3
+    },
+    "trajectory_filtering": {
+      "ema_alpha": 0.45,
+      "max_implausible_speed_mps": 45.0,
+      "reacquisition_jump_threshold_m": 8.0,
+      "long_observation_gap_frames": 10
+    },
+    "action_support": {
+      "action_support_window_ms": 400
+    },
+    "pitch_bounds": {
+      "pitch_half_length_m": 52.5,
+      "pitch_half_width_m": 34.0,
+      "pitch_boundary_margin_m": 2.0
+    }
+  },
+  "trajectory_metrics": {
+    "total_frames": 750,
+    "ball_observed_frames": 623,
+    "ball_predicted_frames": 127,
+    "longest_predicted_run": 10,
+    "quality_distribution": {
+      "HIGH": 527,
+      "MEDIUM": 197,
+      "LOW": 26,
+      "UNAVAILABLE": 0
+    },
+    "observed_speed_stats_mps": {
+      "median": 8.399,
+      "p90": 27.602,
+      "p95": 30.263,
+      "p99": 40.406,
+      "max": 56.458
+    },
+    "filtered_speed_stats_mps": {
+      "median": 7.808,
+      "p90": 26.823,
+      "p95": 29.861,
+      "p99": 39.145,
+      "max": 56.458
+    },
+    "predicted_speed_stats_mps": {
+      "median": 4.97,
+      "p90": 16.13,
+      "p95": 20.926,
+      "p99": 34.191,
+      "max": 38.515
+    },
+    "speed_spike_count": 4,
+    "calibration_transition_displacements": {
+      "median": 0.278,
+      "p90": 1.08,
+      "p95": 1.215,
+      "p99": 1.487,
+      "max": 2.258
+    }
+  },
+  "possession_metrics": {
+    "total_frames": 750,
+    "total_duration_s": 30.0,
+    "frames_by_state": {
+      "LOOSE_BALL": 304,
+      "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 122,
+      "PLAYER_CONTROLLED": 114,
+      "IN_FLIGHT": 210
+    },
+    "time_by_state_seconds": {
+      "LOOSE_BALL": 12.16,
+      "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 4.88,
+      "PLAYER_CONTROLLED": 4.56,
+      "IN_FLIGHT": 8.4
+    },
+    "frames_by_team": {
+      "TEAM_A": 187,
+      "TEAM_B": 49,
+      "NONE": 514
+    },
+    "time_by_team_seconds": {
+      "TEAM_A": 7.48,
+      "TEAM_B": 1.96,
+      "NONE": 20.56
+    },
+    "estimated_team_control_share": {
+      "TEAM_A_percent": 79.2,
+      "TEAM_B_percent": 20.8,
+      "note": "RE:PLAY estimated possession from current computer-vision pipeline, NOT official match possession statistics."
+    },
+    "player_controlled_frames": 114,
+    "team_only_unresolved_player_frames": 122,
+    "player_controlled_time_seconds": 4.56,
+    "team_only_unresolved_time_seconds": 4.88,
+    "total_segments_count": 128,
+    "number_of_turnovers": 3,
+    "same_team_controller_changes": 4,
+    "player_possession_distribution_seconds": {
+      "T30": 0.64,
+      "T55": 0.84,
+      "T62": 0.08,
+      "T87": 0.36,
+      "T88": 1.44,
+      "T146": 0.08,
+      "T159": 0.48,
+      "T165": 0.12,
+      "T171": 0.04,
+      "T141": 0.04,
+      "T98": 0.28,
+      "T186": 0.12,
+      "T149": 0.04
+    }
+  },
+  "action_alignment_metrics": {
+    "total_accept_events": 7,
+    "consistent_count": 7,
+    "conflicting_count": 0,
+    "unresolved_count": 0,
+    "event_alignments": [
+      {
+        "event_id": "act_b_0001",
+        "frame_id": 22,
+        "timestamp_ms": 880,
+        "action_class": "DRIVE",
+        "action_team": "TEAM_A",
+        "possession_state": "PLAYER_CONTROLLED",
+        "possession_team": "TEAM_A",
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      },
+      {
+        "event_id": "act_b_0002",
+        "frame_id": 52,
+        "timestamp_ms": 2080,
+        "action_class": "PASS",
+        "action_team": "TEAM_A",
+        "possession_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "possession_team": "TEAM_A",
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      },
+      {
+        "event_id": "act_b_0003",
+        "frame_id": 126,
+        "timestamp_ms": 5040,
+        "action_class": "PASS",
+        "action_team": null,
+        "possession_state": "LOOSE_BALL",
+        "possession_team": null,
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      },
+      {
+        "event_id": "act_b_0004",
+        "frame_id": 170,
+        "timestamp_ms": 6800,
+        "action_class": "DRIVE",
+        "action_team": "TEAM_A",
+        "possession_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "possession_team": "TEAM_A",
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      },
+      {
+        "event_id": "act_b_0005",
+        "frame_id": 300,
+        "timestamp_ms": 12000,
+        "action_class": "PASS",
+        "action_team": "TEAM_A",
+        "possession_state": "PLAYER_CONTROLLED",
+        "possession_team": "TEAM_A",
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      },
+      {
+        "event_id": "act_b_0007",
+        "frame_id": 680,
+        "timestamp_ms": 27200,
+        "action_class": "PASS",
+        "action_team": null,
+        "possession_state": "PLAYER_CONTROLLED",
+        "possession_team": "TEAM_A",
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      },
+      {
+        "event_id": "act_b_0008",
+        "frame_id": 706,
+        "timestamp_ms": 28240,
+        "action_class": "PASS",
+        "action_team": null,
+        "possession_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "possession_team": "TEAM_A",
+        "compatibility": "CONSISTENT",
+        "notes": "Kinematically aligned"
+      }
+    ]
+  },
+  "sensitivity_analysis": {
+    "candidate_dist_3.0m": {
+      "team_a_frames": 187,
+      "team_b_frames": 49,
+      "player_controlled_frames": 114,
+      "segments_count": 128,
+      "turnovers_count": 3
+    },
+    "candidate_dist_4.0m": {
+      "team_a_frames": 187,
+      "team_b_frames": 49,
+      "player_controlled_frames": 114,
+      "segments_count": 128,
+      "turnovers_count": 3
+    },
+    "hysteresis_window_2": {
+      "team_a_frames": 187,
+      "team_b_frames": 49,
+      "player_controlled_frames": 114,
+      "segments_count": 128,
+      "turnovers_count": 3
+    },
+    "hysteresis_window_6": {
+      "team_a_frames": 187,
+      "team_b_frames": 49,
+      "player_controlled_frames": 114,
+      "segments_count": 128,
+      "turnovers_count": 3
+    },
+    "player_thresh_0.52": {
+      "team_a_frames": 190,
+      "team_b_frames": 51,
+      "player_controlled_frames": 151,
+      "segments_count": 135,
+      "turnovers_count": 3
+    },
+    "player_thresh_0.64": {
+      "team_a_frames": 186,
+      "team_b_frames": 48,
+      "player_controlled_frames": 38,
+      "segments_count": 114,
+      "turnovers_count": 3
+    }
+  },
+  "canonical_artifacts": {
+    "ball_trajectory": "outputs/sample_match/possession/ball_trajectory.jsonl",
+    "possession_states": "outputs/sample_match/possession/possession_states.jsonl",
+    "possession_segments": "outputs/sample_match/possession/possession_segments.json"
+  },
+  "validation_artifacts": {
+    "possession_timeline": "outputs/validation/stage_08/possession_timeline.jpg",
+    "possession_overlay": "outputs/validation/stage_08/possession_overlay.mp4",
+    "topdown_possession": "outputs/validation/stage_08/topdown_possession.mp4",
+    "possession_control_score_audit": "outputs/validation/stage_08/possession_control_score_audit.jpg",
+    "possession_transition_audit": "outputs/validation/stage_08/possession_transition_audit.jpg",
+    "ball_trajectory_audit": "outputs/validation/stage_08/ball_trajectory_audit.jpg",
+    "possession_action_alignment_audit": "outputs/validation/stage_08/possession_action_alignment_audit.jpg"
+  }
+}

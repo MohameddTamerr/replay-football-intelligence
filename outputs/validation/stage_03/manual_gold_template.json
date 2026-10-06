@@ -1,0 +1,61 @@
+{
+  "template_description": "Manual validation template for Stage 3 detection spot checks",
+  "source_video": "C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+  "sampled_frames": [
+    {
+      "normalized_fraction": 0.0,
+      "frame_id": 0,
+      "timestamp_ms": 0,
+      "detected_person_count": 24,
+      "detected_ball_count": 1,
+      "expected_person_count": null,
+      "ball_visible": null,
+      "obvious_missed_objects": null,
+      "notes": ""
+    },
+    {
+      "normalized_fraction": 0.25,
+      "frame_id": 188,
+      "timestamp_ms": 7520,
+      "detected_person_count": 24,
+      "detected_ball_count": 1,
+      "expected_person_count": null,
+      "ball_visible": null,
+      "obvious_missed_objects": null,
+      "notes": ""
+    },
+    {
+      "normalized_fraction": 0.5,
+      "frame_id": 375,
+      "timestamp_ms": 15000,
+      "detected_person_count": 22,
+      "detected_ball_count": 1,
+      "expected_person_count": null,
+      "ball_visible": null,
+      "obvious_missed_objects": null,
+      "notes": ""
+    },
+    {
+      "normalized_fraction": 0.75,
+      "frame_id": 563,
+      "timestamp_ms": 22520,
+      "detected_person_count": 24,
+      "detected_ball_count": 2,
+      "expected_person_count": null,
+      "ball_visible": null,
+      "obvious_missed_objects": null,
+      "notes": ""
+    },
+    {
+      "normalized_fraction": 0.95,
+      "frame_id": 713,
+      "timestamp_ms": 28520,
+      "detected_person_count": 24,
+      "detected_ball_count": 1,
+      "expected_person_count": null,
+      "ball_visible": null,
+      "obvious_missed_objects": null,
+      "notes": ""
+    }
+  ]
+}

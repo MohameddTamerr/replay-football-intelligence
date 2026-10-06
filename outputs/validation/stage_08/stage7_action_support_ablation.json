@@ -1,0 +1,133 @@
+{
+  "total_accept_events": 7,
+  "unchanged_consistent_count": 7,
+  "changed_count": 0,
+  "event_comparisons": [
+    {
+      "event_id": "act_b_0001",
+      "frame_id": 22,
+      "timestamp_ms": 880,
+      "action_class": "DRIVE",
+      "action_team": "TEAM_A",
+      "canonical": {
+        "state_type": "PLAYER_CONTROLLED",
+        "team_label": "TEAM_A",
+        "player_track_id": 30
+      },
+      "ablated_no_action": {
+        "state_type": "PLAYER_CONTROLLED",
+        "team_label": "TEAM_A",
+        "player_track_id": 30
+      },
+      "interpretation": "CONSISTENT"
+    },
+    {
+      "event_id": "act_b_0002",
+      "frame_id": 52,
+      "timestamp_ms": 2080,
+      "action_class": "PASS",
+      "action_team": "TEAM_A",
+      "canonical": {
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "team_label": "TEAM_A",
+        "player_track_id": null
+      },
+      "ablated_no_action": {
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "team_label": "TEAM_A",
+        "player_track_id": null
+      },
+      "interpretation": "CONSISTENT"
+    },
+    {
+      "event_id": "act_b_0003",
+      "frame_id": 126,
+      "timestamp_ms": 5040,
+      "action_class": "PASS",
+      "action_team": null,
+      "canonical": {
+        "state_type": "LOOSE_BALL",
+        "team_label": null,
+        "player_track_id": null
+      },
+      "ablated_no_action": {
+        "state_type": "LOOSE_BALL",
+        "team_label": null,
+        "player_track_id": null
+      },
+      "interpretation": "CONSISTENT"
+    },
+    {
+      "event_id": "act_b_0004",
+      "frame_id": 170,
+      "timestamp_ms": 6800,
+      "action_class": "DRIVE",
+      "action_team": "TEAM_A",
+      "canonical": {
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "team_label": "TEAM_A",
+        "player_track_id": null
+      },
+      "ablated_no_action": {
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "team_label": "TEAM_A",
+        "player_track_id": null
+      },
+      "interpretation": "CONSISTENT"
+    },
+    {
+      "event_id": "act_b_0005",
+      "frame_id": 300,
+      "timestamp_ms": 12000,
+      "action_class": "PASS",
+      "action_team": "TEAM_A",
+      "canonical": {
+        "state_type": "PLAYER_CONTROLLED",
+        "team_label": "TEAM_A",
+        "player_track_id": 88
+      },
+      "ablated_no_action": {
+        "state_type": "PLAYER_CONTROLLED",
+        "team_label": "TEAM_A",
+        "player_track_id": 88
+      },
+      "interpretation": "CONSISTENT"
+    },
+    {
+      "event_id": "act_b_0007",
+      "frame_id": 680,
+      "timestamp_ms": 27200,
+      "action_class": "PASS",
+      "action_team": null,
+      "canonical": {
+        "state_type": "PLAYER_CONTROLLED",
+        "team_label": "TEAM_A",
+        "player_track_id": 141
+      },
+      "ablated_no_action": {
+        "state_type": "PLAYER_CONTROLLED",
+        "team_label": "TEAM_A",
+        "player_track_id": 141
+      },
+      "interpretation": "CONSISTENT"
+    },
+    {
+      "event_id": "act_b_0008",
+      "frame_id": 706,
+      "timestamp_ms": 28240,
+      "action_class": "PASS",
+      "action_team": null,
+      "canonical": {
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "team_label": "TEAM_A",
+        "player_track_id": null
+      },
+      "ablated_no_action": {
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+        "team_label": "TEAM_A",
+        "player_track_id": null
+      },
+      "interpretation": "CONSISTENT"
+    }
+  ]
+}

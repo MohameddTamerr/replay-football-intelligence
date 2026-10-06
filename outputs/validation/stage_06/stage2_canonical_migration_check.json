@@ -1,0 +1,32 @@
+{
+  "audit_name": "Stage 2 Canonical Migration & Provenance Verification",
+  "status": "PASS",
+  "verified_timestamp": "2026-10-06 01:15:00",
+  "selected_backend": "learned_yolo_pitch_baseline",
+  "canonical_artifact": "outputs/validation/stage_02/calibration_learned_selected.json",
+  "canonical_artifact_sha256": "53997f288bcccdc4bddd4a058f8618dafe8617dee6e9a723b2c8d8b905a7a924",
+  "historical_heuristic_sha256": "0253819fdce70d7531a485c5ee4089aadc1618e344266834e5f7bf0da20629ec",
+  "weights_path": "models/calibration/yolo_pitch_detection.pt",
+  "weights_sha256": "06623b51f77f51695cde731da146596e6df73c95a5b4776f6afe7094389ed209",
+  "keypoint_semantics": "32 IFAB standard football pitch landmarks (YOLOv8x Pose)",
+  "keyframe_schedule": {
+    "total_sampled_keyframes": 63,
+    "step_frames": 12,
+    "sampling_fps": 2.0,
+    "video_fps": 25.0,
+    "video_total_frames": 750,
+    "direct_keyframes_count": 63,
+    "interpolated_frames_count": 682,
+    "held_boundary_frames_count": 5,
+    "sum_total_frames": 750
+  },
+  "comparison_against_baseline_b_csv": {
+    "total_keyframes_compared": 63,
+    "keyframes_match": true,
+    "all_correspondence_counts_match": true,
+    "mean_residual_difference_px": 0.0,
+    "orientation_verified": "Pitch center (0, 0) at center circle, +X length [-52.5, 52.5], +Y width [-34.0, 34.0]",
+    "bitwise_equality_claimed": false,
+    "numerical_consistency_verified": true
+  }
+}
