@@ -1,0 +1,109 @@
+{
+  "cut_frame": 859,
+  "state_before": "UNKNOWN",
+  "state_after": "UNKNOWN",
+  "search_attempts": [
+    {
+      "frame": 859,
+      "keypoint_count": 0,
+      "inlier_count": 0,
+      "confidence": 0.0,
+      "reprojection_error": null,
+      "line_alignment": null,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "REJECT",
+      "rejection_reason": "no_keypoints_detected"
+    },
+    {
+      "frame": 871,
+      "keypoint_count": 10,
+      "inlier_count": 9,
+      "confidence": 0.762,
+      "reprojection_error": 3.3,
+      "line_alignment": 53.35,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "ACCEPT",
+      "rejection_reason": null
+    },
+    {
+      "frame": 883,
+      "keypoint_count": 15,
+      "inlier_count": 10,
+      "confidence": 0.82,
+      "reprojection_error": 2.99,
+      "line_alignment": 142.46,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "ACCEPT",
+      "rejection_reason": null
+    },
+    {
+      "frame": 895,
+      "keypoint_count": 11,
+      "inlier_count": 8,
+      "confidence": 0.0,
+      "reprojection_error": 3.34,
+      "line_alignment": null,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "REJECT",
+      "rejection_reason": "projected_coordinates_out_of_bounds"
+    },
+    {
+      "frame": 907,
+      "keypoint_count": 9,
+      "inlier_count": 8,
+      "confidence": 0.737,
+      "reprojection_error": 2.38,
+      "line_alignment": 53.94,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "ACCEPT",
+      "rejection_reason": null
+    },
+    {
+      "frame": 919,
+      "keypoint_count": 9,
+      "inlier_count": 9,
+      "confidence": 0.749,
+      "reprojection_error": 3.79,
+      "line_alignment": 56.45,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "ACCEPT",
+      "rejection_reason": null
+    },
+    {
+      "frame": 931,
+      "keypoint_count": 14,
+      "inlier_count": 10,
+      "confidence": 0.823,
+      "reprojection_error": 2.89,
+      "line_alignment": 120.31,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "ACCEPT",
+      "rejection_reason": null
+    },
+    {
+      "frame": 943,
+      "keypoint_count": 0,
+      "inlier_count": 0,
+      "confidence": 0.0,
+      "reprojection_error": null,
+      "line_alignment": null,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "REJECT",
+      "rejection_reason": "no_keypoints_detected"
+    },
+    {
+      "frame": 955,
+      "keypoint_count": 0,
+      "inlier_count": 0,
+      "confidence": 0.0,
+      "reprojection_error": null,
+      "line_alignment": null,
+      "geometry_diversity": "not_persisted",
+      "accept_or_reject": "REJECT",
+      "rejection_reason": "no_keypoints_detected"
+    }
+  ],
+  "first_valid_lock_frame": 871,
+  "reacquisition_latency_frames": 12,
+  "reacquisition_failure_reason": null
+}

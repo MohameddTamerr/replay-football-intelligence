@@ -1,0 +1,83 @@
+{
+  "stage": "08_ball_possession_and_trajectory",
+  "timestamp_utc": "2026-10-06T19:24:27Z",
+  "source_provenance": {
+    "possession_states_path": "outputs\\sample_match\\possession\\possession_states.jsonl",
+    "possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+    "possession_segments_path": "outputs\\sample_match\\possession\\possession_segments.json",
+    "possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+    "ball_trajectory_path": "outputs\\sample_match\\possession\\ball_trajectory.jsonl",
+    "ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+    "canonical_frame_count": 750,
+    "canonical_segment_count": 99
+  },
+  "artifacts": [
+    {
+      "artifact_path": "outputs/validation/stage_08/possession_timeline.jpg",
+      "artifact_sha256": "07f7373eaf11ed3a519ea45513522770d9f3bc82f8e29a0649af8578551daec6",
+      "generation_timestamp": "2026-10-06T19:24:08Z",
+      "source_possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+      "source_possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+      "source_ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+      "frame_count": 750,
+      "current_segment_count": 99,
+      "status": "PASS"
+    },
+    {
+      "artifact_path": "outputs/validation/stage_08/possession_control_score_audit.jpg",
+      "artifact_sha256": "8cbf933369803c224d22b7a44ff1e2140c4aa203d7c0047a6b4bf8b3d649dfa2",
+      "generation_timestamp": "2026-10-06T19:24:08Z",
+      "source_possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+      "source_possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+      "source_ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+      "frame_count": 750,
+      "current_segment_count": 99,
+      "status": "PASS"
+    },
+    {
+      "artifact_path": "outputs/validation/stage_08/possession_transition_audit.jpg",
+      "artifact_sha256": "2fe6f7ac4966dea5a73ccf2c3c4a84c197752dc55bde5c3114104ad19f201c5e",
+      "generation_timestamp": "2026-10-06T19:24:12Z",
+      "source_possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+      "source_possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+      "source_ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+      "frame_count": 750,
+      "current_segment_count": 99,
+      "status": "PASS"
+    },
+    {
+      "artifact_path": "outputs/validation/stage_08/ball_trajectory_audit.jpg",
+      "artifact_sha256": "ecbee37630337f63af2d18aec8aa118ef5e756de3682af1d3ef27da4b74685bd",
+      "generation_timestamp": "2026-10-06T19:24:12Z",
+      "source_possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+      "source_possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+      "source_ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+      "frame_count": 750,
+      "current_segment_count": 99,
+      "status": "PASS"
+    },
+    {
+      "artifact_path": "outputs/validation/stage_08/possession_overlay.mp4",
+      "artifact_sha256": "16051e50fe20258cde07e8968cec85098048b713b99f6eb389526cb73cae09ac",
+      "generation_timestamp": "2026-10-06T19:24:24Z",
+      "source_possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+      "source_possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+      "source_ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+      "frame_count": 750,
+      "current_segment_count": 99,
+      "status": "PASS"
+    },
+    {
+      "artifact_path": "outputs/validation/stage_08/topdown_possession.mp4",
+      "artifact_sha256": "0bfb368059bc3f934c247d15723930d95e27c359dd92858efb03719ddba01d3e",
+      "generation_timestamp": "2026-10-06T19:24:27Z",
+      "source_possession_states_sha256": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+      "source_possession_segments_sha256": "b602378bbf5bea897df650fb158468a0076430ba4d5515ec1c045867876915b4",
+      "source_ball_trajectory_sha256": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+      "frame_count": 750,
+      "current_segment_count": 99,
+      "status": "PASS"
+    }
+  ],
+  "consistency_check": "PASS"
+}

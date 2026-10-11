@@ -1,7 +1,14 @@
 {
   "stage": "08_ball_possession_and_trajectory",
-  "status": "USER_VALIDATION_PENDING",
-  "user_approved": false,
+  "status": "PASS",
+  "user_approved": true,
+  "manual_visual_validation": "PASS",
+  "trajectory_determinism": "PASS",
+  "possession_determinism": "PASS",
+  "segment_state_consistency": "PASS",
+  "player_identity_uncertainty_policy_approved": true,
+  "turnover_confirmation_policy_approved": true,
+  "projection_discontinuity_policy_approved": true,
   "task_family": "BALL_POSSESSION_AND_TRAJECTORY",
   "input_provenance": {
     "video": "077985a55b61fe2ca413221c082711655b7ba736a3bbd8ff97b4dfc0e5b03c57",
@@ -27,7 +34,13 @@
     "temporal_hysteresis": {
       "hysteresis_window_frames": 4,
       "max_prediction_gap_bridge": 3,
-      "min_segment_duration_frames": 3
+      "min_segment_duration_frames": 3,
+      "controller_enter_frames": 1,
+      "controller_exit_frames": 3,
+      "in_flight_enter_frames": 3,
+      "in_flight_exit_frames": 2,
+      "loose_enter_frames": 2,
+      "player_identity_confirmation_frames": 3
     },
     "trajectory_filtering": {
       "ema_alpha": 0.45,
@@ -90,52 +103,48 @@
       "total_frames": 750,
       "total_duration_s": 30.0,
       "frames_by_state": {
-        "LOOSE_BALL": 304,
-        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 122,
-        "PLAYER_CONTROLLED": 114,
-        "IN_FLIGHT": 210
+        "LOOSE_BALL": 312,
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 139,
+        "PLAYER_CONTROLLED": 100,
+        "IN_FLIGHT": 199
       },
       "time_by_state_seconds": {
-        "LOOSE_BALL": 12.16,
-        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 4.88,
-        "PLAYER_CONTROLLED": 4.56,
-        "IN_FLIGHT": 8.4
+        "LOOSE_BALL": 12.48,
+        "TEAM_CONTROLLED_UNRESOLVED_PLAYER": 5.56,
+        "PLAYER_CONTROLLED": 4.0,
+        "IN_FLIGHT": 7.96
       },
       "frames_by_team": {
-        "TEAM_A": 187,
-        "TEAM_B": 49,
-        "NONE": 514
+        "TEAM_A": 188,
+        "TEAM_B": 51,
+        "NONE": 511
       },
       "time_by_team_seconds": {
-        "TEAM_A": 7.48,
-        "TEAM_B": 1.96,
-        "NONE": 20.56
+        "TEAM_A": 7.52,
+        "TEAM_B": 2.04,
+        "NONE": 20.44
       },
       "estimated_team_control_share": {
-        "TEAM_A_percent": 79.2,
-        "TEAM_B_percent": 20.8,
+        "TEAM_A_percent": 78.7,
+        "TEAM_B_percent": 21.3,
         "note": "RE:PLAY estimated possession from current computer-vision pipeline, NOT official match possession statistics."
       },
-      "player_controlled_frames": 114,
-      "team_only_unresolved_player_frames": 122,
-      "player_controlled_time_seconds": 4.56,
-      "team_only_unresolved_time_seconds": 4.88,
-      "total_segments_count": 128,
+      "player_controlled_frames": 100,
+      "team_only_unresolved_player_frames": 139,
+      "player_controlled_time_seconds": 4.0,
+      "team_only_unresolved_time_seconds": 5.56,
+      "total_segments_count": 99,
       "number_of_turnovers": 3,
-      "same_team_controller_changes": 4,
+      "same_team_controller_changes": 0,
       "player_possession_distribution_seconds": {
         "T30": 0.64,
-        "T55": 0.84,
-        "T62": 0.08,
-        "T87": 0.36,
-        "T88": 1.44,
-        "T146": 0.08,
-        "T159": 0.48,
-        "T165": 0.12,
-        "T171": 0.04,
-        "T141": 0.04,
+        "T55": 0.72,
+        "T62": 0.12,
+        "T87": 0.52,
+        "T88": 1.2,
+        "T159": 0.4,
+        "T165": 0.08,
         "T98": 0.28,
-        "T186": 0.12,
         "T149": 0.04
       }
     },
@@ -206,7 +215,7 @@
           "timestamp_ms": 27200,
           "action_class": "PASS",
           "action_team": null,
-          "possession_state": "PLAYER_CONTROLLED",
+          "possession_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
           "possession_team": "TEAM_A",
           "compatibility": "CONSISTENT",
           "notes": "Kinematically aligned"
@@ -227,45 +236,45 @@
   },
   "sensitivity_analysis": {
     "candidate_dist_3.0m": {
-      "team_a_frames": 187,
-      "team_b_frames": 49,
-      "player_controlled_frames": 114,
-      "segments_count": 128,
+      "team_a_frames": 188,
+      "team_b_frames": 51,
+      "player_controlled_frames": 100,
+      "segments_count": 99,
       "turnovers_count": 3
     },
     "candidate_dist_4.0m": {
-      "team_a_frames": 187,
-      "team_b_frames": 49,
-      "player_controlled_frames": 114,
-      "segments_count": 128,
+      "team_a_frames": 188,
+      "team_b_frames": 51,
+      "player_controlled_frames": 100,
+      "segments_count": 99,
       "turnovers_count": 3
     },
     "hysteresis_window_2": {
-      "team_a_frames": 187,
-      "team_b_frames": 49,
-      "player_controlled_frames": 114,
-      "segments_count": 128,
+      "team_a_frames": 184,
+      "team_b_frames": 48,
+      "player_controlled_frames": 102,
+      "segments_count": 117,
       "turnovers_count": 3
     },
     "hysteresis_window_6": {
-      "team_a_frames": 187,
-      "team_b_frames": 49,
-      "player_controlled_frames": 114,
-      "segments_count": 128,
+      "team_a_frames": 188,
+      "team_b_frames": 57,
+      "player_controlled_frames": 98,
+      "segments_count": 87,
       "turnovers_count": 3
     },
     "player_thresh_0.52": {
       "team_a_frames": 190,
-      "team_b_frames": 51,
-      "player_controlled_frames": 151,
-      "segments_count": 135,
+      "team_b_frames": 53,
+      "player_controlled_frames": 135,
+      "segments_count": 112,
       "turnovers_count": 3
     },
     "player_thresh_0.64": {
-      "team_a_frames": 186,
-      "team_b_frames": 48,
+      "team_a_frames": 188,
+      "team_b_frames": 50,
       "player_controlled_frames": 38,
-      "segments_count": 114,
+      "segments_count": 85,
       "turnovers_count": 3
     }
   },

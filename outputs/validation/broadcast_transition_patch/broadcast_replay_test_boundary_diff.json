@@ -1,0 +1,819 @@
+{
+  "video": "data/test/broadcast_replay_test.mp4",
+  "fps": 25.0,
+  "total_frames": 4764,
+  "matching_tolerance_frames": 9,
+  "matching_tolerance_seconds": 0.36,
+  "summary": {
+    "old_boundaries_count": 26,
+    "new_hardened_boundaries_total": 47,
+    "retained_count": 25,
+    "shifted_equivalent_count": 1,
+    "new_boundaries_count": 21,
+    "removed_count": 0
+  },
+  "retained_boundaries": [
+    {
+      "cut_id": "cut_0004",
+      "frame_id": 122,
+      "timestamp_seconds": 4.88,
+      "old_frame_id": 122,
+      "old_timestamp_seconds": 4.88,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 31.65,
+      "adaptive_score": 5.47,
+      "histogram_evidence": 0.471,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0005",
+      "frame_id": 198,
+      "timestamp_seconds": 7.92,
+      "old_frame_id": 198,
+      "old_timestamp_seconds": 7.92,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 32.85,
+      "adaptive_score": 26.07,
+      "histogram_evidence": 0.699,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0008",
+      "frame_id": 405,
+      "timestamp_seconds": 16.2,
+      "old_frame_id": 405,
+      "old_timestamp_seconds": 16.2,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 32.42,
+      "adaptive_score": 4.85,
+      "histogram_evidence": 0.722,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0009",
+      "frame_id": 491,
+      "timestamp_seconds": 19.64,
+      "old_frame_id": 491,
+      "old_timestamp_seconds": 19.64,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.95,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 28.38,
+      "adaptive_score": 28.38,
+      "histogram_evidence": 0.676,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0010",
+      "frame_id": 680,
+      "timestamp_seconds": 27.2,
+      "old_frame_id": 680,
+      "old_timestamp_seconds": 27.2,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.96,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 28.71,
+      "adaptive_score": 10.17,
+      "histogram_evidence": 0.552,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0011",
+      "frame_id": 822,
+      "timestamp_seconds": 32.88,
+      "old_frame_id": 822,
+      "old_timestamp_seconds": 32.88,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 44.37,
+      "adaptive_score": 7.62,
+      "histogram_evidence": 0.838,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0017",
+      "frame_id": 1482,
+      "timestamp_seconds": 59.28,
+      "old_frame_id": 1482,
+      "old_timestamp_seconds": 59.28,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 32.84,
+      "adaptive_score": 4.18,
+      "histogram_evidence": 0.465,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0018",
+      "frame_id": 1533,
+      "timestamp_seconds": 61.32,
+      "old_frame_id": 1533,
+      "old_timestamp_seconds": 61.32,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 32.26,
+      "adaptive_score": 10.39,
+      "histogram_evidence": 0.572,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0020",
+      "frame_id": 1745,
+      "timestamp_seconds": 69.8,
+      "old_frame_id": 1745,
+      "old_timestamp_seconds": 69.8,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 42.41,
+      "adaptive_score": 37.11,
+      "histogram_evidence": 0.832,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0025",
+      "frame_id": 2657,
+      "timestamp_seconds": 106.28,
+      "old_frame_id": 2657,
+      "old_timestamp_seconds": 106.28,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 34.72,
+      "adaptive_score": 33.35,
+      "histogram_evidence": 0.754,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0026",
+      "frame_id": 2704,
+      "timestamp_seconds": 108.16,
+      "old_frame_id": 2704,
+      "old_timestamp_seconds": 108.16,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 33.35,
+      "adaptive_score": 7.68,
+      "histogram_evidence": 0.611,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0029",
+      "frame_id": 3030,
+      "timestamp_seconds": 121.2,
+      "old_frame_id": 3030,
+      "old_timestamp_seconds": 121.2,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.76,
+      "detectors": [
+        "content_detector"
+      ],
+      "content_score": 30.37,
+      "adaptive_score": null,
+      "histogram_evidence": 0.576,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0030",
+      "frame_id": 3084,
+      "timestamp_seconds": 123.36,
+      "old_frame_id": 3084,
+      "old_timestamp_seconds": 123.36,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 30.98,
+      "adaptive_score": 22.76,
+      "histogram_evidence": 0.55,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0033",
+      "frame_id": 3375,
+      "timestamp_seconds": 135.0,
+      "old_frame_id": 3375,
+      "old_timestamp_seconds": 135.0,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.82,
+      "detectors": [
+        "content_detector"
+      ],
+      "content_score": 32.86,
+      "adaptive_score": null,
+      "histogram_evidence": 0.689,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0034",
+      "frame_id": 3430,
+      "timestamp_seconds": 137.2,
+      "old_frame_id": 3430,
+      "old_timestamp_seconds": 137.2,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 31.63,
+      "adaptive_score": 4.16,
+      "histogram_evidence": 0.776,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0035",
+      "frame_id": 3564,
+      "timestamp_seconds": 142.56,
+      "old_frame_id": 3564,
+      "old_timestamp_seconds": 142.56,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 35.38,
+      "adaptive_score": 35.38,
+      "histogram_evidence": 0.755,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0036",
+      "frame_id": 3591,
+      "timestamp_seconds": 143.64,
+      "old_frame_id": 3591,
+      "old_timestamp_seconds": 143.64,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 37.22,
+      "adaptive_score": 10.67,
+      "histogram_evidence": 0.818,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0038",
+      "frame_id": 3805,
+      "timestamp_seconds": 152.2,
+      "old_frame_id": 3805,
+      "old_timestamp_seconds": 152.2,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 31.99,
+      "adaptive_score": 29.29,
+      "histogram_evidence": 0.69,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0039",
+      "frame_id": 3841,
+      "timestamp_seconds": 153.64,
+      "old_frame_id": 3841,
+      "old_timestamp_seconds": 153.64,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 36.9,
+      "adaptive_score": 36.81,
+      "histogram_evidence": 0.783,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0040",
+      "frame_id": 3975,
+      "timestamp_seconds": 159.0,
+      "old_frame_id": 3975,
+      "old_timestamp_seconds": 159.0,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 35.19,
+      "adaptive_score": 35.19,
+      "histogram_evidence": 0.699,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0041",
+      "frame_id": 4003,
+      "timestamp_seconds": 160.12,
+      "old_frame_id": 4003,
+      "old_timestamp_seconds": 160.12,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "GRAPHIC_TRANSITION",
+      "confidence": 0.85,
+      "detectors": [
+        "dissolve_detector",
+        "content_detector",
+        "stinger_detector"
+      ],
+      "content_score": 33.72,
+      "adaptive_score": null,
+      "histogram_evidence": 0.675,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0042",
+      "frame_id": 4115,
+      "timestamp_seconds": 164.6,
+      "old_frame_id": 4115,
+      "old_timestamp_seconds": 164.6,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 37.96,
+      "adaptive_score": 2.62,
+      "histogram_evidence": 0.693,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0043",
+      "frame_id": 4141,
+      "timestamp_seconds": 165.64,
+      "old_frame_id": 4141,
+      "old_timestamp_seconds": 165.64,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "GRAPHIC_TRANSITION",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector",
+        "stinger_detector"
+      ],
+      "content_score": 45.28,
+      "adaptive_score": 7.77,
+      "histogram_evidence": 0.835,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0044",
+      "frame_id": 4258,
+      "timestamp_seconds": 170.32,
+      "old_frame_id": 4258,
+      "old_timestamp_seconds": 170.32,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 32.43,
+      "adaptive_score": 26.37,
+      "histogram_evidence": 0.682,
+      "status": "RETAINED"
+    },
+    {
+      "cut_id": "cut_0046",
+      "frame_id": 4481,
+      "timestamp_seconds": 179.24,
+      "old_frame_id": 4481,
+      "old_timestamp_seconds": 179.24,
+      "offset_frames": 0,
+      "offset_ms": 0.0,
+      "cut_type": "HARD_CUT",
+      "confidence": 1.0,
+      "detectors": [
+        "content_detector",
+        "adaptive_detector"
+      ],
+      "content_score": 37.96,
+      "adaptive_score": 9.95,
+      "histogram_evidence": 0.641,
+      "status": "RETAINED"
+    }
+  ],
+  "shifted_equivalent_boundaries": [
+    {
+      "cut_id": "cut_0002",
+      "frame_id": 31,
+      "timestamp_seconds": 1.24,
+      "old_frame_id": 22,
+      "old_timestamp_seconds": 0.88,
+      "offset_frames": 9,
+      "offset_ms": 360.0,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "dissolve_detector"
+      ],
+      "content_score": 15.49,
+      "adaptive_score": null,
+      "histogram_evidence": 0.57,
+      "status": "SHIFTED_EQUIVALENT"
+    }
+  ],
+  "new_boundaries": [
+    {
+      "cut_id": "cut_0001",
+      "frame_id": 11,
+      "timestamp_seconds": 0.44,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.55,
+      "detectors": [
+        "adaptive_detector"
+      ],
+      "content_score": 16.41,
+      "adaptive_score": 16.05,
+      "histogram_evidence": 0.595,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0003",
+      "frame_id": 70,
+      "timestamp_seconds": 2.8,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 45.07,
+      "adaptive_score": 3.65,
+      "histogram_evidence": 0.901,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0006",
+      "frame_id": 312,
+      "timestamp_seconds": 12.48,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.8,
+      "detectors": [
+        "adaptive_detector"
+      ],
+      "content_score": 24.14,
+      "adaptive_score": 24.14,
+      "histogram_evidence": 0.492,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0007",
+      "frame_id": 342,
+      "timestamp_seconds": 13.68,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 20.42,
+      "adaptive_score": 4.77,
+      "histogram_evidence": 0.554,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0012",
+      "frame_id": 924,
+      "timestamp_seconds": 36.96,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 22.94,
+      "adaptive_score": 22.88,
+      "histogram_evidence": 0.634,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0013",
+      "frame_id": 975,
+      "timestamp_seconds": 39.0,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "dissolve_detector"
+      ],
+      "content_score": 10.65,
+      "adaptive_score": null,
+      "histogram_evidence": 0.68,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0014",
+      "frame_id": 1101,
+      "timestamp_seconds": 44.04,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.65,
+      "detectors": [
+        "adaptive_detector"
+      ],
+      "content_score": 19.55,
+      "adaptive_score": 19.55,
+      "histogram_evidence": 0.363,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0015",
+      "frame_id": 1216,
+      "timestamp_seconds": 48.64,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.91,
+      "detectors": [
+        "dissolve_detector"
+      ],
+      "content_score": 15.79,
+      "adaptive_score": null,
+      "histogram_evidence": 0.499,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0016",
+      "frame_id": 1417,
+      "timestamp_seconds": 56.68,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.75,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 20.52,
+      "adaptive_score": 4.93,
+      "histogram_evidence": 0.415,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0019",
+      "frame_id": 1668,
+      "timestamp_seconds": 66.72,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "dissolve_detector"
+      ],
+      "content_score": 31.91,
+      "adaptive_score": null,
+      "histogram_evidence": 0.671,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0021",
+      "frame_id": 1889,
+      "timestamp_seconds": 75.56,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 23.4,
+      "adaptive_score": 10.92,
+      "histogram_evidence": 0.627,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0022",
+      "frame_id": 2002,
+      "timestamp_seconds": 80.08,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.9,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 23.19,
+      "adaptive_score": 9.53,
+      "histogram_evidence": 0.494,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0023",
+      "frame_id": 2194,
+      "timestamp_seconds": 87.76,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.84,
+      "detectors": [
+        "adaptive_detector"
+      ],
+      "content_score": 25.11,
+      "adaptive_score": 7.4,
+      "histogram_evidence": 0.571,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0024",
+      "frame_id": 2268,
+      "timestamp_seconds": 90.72,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.81,
+      "detectors": [
+        "adaptive_detector"
+      ],
+      "content_score": 24.39,
+      "adaptive_score": 6.89,
+      "histogram_evidence": 0.528,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0027",
+      "frame_id": 2812,
+      "timestamp_seconds": 112.48,
+      "cut_type": "HARD_CUT",
+      "confidence": 0.65,
+      "detectors": [
+        "adaptive_detector"
+      ],
+      "content_score": 19.62,
+      "adaptive_score": 6.99,
+      "histogram_evidence": 0.37,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0028",
+      "frame_id": 2870,
+      "timestamp_seconds": 114.8,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.8,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 19.76,
+      "adaptive_score": 8.78,
+      "histogram_evidence": 0.44,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0031",
+      "frame_id": 3177,
+      "timestamp_seconds": 127.08,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.84,
+      "detectors": [
+        "dissolve_detector"
+      ],
+      "content_score": 24.21,
+      "adaptive_score": null,
+      "histogram_evidence": 0.462,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0032",
+      "frame_id": 3252,
+      "timestamp_seconds": 130.08,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 22.77,
+      "adaptive_score": 21.91,
+      "histogram_evidence": 0.642,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0037",
+      "frame_id": 3643,
+      "timestamp_seconds": 145.72,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.92,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 20.52,
+      "adaptive_score": 6.28,
+      "histogram_evidence": 0.504,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0045",
+      "frame_id": 4423,
+      "timestamp_seconds": 176.92,
+      "cut_type": "DISSOLVE",
+      "confidence": 0.87,
+      "detectors": [
+        "adaptive_detector",
+        "dissolve_detector"
+      ],
+      "content_score": 24.31,
+      "adaptive_score": 10.69,
+      "histogram_evidence": 0.477,
+      "status": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "cut_id": "cut_0047",
+      "frame_id": 4540,
+      "timestamp_seconds": 181.6,
+      "cut_type": "DISSOLVE",
+      "confidence": 1.0,
+      "detectors": [
+        "dissolve_detector"
+      ],
+      "content_score": 46.31,
+      "adaptive_score": null,
+      "histogram_evidence": 0.928,
+      "status": "PENDING_HUMAN_REVIEW"
+    }
+  ],
+  "removed_boundaries": []
+}

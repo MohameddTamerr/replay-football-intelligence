@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "historical_stage11_positioning_status": "SUPERSEDED_BY_POSITIONING_VALUE_COMPARABILITY_PATCH",
+  "superseded_files": [
+    "outputs/sample_match/mistakes/positioning_mistakes.jsonl",
+    "outputs/sample_match/mistakes/positioning_mistake_episodes.jsonl"
+  ],
+  "canonical_recomputed_location": "outputs/sample_match/mistakes/stage11_positioning_recomputed/",
+  "frozen_on_ball_files": [
+    "outputs/sample_match/mistakes/decision_mistakes.jsonl",
+    "outputs/sample_match/mistakes/mistake_assessments.jsonl"
+  ],
+  "reason": "Old positioning valuations were computed against a hard-coded STAY=0.5000 baseline across all 3402 opportunities, generating 261 invalid mistake samples and 47 invalid mistake episodes under an arbitrary 0.20 delta threshold. The approved Positioning Value Patch unified STAY and alternative valuations under an identical absolute model. Recomputed off-ball positioning mistake outputs use context-aware calibration and dual-evidence policies.",
+  "timestamp_utc": "2026-10-08T19:33:00Z"
+}

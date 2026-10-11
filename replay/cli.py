@@ -1751,14 +1751,27 @@ def run_demo_stage6(
     # 1. Execute GameState Reconstruction
     t0_recon = time.time()
     reconstructor = GameStateReconstructor()
+    dynamic_total_frames = 750
+    dynamic_fps = 25.0
+    try:
+        from replay.data.video_timing import resolve_video_timing
+        v_meta_p = root / "outputs" / "sample_match" / "ingestion" / "video_metadata.json"
+        v_timing = resolve_video_timing(v_meta_p if v_meta_p.exists() else None, [video_path])
+        dynamic_total_frames = v_timing.frame_count
+        dynamic_fps = v_timing.fps
+    except Exception:
+        with VideoReader(video_path) as reader:
+            dynamic_total_frames = reader.frame_count
+            dynamic_fps = reader.fps
+
     result = reconstructor.reconstruct_game_state(
         tracks_jsonl_path=tracks_path,
         tracklets_path=tracklets_path,
         track_attributes_path=track_attributes_path,
         calibration_json_path=calibration_path,
         output_dir=gamestate_out_dir,
-        total_frames=750,
-        fps=25.0,
+        total_frames=dynamic_total_frames,
+        fps=dynamic_fps,
     )
     recon_time = time.time() - t0_recon
     print(f"[PASS] GameState Reconstruction completed in {recon_time:.2f}s ({result['run_manifest']['runtime_performance']['average_ms_per_frame']:.2f} ms/frame)")
@@ -2056,7 +2069,7 @@ def run_demo_stage6(
             "reconstruction_runtime_seconds": round(recon_time, 3),
             "visualization_runtime_seconds": round(vid1_time + vid2_raw_time + vid2_tact_time, 3),
             "total_runtime_seconds": round(time.time() - t0_recon, 3),
-            "average_ms_per_frame": round((recon_time / 750.0) * 1000.0, 2),
+            "average_ms_per_frame": round((recon_time / float(max(1, dynamic_total_frames))) * 1000.0, 2),
         },
         "automated_tests": test_metrics,
         "artifacts": {
@@ -2100,11 +2113,11 @@ def run_demo_stage6(
 
     print(f"Canonical Calibration Artifact:      {prov2.get('canonical_calibration_artifact', 'outputs/validation/stage_02/calibration_learned_selected.json')}")
     print(f"Canonical Calibration SHA-256:       {prov2.get('canonical_calibration_sha256')}")
-    print(f"Calibration Frame Breakdown:         {dm['frames_with_direct_calibration']} DIRECT, {dm['frames_with_interpolated_calibration']} INTERPOLATED, {dm['frames_with_held_calibration']} HELD (Total = 750)")
+    print(f"Calibration Frame Breakdown:         {dm['frames_with_direct_calibration']} DIRECT, {dm['frames_with_interpolated_calibration']} INTERPOLATED, {dm['frames_with_held_calibration']} HELD (Total = {dynamic_total_frames})")
     print(f"Stage 4 Provenance:                  {result['run_manifest']['provenance']['stage_4']['tracker_backend']} (Status: {result['run_manifest']['provenance']['stage_4']['status']}, Approved: {result['run_manifest']['provenance']['stage_4']['user_approved']})")
     print(f"Stage 2 Provenance:                  {prov2['calibration_backend']} (Status: {prov2['status']}, Approved: {prov2['user_approved']})")
 
-    print("\nEntity Count Views Across 750 Frames:")
+    print(f"\nEntity Count Views Across {dynamic_total_frames} Frames:")
     print(f"  RAW TRACKER VIEW:")
     print(f"    observed_humans:         median={raw_c['observed_humans']['median']:.1f}, p95={raw_c['observed_humans']['p95']:.1f}, max={raw_c['observed_humans']['maximum']}")
     print(f"    predicted_humans:        median={raw_c['predicted_humans']['median']:.1f}, p95={raw_c['predicted_humans']['p95']:.1f}, max={raw_c['predicted_humans']['maximum']}")
@@ -2349,6 +2362,81 @@ def run_demo_stage8(
     return 0
 
 
+def run_demo_stage9(
+    video_path_str: Optional[str] = None,
+    output_dir: Optional[str] = None,
+) -> int:
+    """Execute Stage 9 Tactical Feature Extraction demo."""
+    print("=" * 60)
+    print("RE:PLAY Stage 9: Tactical Feature Extraction Demo")
+    print("=" * 60)
+
+    video_path = Path(video_path_str or "data/test/sample_match.mp4")
+    if not video_path.exists():
+        print(f"Error: Video file not found: {video_path}")
+        return 1
+
+    gamestate_dir = Path("outputs/sample_match/gamestate")
+    if not (gamestate_dir / "game_state.jsonl").exists():
+        print(f"Error: Upstream approved Stage 6 GameState not found in {gamestate_dir}")
+        return 1
+
+    actions_dir = Path("outputs/sample_match/actions")
+    if not (actions_dir / "operational_action_spots.jsonl").exists():
+        print(f"Error: Upstream Stage 7 operational actions not found in {actions_dir}")
+        return 1
+
+    possession_dir = Path("outputs/sample_match/possession")
+    if not (possession_dir / "possession_states.jsonl").exists():
+        print(f"Error: Upstream Stage 8 possession outputs not found in {possession_dir}")
+        return 1
+
+    val_dir = Path(output_dir or "outputs/validation/stage_09")
+    val_dir.mkdir(parents=True, exist_ok=True)
+    tactics_out_dir = Path("outputs/sample_match/tactics")
+    tactics_out_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"Video Source:             {video_path}")
+    print(f"GameState Source:         {gamestate_dir / 'game_state.jsonl'}")
+    print(f"Actions Source:           {actions_dir}")
+    print(f"Possession Source:        {possession_dir}")
+    print(f"Tactics Outputs:          {tactics_out_dir}")
+    print(f"Validation Dir:           {val_dir}")
+    print("-" * 60)
+
+    from replay.tactics.runner import run_stage_9
+
+    res = run_stage_9(
+        video_path=video_path,
+        gamestate_path=gamestate_dir,
+        actions_path=actions_dir,
+        possession_path=possession_dir,
+        output_dir=tactics_out_dir,
+        validation_dir=val_dir,
+        generate_videos=True,
+    )
+
+    f_met = res["feature_metrics"]
+    a_met = res["actor_attribution_metrics"]
+    i_met = res["identity_metrics"]
+    print("Stage 9 Results Summary:")
+    print(f"  Total Frames:             {f_met['total_frames']}")
+    print(f"  Frames with Tactics:      {f_met['frames_with_tactical_features']}")
+    print(f"  Coverage Quality:         {f_met['coverage_quality_distribution']}")
+    print(f"  Pressure Quality:         {f_met['pressure_quality_distribution']}")
+    print(f"  Attack Directions:        {f_met['attack_direction_distribution']}")
+    print(f"  Mean Passing Lanes/Ctrl:  {f_met['passing_lanes']['mean_candidate_options_when_controlling']}")
+    print(f"  Candidate Lanes (tot):    {f_met['passing_lanes']['total_candidate_lanes_evaluated']} (blocked: {f_met['passing_lanes']['blocked_lanes']}, open: {f_met['passing_lanes']['unblocked_lanes']})")
+    print(f"  Actor Attributions:       {a_met['distribution']}")
+    print(f"  Persistent Identities:    {i_met['distribution']} (multi-track: {i_met['multi_track_merges']})")
+    print("-" * 60)
+    print("Stage 9 Status:            USER_VALIDATION_PENDING")
+    print("Stage 10:                  NOT STARTED")
+    print(f"Validation Manifest:       {val_dir / 'validation.json'}")
+    print("=" * 60)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Main CLI entrypoint parser."""
     parser = argparse.ArgumentParser(
@@ -2378,7 +2466,7 @@ def main(argv: list[str] | None = None) -> int:
         "stage",
         nargs="?",
         default="stage-0",
-        help="Target stage to validate (e.g. stage-0, stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8)",
+        help="Target stage to validate (e.g. stage-0, stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9)",
     )
     demo_parser.add_argument(
         "--video",
@@ -2513,8 +2601,13 @@ def main(argv: list[str] | None = None) -> int:
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
+        elif args.stage in ["stage-9", "9", "stage9"]:
+            return run_demo_stage9(
+                video_path_str=args.video,
+                output_dir=args.output_dir,
+            )
         else:
-            print(f"Error: Unknown demo stage '{args.stage}'. Available: stage-0, stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8")
+            print(f"Error: Unknown demo stage '{args.stage}'. Available: stage-0, stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9")
             return 1
     elif args.command == "calibrate":
         return run_calibrate(

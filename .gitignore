@@ -46,6 +46,7 @@ htmlcov/
 *.swp
 *.swo
 *~
+.obsidian/
 
 # Data, Models, and Media (Strict rule: no weights or datasets committed)
 data/*

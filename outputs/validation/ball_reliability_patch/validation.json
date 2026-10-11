@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "patch_name": "PRE_STAGE_10_BALL_TRACK_RELIABILITY_PATCH",
+  "pipeline_stage": "PRE_STAGE_10",
+  "timestamp": "2026-10-11T11:17:46.213365+00:00",
+  "automated_status": "PASS",
+  "manual_status": "USER_VALIDATION_PENDING",
+  "user_approved": false,
+  "metrics": {
+    "total_frames": 750,
+    "raw_ball_candidates": 655,
+    "validated_observed_frames": 620,
+    "predicted_frames": 120,
+    "temporarily_lost_frames": 10,
+    "unknown_frames": 0,
+    "rejected_raw_candidates": 24,
+    "field_marking_suspect_candidates": 13,
+    "penalty_spot_suspect_candidates": 13,
+    "center_spot_suspect_candidates": 0,
+    "frozen_stage8_observed_frames_rejected_count": 8,
+    "frozen_stage8_observed_frames_rejected_list": [
+      600,
+      627,
+      632,
+      661,
+      662,
+      666,
+      668,
+      737
+    ],
+    "affected_stage7_accept_events": [],
+    "affected_stage9_confirmed_actor_events": [],
+    "f742_audit": {
+      "fixture": "SAMPLE_REGRESSION_FIXTURE",
+      "available": true,
+      "frame_id": 742,
+      "patch_reacquisition_frame": 741,
+      "stage8_filter_reset_frame": 742,
+      "raw_candidate_pixel_position": [
+        785.7,
+        681.5
+      ],
+      "raw_candidate_pitch_position": [
+        4.46,
+        -24.55
+      ],
+      "previous_trusted_ball_position": [
+        4.52,
+        -24.56
+      ],
+      "candidate_displacement": 0.061,
+      "implied_speed": 1.525,
+      "nearest_canonical_marking": "center_spot",
+      "distance_to_nearest_marking_m": 24.952,
+      "visually_consistent_with": "real ball",
+      "multiple_candidates_existed": false,
+      "final_decision": "ACCEPTED",
+      "patch_status": "OBSERVED_VALIDATED",
+      "rejection_reasons": [],
+      "root_cause_classification": "STAGE8_RESET_ON_TRUE_BALL_BRANCH",
+      "evidence_summary": "F741 is the first true-ball reacquisition in the Ball Reliability Patch (OBSERVED_VALIDATED at 4.52m, -24.56m). F742 continues true-ball physical continuity (OBSERVED_VALIDATED at 4.46m, -24.55m, disp=0.06m, speed=1.52 m/s). Stage 8 historically suffered a FILTER_RESET at F742 because its frozen tracker followed the wrong penalty-spot branch (F737-F741) and snapped back to the real ball at F742."
+    },
+    "filter_resets_audit": [
+      {
+        "frame_id": 0,
+        "timestamp_ms": 0,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_INITIAL_STATE"
+        ],
+        "stage8_x_raw": 11.0,
+        "stage8_y_raw": -32.98,
+        "stage8_is_observed": true,
+        "patch_status": "OBSERVED_VALIDATED",
+        "patch_x": 11.0,
+        "patch_y": -32.98,
+        "nearest_field_marking": "center_spot",
+        "distance_to_marking_m": 34.766,
+        "cause_classification": "OTHER",
+        "accepted_by_patch": true,
+        "rejection_reasons": []
+      },
+      {
+        "frame_id": 600,
+        "timestamp_ms": 24000,
+        "stage8_flags": [
+          "CALIB_TRANSITION_INTERPOLATED_TO_DIRECT",
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_20.3m"
+        ],
+        "stage8_x_raw": 41.19,
+        "stage8_y_raw": 0.1,
+        "stage8_is_observed": true,
+        "patch_status": "PREDICTED",
+        "patch_x": 19.462,
+        "patch_y": -10.571,
+        "nearest_field_marking": "penalty_spot_right",
+        "distance_to_marking_m": 0.326,
+        "cause_classification": "PENALTY_SPOT_FALSE_POSITIVE",
+        "accepted_by_patch": false,
+        "rejection_reasons": [
+          "FIELD_MARKING_SUSPECT",
+          "IMPLAUSIBLE_ACCELERATION",
+          "IMPLAUSIBLE_JUMP",
+          "IMPLAUSIBLE_SPEED",
+          "NO_TEMPORAL_SUPPORT",
+          "PENALTY_SPOT_SUSPECT",
+          "TEMPORAL_INCONSISTENCY"
+        ]
+      },
+      {
+        "frame_id": 603,
+        "timestamp_ms": 24120,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_24.6m"
+        ],
+        "stage8_x_raw": 20.94,
+        "stage8_y_raw": -10.5,
+        "stage8_is_observed": true,
+        "patch_status": "OBSERVED_VALIDATED",
+        "patch_x": 20.94,
+        "patch_y": -10.5,
+        "nearest_field_marking": "penalty_spot_right",
+        "distance_to_marking_m": 23.086,
+        "cause_classification": "TRUE_BALL_REACQUISITION",
+        "accepted_by_patch": true,
+        "rejection_reasons": []
+      },
+      {
+        "frame_id": 627,
+        "timestamp_ms": 25080,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_25.2m"
+        ],
+        "stage8_x_raw": 41.11,
+        "stage8_y_raw": -0.13,
+        "stage8_is_observed": true,
+        "patch_status": "PREDICTED",
+        "patch_x": 19.657,
+        "patch_y": -14.448,
+        "nearest_field_marking": "penalty_spot_right",
+        "distance_to_marking_m": 0.411,
+        "cause_classification": "PENALTY_SPOT_FALSE_POSITIVE",
+        "accepted_by_patch": false,
+        "rejection_reasons": [
+          "FIELD_MARKING_SUSPECT",
+          "IMPLAUSIBLE_JUMP",
+          "IMPLAUSIBLE_SPEED",
+          "NO_TEMPORAL_SUPPORT",
+          "PENALTY_SPOT_SUSPECT",
+          "TEMPORAL_INCONSISTENCY"
+        ]
+      },
+      {
+        "frame_id": 635,
+        "timestamp_ms": 25400,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_26.8m"
+        ],
+        "stage8_x_raw": 19.55,
+        "stage8_y_raw": -14.21,
+        "stage8_is_observed": true,
+        "patch_status": "OBSERVED_VALIDATED",
+        "patch_x": 19.55,
+        "patch_y": -14.21,
+        "nearest_field_marking": "center_spot",
+        "distance_to_marking_m": 24.169,
+        "cause_classification": "TRUE_BALL_REACQUISITION",
+        "accepted_by_patch": true,
+        "rejection_reasons": []
+      },
+      {
+        "frame_id": 661,
+        "timestamp_ms": 26440,
+        "stage8_flags": [
+          "CALIB_TRANSITION_DIRECT_TO_INTERPOLATED",
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_29.5m"
+        ],
+        "stage8_x_raw": 40.84,
+        "stage8_y_raw": -0.63,
+        "stage8_is_observed": true,
+        "patch_status": "PREDICTED",
+        "patch_x": 18.748,
+        "patch_y": -20.83,
+        "nearest_field_marking": "penalty_spot_right",
+        "distance_to_marking_m": 0.912,
+        "cause_classification": "PENALTY_SPOT_FALSE_POSITIVE",
+        "accepted_by_patch": false,
+        "rejection_reasons": [
+          "FIELD_MARKING_SUSPECT",
+          "IMPLAUSIBLE_ACCELERATION",
+          "IMPLAUSIBLE_JUMP",
+          "IMPLAUSIBLE_SPEED",
+          "NO_TEMPORAL_SUPPORT",
+          "PENALTY_SPOT_SUSPECT",
+          "TEMPORAL_INCONSISTENCY"
+        ]
+      },
+      {
+        "frame_id": 675,
+        "timestamp_ms": 27000,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_31.7m"
+        ],
+        "stage8_x_raw": 17.55,
+        "stage8_y_raw": -22.24,
+        "stage8_is_observed": true,
+        "patch_status": "OBSERVED_VALIDATED",
+        "patch_x": 17.55,
+        "patch_y": -22.24,
+        "nearest_field_marking": "center_spot",
+        "distance_to_marking_m": 28.331,
+        "cause_classification": "TRUE_BALL_REACQUISITION",
+        "accepted_by_patch": true,
+        "rejection_reasons": []
+      },
+      {
+        "frame_id": 737,
+        "timestamp_ms": 29480,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_41.6m"
+        ],
+        "stage8_x_raw": 40.04,
+        "stage8_y_raw": -1.38,
+        "stage8_is_observed": true,
+        "patch_status": "TEMPORARILY_LOST",
+        "patch_x": null,
+        "patch_y": null,
+        "nearest_field_marking": "penalty_spot_right",
+        "distance_to_marking_m": 2.009,
+        "cause_classification": "PENALTY_SPOT_FALSE_POSITIVE",
+        "accepted_by_patch": false,
+        "rejection_reasons": [
+          "FIELD_MARKING_SUSPECT",
+          "IMPLAUSIBLE_JUMP",
+          "IMPLAUSIBLE_SPEED",
+          "NO_TEMPORAL_SUPPORT",
+          "PENALTY_SPOT_SUSPECT",
+          "TEMPORAL_INCONSISTENCY"
+        ]
+      },
+      {
+        "frame_id": 742,
+        "timestamp_ms": 29680,
+        "stage8_flags": [
+          "FILTER_RESET",
+          "RESET_REASON_SPATIAL_JUMP_46.8m"
+        ],
+        "stage8_x_raw": 4.46,
+        "stage8_y_raw": -24.55,
+        "stage8_is_observed": true,
+        "patch_status": "OBSERVED_VALIDATED",
+        "patch_x": 4.46,
+        "patch_y": -24.55,
+        "nearest_field_marking": "center_spot",
+        "distance_to_marking_m": 24.952,
+        "cause_classification": "STAGE8_RESET_ON_TRUE_BALL_BRANCH",
+        "accepted_by_patch": true,
+        "rejection_reasons": []
+      }
+    ],
+    "sensitivity_analysis": {
+      "30.0_mps": {
+        "max_speed_guard_mps": 30.0,
+        "validated_observed_frames": 591,
+        "rejected_candidates": 54
+      },
+      "35.0_mps": {
+        "max_speed_guard_mps": 35.0,
+        "validated_observed_frames": 617,
+        "rejected_candidates": 28
+      },
+      "40.0_mps": {
+        "max_speed_guard_mps": 40.0,
+        "validated_observed_frames": 620,
+        "rejected_candidates": 24
+      },
+      "45.0_mps": {
+        "max_speed_guard_mps": 45.0,
+        "validated_observed_frames": 620,
+        "rejected_candidates": 23
+      },
+      "50.0_mps": {
+        "max_speed_guard_mps": 50.0,
+        "validated_observed_frames": 620,
+        "rejected_candidates": 23
+      }
+    },
+    "determinism": "750/750_PASS"
+  }
+}

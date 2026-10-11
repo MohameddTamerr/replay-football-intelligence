@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "stage_name": "STAGE_11_TACTICAL_MISTAKE_DETECTION",
+  "timestamp": "2026-10-11T11:19:16.064380+00:00",
+  "status": "USER_VALIDATION_PENDING",
+  "automated_status": "PASS",
+  "user_approved": false,
+  "input_hashes": {
+    "stage10_decision_opportunities": "3211de1db5d85e5cfe99957027ec65d09386b9049250aee43878c66dfd8bcd48",
+    "stage10_positioning_opportunities": "cb1aa02d62375dc1a9582ef3069bc7e342dfa1607b2b522c510893bc83cd71e1",
+    "stage10_decision_run": "833cf9e503af9262e29057c08f6c6a0809c3126bcf465a30fc72fa1f15182167",
+    "stage9_tactical_frames": "c1ab71b40f52ff8d785220e222d134a862925fb1d985df2556afb08e49e66e32",
+    "stage8_possession": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+    "ball_reliability_track": "735f7437cf7872275ee27f51383837f1e3d0b9e845a9cd8dcded30054e23be48",
+    "stage7_operational_actions": "ed299d7467673e18fd63dfef1b14429e5ae37795a2d2762598f8fd38aaad6e00"
+  },
+  "metrics": {
+    "total_events_assessed": 7,
+    "player_level_eligible": 1,
+    "team_context_only": 4,
+    "insufficient_evidence": 6,
+    "decision_mistakes_count": 1,
+    "decision_classification_distribution": {
+      "MISTAKE": 1,
+      "INSUFFICIENT_EVIDENCE": 6
+    },
+    "decision_confidence_distribution": {
+      "HIGH": 1,
+      "UNAVAILABLE": 6
+    },
+    "positioning_opportunities_evaluated": 3402,
+    "positioning_opportunities_eligible": 3239,
+    "positioning_sample_classification_distribution": {
+      "NO_CLEAR_MISTAKE": 1881,
+      "POSSIBLE_MISTAKE": 1097,
+      "MISTAKE": 261,
+      "INSUFFICIENT_EVIDENCE": 163
+    },
+    "positioning_sample_confidence_distribution": {
+      "HIGH": 2101,
+      "MEDIUM": 1113,
+      "UNAVAILABLE": 163,
+      "LOW": 25
+    },
+    "positioning_episodes_count": 280,
+    "positioning_episode_classification_distribution": {
+      "POSSIBLE_MISTAKE": 233,
+      "MISTAKE": 47
+    },
+    "positioning_episode_duration_distribution": {
+      "<0.5s": 156,
+      "0.5s-1.0s": 56,
+      "1.0s-2.0s": 49,
+      ">=2.0s": 19
+    },
+    "positioning_context_type_distribution": {
+      "ATTACKING_SUPPORT": 790,
+      "ATTACKING_SPACE_OCCUPATION": 2042,
+      "DEFENSIVE_COMPACTNESS": 64,
+      "PRESSURE_ACCESS": 138,
+      "LANE_OBSTRUCTION": 219,
+      "DEFENSIVE_COVER": 149
+    },
+    "family_scale_audit": "PASS",
+    "outcome_independence": "PASS"
+  },
+  "artifacts": {
+    "decision_mistakes": "outputs\\sample_match\\mistakes\\decision_mistakes.jsonl",
+    "mistake_assessments": "outputs\\sample_match\\mistakes\\mistake_assessments.jsonl",
+    "positioning_mistakes": "outputs\\sample_match\\mistakes\\positioning_mistakes.jsonl",
+    "positioning_mistake_episodes": "outputs\\sample_match\\mistakes\\positioning_mistake_episodes.jsonl",
+    "mistake_run": "outputs\\sample_match\\mistakes\\mistake_run.json"
+  },
+  "known_limitations": [
+    "Broadcast camera FOV limits peripheral tactical awareness.",
+    "Decision valuation is an ex-ante geometric tactical baseline, not subjective correctness.",
+    "Realized outcomes are strictly descriptive and independent of classification.",
+    "Unresolved pass receivers preclude definitive pass-decision mistake classification.",
+    "Role context is UNKNOWN; role-specific tactical obligations are not assumed.",
+    "Off-ball positioning mistakes require temporal persistence to avoid single-frame noise.",
+    "Counterfactual trajectories and alternative outcome simulations are deferred to Stage 12."
+  ]
+}

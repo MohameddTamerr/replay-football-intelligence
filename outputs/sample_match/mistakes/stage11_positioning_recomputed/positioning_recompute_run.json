@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.2.0",
+  "stage_name": "STAGE_11_OFF_BALL_POSITIONING_MISTAKE_CORRECTED_RECOMPUTATION",
+  "timestamp_utc": "2026-10-08T17:12:24.061352+00:00",
+  "status": "USER_VALIDATION_PENDING",
+  "correctness_patch_applied": {
+    "universal_raw_thresholds_removed": true,
+    "context_specific_contracts_established": true,
+    "normalization_saturation_audited": true,
+    "all_four_status_episodes_accounted": true
+  },
+  "threshold_provenance": {
+    "calibration_scope": "SAMPLE_MATCH_ONLY_PENDING_MULTI_MATCH_VALIDATION",
+    "calibration_methodology": "HEURISTIC_DISTRIBUTION_CALIBRATION",
+    "handwritten_per_context_thresholds_present": false,
+    "small_sample_support_threshold": 150,
+    "defensive_compactness_mistake_reachable": false,
+    "defensive_compactness_audit_status": "MISTAKE_CURRENTLY_UNREACHABLE_FOR_THIS_CONTEXT"
+  },
+  "provenance": {
+    "historical_stay_0_5_status": "SUPERSEDED_BY_POSITIONING_VALUE_COMPARABILITY_PATCH",
+    "historical_invalid_samples": 261,
+    "historical_invalid_episodes": 47,
+    "provisional_first_recompute": {
+      "mistake_episodes": 51,
+      "possible_episodes": 79,
+      "status": "PROVISIONAL_SUPERSEDED_BY_CORRECTNESS_PATCH",
+      "flaw": "Used universal raw delta thresholds and omitted non-mistake episodes"
+    }
+  },
+  "opportunities_processed": 3402,
+  "saturation_audit": {
+    "bounded_normalized_saturation_count": 183,
+    "non_saturated_context_relative_score_preserved": true
+  },
+  "sample_classification_counts": {
+    "MISTAKE": 307,
+    "POSSIBLE_MISTAKE": 483,
+    "NO_CLEAR_MISTAKE": 2449,
+    "INSUFFICIENT_EVIDENCE": 163
+  },
+  "sample_confidence_counts": {
+    "HIGH": 2706,
+    "MEDIUM": 517,
+    "LOW": 179
+  },
+  "sample_mistake_by_context": {
+    "ATTACKING_SUPPORT": 74,
+    "LANE_OBSTRUCTION": 20,
+    "PRESSURE_ACCESS": 13,
+    "ATTACKING_SPACE_OCCUPATION": 192,
+    "DEFENSIVE_COVER": 8
+  },
+  "total_clustered_episodes": 697,
+  "episode_classification_counts": {
+    "MISTAKE": 33,
+    "POSSIBLE_MISTAKE": 150,
+    "NO_CLEAR_MISTAKE": 496,
+    "INSUFFICIENT_EVIDENCE": 18
+  },
+  "episode_confidence_counts": {
+    "HIGH": 475,
+    "MEDIUM": 162,
+    "LOW": 60
+  },
+  "episode_mistake_by_context": {
+    "PRESSURE_ACCESS": 1,
+    "LANE_OBSTRUCTION": 2,
+    "ATTACKING_SPACE_OCCUPATION": 18,
+    "ATTACKING_SUPPORT": 12
+  },
+  "guardrail_verifications": {
+    "high_confidence_mistake_episodes": 10,
+    "sensitivity_stable_mistake_episodes": 33,
+    "single_frame_definitive_mistakes": 0,
+    "low_quality_definitive_mistakes": 0,
+    "medium_quality_high_conf_mistakes": 0,
+    "infeasible_alternative_definitive_mistakes": 0
+  },
+  "input_file_hashes": {
+    "positioning_value_assessments": "8729eacaf7339a3b508ada61a0ec622e4f77016c4772cd9f5e81fc07d47e3f25",
+    "positioning_value_episodes_input": "424df3597ee8f66eb5124c554dffb2e48c0beff807c5d1590acba90644cec2b5",
+    "positioning_value_run": "f02f46f5b0173552031f0fe8b8e2817498f921062335c3a690b742fb9b818135",
+    "stage10_decision_opportunities": "3211de1db5d85e5cfe99957027ec65d09386b9049250aee43878c66dfd8bcd48",
+    "stage10_positioning_opportunities": "cb1aa02d62375dc1a9582ef3069bc7e342dfa1607b2b522c510893bc83cd71e1",
+    "stage10_decision_run": "833cf9e503af9262e29057c08f6c6a0809c3126bcf465a30fc72fa1f15182167",
+    "frozen_decision_mistakes": "838b28b6fee36133153582b4f8ed17076cd209284de32ea484ab9e2951ad1e5c",
+    "frozen_mistake_assessments": "62d01753eacddf706d0d02e7c782dcc9a78852e28a34b17fb2bb8bfbac88b076"
+  },
+  "output_file_hashes": {
+    "positioning_mistakes": "ed06c8ebfe4202df7d0f1fbd12f0156b2f94b3af23c51fa05eb85b6139130c74",
+    "positioning_mistake_episodes": "d0feb1d368f1dd0fd005e01ec608c37730ce75c03fe30f126f2e1f256976d14e",
+    "positioning_context_calibration": "8f2d6bcc72e5a888b7b927623af3977d0cdbee92a716f15ff72909ee9b96e8ee"
+  }
+}

@@ -31,9 +31,27 @@ from replay.schemas.gamestate import (
     TrajectoryPoint,
 )
 from replay.schemas.tactical import (
+    ActionActorAttribution,
+    ActorAttributionStatus,
+    AttackDirection,
+    AttackDirectionInfo,
+    CoverageQuality,
+    EventTacticalSnapshot,
+    GlobalTacticalFeatures,
     PassingLane,
+    PassingLaneFeatures,
+    PassingLaneQuality,
+    PersistentIdentityStatus,
+    PersistentPlayerIdentity,
+    PlayerIdentityMap,
+    PlayerTacticalFeatures,
+    PressureFeatures,
+    PressureQuality,
+    TacticalFrame,
     TacticalState,
+    TacticalUncertaintyReason,
     TeamShape,
+    TeamShapeFeatures,
 )
 from replay.schemas.decision import (
     AlternativeDecision,

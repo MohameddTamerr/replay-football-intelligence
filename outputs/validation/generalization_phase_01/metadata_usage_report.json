@@ -1,0 +1,19 @@
+{
+  "phase": "generalization_phase_01",
+  "dynamic_metadata": "PASS",
+  "fps_aware_timing": "PASS",
+  "variable_video_length": "PASS",
+  "authoritative_route": "Stage 1 VideoMetadata via replay.data.video_timing.resolve_video_timing",
+  "consumers": [
+    "Stage 6 CLI / demo pipeline",
+    "Stage 6 GameState reconstructor & visualizer",
+    "Stage 8 Possession runner & visualizer",
+    "Stage 9 Tactical feature extractor & visualizer",
+    "Stage 10 Decision runner & timing & visualizer",
+    "Stage 11 Mistake runner",
+    "Ball Reliability runner"
+  ],
+  "derived_fields": ["frame_count", "fps", "duration_seconds", "width", "height", "timestamp_ms(frame_id)"],
+  "fallback_policy": "Legacy frozen records may infer timing only when Stage 1 metadata is unavailable; production callers pass VideoMetadata.",
+  "metadata_dynamic": true
+}

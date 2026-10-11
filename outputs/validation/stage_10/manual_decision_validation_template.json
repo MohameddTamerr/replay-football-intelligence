@@ -1,0 +1,47 @@
+[
+  {
+    "event_id": "act_b_0001",
+    "event_peak_frame": 22,
+    "decision_frame": 10,
+    "actor_track_id": 30,
+    "actor_correct": null,
+    "decision_timing_correct": null,
+    "actual_action_correct": null,
+    "actual_target_correct": null,
+    "candidate_options_complete": null,
+    "option_geometry_plausible": null,
+    "value_ordering_plausible": null,
+    "user_notes": null,
+    "user_approved": false
+  },
+  {
+    "event_id": "act_b_0002",
+    "event_peak_frame": 52,
+    "decision_frame": 49,
+    "actor_track_id": 30,
+    "actor_correct": null,
+    "decision_timing_correct": null,
+    "actual_action_correct": null,
+    "actual_target_correct": null,
+    "candidate_options_complete": null,
+    "option_geometry_plausible": null,
+    "value_ordering_plausible": null,
+    "user_notes": null,
+    "user_approved": false
+  },
+  {
+    "event_id": "act_b_0005",
+    "event_peak_frame": 300,
+    "decision_frame": 300,
+    "actor_track_id": 88,
+    "actor_correct": null,
+    "decision_timing_correct": null,
+    "actual_action_correct": null,
+    "actual_target_correct": null,
+    "candidate_options_complete": null,
+    "option_geometry_plausible": null,
+    "value_ordering_plausible": null,
+    "user_notes": null,
+    "user_approved": false
+  }
+]

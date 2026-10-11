@@ -1,0 +1,8 @@
+{
+  "total_frames": 750,
+  "matching_frames": 750,
+  "mismatch_count": 0,
+  "semantic_match_ratio": 1.0,
+  "status": "PASS",
+  "first_20_mismatches": []
+}

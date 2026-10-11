@@ -1,0 +1,110 @@
+[
+  {
+    "transition": "95->96",
+    "classification": "TRUE_NEW_PHYSICAL_LINE",
+    "raw_orientation_difference_deg": 0.7345210342548154,
+    "motion_compensated_orientation_difference_deg": 0.701126401742021,
+    "motion_compensated_centerline_distance_px": 674.5650482177734,
+    "endpoint_residual_px": 686.3324787122929,
+    "overlap_ratio": 0.0,
+    "midpoint_displacement_px": 686.0999682864208,
+    "association_score": 2.638740282091562,
+    "association_components": {
+      "endpoint_proximity": 3.5543831669427356e-08,
+      "orientation_compatibility": 0.8848212411030623,
+      "normal_position_compatibility": 4.7424531238488e-08,
+      "spatial_overlap": 0.0,
+      "canonical_compatibility": 0.7057535753480494,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "failed_gates": [
+      "midpoint displacement 686.1px > 80px",
+      "motion-compensated normal residual 674.6px > 80px"
+    ],
+    "previous_hypotheses": {
+      "TOUCHLINE_TOP": 0.9997860504740146,
+      "TOUCHLINE_BOTTOM": 6.3567391225615234e-06,
+      "HALFWAY_LINE": 0.00020759278686282984
+    },
+    "current_hypotheses": {
+      "TOUCHLINE_TOP": 0.00016118340311940945,
+      "TOUCHLINE_BOTTOM": 0.9997929240520985,
+      "HALFWAY_LINE": 4.5892544782103164e-05
+    },
+    "optical_flow_inliers": 237,
+    "audit_image": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\physical_line_shadow_095_115\\flip_095_096_physical_line_audit.jpg"
+  },
+  {
+    "transition": "101->102",
+    "classification": "TRUE_NEW_PHYSICAL_LINE",
+    "raw_orientation_difference_deg": 1.8476102659945959,
+    "motion_compensated_orientation_difference_deg": 1.905813098163846,
+    "motion_compensated_centerline_distance_px": 676.6233575868805,
+    "endpoint_residual_px": 715.6778947159455,
+    "overlap_ratio": 0.0,
+    "midpoint_displacement_px": 715.6777712235145,
+    "association_score": 2.8113209392723935,
+    "association_components": {
+      "endpoint_proximity": 1.696787001028171e-08,
+      "orientation_compatibility": 0.7170375025734615,
+      "normal_position_compatibility": 4.504589672744317e-08,
+      "spatial_overlap": 0.0,
+      "canonical_compatibility": 0.6865659845615112,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "failed_gates": [
+      "midpoint displacement 715.7px > 80px",
+      "motion-compensated normal residual 676.6px > 80px"
+    ],
+    "previous_hypotheses": {
+      "TOUCHLINE_TOP": 0.00014911736472246018,
+      "TOUCHLINE_BOTTOM": 0.9998045964256271,
+      "HALFWAY_LINE": 4.6286209650428965e-05
+    },
+    "current_hypotheses": {
+      "TOUCHLINE_TOP": 0.999511440864864,
+      "TOUCHLINE_BOTTOM": 0.00022338623107298437,
+      "HALFWAY_LINE": 0.0002651729040629771
+    },
+    "optical_flow_inliers": 258,
+    "audit_image": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\physical_line_shadow_095_115\\flip_101_102_physical_line_audit.jpg"
+  },
+  {
+    "transition": "111->112",
+    "classification": "TRUE_NEW_PHYSICAL_LINE",
+    "raw_orientation_difference_deg": 1.2453642667683475,
+    "motion_compensated_orientation_difference_deg": 1.2168878333436792,
+    "motion_compensated_centerline_distance_px": 617.3974609375,
+    "endpoint_residual_px": 655.1316755617954,
+    "overlap_ratio": 0.0,
+    "midpoint_displacement_px": 655.1058375252583,
+    "association_score": 2.709969697220221,
+    "association_components": {
+      "endpoint_proximity": 7.71398415572927e-08,
+      "orientation_compatibility": 0.8086516943040781,
+      "normal_position_compatibility": 1.9801233238129016e-07,
+      "spatial_overlap": 0.0,
+      "canonical_compatibility": 0.7255133332941068,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "failed_gates": [
+      "midpoint displacement 655.1px > 80px",
+      "motion-compensated normal residual 617.4px > 80px"
+    ],
+    "previous_hypotheses": {
+      "TOUCHLINE_TOP": 0.00027555392676225396,
+      "TOUCHLINE_BOTTOM": 0.9996726824619324,
+      "HALFWAY_LINE": 5.1763611305294944e-05
+    },
+    "current_hypotheses": {
+      "TOUCHLINE_TOP": 0.9993429263815514,
+      "TOUCHLINE_BOTTOM": 0.00030507233686580823,
+      "HALFWAY_LINE": 0.00035200128158265396
+    },
+    "optical_flow_inliers": 239,
+    "audit_image": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\physical_line_shadow_095_115\\flip_111_112_physical_line_audit.jpg"
+  }
+]

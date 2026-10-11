@@ -28,6 +28,14 @@ class PossessionConfig:
     max_prediction_gap_bridge: int = 3
     min_segment_duration_frames: int = 3
 
+    # Separated controller and ball-state hysteresis
+    controller_enter_frames: int = 1
+    controller_exit_frames: int = 3
+    in_flight_enter_frames: int = 3
+    in_flight_exit_frames: int = 2
+    loose_enter_frames: int = 2
+    player_identity_confirmation_frames: int = 3
+
     # Trajectory smoothing and filtering
     ema_alpha: float = 0.45
     max_implausible_speed_mps: float = 45.0
@@ -63,6 +71,12 @@ class PossessionConfig:
                 "hysteresis_window_frames": self.hysteresis_window_frames,
                 "max_prediction_gap_bridge": self.max_prediction_gap_bridge,
                 "min_segment_duration_frames": self.min_segment_duration_frames,
+                "controller_enter_frames": self.controller_enter_frames,
+                "controller_exit_frames": self.controller_exit_frames,
+                "in_flight_enter_frames": self.in_flight_enter_frames,
+                "in_flight_exit_frames": self.in_flight_exit_frames,
+                "loose_enter_frames": self.loose_enter_frames,
+                "player_identity_confirmation_frames": self.player_identity_confirmation_frames,
             },
             "trajectory_filtering": {
                 "ema_alpha": self.ema_alpha,

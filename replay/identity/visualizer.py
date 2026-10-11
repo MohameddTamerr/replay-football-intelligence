@@ -145,7 +145,7 @@ class IdentityVisualizer:
         fps = float(cap.get(cv2.CAP_PROP_FPS) or 25.0)
         w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
         h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 750)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max(self.tracks_by_frame.keys(), default=-1) + 1 if self.tracks_by_frame else 1))
 
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
@@ -191,7 +191,7 @@ class IdentityVisualizer:
                 cv2.putText(overlay, txt, (x1 + 3, y1 - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1, cv2.LINE_AA)
 
             cv2.rectangle(overlay, (15, 15), (460, 50), (20, 20, 20), -1)
-            cv2.putText(overlay, f"STAGE 5: TEAM AFFILIATION | F{fid:03d} / 750", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2, cv2.LINE_AA)
+            cv2.putText(overlay, f"STAGE 5: TEAM AFFILIATION | F{fid:03d} / {total_frames:03d}", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2, cv2.LINE_AA)
             writer.write(overlay)
 
         cap.release()
@@ -205,7 +205,7 @@ class IdentityVisualizer:
         fps = float(cap.get(cv2.CAP_PROP_FPS) or 25.0)
         w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
         h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 750)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max(self.tracks_by_frame.keys(), default=-1) + 1 if self.tracks_by_frame else 1))
 
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
@@ -262,7 +262,7 @@ class IdentityVisualizer:
                 cv2.putText(overlay, txt, (x1 + 3, y1 - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1, cv2.LINE_AA)
 
             cv2.rectangle(overlay, (15, 15), (520, 50), (20, 20, 20), -1)
-            cv2.putText(overlay, f"STAGE 5: IDENTITY (STRICT POLICY) | F{fid:03d} / 750", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 255, 255), 2, cv2.LINE_AA)
+            cv2.putText(overlay, f"STAGE 5: IDENTITY (STRICT POLICY) | F{fid:03d} / {total_frames:03d}", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 255, 255), 2, cv2.LINE_AA)
             writer.write(overlay)
 
         cap.release()

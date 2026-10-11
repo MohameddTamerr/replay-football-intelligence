@@ -1,0 +1,41 @@
+{
+  "phase": "generalization_phase_01",
+  "tested_fps": [24.0, 25.0, 30.0, 50.0, 60.0],
+  "tested_lengths": [1, 100, 300, 1000],
+  "synthetic_video_cases": [
+    {"frame_count": 1, "fps": 24.0, "covered": true},
+    {"frame_count": 1, "fps": 25.0, "covered": true},
+    {"frame_count": 1, "fps": 30.0, "covered": true},
+    {"frame_count": 1, "fps": 50.0, "covered": true},
+    {"frame_count": 1, "fps": 60.0, "covered": true},
+    {"frame_count": 100, "fps": 24.0, "covered": true},
+    {"frame_count": 100, "fps": 25.0, "covered": true},
+    {"frame_count": 100, "fps": 30.0, "covered": true},
+    {"frame_count": 100, "fps": 50.0, "covered": true},
+    {"frame_count": 100, "fps": 60.0, "covered": true},
+    {"frame_count": 300, "fps": 24.0, "covered": true},
+    {"frame_count": 300, "fps": 25.0, "covered": true},
+    {"frame_count": 300, "fps": 30.0, "covered": true},
+    {"frame_count": 300, "fps": 50.0, "covered": true},
+    {"frame_count": 300, "fps": 60.0, "covered": true},
+    {"frame_count": 1000, "fps": 24.0, "covered": true},
+    {"frame_count": 1000, "fps": 25.0, "covered": true},
+    {"frame_count": 1000, "fps": 30.0, "covered": true},
+    {"frame_count": 1000, "fps": 50.0, "covered": true},
+    {"frame_count": 1000, "fps": 60.0, "covered": true}
+  ],
+  "event_cases": [
+    "no events",
+    "one event",
+    "seven events",
+    "many events",
+    "event at frame 0",
+    "event at final frame"
+  ],
+  "pytest_result": {
+    "total": 499,
+    "passed": 499,
+    "failed": 0,
+    "skipped": 0
+  }
+}

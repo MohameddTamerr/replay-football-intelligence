@@ -1227,13 +1227,13 @@ class ActionVisualizer:
         - Displays event ID, timestamp, action class, confidence, raw model team side, final team & status
         - Strict assertions: displayed event frame == event JSON frame, ball state frame == event frame
         """
+        # SAFE_SAMPLE_AUDIT_FIXTURE: Historical Baseline B sample match audit fixture; not called by generic runtime rendering.
         out_file = output_path or str(self.output_dir / "baseline_b_ball_action_zoom_audit.jpg")
 
         cap = cv2.VideoCapture(self.video_path)
         fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 750)
-
         spots_to_show = sorted(spots_b, key=lambda x: x.frame_id)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max([s.frame_id for s in spots_to_show], default=0) + 1 if spots_to_show else 1))
         num_events = len(spots_to_show)
 
         crop_w, crop_h = 500, 350
@@ -1423,11 +1423,13 @@ class ActionVisualizer:
         - Short title card between events with event ID, class, timestamp, conf, team info
         - Exact source-frame timing metadata visible in HUD
         """
+        # SAFE_SAMPLE_AUDIT_FIXTURE: Historical Baseline B sample match audit fixture; not called by generic runtime rendering.
         out_file = output_path or str(self.output_dir / "baseline_b_ball_action_zoom_slowmo.mp4")
 
         cap = cv2.VideoCapture(self.video_path)
         fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 750)
+        spots_to_show = sorted(spots_b, key=lambda x: x.frame_id)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max([s.frame_id for s in spots_to_show], default=0) + 1 if spots_to_show else 1))
 
         # Video dimensions: 1000 width, 780 height (HUD: 80, Crop: 1000x700 which is 2x 500x350)
         vid_w, vid_h = 1000, 780
@@ -1595,13 +1597,13 @@ class ActionVisualizer:
         Does NOT automatically classify events as true or false.
         Uses same 5-frame ball-centered zoom layout: -0.32s, -0.16s, 0.00s, +0.16s, +0.32s.
         """
+        # SAFE_SAMPLE_AUDIT_FIXTURE: Historical Baseline A sample match audit fixture; not called by generic runtime rendering.
         out_file = output_path or str(self.output_dir / "baseline_a_near_threshold_ball_zoom_audit.jpg")
 
         cap = cv2.VideoCapture(self.video_path)
         fps = cap.get(cv2.CAP_PROP_FPS) or 25.0
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 750)
-
         events_to_show = a_near_threshold_events
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max([e.get("frame_id", 0) for e in events_to_show], default=0) + 1 if events_to_show else 1))
         num_events = len(events_to_show)
 
         crop_w, crop_h = 500, 350

@@ -1,0 +1,90 @@
+[
+  {
+    "frame": 95,
+    "fit": {
+      "median": 4.161517415973094,
+      "p10": 3.4104232384090203,
+      "p90": 4.293936366701224
+    },
+    "check": null,
+    "fit_valid_cross_sections": 4,
+    "check_valid_cross_sections": 0,
+    "check_uncertainty": Infinity,
+    "predicted_error": 6.277276779219962,
+    "refined_error": 1.7763568394002505e-15,
+    "result": "INSUFFICIENT_UNCERTAINTY_EVIDENCE",
+    "d": -6.27727677921996,
+    "edge_to_center_bias": NaN,
+    "clipping": null,
+    "audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\t1_wired_095_115\\stripe_uncertainty\\frame_095_stripe_uncertainty.jpg"
+  },
+  {
+    "frame": 101,
+    "fit": {
+      "median": 4.583542791762414,
+      "p10": 4.43794745538446,
+      "p90": 5.047059351277272
+    },
+    "check": {
+      "median": 4.579535707640516,
+      "p10": 4.407220823621609,
+      "p90": 4.702550242241165
+    },
+    "fit_valid_cross_sections": 8,
+    "check_valid_cross_sections": 8,
+    "check_uncertainty": 0.13793006164371693,
+    "predicted_error": 19.731362356848535,
+    "refined_error": 7.731362356848537,
+    "result": "CLEAR_IMPROVEMENT",
+    "d": -11.999999999999998,
+    "edge_to_center_bias": 2.289767853820258,
+    "clipping": "CONFIRMED",
+    "audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\t1_wired_095_115\\stripe_uncertainty\\frame_101_stripe_uncertainty.jpg"
+  },
+  {
+    "frame": 104,
+    "fit": {
+      "median": 4.960745019754629,
+      "p10": 4.771880523259922,
+      "p90": 5.359005145829568
+    },
+    "check": {
+      "median": 5.1954977264041355,
+      "p10": 4.898172910452277,
+      "p90": 5.344731813509179
+    },
+    "fit_valid_cross_sections": 8,
+    "check_valid_cross_sections": 8,
+    "check_uncertainty": 0.17902371376255222,
+    "predicted_error": 1.653629893113202,
+    "refined_error": 1.7356403375765943,
+    "result": "PRESERVED_WITHIN_UNCERTAINTY",
+    "d": -0.08201044446339219,
+    "edge_to_center_bias": 2.5977488632020678,
+    "clipping": null,
+    "audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\t1_wired_095_115\\stripe_uncertainty\\frame_104_stripe_uncertainty.jpg"
+  },
+  {
+    "frame": 106,
+    "fit": {
+      "median": 5.235837065630417,
+      "p10": 4.9509374587029535,
+      "p90": 8.377719404153222
+    },
+    "check": {
+      "median": 5.445495022761989,
+      "p10": 5.357547304127356,
+      "p90": 8.101363545951049
+    },
+    "fit_valid_cross_sections": 8,
+    "check_valid_cross_sections": 8,
+    "check_uncertainty": 0.25334517919060584,
+    "predicted_error": 1.5582943591382612,
+    "refined_error": 1.2700271968810395,
+    "result": "CLEAR_IMPROVEMENT",
+    "d": -2.8283215560193007,
+    "edge_to_center_bias": 2.7227475113809945,
+    "clipping": null,
+    "audit": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\t1_wired_095_115\\stripe_uncertainty\\frame_106_stripe_uncertainty.jpg"
+  }
+]

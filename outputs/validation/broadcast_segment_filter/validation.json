@@ -1,0 +1,21 @@
+{
+  "status": "USER_VALIDATION_PENDING",
+  "segment_count": 1,
+  "live_play_count": 1,
+  "replay_count": 0,
+  "non_play_count": 0,
+  "unknown_count": 0,
+  "analysis_eligible_duration_seconds": 30.0,
+  "excluded_duration_seconds": 0.0,
+  "cuts_count": 0,
+  "replay_detection_availability": "AVAILABLE_MOCK_MODE",
+  "sample_match_regression": "PASS",
+  "visual_artifacts": [
+    "broadcast_timeline.jpg",
+    "camera_cut_audit.jpg",
+    "segment_classification_contact_sheet.jpg",
+    "replay_match_audit.jpg",
+    "unknown_segments_audit.jpg",
+    "manual_broadcast_validation_template.json"
+  ]
+}

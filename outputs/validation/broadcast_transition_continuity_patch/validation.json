@@ -1,0 +1,105 @@
+{
+  "status": "PASS / USER APPROVED",
+  "patch_name": "Broadcast Transition Continuity Patch",
+  "stages_status": {
+    "Broadcast Transition Patch": "PASS / USER APPROVED",
+    "Broadcast Transition Continuity Patch": "PASS / USER APPROVED",
+    "Broadcast Segment Filter": "USER_VALIDATION_PENDING",
+    "Stage 11": "USER_VALIDATION_PENDING",
+    "Stage 12": "NOT STARTED"
+  },
+  "fixture_evaluation": {
+    "target": "cut_0013 / frame 975 / 39.00s",
+    "previous_type": "DISSOLVE",
+    "previous_status": "PENDING_HUMAN_REVIEW",
+    "human_ground_truth": "FALSE_CUT",
+    "false_cut_after_fix": "REMOVED",
+    "continuity_veto": "PASS",
+    "veto_details": {
+      "candidate_frame": 975,
+      "candidate_timestamp": 39.0,
+      "original_detectors": [
+        "dissolve_detector"
+      ],
+      "transition_type": "DISSOLVE",
+      "continuity_evidence": {
+        "span_hist": 0.0752,
+        "ncc": 0.6744,
+        "phase_resp": 0.4438,
+        "perm_v": 1.04,
+        "dip_depth": 12.95,
+        "green_pre": 0.674,
+        "green_post": 0.649
+      },
+      "dissolve_fade_evidence": {
+        "content_score": 10.645819664001465,
+        "histogram_evidence": 0.6804094314575195,
+        "adaptive_score": null
+      },
+      "veto_reason": "CONTINUOUS_SHOT: Pre- and post-window scene geometry and color histogram remain continuous across candidate boundary (span_hist < 0.20, ncc > 0.55, perm_v < 5.0), indicating transient lighting/motion fluctuation within the same continuous shot rather than a true scene transition."
+    }
+  },
+  "safety_protections": {
+    "hard_cut_protection": "PASS",
+    "true_dissolve_protection": "PASS",
+    "true_fade_protection": "PASS",
+    "graphic_stinger_protection": "PASS"
+  },
+  "regressions": {
+    "sample_match": {
+      "video": "data/test/sample_match.mp4",
+      "cuts": 0,
+      "segments": 1,
+      "vetoed": 0,
+      "expected_cuts": 0,
+      "status": "PASS"
+    },
+    "known_true_replay": {
+      "video": "data/test/known_true_replay.mp4",
+      "cuts": 9,
+      "segments": 10,
+      "vetoed": 0,
+      "expected_cuts": 9,
+      "status": "PASS"
+    },
+    "broadcast_replay_test": {
+      "video": "data/test/broadcast_replay_test.mp4",
+      "cuts": 46,
+      "segments": 47,
+      "vetoed": 1,
+      "frame_975_present": false,
+      "expected_cuts": 46,
+      "status": "PASS"
+    }
+  },
+  "previously_approved_boundaries_preserved": true,
+  "modifications": {
+    "transition_logic_modified": true,
+    "replay_logic_modified": false,
+    "replay_thresholds_modified": false
+  },
+  "defect_backlog": [
+    {
+      "defect_id": "DEFECT-VIS-001",
+      "component": "sample_match_regression.jpg",
+      "type": "REPORT_PRESENTATION_SAMPLING_DEFECT",
+      "severity": "NON_BLOCKING",
+      "description": "sample_match_regression.jpg sampled display frames beyond the real video length (video length is ~750 frames / ~30.0s, but visualization attempted to sample at frames 750, 1500, 2250, resulting in black panels).",
+      "impact": "None on pipeline execution or segmentation ground truth. sample_match.mp4 remains verified at 0 cuts, 1 continuous segment.",
+      "resolution_status": "BACKLOGGED_FOR_REPORT_POLISH"
+    }
+  ],
+  "frozen_implementation_hashes": {
+    "replay/broadcast/shot_detector.py": "e4c39fb5cfd4bd94307bdb7fdf7cf18a1f4e65e1fbfaab58b5bc39b0bfe7a4b9",
+    "replay/broadcast/config.py": "19494ae2230f6004fc7a3ae686f284aecd7d8875dd1c95a194d6565e4a2f2389",
+    "replay/broadcast/schemas.py": "97faf8f2f927911d8755a9d5e6827c771b44b977b8c28fce6975018b9f67a381",
+    "tests/test_broadcast_transitions.py": "0f18539c1ffbafa0da5811111f9ad2d0f6c20107b31b5301294ad164b73ced29",
+    "tests/test_broadcast_cut_detection.py": "c752bfea10f72c5dc2acf286fd094130fab4735fb8839efaf1a6de84d91cf7d7",
+    "tests/test_broadcast_segment_filter.py": "b53b879b5a9123da2626155d5daebe3fc4cbd676d3abd92635a207e2d608b752"
+  },
+  "test_baseline": {
+    "full_repository": "546 passed, 0 failed, 0 skipped",
+    "targeted_broadcast_transitions": "14 passed, 0 failed"
+  },
+  "next_unresolved_issue": "CROSS_VIEW_REPLAY_VERIFICATION"
+}

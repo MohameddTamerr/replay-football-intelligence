@@ -1,0 +1,101 @@
+[
+  {
+    "frame": 95,
+    "field_pixels": 1473973,
+    "line_pixels": 38347,
+    "pre": {
+      "visible_check_samples": 111,
+      "matched_check_samples": 44,
+      "unmatched_check_samples": 67,
+      "visibility_coverage": 0.2860824742268041,
+      "match_coverage": 0.3963963963963964,
+      "pixel_error": 4.926093503155491
+    },
+    "post": {
+      "visible_check_samples": 111,
+      "matched_check_samples": 44,
+      "unmatched_check_samples": 67,
+      "visibility_coverage": 0.2860824742268041,
+      "match_coverage": 0.3963963963963964,
+      "pixel_error": 4.926093503155491
+    },
+    "counts": {
+      "correct": 1,
+      "ambiguous": 1,
+      "wrong": 0,
+      "false_positive": 0,
+      "no_match": 18
+    },
+    "identity_coverage": 0.1,
+    "accepted": false,
+    "median_move": 0.0,
+    "max_move": 0.0,
+    "path": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\real_095_115\\audits_v2\\frame_095_correspondence_audit_v2.jpg"
+  },
+  {
+    "frame": 104,
+    "field_pixels": 1419837,
+    "line_pixels": 36228,
+    "pre": {
+      "visible_check_samples": 103,
+      "matched_check_samples": 39,
+      "unmatched_check_samples": 64,
+      "visibility_coverage": 0.2654639175257732,
+      "match_coverage": 0.3786407766990291,
+      "pixel_error": 4.047407923505093
+    },
+    "post": {
+      "visible_check_samples": 103,
+      "matched_check_samples": 39,
+      "unmatched_check_samples": 64,
+      "visibility_coverage": 0.2654639175257732,
+      "match_coverage": 0.3786407766990291,
+      "pixel_error": 4.047407923505093
+    },
+    "counts": {
+      "correct": 1,
+      "ambiguous": 0,
+      "wrong": 0,
+      "false_positive": 0,
+      "no_match": 19
+    },
+    "identity_coverage": 0.05,
+    "accepted": false,
+    "median_move": 0.0,
+    "max_move": 0.0,
+    "path": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\real_095_115\\audits_v2\\frame_104_correspondence_audit_v2.jpg"
+  },
+  {
+    "frame": 106,
+    "field_pixels": 1408904,
+    "line_pixels": 34688,
+    "pre": {
+      "visible_check_samples": 98,
+      "matched_check_samples": 40,
+      "unmatched_check_samples": 58,
+      "visibility_coverage": 0.25257731958762886,
+      "match_coverage": 0.40816326530612246,
+      "pixel_error": 3.6907637865282594
+    },
+    "post": {
+      "visible_check_samples": 98,
+      "matched_check_samples": 40,
+      "unmatched_check_samples": 58,
+      "visibility_coverage": 0.25257731958762886,
+      "match_coverage": 0.40816326530612246,
+      "pixel_error": 3.6907637865282594
+    },
+    "counts": {
+      "correct": 1,
+      "ambiguous": 1,
+      "wrong": 0,
+      "false_positive": 0,
+      "no_match": 18
+    },
+    "identity_coverage": 0.1,
+    "accepted": false,
+    "median_move": 0.0,
+    "max_move": 0.0,
+    "path": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_02_pitch_lock_candidate\\real_095_115\\audits_v2\\frame_106_correspondence_audit_v2.jpg"
+  }
+]

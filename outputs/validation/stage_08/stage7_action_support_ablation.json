@@ -100,14 +100,14 @@
       "action_class": "PASS",
       "action_team": null,
       "canonical": {
-        "state_type": "PLAYER_CONTROLLED",
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
         "team_label": "TEAM_A",
-        "player_track_id": 141
+        "player_track_id": null
       },
       "ablated_no_action": {
-        "state_type": "PLAYER_CONTROLLED",
+        "state_type": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
         "team_label": "TEAM_A",
-        "player_track_id": 141
+        "player_track_id": null
       },
       "interpretation": "CONSISTENT"
     },

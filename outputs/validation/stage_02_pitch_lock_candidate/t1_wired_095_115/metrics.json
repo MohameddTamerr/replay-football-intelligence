@@ -1,0 +1,170 @@
+[
+  {
+    "frame": 95,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -6.27727677921996
+  },
+  {
+    "frame": 96,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -7.729971332487793
+  },
+  {
+    "frame": 97,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -4.729971332445421
+  },
+  {
+    "frame": 98,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -2.729971332512506
+  },
+  {
+    "frame": 99,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 2.987383305018096
+  },
+  {
+    "frame": 100,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 2.5808912377075304
+  },
+  {
+    "frame": 101,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -11.999999999999998
+  },
+  {
+    "frame": 102,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 1.5213390723605256
+  },
+  {
+    "frame": 103,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 3.191021344753059
+  },
+  {
+    "frame": 104,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -0.08201044446339219
+  },
+  {
+    "frame": 105,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 1.1910213448913005
+  },
+  {
+    "frame": 106,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -2.8283215560193007
+  },
+  {
+    "frame": 107,
+    "t1_applicable": false,
+    "t1_called": false,
+    "accepted": false,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "d": 0.0
+  },
+  {
+    "frame": 108,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 2.232166724505534
+  },
+  {
+    "frame": 109,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 1.8442233159339747
+  },
+  {
+    "frame": 110,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 4.532529090237076
+  },
+  {
+    "frame": 111,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 5.85742090766717
+  },
+  {
+    "frame": 112,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 8.185576783090436
+  },
+  {
+    "frame": 113,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 7.901538534036235
+  },
+  {
+    "frame": 114,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 2.185576783090939
+  },
+  {
+    "frame": 115,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -4.8603076984234805
+  }
+]

@@ -861,7 +861,7 @@ class ActionSpotter:
                         gs = json.loads(line_str)
                         gamestates[gs["frame_id"]] = gs
 
-        max_frame = max(gamestates.keys()) if gamestates else 749
+        max_frame = max(gamestates.keys()) if gamestates else max((spot.frame_id for spot in spots), default=0)
 
         for spot in action_spots:
             # 1. Provisional Confidence Tier

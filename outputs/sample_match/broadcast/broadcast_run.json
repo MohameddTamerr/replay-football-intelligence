@@ -1,0 +1,28 @@
+{
+  "video_path": "data\\test\\sample_match.mp4",
+  "video_hash": null,
+  "frame_count": 750,
+  "fps": 25.0,
+  "duration": 30.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "number_of_cuts": 0,
+  "number_of_segments": 1,
+  "live_play_count": 1,
+  "replay_count": 0,
+  "non_play_count": 0,
+  "unknown_count": 0,
+  "analysis_eligible_duration_seconds": 30.0,
+  "excluded_duration_seconds": 0.0,
+  "replay_detection_availability": "AVAILABLE_MOCK_MODE",
+  "dinov2_model_identifier": "facebook/dinov2-small",
+  "runtime_breakdown": {
+    "cut_detection_seconds": 8.103,
+    "feature_extraction_seconds": 2.71,
+    "replay_matching_seconds": 2.487,
+    "total_seconds": 13.801
+  },
+  "configuration_hash": "9004c67ced38"
+}

@@ -1,0 +1,21 @@
+{
+  "phase": "generalization_phase_01",
+  "dynamic_event_discovery": "PASS",
+  "stage_10_source": "outputs/sample_match/actions/operational_action_spots.jsonl",
+  "selection_rule": "operational_status == ACCEPT",
+  "ordering": "frame_id, event_id",
+  "manual_frame_allowlist": false,
+  "stage_10_fixed_event_dependency": "REMOVED",
+  "stage_11_source": "Stage 10 decision_opportunities.jsonl",
+  "stage_11_rule": "assess every supplied decision opportunity; do not assume 7 events or hardcoded sample frame IDs",
+  "stage_11_fixed_event_dependency": "REMOVED",
+  "tested_event_counts": [0, 1, 7, "many"],
+  "boundary_event_coverage": {
+    "no_events": true,
+    "one_event": true,
+    "seven_events": true,
+    "many_events": true,
+    "event_at_frame_0": true,
+    "event_at_final_frame": true
+  }
+}

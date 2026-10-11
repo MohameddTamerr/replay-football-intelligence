@@ -1,0 +1,23 @@
+{
+  "total_frames": 750,
+  "matching_frames": 750,
+  "mismatch_count": 0,
+  "status": "PASS",
+  "team_totals": {
+    "team_a": {
+      "states_frames": 189,
+      "states_time_s": 7.56,
+      "segments_frames": 189,
+      "segments_time_s": 7.56,
+      "exact_match": true
+    },
+    "team_b": {
+      "states_frames": 51,
+      "states_time_s": 2.04,
+      "segments_frames": 51,
+      "segments_time_s": 2.04,
+      "exact_match": true
+    }
+  },
+  "first_20_mismatches": []
+}

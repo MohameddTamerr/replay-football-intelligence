@@ -1,0 +1,54 @@
+{
+  "comparison": {
+    "raw_unsmoothed_state_decisions": {
+      "segment_count": 128,
+      "median_segment_duration_s": 0.12,
+      "le_0p08s_segments_count": 61,
+      "le_0p16s_segments_count": 85,
+      "le_0p24s_segments_count": 94,
+      "le_0p40s_segments_count": 107,
+      "loose_to_flight_count": 22,
+      "flight_to_loose_count": 21,
+      "in_flight_segment_count": 23,
+      "team_turnovers": 3,
+      "same_team_controller_changes": 0,
+      "player_controlled_frames": 102,
+      "team_unresolved_frames": 130
+    },
+    "current_canonical_baseline": {
+      "segment_count": 99,
+      "median_segment_duration_s": 0.16,
+      "le_0p08s_segments_count": 30,
+      "le_0p16s_segments_count": 57,
+      "le_0p24s_segments_count": 67,
+      "le_0p40s_segments_count": 78,
+      "loose_to_flight_count": 16,
+      "flight_to_loose_count": 16,
+      "in_flight_segment_count": 17,
+      "team_turnovers": 3,
+      "same_team_controller_changes": 0,
+      "player_controlled_frames": 100,
+      "team_unresolved_frames": 139
+    },
+    "stabilized_state_machine": {
+      "segment_count": 99,
+      "median_segment_duration_s": 0.16,
+      "le_0p08s_segments_count": 30,
+      "le_0p16s_segments_count": 57,
+      "le_0p24s_segments_count": 67,
+      "le_0p40s_segments_count": 78,
+      "loose_to_flight_count": 16,
+      "flight_to_loose_count": 16,
+      "in_flight_segment_count": 17,
+      "team_turnovers": 3,
+      "same_team_controller_changes": 0,
+      "player_controlled_frames": 100,
+      "team_unresolved_frames": 139
+    }
+  },
+  "flicker_reduction_summary": {
+    "segment_reduction_vs_canonical": 0,
+    "flicker_reduction_pct": 0.0,
+    "flight_flutter_reduction_pct": 0.0
+  }
+}

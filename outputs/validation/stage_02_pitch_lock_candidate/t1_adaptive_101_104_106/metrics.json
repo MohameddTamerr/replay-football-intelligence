@@ -1,0 +1,110 @@
+[
+  {
+    "frame": 101,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": false,
+    "status": "ADAPTIVE_BLOCKED_HOLD",
+    "d": 0.0,
+    "measurement_source": "SPATIAL_FIT_CENTERLINE",
+    "fit_signed_offset": 20.058264602635518,
+    "fit_residual_after": null,
+    "check_error_before": 19.731362356848535,
+    "check_error_after": null,
+    "check_uncertainty": 0.13793006164371693,
+    "check_result": "INSUFFICIENT",
+    "operational_T1_pixel_ids": 232,
+    "check_pixel_ids": 232,
+    "pixel_leakage_count": 0,
+    "bound_hit": false,
+    "frozen_parameters": {
+      "tangent": 0.0,
+      "log_sx": 0.0,
+      "log_sy": 0.0,
+      "rotation": 0.0
+    },
+    "adaptive_policy": {
+      "allowed": false,
+      "base_bound_px": 4.0,
+      "hard_max_px": 20.0,
+      "computed_bound_px": 4.0,
+      "temporal_uncertainty_px": 0.0,
+      "recent_motion_allowance_px": 0.0,
+      "semantic_confidence": 0.15,
+      "fit_support": 8,
+      "frames_since_last_lock": 5
+    }
+  },
+  {
+    "frame": 104,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": false,
+    "status": "ADAPTIVE_BLOCKED_HOLD",
+    "d": 0.0,
+    "measurement_source": "SPATIAL_FIT_CENTERLINE",
+    "fit_signed_offset": -2.5924151335298684,
+    "fit_residual_after": null,
+    "check_error_before": 1.653629893113202,
+    "check_error_after": null,
+    "check_uncertainty": 0.17902371376255222,
+    "check_result": "INSUFFICIENT",
+    "operational_T1_pixel_ids": 231,
+    "check_pixel_ids": 231,
+    "pixel_leakage_count": 0,
+    "bound_hit": false,
+    "frozen_parameters": {
+      "tangent": 0.0,
+      "log_sx": 0.0,
+      "log_sy": 0.0,
+      "rotation": 0.0
+    },
+    "adaptive_policy": {
+      "allowed": false,
+      "base_bound_px": 4.0,
+      "hard_max_px": 20.0,
+      "computed_bound_px": 4.0,
+      "temporal_uncertainty_px": 0.0,
+      "recent_motion_allowance_px": 0.0,
+      "semantic_confidence": 0.2102379604162864,
+      "fit_support": 8,
+      "frames_since_last_lock": 8
+    }
+  },
+  {
+    "frame": 106,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": false,
+    "status": "ADAPTIVE_BLOCKED_HOLD",
+    "d": 0.0,
+    "measurement_source": "SPATIAL_FIT_CENTERLINE",
+    "fit_signed_offset": 1.2378232200452657,
+    "fit_residual_after": null,
+    "check_error_before": 1.5582943591382612,
+    "check_error_after": null,
+    "check_uncertainty": 0.25334517919060584,
+    "check_result": "INSUFFICIENT",
+    "operational_T1_pixel_ids": 232,
+    "check_pixel_ids": 232,
+    "pixel_leakage_count": 0,
+    "bound_hit": false,
+    "frozen_parameters": {
+      "tangent": 0.0,
+      "log_sx": 0.0,
+      "log_sy": 0.0,
+      "rotation": 0.0
+    },
+    "adaptive_policy": {
+      "allowed": false,
+      "base_bound_px": 4.0,
+      "hard_max_px": 20.0,
+      "computed_bound_px": 4.0,
+      "temporal_uncertainty_px": 0.0,
+      "recent_motion_allowance_px": 0.0,
+      "semantic_confidence": 0.18006943105369108,
+      "fit_support": 8,
+      "frames_since_last_lock": 10
+    }
+  }
+]

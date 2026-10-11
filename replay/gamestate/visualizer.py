@@ -651,10 +651,11 @@ def create_projection_outlier_montage(
     panel_size = (640, 360)
     renderer = PitchTopDownRenderer(canvas_size=panel_size)
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
 
     rows = []
     for fid, target_ent in sample_cases[:4]:
-        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / 25.0))))
+        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / vr_fps))))
         gf = frames_by_id[fid]
 
         left = render_broadcast_panel(vf, gf, target_size=panel_size)
@@ -700,11 +701,12 @@ def create_calibration_transition_montage(
     panel_size = (640, 360)
     renderer = PitchTopDownRenderer(canvas_size=panel_size)
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
 
     frames_by_id = {gf.frame_id: gf for gf in game_state_frames}
     rows = []
     for fid in transition_frames[:4]:
-        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / 25.0))))
+        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / vr_fps))))
         gf = frames_by_id.get(fid, game_state_frames[0])
 
         left = render_broadcast_panel(vf, gf, target_size=panel_size)
@@ -730,14 +732,23 @@ def create_ball_ground_projection_montage(
     frames_by_id = {gf.frame_id: gf for gf in game_state_frames}
 
     # Sample frames with observed and predicted ball states
-    sample_fids = [10, 150, 350, 550, 720]
+    valid_fids = [f for f in [10, 150, 350, 550, 720] if f in frames_by_id]
+    if not valid_fids:
+        sorted_keys = sorted(frames_by_id.keys())
+        if sorted_keys:
+            step = max(1, len(sorted_keys) // 5)
+            valid_fids = sorted_keys[::step][:5]
+        else:
+            valid_fids = [0]
+    sample_fids = valid_fids
     panel_size = (640, 360)
     renderer = PitchTopDownRenderer(canvas_size=panel_size)
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
 
     rows = []
     for fid in sample_fids:
-        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / 25.0))))
+        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / vr_fps))))
         gf = frames_by_id.get(fid, game_state_frames[0])
 
         left = render_broadcast_panel(vf, gf, target_size=panel_size)
@@ -785,6 +796,7 @@ def create_human_speed_outlier_montage(
     panel_h = 360
     renderer = PitchTopDownRenderer(canvas_size=(panel_w, panel_h))
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
 
     header_h = 70
     rows = []
@@ -801,7 +813,7 @@ def create_human_speed_outlier_montage(
         disp_px = ev.get("bbox_anchor_displacement_px", 0.0)
 
         # 1. Panel Before (Broadcast)
-        vf_b = video_reader.get_frame_by_timestamp(int(round(fb * (1000.0 / 25.0))))
+        vf_b = video_reader.get_frame_by_timestamp(int(round(fb * (1000.0 / vr_fps))))
         img_b = cv2.cvtColor(vf_b.image, cv2.COLOR_RGB2BGR) if hasattr(vf_b, "image") else vf_b.copy()
         gf_b = frames_by_id.get(fb)
         ent_b = next((e for e in gf_b.entities if e.track_id == tid), None) if gf_b else None
@@ -813,7 +825,7 @@ def create_human_speed_outlier_montage(
         cv2.putText(panel_left, f"Frame {fb} (Previous)", (15, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
 
         # 2. Panel After (Broadcast)
-        vf_a = video_reader.get_frame_by_timestamp(int(round(fa * (1000.0 / 25.0))))
+        vf_a = video_reader.get_frame_by_timestamp(int(round(fa * (1000.0 / vr_fps))))
         img_a = cv2.cvtColor(vf_a.image, cv2.COLOR_RGB2BGR) if hasattr(vf_a, "image") else vf_a.copy()
         gf_a = frames_by_id.get(fa)
         ent_a = next((e for e in gf_a.entities if e.track_id == tid), None) if gf_a else None
@@ -903,11 +915,12 @@ def create_active_entity_count_audit(
     panel_size = (960, 540)
     renderer = PitchTopDownRenderer(canvas_size=panel_size)
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
 
     rows = []
     for fid in selected_fids[:top_n]:
         gf = frames_by_id[fid]
-        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / 25.0))))
+        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / vr_fps))))
 
         left = render_broadcast_panel(vf, gf, target_size=panel_size)
         right = renderer.render_frame(gf, base_pitch=base_pitch)
@@ -969,11 +982,12 @@ def create_analysis_entity_count_audit(
     panel_size = (640, 360)
     renderer = PitchTopDownRenderer(canvas_size=panel_size)
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
 
     rows = []
     for fid in selected_fids:
         gf = frames_by_id[fid]
-        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / 25.0))))
+        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / vr_fps))))
 
         # Left panel: Broadcast frame
         left = render_broadcast_panel(vf, gf, target_size=panel_size)
@@ -1030,13 +1044,19 @@ def create_tactical_peak_count_audit(
     panel_size = (480, 270)
     renderer = PitchTopDownRenderer(canvas_size=panel_size)
     base_pitch = renderer.render_base_pitch()
+    vr_fps = float(getattr(video_reader, "fps", None) or 25.0)
+
+    # Dynamic fallback if target_fids not present
+    valid_target_fids = [f for f in target_fids if f in frames_by_id]
+    if not valid_target_fids:
+        valid_target_fids = [gf.frame_id for gf in sorted(game_state_frames, key=lambda x: len(x.entities), reverse=True)[:4]]
 
     rows = []
-    for fid in target_fids:
+    for fid in valid_target_fids:
         if fid not in frames_by_id:
             continue
         gf = frames_by_id[fid]
-        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / 25.0))))
+        vf = video_reader.get_frame_by_timestamp(int(round(fid * (1000.0 / vr_fps))))
 
         # 1. Broadcast source
         p1 = render_broadcast_panel(vf, gf, target_size=panel_size)

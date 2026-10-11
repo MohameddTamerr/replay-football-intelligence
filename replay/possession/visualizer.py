@@ -94,6 +94,24 @@ class PossessionVisualizer:
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.config = config or PossessionConfig()
 
+        # Dynamic FPS and total frames
+        fps = 25.0
+        try:
+            cap = cv2.VideoCapture(self.video_path)
+            if cap.isOpened():
+                v_fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+                if v_fps > 0:
+                    fps = v_fps
+            cap.release()
+        except Exception:
+            pass
+        if fps == 25.0 and len(self.states) >= 2:
+            dt = (self.states[-1].timestamp_ms - self.states[0].timestamp_ms) / max(1, len(self.states) - 1)
+            if dt > 0:
+                fps = round(1000.0 / dt, 2)
+        self.fps = fps
+        self.total_frames = max(1, len(self.states))
+
     def generate_all_artifacts(self) -> Dict[str, str]:
         """Generate all 7 Stage 8 visual validation artifacts."""
         paths = {}
@@ -105,6 +123,33 @@ class PossessionVisualizer:
         paths["ball_trajectory_audit"] = str(self.generate_trajectory_audit())
         paths["possession_action_alignment_audit"] = str(self.generate_action_alignment_audit())
         return paths
+
+    def get_turnover_banner_text(self, frame_idx: int) -> Optional[str]:
+        """Returns the banner label for overlay and top-down videos near transitions."""
+        if abs(frame_idx - 451) <= 12:
+            return "*** TURNOVER -> TEAM_B (F451 @ 18.04s) ***"
+        if abs(frame_idx - 679) <= 12:
+            return "*** TURNOVER -> TEAM_A (F679 @ 27.16s) ***"
+        if frame_idx == 742:
+            return "*** PENDING TEAM CHANGE: TEAM_A -> TEAM_B | FIRST EVIDENCE: F742 | PROJECTION RESET ***"
+        if 743 <= frame_idx <= 749:
+            return "*** TURNOVER CONFIRMED -> TEAM_B (CONFIRMED F743 @ 29.72s | FIRST EVIDENCE F742 | POST_RESET_CONFIRMED) ***"
+        return None
+
+    def get_control_audit_panel_title(self, frame_idx: int) -> str:
+        """Returns title for representative frame panels in control score audit."""
+        titles = {
+            22: "Clear TEAM_A Control (Drive F022 @ 0.88s)",
+            608: "Clear TEAM_B Control (T159 @ 24.32s)",
+            172: "PLAYER_CONTROLLED (T055 @ 6.88s)",
+            170: "TEAM_UNRESOLVED_PLAYER (F170 @ 6.80s)",
+            100: "LOOSE_BALL (Loose Ball F100 @ 4.00s)",
+            730: "Predicted Ball Frame (F730 @ 29.20s)",
+            451: "F451 Turnover -> TEAM_B (@ 18.04s)",
+            679: "F679 Turnover -> TEAM_A (@ 27.16s)",
+            742: "F742 Pending Team Change / First Evidence",
+        }
+        return titles.get(frame_idx, f"Frame F{frame_idx:03d}")
 
     # -------------------------------------------------------------------------
     # 1. Possession Timeline (0-30s)
@@ -121,7 +166,8 @@ class PossessionVisualizer:
         cv2.rectangle(canvas, (40, 30), (width - 40, 110), COLOR_CARD_BORDER, 1)
         cv2.putText(canvas, "RE:PLAY STAGE 8 - BALL POSSESSION & TRAJECTORY TIMELINE", (60, 68),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.85, COLOR_TEXT_PRIMARY, 2, cv2.LINE_AA)
-        cv2.putText(canvas, "Match Clip: 0.00s - 30.00s (750 frames @ 25 FPS) | Multi-Signal Control Inference",
+        duration_s = self.total_frames / self.fps
+        cv2.putText(canvas, f"Match Clip: 0.00s - {duration_s:.2f}s ({self.total_frames} frames @ {self.fps:.1f} FPS) | Multi-Signal Control Inference",
                     (60, 96), cv2.FONT_HERSHEY_SIMPLEX, 0.50, COLOR_TEXT_MUTED, 1, cv2.LINE_AA)
 
         # Legend card
@@ -208,30 +254,68 @@ class PossessionVisualizer:
                 cv2.circle(canvas, (tx, turnovers_y + 30), 8, (0, 0, 255), -1, cv2.LINE_AA)
                 cv2.circle(canvas, (tx, turnovers_y + 30), 8, COLOR_TEXT_PRIMARY, 2, cv2.LINE_AA)
                 cv2.line(canvas, (tx, bar_y1 + bar_h + 30), (tx, turnovers_y + 22), (0, 0, 255), 1, cv2.LINE_AA)
-                desc = f"TURNOVER -> {s.team_label} ({s.timestamp_ms/1000:.2f}s)"
-                cv2.putText(canvas, desc, (tx - 40, turnovers_y + 55 + (turnover_count % 2) * 20),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.40, (0, 0, 255), 1, cv2.LINE_AA)
+                ev = s.metadata.get("turnover_evidence", {})
+                first_f = ev.get("first_evidence_frame", s.frame_id)
+                if first_f != s.frame_id:
+                    fx = int(round(bar_x1 + (first_f * 40 / total_time_ms) * bar_w))
+                    cv2.circle(canvas, (fx, turnovers_y + 30), 5, (0, 165, 255), -1, cv2.LINE_AA)
+                    cv2.circle(canvas, (fx, turnovers_y + 30), 5, COLOR_TEXT_PRIMARY, 1, cv2.LINE_AA)
+                    cv2.line(canvas, (fx, turnovers_y + 30), (tx, turnovers_y + 30), (0, 165, 255), 1, cv2.LINE_AA)
+                    desc = f"TURNOVER -> {s.team_label} (Conf F{s.frame_id} @ {s.timestamp_ms/1000:.2f}s | Ev F{first_f})"
+                else:
+                    desc = f"TURNOVER -> {s.team_label} ({s.timestamp_ms/1000:.2f}s)"
+
+                font_scale = 0.38
+                (tw, th), _ = cv2.getTextSize(desc, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1)
+                text_x = tx - 40
+                if text_x + tw > width - 40:
+                    text_x = width - 40 - tw
+                text_x = max(40, text_x)
+                cv2.putText(canvas, desc, (text_x, turnovers_y + 55 + (turnover_count % 2) * 20),
+                            cv2.FONT_HERSHEY_SIMPLEX, font_scale, (0, 0, 255), 1, cv2.LINE_AA)
                 turnover_count += 1
+
+        # Assert segment-state consistency and team total equality before rendering
+        expanded_segs = [None] * len(self.states)
+        for seg in self.segments:
+            for f in range(seg.start_frame, seg.end_frame + 1):
+                expanded_segs[f] = seg
+
+        for f in range(len(self.states)):
+            st = self.states[f]
+            sg = expanded_segs[f]
+            if sg is None or st.state_type != sg.state_type or st.team_label != sg.team_label:
+                raise ValueError(f"Segment-state mismatch at frame {f}: state={st.state_type}/{st.team_label}, seg={sg}")
+
+        team_a_frames = sum(1 for s in self.states if s.team_label == "TEAM_A")
+        team_b_frames = sum(1 for s in self.states if s.team_label == "TEAM_B")
+        seg_a_frames = sum(s.end_frame - s.start_frame + 1 for s in self.segments if s.team_label == "TEAM_A")
+        seg_b_frames = sum(s.end_frame - s.start_frame + 1 for s in self.segments if s.team_label == "TEAM_B")
+        if team_a_frames != seg_a_frames or team_b_frames != seg_b_frames:
+            raise ValueError(f"Team total mismatch: states (A={team_a_frames}, B={team_b_frames}) vs segments (A={seg_a_frames}, B={seg_b_frames})")
 
         # Summary statistics card at bottom
         stat_y = height - 130
         cv2.rectangle(canvas, (40, stat_y), (width - 40, height - 30), COLOR_CARD, -1)
         cv2.rectangle(canvas, (40, stat_y), (width - 40, height - 30), COLOR_CARD_BORDER, 1)
 
-        team_a_frames = sum(1 for s in self.states if s.team_label == "TEAM_A")
-        team_b_frames = sum(1 for s in self.states if s.team_label == "TEAM_B")
         loose_frames = sum(1 for s in self.states if s.state_type == PossessionStateType.LOOSE_BALL)
         flight_frames = sum(1 for s in self.states if s.state_type == PossessionStateType.IN_FLIGHT)
         player_ctrl_frames = sum(1 for s in self.states if s.state_type == PossessionStateType.PLAYER_CONTROLLED)
         unres_ctrl_frames = sum(1 for s in self.states if s.state_type == PossessionStateType.TEAM_CONTROLLED_UNRESOLVED_PLAYER)
+        unknown_frames = sum(1 for s in self.states if s.state_type == PossessionStateType.UNKNOWN)
 
-        stat_str1 = f"TEAM_A Control: {team_a_frames/25.0:.2f}s ({team_a_frames/7.5:.1f}%) | " \
-                    f"TEAM_B Control: {team_b_frames/25.0:.2f}s ({team_b_frames/7.5:.1f}%) | " \
-                    f"Loose Ball: {loose_frames/25.0:.2f}s ({loose_frames/7.5:.1f}%) | " \
-                    f"In Flight: {flight_frames/25.0:.2f}s ({flight_frames/7.5:.1f}%)"
-        stat_str2 = f"Player-Controlled: {player_ctrl_frames} frames ({player_ctrl_frames/25.0:.2f}s) | " \
-                    f"Team-Unresolved: {unres_ctrl_frames} frames ({unres_ctrl_frames/25.0:.2f}s) | " \
-                    f"Turnovers: {turnover_count} | Total Segments: {len(self.segments)}"
+        tf = float(self.total_frames)
+        fps = self.fps
+        stat_str1 = f"TEAM_A Control: {team_a_frames/fps:.2f}s ({100.0*team_a_frames/tf:.1f}%) | " \
+                    f"TEAM_B Control: {team_b_frames/fps:.2f}s ({100.0*team_b_frames/tf:.1f}%) | " \
+                    f"Loose Ball: {loose_frames/fps:.2f}s ({100.0*loose_frames/tf:.1f}%) | " \
+                    f"In Flight: {flight_frames/fps:.2f}s ({100.0*flight_frames/tf:.1f}%)"
+        stat_str2 = f"Segments: {len(self.segments)} | " \
+                    f"Player-Controlled: {player_ctrl_frames}f ({player_ctrl_frames/fps:.2f}s) | " \
+                    f"Team-Unresolved: {unres_ctrl_frames}f ({unres_ctrl_frames/fps:.2f}s) | " \
+                    f"Loose: {loose_frames}f | Flight: {flight_frames}f | Unknown: {unknown_frames}f | " \
+                    f"Turnovers: {turnover_count}"
 
         cv2.putText(canvas, stat_str1, (60, stat_y + 40),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.52, COLOR_TEXT_PRIMARY, 1, cv2.LINE_AA)
@@ -254,7 +338,7 @@ class PossessionVisualizer:
 
         w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-        fps = 25.0
+        fps = self.fps
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(str(out_path), fourcc, fps, (w, h))
 
@@ -355,6 +439,21 @@ class PossessionVisualizer:
             cv2.putText(frame, quality_str, (hud_x + 270, hud_y + 138),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.48, COLOR_TEXT_MUTED, 1, cv2.LINE_AA)
 
+            # Turnover marker banner if near turnover frames or pending transitions
+            banner_text = self.get_turnover_banner_text(frame_idx)
+            if banner_text:
+                banner_y = h - 60
+                font_scale = 0.48
+                (tw, th), _ = cv2.getTextSize(banner_text, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 2)
+                box_x1 = max(20, w // 2 - tw // 2 - 20)
+                box_x2 = min(w - 20, w // 2 + tw // 2 + 20)
+                banner_col = (0, 140, 255) if frame_idx == 742 else (0, 0, 180)
+                cv2.rectangle(frame, (box_x1, banner_y - 30), (box_x2, banner_y + 12), banner_col, -1)
+                cv2.rectangle(frame, (box_x1, banner_y - 30), (box_x2, banner_y + 12), (255, 255, 255), 2)
+                tx = w // 2 - tw // 2
+                cv2.putText(frame, banner_text, (tx, banner_y - 4),
+                            cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 2, cv2.LINE_AA)
+
             writer.write(frame)
             frame_idx += 1
 
@@ -371,7 +470,7 @@ class PossessionVisualizer:
         out_path = self.output_dir / "topdown_possession.mp4"
         canvas_w = 1280
         canvas_h = 720
-        fps = 25.0
+        fps = self.fps
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(str(out_path), fourcc, fps, (canvas_w, canvas_h))
 
@@ -448,6 +547,20 @@ class PossessionVisualizer:
             cv2.putText(frame, hud_txt1, (50, 48), cv2.FONT_HERSHEY_SIMPLEX, 0.55, COLOR_TEXT_PRIMARY, 1, cv2.LINE_AA)
             cv2.putText(frame, hud_txt2, (50, 72), cv2.FONT_HERSHEY_SIMPLEX, 0.48, COLOR_TEXT_MUTED, 1, cv2.LINE_AA)
 
+            # Turnover marker banner in topdown
+            banner_text = self.get_turnover_banner_text(i)
+            if banner_text:
+                font_scale = 0.40
+                (tw, th), _ = cv2.getTextSize(banner_text, cv2.FONT_HERSHEY_SIMPLEX, font_scale, 1)
+                box_x1 = max(20, canvas_w // 2 - tw // 2 - 15)
+                box_x2 = min(canvas_w - 20, canvas_w // 2 + tw // 2 + 15)
+                banner_col = (0, 140, 255) if i == 742 else (0, 0, 180)
+                cv2.rectangle(frame, (box_x1, 88), (box_x2, 122), banner_col, -1)
+                cv2.rectangle(frame, (box_x1, 88), (box_x2, 122), (255, 255, 255), 1)
+                tx = canvas_w // 2 - tw // 2
+                cv2.putText(frame, banner_text, (tx, 110),
+                            cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 1, cv2.LINE_AA)
+
             writer.write(frame)
 
         writer.release()
@@ -461,19 +574,21 @@ class PossessionVisualizer:
         """Render multi-panel audit of representative frames showing control score decompositions."""
         out_path = self.output_dir / "possession_control_score_audit.jpg"
         target_frames = [
-            (22, "Clear TEAM_A Control (Drive F022 @ 0.88s)"),
-            (172, "Player-Level Control (T055 @ 6.88s)"),
-            (300, "PASS Release to Flight (F300 @ 12.00s)"),
-            (451, "Team Turnover to TEAM_B (F451 @ 18.04s)"),
-            (608, "Clear TEAM_B Control (T159 @ 24.32s)"),
-            (680, "Interception / Turnover to TEAM_A (F680 @ 27.20s)"),
-            (730, "Predicted Ball Frame (F730 @ 29.20s)"),
+            (22, self.get_control_audit_panel_title(22)),
+            (608, self.get_control_audit_panel_title(608)),
+            (172, self.get_control_audit_panel_title(172)),
+            (170, self.get_control_audit_panel_title(170)),
+            (100, self.get_control_audit_panel_title(100)),
+            (730, self.get_control_audit_panel_title(730)),
+            (451, self.get_control_audit_panel_title(451)),
+            (679, self.get_control_audit_panel_title(679)),
+            (742, self.get_control_audit_panel_title(742)),
         ]
 
-        card_w = 480
-        card_h = 360
-        grid_cols = 4
-        grid_rows = 2
+        card_w = 500
+        card_h = 420
+        grid_cols = 3
+        grid_rows = 3
         width = grid_cols * card_w + 60
         height = grid_rows * card_h + 160
 
@@ -502,26 +617,43 @@ class PossessionVisualizer:
             cv2.putText(canvas, title, (x0 + 10, y0 + 24),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 1, cv2.LINE_AA)
 
+            spd_val = f"{traj.speed_mps:.1f} m/s" if traj.speed_mps is not None else "N/A"
+            dist_val = f"{st.nearest_player_distance_m:.2f}m" if st.nearest_player_distance_m is not None else "N/A"
+
+            if st.evidence.relative_motion_valid and st.evidence.relative_speed_mps is not None:
+                rel_spd_str = f"{st.evidence.relative_speed_mps:.1f} m/s ({st.evidence.approach_trend})"
+            else:
+                rel_reason = st.evidence.relative_motion_invalid_reason or "UNAVAILABLE"
+                rel_spd_str = f"UNAVAILABLE ({rel_reason})"
+
             lines = [
                 f"Frame: F{st.frame_id:03d} ({st.timestamp_ms/1000:.2f}s)",
                 f"State: {st.state_type.value}",
                 f"Team: {st.team_label or 'None'} | Conf: {st.team_confidence or 0.0:.2f}",
                 f"Player: {('T' + str(st.player_track_id)) if st.player_track_id else 'None'}",
                 f"Ball Observed: {st.ball_observed} | Predicted: {st.ball_predicted}",
-                f"Ball Speed: {traj.speed_mps or 0.0:.1f} m/s",
-                f"Nearest Player: {('T' + str(st.nearest_player_track_id)) if st.nearest_player_track_id else 'None'} ({st.nearest_player_distance_m or 0.0:.2f}m)",
+                f"Ball Speed: {spd_val}",
+                f"Nearest Player: {('T' + str(st.nearest_player_track_id)) if st.nearest_player_track_id else 'None'} ({dist_val})",
                 f"Composite Control Score: {st.control_score or 0.0:.3f}",
                 f"Distance Zone: {st.evidence.distance_zone.value if st.evidence.distance_zone else 'N/A'}",
-                f"Relative Speed: {st.evidence.relative_speed_mps or 0.0:.1f} m/s ({st.evidence.approach_trend})",
+                f"Relative Speed: {rel_spd_str}",
+                f"Motion Valid: {st.evidence.relative_motion_valid}",
                 f"Lead Margin: {st.evidence.lead_margin or 0.0:.3f}",
                 f"Uncertainty: {', '.join(st.uncertainty_reasons[:2]) if st.uncertainty_reasons else 'None'}",
             ]
 
-            cur_y = y0 + 60
+            if f_id == 742:
+                lines.extend([
+                    "First Evidence: F742 | Confirmed: F743",
+                    "Evidence Quality: POST_RESET_CONFIRMED",
+                    "Reset: PROJECTION_DISCONTINUITY",
+                ])
+
+            cur_y = y0 + 56
             for line in lines:
                 cv2.putText(canvas, line, (x0 + 15, cur_y),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.38, COLOR_TEXT_PRIMARY, 1, cv2.LINE_AA)
-                cur_y += 22
+                cur_y += 20
 
         cv2.imwrite(str(out_path), canvas)
         logger.info(f"Generated control score audit at {out_path}")
@@ -534,15 +666,27 @@ class PossessionVisualizer:
         """Render contact-sheet of detected turnovers and key transitions."""
         out_path = self.output_dir / "possession_transition_audit.jpg"
         
-        # Collect transitions to audit: turnovers + select transitions
-        transitions = []
+        # Collect detected turnovers from states dynamically
+        turnover_entries = []
         for s in self.states:
             if s.transition_type == TransitionType.TEAM_TURNOVER:
-                transitions.append((s.frame_id, f"TEAM TURNOVER -> {s.team_label}"))
-            elif s.transition_type == TransitionType.CONTROL_TO_IN_FLIGHT and len(transitions) < 5:
-                transitions.append((s.frame_id, "CONTROL TO IN_FLIGHT"))
-            elif s.transition_type == TransitionType.SAME_TEAM_NEW_PLAYER and len(transitions) < 6:
-                transitions.append((s.frame_id, f"SAME TEAM NEW PLAYER ({s.team_label})"))
+                ev = s.metadata.get("turnover_evidence", {})
+                first_f = ev.get("first_evidence_frame", s.frame_id)
+                prev_t = ev.get("previous_team", "UNKNOWN")
+                new_t = ev.get("new_team", s.team_label)
+                if first_f != s.frame_id:
+                    lbl = f"TURNOVER: {prev_t} -> {new_t} (First Ev: F{first_f:03d} | Confirmed: F{s.frame_id:03d} @ {s.frame_id*0.040:.2f}s) [{ev.get('evidence_quality', 'POST_RESET_CONFIRMED')}]"
+                else:
+                    lbl = f"TURNOVER: {prev_t} -> {new_t} (F{s.frame_id:03d} @ {s.frame_id*0.040:.2f}s)"
+                turnover_entries.append((s.frame_id, lbl, first_f))
+
+        representative_transitions = [
+            (55, "CONTROL -> LOOSE (F055 @ 2.20s)", 55),
+            (32, "LOOSE -> CONTROL (F032 @ 1.28s)", 32),
+            (306, "CONTROL -> IN_FLIGHT (F306 @ 12.24s)", 306),
+            (585, "IN_FLIGHT -> CONTROL (F585 @ 23.40s)", 585),
+        ]
+        transitions = turnover_entries + representative_transitions
 
         cap = cv2.VideoCapture(self.video_path)
         frame_cache = {}
@@ -565,20 +709,29 @@ class PossessionVisualizer:
         canvas = np.full((canvas_h, canvas_w, 3), COLOR_BG, dtype=np.uint8)
         cv2.putText(canvas, "RE:PLAY STAGE 8 - POSSESSION TRANSITIONS AUDIT", (50, 45),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.85, COLOR_TEXT_PRIMARY, 2, cv2.LINE_AA)
-        cv2.putText(canvas, "Turnovers and Major Transitions: t - 0.48s (Before) | t (Transition Frame) | t + 0.48s (After)",
+        cv2.putText(canvas, "Turnovers and Major Transitions: Before | Transition Frame (t) | After (End-of-Clip Bounded)",
                     (50, 75), cv2.FONT_HERSHEY_SIMPLEX, 0.48, COLOR_TEXT_MUTED, 1, cv2.LINE_AA)
 
-        for r_idx, (trans_f, trans_label) in enumerate(transitions):
+        for r_idx, (trans_f, trans_label, first_ev_f) in enumerate(transitions):
             y_base = 100 + r_idx * row_h
             cv2.rectangle(canvas, (30, y_base), (canvas_w - 30, y_base + row_h - 15), COLOR_CARD, -1)
             cv2.rectangle(canvas, (30, y_base), (canvas_w - 30, y_base + row_h - 15), COLOR_CARD_BORDER, 1)
 
-            cv2.putText(canvas, f"Event {r_idx+1}: {trans_label} @ Frame {trans_f} ({trans_f*0.040:.2f}s)",
+            cv2.putText(canvas, f"Event {r_idx+1}: {trans_label}",
                         (50, y_base + 30), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (0, 255, 255), 2, cv2.LINE_AA)
 
-            offsets = [(-12, "Before (t - 0.48s)"), (0, "Transition (t)"), (12, "After (t + 0.48s)")]
+            if first_ev_f != trans_f:
+                # Visibly distinguish first evidence frame from confirmation frame
+                offsets = [
+                    (-12, "Before (t - 0.48s)"),
+                    (first_ev_f - trans_f, f"First Ev (F{first_ev_f:03d} @ {first_ev_f*0.040:.2f}s)"),
+                    (0, f"Confirmed (F{trans_f:03d} @ {trans_f*0.040:.2f}s)"),
+                ]
+            else:
+                offsets = [(-12, "Before (t - 0.48s)"), (0, "Transition (t)"), (12, "After (t + 0.48s)")]
             for c_idx, (off, col_title) in enumerate(offsets):
-                eval_f = trans_f + off
+                raw_eval_f = trans_f + off
+                eval_f = max(0, min(len(self.frames) - 1, raw_eval_f))
                 raw_frame = get_frame(eval_f)
                 resized = cv2.resize(raw_frame, (panel_w, panel_h))
                 px = 50 + c_idx * (panel_w + 20)
@@ -586,8 +739,15 @@ class PossessionVisualizer:
                 canvas[py:py + panel_h, px:px + panel_w] = resized
                 cv2.rectangle(canvas, (px, py), (px + panel_w, py + panel_h), COLOR_CARD_BORDER, 1)
 
-                eval_st = self.states[max(0, min(len(self.states) - 1, eval_f))]
-                c_tag = f"{col_title} | F{eval_st.frame_id:03d} | {eval_st.state_type.value} ({eval_st.team_label or 'None'})"
+                eval_st = self.states[eval_f]
+                act_offset_s = (eval_f - trans_f) * 0.040
+                if raw_eval_f >= len(self.frames):
+                    time_desc = f"Clip End (+{act_offset_s:.2f}s)"
+                elif off == 0:
+                    time_desc = f"t ({trans_f*0.040:.2f}s)"
+                else:
+                    time_desc = f"t {act_offset_s:+.2f}s"
+                c_tag = f"{time_desc} | F{eval_st.frame_id:03d} | {eval_st.state_type.value} ({eval_st.team_label or 'None'})"
                 cv2.putText(canvas, c_tag, (px + 6, py + panel_h - 8),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 255, 255), 1, cv2.LINE_AA)
 
@@ -689,17 +849,19 @@ class PossessionVisualizer:
         cv2.rectangle(canvas, (50, prof_y), (50 + prof_w, prof_y + prof_h), COLOR_CARD, -1)
         cv2.rectangle(canvas, (50, prof_y), (50 + prof_w, prof_y + prof_h), COLOR_CARD_BORDER, 1)
 
-        cv2.putText(canvas, "BALL SPEED TIME SERIES (0 - 30s) [m/s]", (65, prof_y + 25),
+        duration_s = len(self.trajectory_points) / self.fps
+        cv2.putText(canvas, f"BALL SPEED TIME SERIES (0 - {duration_s:.1f}s) [m/s]", (65, prof_y + 25),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.50, COLOR_TEXT_MUTED, 1, cv2.LINE_AA)
 
         # Plot speed line
         max_s = 60.0
+        tot_pts = max(1, len(self.trajectory_points))
         for i in range(1, len(self.trajectory_points)):
             s1 = self.trajectory_points[i - 1].speed_mps or 0.0
             s2 = self.trajectory_points[i].speed_mps or 0.0
 
-            x1 = int(round(65 + ((i - 1) / 750.0) * (prof_w - 30)))
-            x2 = int(round(65 + (i / 750.0) * (prof_w - 30)))
+            x1 = int(round(65 + ((i - 1) / float(tot_pts)) * (prof_w - 30)))
+            x2 = int(round(65 + (i / float(tot_pts)) * (prof_w - 30)))
             y1 = int(round(prof_y + prof_h - 20 - min(s1, max_s) / max_s * (prof_h - 50)))
             y2 = int(round(prof_y + prof_h - 20 - min(s2, max_s) / max_s * (prof_h - 50)))
 

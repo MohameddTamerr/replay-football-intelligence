@@ -169,12 +169,20 @@ class GameStateReconstructor:
     def load_calibration_index(
         self,
         calibration_json_path: Path | str,
-        total_frames: int = 750,
+        total_frames: Optional[int] = None,
+        fps: Optional[float] = None,
     ) -> Dict[int, Dict[str, Any]]:
         """Load and interpolate Stage 2 calibration homographies across all video frames."""
         p = Path(calibration_json_path).resolve()
         with open(p, "r", encoding="utf-8") as f:
             raw_calib_list = json.load(f)
+
+        if total_frames is None:
+            max_f = max((entry.get("frame_id", -1) for entry in raw_calib_list if isinstance(entry, dict)), default=-1)
+            total_frames = max_f + 1 if max_f >= 0 else 750
+
+        calib_fps = fps if (fps and fps > 0) else 25.0
+        ms_per_frame = 1000.0 / calib_fps
 
         direct_by_frame: Dict[int, Dict[str, Any]] = {}
         for entry in raw_calib_list:
@@ -192,7 +200,7 @@ class GameStateReconstructor:
                 if is_valid:
                     direct_by_frame[fid] = {
                         "frame_id": fid,
-                        "timestamp_ms": entry.get("timestamp_ms", fid * 40),
+                        "timestamp_ms": entry.get("timestamp_ms", int(round(fid * ms_per_frame))),
                         "homography_i2p": h_i2p,
                         "homography_p2i": h_p2i,
                         "confidence": float(entry.get("confidence", 0.8)),
@@ -340,13 +348,30 @@ class GameStateReconstructor:
         track_attributes_path: Path | str,
         calibration_json_path: Path | str,
         output_dir: Path | str,
-        total_frames: int = 750,
-        fps: float = 25.0,
+        total_frames: Optional[int] = None,
+        fps: Optional[float] = None,
     ) -> Dict[str, Any]:
-        """Execute Stage 6 GameState reconstruction across all 750 frames with rigorous audits."""
+        """Execute Stage 6 GameState reconstruction dynamically across arbitrary frames and FPS."""
         t_start = time.time()
         out_dir = Path(output_dir).resolve()
         out_dir.mkdir(parents=True, exist_ok=True)
+
+        if total_frames is None or fps is None:
+            max_track_f = -1
+            try:
+                with open(tracks_jsonl_path, "r", encoding="utf-8") as f_t:
+                    for line in f_t:
+                        if line.strip():
+                            t_obj = json.loads(line)
+                            f_id = t_obj.get("frame_id", -1)
+                            if f_id > max_track_f:
+                                max_track_f = f_id
+            except Exception:
+                pass
+            if total_frames is None:
+                total_frames = max_track_f + 1 if max_track_f >= 0 else 750
+            if fps is None:
+                fps = 25.0
 
         # 1. Verify upstream provenance
         provenance_audit = self.verify_upstream_provenance(tracks_jsonl_path, calibration_json_path)
@@ -371,7 +396,7 @@ class GameStateReconstructor:
         }
 
         # 2. Load calibration and attributes
-        calib_index = self.load_calibration_index(calibration_json_path, total_frames=total_frames)
+        calib_index = self.load_calibration_index(calibration_json_path, total_frames=total_frames, fps=fps)
         stage5_attrs = self.load_stage5_attributes(track_attributes_path)
 
         # 3. Read tracks.jsonl per frame and perform duplicate detection checks

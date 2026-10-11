@@ -126,7 +126,18 @@ def run_stage_8(
     create_manual_validation_template(possession_states, possession_segments, template_path)
 
     # 9. Compute Comprehensive Descriptive Metrics
-    possession_metrics = compute_possession_descriptive_metrics(possession_states, possession_segments)
+    resolved_fps = 25.0
+    try:
+        from replay.data.video_timing import resolve_video_timing
+        v_meta_p = Path(video_path).resolve().parent.parent / "outputs" / "sample_match" / "ingestion" / "video_metadata.json"
+        timing = resolve_video_timing(v_meta_p if v_meta_p.exists() else None, [video_path])
+        resolved_fps = timing.fps
+    except Exception:
+        if len(gamestate_frames) >= 2 and gamestate_frames[-1].get("timestamp_ms", 0) > gamestate_frames[0].get("timestamp_ms", 0):
+            dt = (gamestate_frames[-1]["timestamp_ms"] - gamestate_frames[0]["timestamp_ms"]) / max(1, len(gamestate_frames) - 1)
+            resolved_fps = round(1000.0 / dt, 2) if dt > 0 else 25.0
+
+    possession_metrics = compute_possession_descriptive_metrics(possession_states, possession_segments, fps=resolved_fps)
     action_alignment_metrics = compute_action_alignment_metrics(possession_states, operational_actions)
 
     elapsed_time = round(time.time() - start_time, 2)
@@ -206,10 +217,16 @@ def run_stage_8(
 def compute_possession_descriptive_metrics(
     states: List[PossessionState],
     segments: List[PossessionSegment],
+    fps: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Compute complete descriptive metrics across states and segments."""
     total_frames = len(states)
-    fps = 25.0
+    if fps is None or fps <= 0:
+        if len(states) >= 2 and states[-1].timestamp_ms > states[0].timestamp_ms:
+            dt = (states[-1].timestamp_ms - states[0].timestamp_ms) / max(1, len(states) - 1)
+            fps = round(1000.0 / dt, 2) if dt > 0 else 25.0
+        else:
+            fps = 25.0
 
     state_counts: Dict[str, int] = {}
     for st in states:

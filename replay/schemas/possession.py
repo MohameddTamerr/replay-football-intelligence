@@ -53,6 +53,8 @@ class UncertaintyReason(str, Enum):
     MULTIPLE_CLOSE_PLAYERS = "MULTIPLE_CLOSE_PLAYERS"
     TEAM_CONFLICT = "TEAM_CONFLICT"
     PLAYER_ID_UNSTABLE = "PLAYER_ID_UNSTABLE"
+    TRACK_GAP = "TRACK_GAP"
+    RECENT_REAPPEARANCE = "RECENT_REAPPEARANCE"
     ACTION_SUPPORT_CONFLICT = "ACTION_SUPPORT_CONFLICT"
     CALIBRATION_UNCERTAINTY = "CALIBRATION_UNCERTAINTY"
     FAST_BALL_SEPARATION = "FAST_BALL_SEPARATION"
@@ -75,6 +77,8 @@ class PossessionEvidence(BaseModel):
     candidate_control_score: Optional[float] = Field(None, description="Calculated composite control score [0.0, 1.0]")
     second_candidate_control_score: Optional[float] = Field(None, description="Next highest control score among candidates")
     lead_margin: Optional[float] = Field(None, description="Difference between top candidate score and runner up")
+    relative_motion_valid: bool = Field(True, description="Whether relative motion between candidate player and ball is physically valid")
+    relative_motion_invalid_reason: Optional[str] = Field(None, description="Reason if relative motion is invalid, e.g. TRACK_GAP, IMPLAUSIBLE_PLAYER_SPEED, PROJECTION_DISCONTINUITY, INSUFFICIENT_HISTORY")
     details: Dict[str, Any] = Field(default_factory=dict, description="Additional diagnostic component scores")
 
 
