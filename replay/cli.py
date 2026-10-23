@@ -8,7 +8,7 @@ import platform
 import sys
 import time
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional
 import numpy as np
 from replay import __version__
 from replay.core.artifacts import ArtifactManager
@@ -23,7 +23,13 @@ from replay.data.contact_sheet import generate_contact_sheet
 from replay.data.metadata_extractor import probe_video_metadata
 from replay.data.video_reader import VideoReader
 from replay.schemas.common import BoundingBox, EntityRole, PitchPoint, TeamSide
-from replay.schemas.gamestate import BallState, GameState, PlayerState, PossessionInfo
+from replay.schemas.gamestate import (
+    BallState,
+    GameState,
+    PlayerState,
+    PossessionInfo,
+    ProjectionStatus,
+)
 from replay.schemas.perception import CameraParameters, DetectionItem, PerceptionState, TrackedEntity
 from replay.schemas.calibration import CalibrationResult
 from replay.calibration import (
@@ -255,15 +261,25 @@ def run_demo_stage0() -> int:
 
     # 2. Schemas
     try:
-        cam = CameraParameters(is_calibrated=False, backend="manual_check")
+        cam = CameraParameters(
+            is_calibrated=False,
+            backend="manual_check",
+            homography=None,
+            confidence=0.0,
+            reprojection_error=None,
+            field_lines_detected=0,
+        )
         det = DetectionItem(
             detection_id=1,
             class_name="player",
+            role_hint=None,
             bbox=BoundingBox(x1=0.2, y1=0.2, x2=0.4, y2=0.6, confidence=0.9),
             confidence=0.9,
             backend="demo",
+            role=EntityRole.UNKNOWN,
         )
         p_state = PerceptionState(
+            schema_version="2.0.0",
             match_id="demo_match",
             clip_id="demo_clip",
             frame_id=1,
@@ -277,6 +293,7 @@ def run_demo_stage0() -> int:
         PerceptionState.model_validate_json(p_json)
 
         g_state = GameState(
+            schema_version="2.0.0",
             match_id="demo_match",
             clip_id="demo_clip",
             frame_id=1,
@@ -284,13 +301,37 @@ def run_demo_stage0() -> int:
             players=[
                 PlayerState(
                     track_id=1,
+                    player_id=None,
+                    team_id=None,
+                    team_side=None,
+                    jersey_number=None,
                     role=EntityRole.PLAYER,
+                    bbox=None,
                     pitch_x=0.0,
                     pitch_y=0.0,
+                    velocity_x=None,
+                    velocity_y=None,
+                    speed=None,
                     confidence=1.0,
                 )
             ],
-            ball=BallState(pitch_x=1.0, pitch_y=0.5, pitch_z=0.0),
+            ball=BallState(
+                track_id=1,
+                bbox=None,
+                image_center=None,
+                pitch_x=1.0,
+                pitch_y=0.5,
+                pitch_z=0.0,
+                is_predicted=False,
+                detection_id=None,
+                projection_status=ProjectionStatus.VALID_ON_PITCH,
+                ground_plane_assumption=True,
+                is_in_flight=False,
+                velocity_x=None,
+                velocity_y=None,
+                velocity_z=None,
+                confidence=1.0,
+            ),
         )
         g_json = g_state.model_dump_json()
         GameState.model_validate_json(g_json)
@@ -1023,7 +1064,7 @@ def run_demo_stage4(
         # 3. Run Baseline C: IdentityAwareTracker (Specialized OSNet ReID + Kit Consistency + Pitch Gating)
         print("\n[INFO] Running Baseline C: IdentityAwareTracker (OSNet MSMT17 + Kit Gating + Pitch Gating)...")
         runner_c = TrackingSequenceRunner(
-            human_tracker=IdentityAwareTracker(calibration_path=calib_path),
+            human_tracker=IdentityAwareTracker(calibration_path=str(calib_path)),
             ball_tracker=BallTracker(),
             reid_extractor=ReIDFeatureExtractor(model_family="osnet"),
         )
@@ -1756,9 +1797,14 @@ def run_demo_stage6(
     try:
         from replay.data.video_timing import resolve_video_timing
         v_meta_p = root / "outputs" / "sample_match" / "ingestion" / "video_metadata.json"
-        v_timing = resolve_video_timing(v_meta_p if v_meta_p.exists() else None, [video_path])
-        dynamic_total_frames = v_timing.frame_count
-        dynamic_fps = v_timing.fps
+        if v_meta_p.exists():
+            v_timing = resolve_video_timing(v_meta_p, [])
+            dynamic_total_frames = v_timing.frame_count
+            dynamic_fps = v_timing.fps
+        else:
+            with VideoReader(video_path) as reader:
+                dynamic_total_frames = reader.frame_count
+                dynamic_fps = reader.fps
     except Exception:
         with VideoReader(video_path) as reader:
             dynamic_total_frames = reader.frame_count
@@ -2069,7 +2115,10 @@ def run_demo_stage6(
             "reconstruction_runtime_seconds": round(recon_time, 3),
             "visualization_runtime_seconds": round(vid1_time + vid2_raw_time + vid2_tact_time, 3),
             "total_runtime_seconds": round(time.time() - t0_recon, 3),
-            "average_ms_per_frame": round((recon_time / float(max(1, dynamic_total_frames))) * 1000.0, 2),
+            "average_ms_per_frame": round(
+                (recon_time / float(max(1, int(dynamic_total_frames or 0)))) * 1000.0,
+                2,
+            ),
         },
         "automated_tests": test_metrics,
         "artifacts": {
@@ -2437,6 +2486,89 @@ def run_demo_stage9(
     return 0
 
 
+def run_talent_id_cli(
+    session_id: str = "practice_live",
+    output_dir: str = "outputs/practice_live/talent_id",
+    gamestate_path: str = "outputs/sample_match/gamestate/game_state.jsonl",
+    max_frames: int = 300,
+    scorer_backend: str = "rule_weighted",
+    pose_backend: str = "stub",
+    video_path: Optional[str] = None,
+    output_video: Optional[str] = None,
+    weights_path: Optional[str] = None,
+    device: str = "cuda",
+    sample_rate: int = 5,
+) -> int:
+    """CLI entry for live Talent ID dry-run on the player-analysis branch."""
+    print("=" * 60)
+    print(f"RE:PLAY v{__version__} — Talent ID (live practice)")
+    print("=" * 60)
+    print(f"Session:                  {session_id}")
+    print(f"GameState stream:         {gamestate_path}")
+    print(f"Output dir:               {output_dir}")
+    print(f"Max frames:               {max_frames}")
+    print(f"Scorer:                   {scorer_backend}")
+    print(f"Pose backend:             {pose_backend}")
+    print("-" * 60)
+
+    from replay.talent_id import (
+        TalentIDConfig,
+        run_talent_id_pipeline,
+        run_talent_id_video,
+    )
+
+    config = TalentIDConfig(
+        session_id=session_id,
+        output_dir=output_dir,
+        gamestate_path=gamestate_path,
+        max_frames=max_frames,
+        scorer_backend=scorer_backend,
+        pose_backend=pose_backend,
+    )
+    try:
+        if video_path:
+            target_video = output_video or str(
+                Path(output_dir) / f"{Path(video_path).stem}_talent_id.mp4"
+            )
+            summary = run_talent_id_video(
+                video_path=video_path,
+                output_dir=output_dir,
+                output_video=target_video,
+                max_frames=max_frames,
+                sample_rate=sample_rate,
+                weights_path=weights_path,
+                device=device,
+                config=config,
+            )
+        else:
+            summary = run_talent_id_pipeline(config)
+    except FileNotFoundError as exc:
+        print(f"Error: {exc}")
+        return 1
+    except Exception as exc:
+        print(f"Error running Talent ID: {exc}")
+        return 1
+
+    print("Talent ID Results:")
+    print(f"  Frames processed:       {summary.get('frames_processed')}")
+    print(f"  Snapshots emitted:      {summary.get('snapshots_emitted')}")
+    print(f"  Active players:         {summary.get('active_players')}")
+    print(f"  Latest cards:           {summary.get('latest_cards')}")
+    top = summary.get("top_players") or []
+    if top:
+        print("  Top players:")
+        for row in top:
+            print(
+                f"    - {row.get('player_id')} [{row.get('position')}] "
+                f"overall={row.get('overall')} "
+                f"weak={row.get('weak_spots')}"
+            )
+    print("-" * 60)
+    print(f"Status:                   {summary.get('status')}")
+    print("=" * 60)
+    return 0 if summary.get("status") == "PASS" else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     """Main CLI entrypoint parser."""
     parser = argparse.ArgumentParser(
@@ -2551,6 +2683,76 @@ def main(argv: list[str] | None = None) -> int:
     clip_parser.add_argument("--out", default=None, help="Output MP4 file path")
     clip_parser.add_argument("--fast", action="store_true", help="Use stream copy (cuts at keyframe)")
 
+    # talent-id command — live practice Talent ID
+    talent_parser = subparsers.add_parser(
+        "talent-id",
+        help="RE:PLAY Talent ID — live practice player stats, weak spots, recommendations",
+    )
+    talent_sub = talent_parser.add_subparsers(dest="subcommand", help="Talent ID actions")
+    talent_run = talent_sub.add_parser(
+        "run",
+        help="Run live Talent ID dry-run from GameState artifacts (camera loop comes next)",
+    )
+    talent_run.add_argument(
+        "--session",
+        default="practice_live",
+        help="Practice session id (default: practice_live)",
+    )
+    talent_run.add_argument(
+        "--out",
+        default="outputs/practice_live/talent_id",
+        help="Output directory for live cards / snapshots",
+    )
+    talent_run.add_argument(
+        "--gamestate",
+        default="outputs/sample_match/gamestate/game_state.jsonl",
+        help="GameState JSONL to stream as a live dry-run",
+    )
+    talent_run.add_argument(
+        "--max-frames",
+        type=int,
+        default=300,
+        help="Max frames to process (default: 300)",
+    )
+    talent_run.add_argument(
+        "--scorer",
+        default="rule_weighted",
+        choices=["rule_weighted", "xgboost"],
+        help="Final talent scorer backend",
+    )
+    talent_run.add_argument(
+        "--pose",
+        default="stub",
+        choices=["stub", "rtmpose"],
+        help="Pose backend (rtmpose falls back to stub until worker is wired)",
+    )
+    talent_run.add_argument(
+        "--video",
+        default=None,
+        help="Run Talent ID directly on a video using the external YOLO detector",
+    )
+    talent_run.add_argument(
+        "--out-video",
+        default=None,
+        help="Annotated MP4 output path (defaults inside --out)",
+    )
+    talent_run.add_argument(
+        "--weights",
+        default=None,
+        help="YOLO weights path for video mode",
+    )
+    talent_run.add_argument(
+        "--device",
+        default="cuda",
+        help="Detector device for video mode (cuda or cpu)",
+    )
+    talent_run.add_argument(
+        "--sample-rate",
+        type=int,
+        default=5,
+        help="Run detection every Nth source frame in video mode",
+    )
+
     try:
         args = parser.parse_args(argv)
     except SystemExit as e:
@@ -2632,6 +2834,23 @@ def main(argv: list[str] | None = None) -> int:
         else:
             video_parser.print_help()
             return 0
+    elif args.command == "talent-id":
+        if args.subcommand == "run":
+            return run_talent_id_cli(
+                session_id=args.session,
+                output_dir=args.out,
+                gamestate_path=args.gamestate,
+                max_frames=args.max_frames,
+                scorer_backend=args.scorer,
+                pose_backend=args.pose,
+                video_path=args.video,
+                output_video=args.out_video,
+                weights_path=args.weights,
+                device=args.device,
+                sample_rate=args.sample_rate,
+            )
+        talent_parser.print_help()
+        return 0
     else:
         parser.print_help()
         return 0
@@ -2639,4 +2858,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-

@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "session_id": "practice_live",
+  "frames_processed": 300,
+  "snapshots_emitted": 20,
+  "active_players": 89,
+  "output_dir": "C:\\Users\\20102\\Desktop\\replay-football-intelligence\\outputs\\practice_live\\talent_id",
+  "latest_cards": "C:\\Users\\20102\\Desktop\\replay-football-intelligence\\outputs\\practice_live\\talent_id\\latest_cards.json",
+  "scorer_backend": "rule_weighted",
+  "pose_backend": "stub",
+  "top_players": [
+    {
+      "player_id": "track_30",
+      "position": "UNKNOWN",
+      "overall": 87.3,
+      "strengths": [
+        "Top speed",
+        "Acceleration",
+        "Deceleration control"
+      ],
+      "weak_spots": []
+    },
+    {
+      "player_id": "track_55",
+      "position": "UNKNOWN",
+      "overall": 86.2,
+      "strengths": [
+        "Acceleration",
+        "Deceleration control",
+        "Sprint frequency"
+      ],
+      "weak_spots": []
+    },
+    {
+      "player_id": "track_88",
+      "position": "UNKNOWN",
+      "overall": 85.0,
+      "strengths": [
+        "Top speed",
+        "Acceleration",
+        "Deceleration control"
+      ],
+      "weak_spots": []
+    },
+    {
+      "player_id": "track_12",
+      "position": "UNKNOWN",
+      "overall": 83.4,
+      "strengths": [
+        "Top speed",
+        "Acceleration",
+        "Deceleration control"
+      ],
+      "weak_spots": []
+    },
+    {
+      "player_id": "track_19",
+      "position": "UNKNOWN",
+      "overall": 83.4,
+      "strengths": [
+        "Top speed",
+        "Acceleration",
+        "Deceleration control"
+      ],
+      "weak_spots": []
+    }
+  ]
+}

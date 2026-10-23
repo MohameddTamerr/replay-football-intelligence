@@ -180,6 +180,13 @@ graph TD
 
 ---
 
+### Branch feature — RE:PLAY Talent ID (live practice)
+- **Objective**: Live practice player detection → rolling per-player stats, role-weighted Talent ID scores, weak spots, improvement recommendations, and optional position/role-change trials.
+- **Module**: `replay/talent_id/` (see [TALENT_ID.md](TALENT_ID.md))
+- **Reuses**: Stages 3–6 detect/track/pitch, Stages 8–11 ball/tactical/decision/mistake signals; adds RTMPose adapter + feature vectors + rule-weighted/XGBoost scorer.
+- **CLI**: `python -m replay talent-id run`
+- **Status**: Scaffolded on `player-analysis` (artifact dry-run live loop; camera + RTMPose worker next).
+
 ### Stage 12 — Counterfactual / Better Decision Generation
 - **Objective**: Synthesize realistic, high-value alternative decisions that the player should have made instead of the mistake.
 - **Inputs**: `mistakes.json`, `gamestate.parquet`, `tactical.parquet`.
