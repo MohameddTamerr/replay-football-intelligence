@@ -1,6 +1,6 @@
 # RE:PLAY five-minute submission
 
-The cut runs 5:00 at 1920 × 1080, 30 fps, H.264. It opens with three synchronized views of frame 22. Each footage segment has a short explanation set directly over the image. Remotion provides the captions, opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts. The narrated export adds short English voice cues from `video/narration.json`.
+The cut runs 5:00 at 1920 × 1080, 30 fps, H.264. It opens with three synchronized views of frame 22. Each footage segment has a short explanation set directly over the image. Remotion provides the captions, opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts. The full-narration export reads all 41 English caption lines, timed to the shots in `video/narration.json`.
 
 | Program time | Shot | Source |
 | --- | --- | --- |
