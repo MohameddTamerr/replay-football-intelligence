@@ -14,6 +14,10 @@ const clips = [
   ['first-person', 6],
   ['replay-half', 7],
   ['replay-normal', 3.5],
+  ['select-player', 9],
+  ['third-person', 7],
+  ['tactical-play', 6],
+  ['coach-metrics', 6],
 ];
 const shotNames = process.argv.slice(2);
 const selectedClips = shotNames.length ? clips.filter(([name]) => shotNames.includes(name)) : clips;
@@ -46,12 +50,15 @@ const captureHook = `
       speed = rate;
       return togglePlay();
     },
-    coachAtPeak() {
+    coachAtPeak({ isolate = true } = {}) {
       openCoachMode();
+      ui.coachScenario.value = ui.scenarioVariant.value;
       coachSelectedTimeMs = 880;
       updateCoachMode();
-      document.querySelector('.comparison').append(document.querySelector('.coach-map-card'));
-      document.body.classList.remove('coach-mode-active');
+      if (isolate) {
+        document.querySelector('.comparison').append(document.querySelector('.coach-map-card'));
+        document.body.classList.remove('coach-mode-active');
+      }
     },
     camera(mode, progress) {
       captureCamera = { mode, progress };
@@ -119,6 +126,27 @@ const captureCss = `
   body[data-shot="occupancy"] .coach-map-card {
     display: block !important; width: 1640px; padding: 28px; place-self: center; grid-row: auto;
   }
+  body[data-shot="select-player"] > #app > .control-deck {
+    display: grid !important; position: absolute; inset: auto 0 0; height: 108px;
+    grid-template-columns: 1fr 760px; z-index: 20;
+  }
+  body[data-shot="select-player"] .comparison { bottom: 108px; }
+  body[data-shot="select-player"] .comparison > .inspector { display: block !important; width: 330px; }
+  body[data-shot="select-player"] .inspector h2 { font-size: 28px; }
+  body[data-shot="select-player"] .inspector dt,
+  body[data-shot="select-player"] .inspector dd,
+  body[data-shot="select-player"] .view-controls label,
+  body[data-shot="select-player"] .view-controls button { font-size: 17px; }
+  body[data-shot="select-player"] .transport { display: none; }
+  body[data-shot="select-player"] #playerSelect:focus,
+  body[data-shot="select-player"] .view-controls button:focus-visible { outline: 3px solid #b8ff3d; outline-offset: 3px; }
+  body[data-shot="coach-metrics"] > #app > .coach-mode { display: block !important; }
+  body[data-shot="coach-metrics"] .comparison,
+  body[data-shot="coach-metrics"] .coach-mode .continuous-status,
+  body[data-shot="coach-metrics"] .coach-mode .coach-grid > :not(.coach-map-card) { display: none !important; }
+  body[data-shot="coach-metrics"] .coach-mode .coach-grid { grid-template-columns: minmax(0, 1200px); justify-content: center; }
+  body[data-shot="coach-metrics"] .coach-mode .coach-map-card { display: block !important; }
+  body[data-shot="coach-metrics"] .coach-mode .coach-map-card canvas { max-height: 690px; }
   .coach-map-card > header strong { font-size: 34px; }
   .coach-map-card > header small, .coach-legend, #coachMoment { font-size: 22px; }
   .coach-map-card canvas { max-height: 850px; object-fit: contain; }
@@ -151,10 +179,16 @@ async function record(context, url, name, seconds) {
       });
     });
     const first = name === 'first-person';
+    const third = name === 'third-person';
+    const choose = name === 'select-player';
+    const coach = name === 'coach-metrics';
+    const start = { 'first-person': 40, 'third-person': 5700, 'select-player': 8840, 'tactical-play': 17920, 'coach-metrics': 880 }[name] ?? 880;
     const query = new URLSearchParams({
-      scenario: 'full-30s', player: 'track:19', t: first ? '0.04' : '0.88',
-      camera: first ? 'first' : 'tactical', gaze: 'assisted',
+      scenario: 'full-30s', t: String(start / 1000),
+      camera: first ? 'first' : third ? 'third' : 'tactical', gaze: 'assisted',
     });
+    if (!choose) query.set('player', third ? 'track:11' : 'track:19');
+    if (coach) query.set('coach', '');
     const [avatar] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith('/assets/football-player.glb')),
       page.goto(`${url}/viewer/tactical-3d/?${query}`),
@@ -167,7 +201,7 @@ async function record(context, url, name, seconds) {
         document.querySelector('#loading').style.display === 'none';
     });
     await page.addStyleTag({ content: captureCss });
-    await page.evaluate(async ({ name, seconds }) => {
+    await page.evaluate(async ({ name, seconds, start }) => {
       const capture = window.replayCapture;
       const video = document.querySelector('#sourceVideo');
       const seekTo = async ms => {
@@ -182,28 +216,69 @@ async function record(context, url, name, seconds) {
       const firstPerson = name === 'first-person';
       document.body.dataset.shot = name;
       if (name === 'push') capture.coachAtPeak();
+      if (name === 'coach-metrics') capture.coachAtPeak({ isolate: false });
       capture.resize();
-      await seekTo(isReplay ? 0 : firstPerson ? 40 : 880);
+      await seekTo(isReplay ? 0 : start);
       if (name === 'orbit' || name === 'push') capture.camera(name, 0);
       await new Promise(resolve => setTimeout(resolve, 700));
       if (firstPerson && document.querySelector('#viewport').classList.contains('focal-missing')) {
         throw new Error('First-person capture has no supported focal position');
       }
       document.querySelector('#recording-preroll').remove();
-      if (firstPerson || isReplay) await capture.play(name === 'replay-half' ? 0.5 : 1);
-      const start = performance.now();
+      if (firstPerson || isReplay || name === 'third-person' || name === 'tactical-play') {
+        await capture.play(name === 'replay-half' ? 0.5 : 1);
+      }
+      const startTime = performance.now();
       await new Promise(resolve => {
+        let selectionStep = 0;
+        const select = (selector, value) => {
+          const input = document.querySelector(selector);
+          input.focus();
+          input.value = value;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        };
         const tick = now => {
-          const time = (now - start) / 1000;
+          const time = (now - startTime) / 1000;
           if (name === 'orbit') capture.camera(name, Math.min(1, time / seconds));
           if (name === 'push' && time < 3) capture.camera(name, time / 3);
           if (name === 'push' && time >= 3) document.body.dataset.shot = 'occupancy';
+          if (name === 'select-player') {
+            if (time >= 1.1 && selectionStep === 0) {
+              select('#playerSelect', 'track:9');
+              selectionStep++;
+            }
+            if (time >= 3.4 && selectionStep === 1) {
+              select('#playerSelect', 'track:19');
+              selectionStep++;
+            }
+            if (time >= 5.7 && selectionStep === 2) {
+              document.querySelector('[data-camera="third"]').click();
+              selectionStep++;
+            }
+          }
+          if (name === 'coach-metrics') {
+            if (time >= 2.2 && selectionStep === 0) {
+              select('#coachMapMetric', 'intensity');
+              selectionStep++;
+            }
+            if (time >= 4.1 && selectionStep === 1) {
+              select('#coachMapMetric', 'ball');
+              selectionStep++;
+            }
+          }
           if (time < seconds + 0.22) requestAnimationFrame(tick);
           else resolve();
         };
         requestAnimationFrame(tick);
       });
-    }, { name, seconds });
+    }, { name, seconds, start });
+    if (choose && (await page.inputValue('#playerSelect') !== 'track:19' ||
+        !await page.locator('[data-camera="third"]').evaluate(button => button.classList.contains('active')))) {
+      throw new Error('Player selection or native camera switch did not apply.');
+    }
+    if (coach && !/Observed ball proximity/.test(await page.locator('#coachMapTitle').textContent())) {
+      throw new Error('The Coach Mode metric change did not apply.');
+    }
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {
     await page.close();
