@@ -12,6 +12,8 @@ const run = promisify(execute);
 const [logoPath, browserExecutable, ...options] = process.argv.slice(2);
 const editorial = options.includes('--showcase');
 const longCut = editorial || options.includes('--extended');
+const endingOnly = options.includes('--ending-only');
+if (endingOnly && !editorial) throw new Error('The ending-only render requires --showcase.');
 const timeline = editorial ? showcase : longCut ? extended : recut;
 const duration = longCut ? 300 : 165;
 const work = resolve(project, editorial ? 'work/showcase' : longCut ? 'work/extended' : 'work/recut');
@@ -26,6 +28,7 @@ if (!options.includes('--assemble-only')) {
   const puppeteerInstance = await openBrowser('chrome', { browserExecutable });
   try {
     for (const [index, shot] of timeline.entries()) {
+      if (endingOnly && shot.from < 290) continue;
       if (!shot.card && !shot.title && !shot.opener) continue;
       const inputProps = shot.opener ? {} : shot.card ? { variant: shot.card, item: shot.item ?? 0, concise: shot.concise ?? false }
         : { section: shot.section, title: shot.title, editorial };
@@ -34,7 +37,7 @@ if (!options.includes('--assemble-only')) {
       await renderStill({ serveUrl, composition, inputProps, puppeteerInstance, output: graphics(index), imageFormat: 'png' });
     }
     console.log('Remotion rendered the cards and shot labels.');
-    if (!options.includes('--stills-only')) {
+    if (!endingOnly && !options.includes('--stills-only')) {
       await mkdir(resolve(project, 'work/recut'), { recursive: true });
       const inputProps = { metrics };
       const composition = await selectComposition({ serveUrl, id: 'RecutMetrics', inputProps, puppeteerInstance });
@@ -65,6 +68,11 @@ if (!options.includes('--graphics-only') && !options.includes('--stills-only')) 
   for (const [index, shot] of timeline.entries()) {
     const duration = shot.to - shot.from;
     const part = resolve(work, `part-${index}.mp4`);
+    if (endingOnly && shot.from < 290) {
+      await access(part);
+      parts.push(part);
+      continue;
+    }
     const fit = (shot.crop ? `crop=${shot.crop},` : '') +
       'fps=30,scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:0x050a08,setsar=1,tpad=stop_mode=clone:stop_duration=10';
     let input;

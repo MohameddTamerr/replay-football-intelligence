@@ -1,6 +1,6 @@
 # RE:PLAY five-minute submission
 
-The cut runs 5:00 at 1920 × 1080, 30 fps, silent H.264. It opens with three synchronized views of frame 22. Each footage segment has a short explanation set directly over the image. Remotion provides the captions, opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts.
+The cut runs 5:00 at 1920 × 1080, 30 fps, H.264. It opens with three synchronized views of frame 22. Each footage segment has a short explanation set directly over the image. Remotion provides the captions, opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts. The narrated export adds short English voice cues from `video/narration.json`.
 
 | Program time | Shot | Source |
 | --- | --- | --- |
@@ -51,8 +51,8 @@ The cut runs 5:00 at 1920 × 1080, 30 fps, silent H.264. It opens with three syn
 | 04:35–04:40 | OpenXR headset orientation | Remotion `video/recut-graphics.jsx` using `docs/PHASE3D15_COACH_INTELLIGENCE.md` and `replay/core/stage_catalog.py` |
 | 04:40–04:45 | Mixed reality spatial anchors and boundaries | Remotion `video/recut-graphics.jsx` using `docs/PHASE3D15_COACH_INTELLIGENCE.md` and `replay/core/stage_catalog.py` |
 | 04:45–04:50 | Headset-based decision training | Remotion `video/recut-graphics.jsx` using `docs/PHASE3D15_COACH_INTELLIGENCE.md` and `replay/core/stage_catalog.py` |
-| 04:50–04:55 | RE:PLAY demo · [DEMO LINK] | `video/work/captures/tactical-play.mp4` |
-| 04:55–05:00 | Closing wordmark and demo link | Remotion `video/recut-graphics.jsx` |
+| 04:50–04:55 | One play, from the broadcast to the pitch | `video/work/captures/tactical-play.mp4` |
+| 04:55–05:00 | Closing wordmark | Remotion `video/recut-graphics.jsx` |
 
 ## Evidence boundaries
 
@@ -84,4 +84,11 @@ Copy-Item video/node_modules/gsap/dist/gsap.min.js video/hyperframes/assets/gsap
 npx.cmd --yes hyperframes@0.10.32 render video/hyperframes --workers 4 --quality looks --strict -o video/work/viewer-chapter.mp4
 node video/render-recut.mjs ./replay-logo.png "C:/Program Files/Google/Chrome/Application/chrome.exe" --showcase
 ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames:format=duration,size -of json video/out/replay_submission.mp4
+```
+
+For the narrated export, install `kokoro-onnx` and `soundfile` in your Python environment, then supply the Kokoro ONNX model and its matching voice library. The mix keeps the original video stream and adds English AAC audio.
+
+```powershell
+python video/synthesize-narration.py path/to/kokoro-v1.0.int8.onnx path/to/voices-v1.0.bin
+node video/mix-narration.mjs
 ```

@@ -28,7 +28,6 @@ function Card({ variant, item, concise }) {
     return <AbsoluteFill style={card}>
       <Wordmark />
       <h1 style={{ ...heading, fontSize: 60, marginTop: 64 }}>See the interactive demo</h1>
-      <p style={{ color: accent, fontSize: 30, margin: '25px 0 0' }}>[DEMO LINK]</p>
     </AbsoluteFill>;
   }
   return <AbsoluteFill style={card}>

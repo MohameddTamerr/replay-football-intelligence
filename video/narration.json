@@ -1,0 +1,14 @@
+[
+  [0.5, "One play. Three views."],
+  [8.5, "A broadcast camera follows the ball. It can't show everything a player could see."],
+  [26.4, "We use the pitch lines to map positions from the video onto the field."],
+  [52.4, "First, we find the players and the ball. Then we follow them from frame to frame."],
+  [64.3, "If we lose sight of the ball, we label its position as an estimate."],
+  [95.5, "Here's the same moment in three D. We can stop the play and move the camera around it."],
+  [109.5, "Pick a player, then follow him from behind."],
+  [143.4, "At eye level, you can see what gets in the way. Now pause, and choose a pass."],
+  [197.5, "A coach can flag a moment, leave a note, and check it against the original footage."],
+  [238.2, "Some shots give us too little of the pitch to map it. We mark those gaps."],
+  [268.6, "In this test, just over half the frames had no usable calibration."],
+  [295.4, "Replay. See the play from the pitch."]
+]

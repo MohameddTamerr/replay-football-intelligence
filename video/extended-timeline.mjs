@@ -92,7 +92,7 @@ const captions = new Map([
   [233, 'In TactiCore, compare a what-if scenario with observed play.'],
   [238, 'Here, the pitch position is available from calibration.'],
   [244, 'Here, calibration is unavailable, so pitch positions are uncertain.'],
-  [290, '[DEMO LINK]'],
+  [290, 'One play, from the broadcast to the pitch.'],
 ]);
 
 export const showcase = [
