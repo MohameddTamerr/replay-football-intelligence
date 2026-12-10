@@ -18,6 +18,11 @@ const clips = [
   ['third-person', 7],
   ['tactical-play', 6],
   ['coach-metrics', 6],
+  ['decision-training', 12],
+  ['coach-review', 12],
+  ['coach-coverage', 8],
+  ['coach-source', 8],
+  ['coach-annotation', 8],
 ];
 const shotNames = process.argv.slice(2);
 const selectedClips = shotNames.length ? clips.filter(([name]) => shotNames.includes(name)) : clips;
@@ -49,6 +54,13 @@ const captureHook = `
     play(rate) {
       speed = rate;
       return togglePlay();
+    },
+    armTraining(timestampMs) {
+      openPlayerExperience();
+      decisionTimestampMs = timestampMs;
+      ui.decisionTime.value = timestampMs / 1000;
+      ui.decisionTimeReadout.textContent = (timestampMs / 1000).toFixed(3) + ' s';
+      armDecisionPause();
     },
     coachAtPeak({ isolate = true } = {}) {
       openCoachMode();
@@ -147,6 +159,76 @@ const captureCss = `
   body[data-shot="coach-metrics"] .coach-mode .coach-grid { grid-template-columns: minmax(0, 1200px); justify-content: center; }
   body[data-shot="coach-metrics"] .coach-mode .coach-map-card { display: block !important; }
   body[data-shot="coach-metrics"] .coach-mode .coach-map-card canvas { max-height: 690px; }
+  body[data-shot="decision-training"] #app .comparison > #experiencePanel.open {
+    display: block !important; right: 32px; top: 94px; width: 470px; max-height: 880px;
+    color: #edf7f1; background: #07110df5; z-index: 25;
+  }
+  body[data-shot="decision-training"] .experience-panel .experience-form,
+  body[data-shot="decision-training"] .experience-panel .scanning-comparison { display: none; }
+  body[data-shot="decision-training"] .experience-panel button,
+  body[data-shot="decision-training"] .experience-panel p,
+  body[data-shot="decision-training"] .experience-panel .decision-log { font-size: 15px; }
+  body[data-shot="coach-review"] .coach-grid > :not(.candidate-card):not(.evidence-card),
+  body[data-shot="coach-review"] .continuous-status,
+  body[data-shot="coach-review"] .coach-kpis,
+  body[data-shot="coach-review"] .consolidated-review-tools,
+  body[data-shot="coach-coverage"] .coach-grid {
+    display: none !important;
+  }
+  body[data-shot="coach-source"] > #app > #coachMode,
+  body[data-shot="coach-review"] > #app > #coachMode,
+  body[data-shot="coach-coverage"] > #app > #coachMode,
+  body[data-shot="coach-annotation"] > #app > #coachMode { display: block !important; }
+  body[data-shot="coach-review"] .coach-card { padding: 20px; }
+  body[data-shot="coach-review"] .coach-card header strong { font-size: 26px; }
+  body[data-shot="coach-review"] .coach-card header small,
+  body[data-shot="coach-review"] .coach-note,
+  body[data-shot="coach-review"] .candidate-item,
+  body[data-shot="coach-review"] .candidate-actions button,
+  body[data-shot="coach-review"] .evidence-fact strong,
+  body[data-shot="coach-coverage"] .continuous-status p,
+  body[data-shot="coach-coverage"] .continuous-status strong { font-size: 17px; }
+  body[data-shot="coach-review"] .candidate-list { max-height: 330px; }
+  body[data-shot="coach-review"] .coach-grid { grid-template-columns: minmax(0,1fr) minmax(0,0.55fr); }
+  body[data-shot="coach-review"] .candidate-card,
+  body[data-shot="coach-review"] .evidence-card { grid-column: auto; }
+  body[data-shot="coach-review"] .candidate-item small { font-size: 13px; }
+  body[data-shot="coach-review"] #candidateTimeline { max-height: 200px; }
+  body[data-shot="coach-coverage"] .coach-mode { padding: 95px; }
+  body[data-shot="coach-coverage"] .coach-controls { margin-top: 36px; }
+  body[data-shot="coach-coverage"] .continuous-status { margin-top: 48px; }
+  body[data-shot="coach-coverage"] .continuous-status > div { padding: 22px; }
+  body[data-shot="coach-coverage"] .continuous-status span,
+  body[data-shot="coach-coverage"] .coach-kpis span { font-size: 15px; }
+  body[data-shot="coach-coverage"] .coach-kpis strong { font-size: 20px; }
+  body[data-shot="coach-source"] .coach-grid > :not(.evidence-card),
+  body[data-shot="coach-source"] .continuous-status,
+  body[data-shot="coach-source"] .coach-kpis { display: none; }
+  body[data-shot="coach-source"] .coach-mode { padding: 80px; }
+  body[data-shot="coach-source"] .coach-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-shot="coach-source"] .coach-card { margin-top: 35px; padding: 25px; }
+  body[data-shot="coach-source"] .coach-card header strong { font-size: 30px; }
+  body[data-shot="coach-source"] .evidence-fact strong { font-size: 20px; }
+  body[data-shot="coach-source-linked"] .comparison {
+    grid-template-columns: 1fr 1fr; align-items: center; gap: 10px;
+  }
+  body[data-shot="coach-source-linked"] .comparison > .video-panel { display: grid !important; }
+  body[data-shot="coach-source-linked"] .view-panel {
+    height: 700px; grid-template-rows: 55px minmax(0, 1fr);
+  }
+  body[data-shot="coach-source-linked"] .view-panel > header { display: flex !important; }
+  body[data-shot="coach-source-linked"] .view-panel > header strong { font-size: 20px; }
+  body[data-shot="coach-annotation"] .continuous-status,
+  body[data-shot="coach-annotation"] .coach-kpis,
+  body[data-shot="coach-annotation"] .coach-grid > :not(.contribution-card):not(.contribution-timeline-card) { display: none; }
+  body[data-shot="coach-annotation"] .coach-mode { padding: 50px 90px; }
+  body[data-shot="coach-annotation"] .coach-grid { margin-top: 20px; }
+  body[data-shot="coach-annotation"] .coach-card { padding: 18px; }
+  body[data-shot="coach-annotation"] .coach-card header strong { font-size: 23px; }
+  body[data-shot="coach-annotation"] .coach-card label,
+  body[data-shot="coach-annotation"] .coach-note,
+  body[data-shot="coach-annotation"] #saveCoachTag { font-size: 15px; }
+  body[data-shot="coach-annotation"] #coachContributionTimeline { max-height: 115px; }
   .coach-map-card > header strong { font-size: 34px; }
   .coach-map-card > header small, .coach-legend, #coachMoment { font-size: 22px; }
   .coach-map-card canvas { max-height: 850px; object-fit: contain; }
@@ -178,11 +260,12 @@ async function record(context, url, name, seconds) {
         document.body.append(cover);
       });
     });
-    const first = name === 'first-person';
+    const first = name === 'first-person' || name === 'decision-training';
     const third = name === 'third-person';
     const choose = name === 'select-player';
-    const coach = name === 'coach-metrics';
-    const start = { 'first-person': 40, 'third-person': 5700, 'select-player': 8840, 'tactical-play': 17920, 'coach-metrics': 880 }[name] ?? 880;
+    const coach = name.startsWith('coach-');
+    const start = { 'first-person': 40, 'third-person': 5700, 'select-player': 8840,
+      'tactical-play': 17920, 'decision-training': 2000 }[name] ?? 880;
     const query = new URLSearchParams({
       scenario: 'full-30s', t: String(start / 1000),
       camera: first ? 'first' : third ? 'third' : 'tactical', gaze: 'assisted',
@@ -213,12 +296,13 @@ async function record(context, url, name, seconds) {
         toggle.dispatchEvent(new Event('change', { bubbles: true }));
       }
       const isReplay = name.startsWith('replay');
-      const firstPerson = name === 'first-person';
+      const firstPerson = name === 'first-person' || name === 'decision-training';
       document.body.dataset.shot = name;
       if (name === 'push') capture.coachAtPeak();
-      if (name === 'coach-metrics') capture.coachAtPeak({ isolate: false });
+      if (name.startsWith('coach-')) capture.coachAtPeak({ isolate: false });
       capture.resize();
       await seekTo(isReplay ? 0 : start);
+      if (name === 'decision-training') capture.armTraining(5000);
       if (name === 'orbit' || name === 'push') capture.camera(name, 0);
       await new Promise(resolve => setTimeout(resolve, 700));
       if (firstPerson && document.querySelector('#viewport').classList.contains('focal-missing')) {
@@ -266,6 +350,64 @@ async function record(context, url, name, seconds) {
               selectionStep++;
             }
           }
+          if (name === 'decision-training') {
+            if (time >= 5.4 && selectionStep === 0) {
+              document.querySelector('#passTargets [data-pass-target]')?.click();
+              selectionStep++;
+            }
+            if (time >= 8.4 && selectionStep === 1) {
+              document.querySelector('#directionTargets [data-direction="FORWARD"]').click();
+              selectionStep++;
+            }
+          }
+          if (name === 'coach-review') {
+            if (time >= 2.0 && selectionStep === 0) {
+              document.querySelector('#candidateList [data-candidate-action="inspect"]')?.click();
+              selectionStep++;
+            }
+            if (time >= 5.0 && selectionStep === 1) {
+              document.querySelector('#candidateFilters [data-candidate-filter="PRESSURE"]').click();
+              selectionStep++;
+            }
+            if (time >= 7.0 && selectionStep === 2) {
+              document.querySelectorAll('#candidateList [data-candidate-action="inspect"]')[1]?.click();
+              selectionStep++;
+            }
+            if (time >= 9.7 && selectionStep === 3) {
+              document.querySelector('#candidateFilters [data-candidate-filter="HYPOTHESIS"]').click();
+              document.querySelector('#candidateList [data-candidate-action="inspect"]')?.click();
+              selectionStep++;
+            }
+          }
+          if (name === 'coach-coverage') {
+            if (time >= 2.3 && selectionStep === 0) {
+              select('#coachScenario', 'original');
+              selectionStep++;
+            }
+            if (time >= 5.0 && selectionStep === 1) {
+              select('#coachScenario', 'full-30s');
+              selectionStep++;
+            }
+          }
+          if (name === 'coach-source' && time >= 2.9 && selectionStep === 0) {
+            document.querySelector('#openEvidenceVideo').click();
+            document.body.dataset.shot = 'coach-source-linked';
+            capture.resize();
+            selectionStep++;
+          }
+          if (name === 'coach-annotation') {
+            if (time >= 1.5 && selectionStep === 0) {
+              const note = document.querySelector('#coachEventDescription');
+              note.focus();
+              note.value = 'Review the player position and the passing option from the synchronized source.';
+              note.dispatchEvent(new Event('input', { bubbles: true }));
+              selectionStep++;
+            }
+            if (time >= 4.0 && selectionStep === 1) {
+              document.querySelector('#saveCoachTag').click();
+              selectionStep++;
+            }
+          }
           if (time < seconds + 0.22) requestAnimationFrame(tick);
           else resolve();
         };
@@ -276,8 +418,17 @@ async function record(context, url, name, seconds) {
         !await page.locator('[data-camera="third"]').evaluate(button => button.classList.contains('active')))) {
       throw new Error('Player selection or native camera switch did not apply.');
     }
-    if (coach && !/Observed ball proximity/.test(await page.locator('#coachMapTitle').textContent())) {
+    if (name === 'coach-metrics' && !/Observed ball proximity/.test(await page.locator('#coachMapTitle').textContent())) {
       throw new Error('The Coach Mode metric change did not apply.');
+    }
+    if (name === 'decision-training' && Number(await page.locator('#decisionCount').textContent()) < 2) {
+      throw new Error('The training actions did not both appear in the native decision log.');
+    }
+    if (name === 'coach-review' && !(await page.locator('#coachEvidenceSnapshot').innerText()).trim()) {
+      throw new Error('The Coach Mode evidence panel did not populate.');
+    }
+    if (name === 'coach-annotation' && !/saved as DRAFT/.test(await page.locator('#coachTagStatus').innerText())) {
+      throw new Error('The annotation was not saved as an unscored draft.');
     }
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {
@@ -285,11 +436,14 @@ async function record(context, url, name, seconds) {
   }
   const webm = resolve(output, `${name}.webm`);
   await recording.saveAs(webm);
-  const analysis = ffmpeg(['-i', webm, '-vf', 'blackdetect=d=0.4:pix_th=0.035:pic_th=0.995', '-an', '-f', 'null', '-']);
+  const analysis = ffmpeg(['-i', webm, '-vf', 'blackdetect=d=0.4:pix_th=0.01:pic_th=0.999', '-an', '-f', 'null', '-']);
   const edge = analysis.match(/black_start:[\d.]+ black_end:([\d.]+)/);
   if (!edge) throw new Error(`Cannot locate recording start in ${webm}`);
+  const duration = analysis.match(/Duration: (\d+):(\d+):([\d.]+)/);
+  const recorded = duration && Number(duration[1]) * 3600 + Number(duration[2]) * 60 + Number(duration[3]);
+  if (recorded - Number(edge[1]) < seconds - 1) throw new Error(`Too little visible footage in ${webm}`);
   ffmpeg(['-y', '-ss', edge[1], '-i', webm, '-t', String(seconds), '-an',
-    '-vf', 'fps=30,scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop_duration=0.4',
+    '-vf', 'fps=30,scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop_duration=1.2',
     '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-pix_fmt', 'yuv420p',
     '-movflags', '+faststart', resolve(output, `${name}.mp4`)]);
   console.log(`${name}.mp4 (${seconds}s) from live viewer; WebM in-point ${edge[1]}s`);
