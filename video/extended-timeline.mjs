@@ -54,3 +54,38 @@ function extend() {
 }
 
 export const extended = extend();
+
+const captions = new Map([
+  [20, 'Camera cut'],
+  [26, 'Pitch lines → field coordinates'],
+  [52, 'Player and ball detections'],
+  [58, 'Team and track IDs'],
+  [64, 'When the ball drops out of view'],
+  [76, 'Same play, another angle'],
+  [95, 'Frame 22 · 0.880 s'],
+  [130, 'Walk, jog, sprint'],
+  [141, 'Turn animation unavailable'],
+  [149, 'Freeze the play. Pick a pass.'],
+  [170, 'Review where the player looked in training'],
+  [188, 'The carry and the proposed pass'],
+  [197, 'Open a flagged event'],
+  [209, 'Save a coach note as a draft'],
+  [217, 'Broadcast and 3D · frame 22'],
+  [233, 'TactiCore · What-If Analysis'],
+  [238, 'Pitch calibration available'],
+  [244, 'Pitch calibration unavailable'],
+  [290, '[DEMO LINK]'],
+]);
+
+export const showcase = [
+  {
+    from: 0, to: 5, opener: true,
+    views: ['orbit', 'hero-third', 'hero-first'].map(name => captures + name + '.mp4'),
+  },
+  { from: 5, to: 8, card: 'title', concise: true },
+  ...extended.slice(1).map(shot => ({
+    ...shot,
+    title: captions.get(shot.from),
+    crop: shot.from === 130 ? '790:650:0:70' : undefined,
+  })),
+];

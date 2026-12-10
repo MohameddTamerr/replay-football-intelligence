@@ -23,6 +23,8 @@ const clips = [
   ['coach-coverage', 8],
   ['coach-source', 8],
   ['coach-annotation', 8],
+  ['hero-first', 5],
+  ['hero-third', 5],
 ];
 const shotNames = process.argv.slice(2);
 const selectedClips = shotNames.length ? clips.filter(([name]) => shotNames.includes(name)) : clips;
@@ -260,8 +262,8 @@ async function record(context, url, name, seconds) {
         document.body.append(cover);
       });
     });
-    const first = name === 'first-person' || name === 'decision-training';
-    const third = name === 'third-person';
+    const first = name === 'first-person' || name === 'decision-training' || name === 'hero-first';
+    const third = name === 'third-person' || name === 'hero-third';
     const choose = name === 'select-player';
     const coach = name.startsWith('coach-');
     const start = { 'first-person': 40, 'third-person': 5700, 'select-player': 8840,
@@ -270,7 +272,7 @@ async function record(context, url, name, seconds) {
       scenario: 'full-30s', t: String(start / 1000),
       camera: first ? 'first' : third ? 'third' : 'tactical', gaze: 'assisted',
     });
-    if (!choose) query.set('player', third ? 'track:11' : 'track:19');
+    if (!choose) query.set('player', name === 'third-person' ? 'track:11' : 'track:19');
     if (coach) query.set('coach', '');
     const [avatar] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith('/assets/football-player.glb')),

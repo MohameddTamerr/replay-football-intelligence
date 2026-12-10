@@ -1,10 +1,11 @@
 # RE:PLAY five-minute submission
 
-The cut runs 5:00 at 1920 × 1080, 30 fps, silent H.264. Remotion provides the cards, labels, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts.
+The cut runs 5:00 at 1920 × 1080, 30 fps, silent H.264. It opens with three synchronized views of frame 22 and uses short captions only where the footage needs a label. Remotion provides the opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts.
 
 | Program time | Shot | Source |
 | --- | --- | --- |
-| 00:00–00:08 | Title and university credit | Remotion `video/recut-graphics.jsx` |
+| 00:00–00:05 | One play, three views | Live captures `orbit.mp4`, `hero-third.mp4`, and `hero-first.mp4` from `video/work/captures/`. All use source frame 22 at 0.880 s. The player cameras use P019. |
+| 00:05–00:08 | Title and university credit | Remotion `video/recut-graphics.jsx` |
 | 00:08–00:14 | The problem · One play. One broadcast angle. | `data/test/sample_match.mp4`, source 00:01–00:07 |
 | 00:14–00:20 | The problem · The camera follows the ball. | `data/test/broadcast_replay_test.mp4`, source 00:38–00:44 |
 | 00:20–00:26 | The problem · A cut breaks spatial continuity. | `data/test/known_true_replay.mp4`, source 00:25.6–00:31.6 |
@@ -81,6 +82,6 @@ Copy-Item video/work/captures/select-player.mp4,video/work/captures/third-person
 Copy-Item C:/Windows/Fonts/GOTHICB.TTF video/hyperframes/assets/century-gothic-bold.ttf
 Copy-Item video/node_modules/gsap/dist/gsap.min.js video/hyperframes/assets/gsap.min.js
 npx.cmd --yes hyperframes@0.10.32 render video/hyperframes --workers 4 --quality looks --strict -o video/work/viewer-chapter.mp4
-node video/render-recut.mjs ./replay-logo.png "C:/Program Files/Google/Chrome/Application/chrome.exe" --extended
+node video/render-recut.mjs ./replay-logo.png "C:/Program Files/Google/Chrome/Application/chrome.exe" --showcase
 ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames:format=duration,size -of json video/out/replay_submission.mp4
 ```

@@ -15,12 +15,12 @@ function Wordmark() {
   return <img src={staticFile('replay-logo.png')} width={610} style={{ filter: 'brightness(0) invert(1)', alignSelf: 'flex-start' }} />;
 }
 
-function Card({ variant, item }) {
+function Card({ variant, item, concise }) {
   if (variant === 'title') {
     return <AbsoluteFill style={card}>
       <Wordmark />
       <div style={{ width: 82, height: 4, background: accent, margin: '56px 0 30px' }} />
-      <h1 style={{ ...heading, fontSize: 72, maxWidth: 1330 }}>{platform}</h1>
+      <h1 style={{ ...heading, fontSize: 72, maxWidth: 1330 }}>{concise ? 'From broadcast to player view' : platform}</h1>
       <p style={{ margin: '28px 0 0', color: '#aabbb2', fontSize: 27 }}>{credit}</p>
     </AbsoluteFill>;
   }
@@ -39,12 +39,33 @@ function Card({ variant, item }) {
   </AbsoluteFill>;
 }
 
-function Overlay({ section, title }) {
+function Overlay({ section, title, editorial }) {
+  if (editorial) {
+    return <AbsoluteFill style={{ color: white, fontFamily }}>
+      <div style={{ position: 'absolute', left: 112, bottom: 96, padding: '12px 20px', background: '#050a08ee',
+        fontSize: 30, fontWeight: 700, borderLeft: '3px solid #b8ff3d' }}>{title}</div>
+    </AbsoluteFill>;
+  }
   return <AbsoluteFill style={{ color: white, fontFamily }}>
     <div style={{ position: 'absolute', left: 194, bottom: 121, padding: '16px 24px 19px',
       borderLeft: `4px solid ${accent}`, background: ink }}>
       <div style={{ ...eyebrow, fontSize: 18, marginBottom: 8 }}>{section}</div>
       <div style={{ fontSize: 31, fontWeight: 700, letterSpacing: '-0.025em' }}>{title}</div>
+    </div>
+  </AbsoluteFill>;
+}
+
+function OpeningLabels() {
+  return <AbsoluteFill style={{ color: white, fontFamily }}>
+    {['TACTICAL', 'THIRD PERSON', 'FIRST PERSON'].map((view, index) =>
+      <div key={view} style={{ position: 'absolute', top: 54, left: index * 640 + 38, background: '#050a08ed',
+        padding: '12px 17px', color: accent, fontSize: 23, fontWeight: 700, letterSpacing: '0.08em' }}>{view}</div>
+    )}
+    {[640, 1280].map(x => <div key={x} style={{ position: 'absolute', left: x - 1, width: 2, height: '100%', background: ink }} />)}
+    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: '#050a08ed',
+      display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '28px 66px' }}>
+      <div style={{ fontSize: 64, fontWeight: 700, letterSpacing: '-0.045em' }}>One play. Three views.</div>
+      <div style={{ color: accent, fontSize: 26, fontFamily: 'monospace', fontWeight: 700 }}>FRAME 22 / 00:00.880</div>
     </div>
   </AbsoluteFill>;
 }
@@ -76,6 +97,7 @@ registerRoot(() => <>
     durationInFrames={1} defaultProps={{ variant: 'title', item: 0 }} />
   <Composition id="RecutOverlay" component={Overlay} width={1920} height={1080} fps={30}
     durationInFrames={1} defaultProps={{ section: 'Replay', title: 'Select a tracked player' }} />
+  <Composition id="OpeningLabels" component={OpeningLabels} width={1920} height={1080} fps={30} durationInFrames={1} />
   <Composition id="RecutMetrics" component={Metrics} width={1920} height={1080} fps={30}
     durationInFrames={300} defaultProps={{ metrics: defaultMetrics }} />
 </>);

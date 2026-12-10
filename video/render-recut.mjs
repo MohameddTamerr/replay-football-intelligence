@@ -6,14 +6,15 @@ import { bundle } from '@remotion/bundler';
 import { makeCancelSignal, openBrowser, renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { out, prepareMedia, project, publicDir, repo } from './media.mjs';
 import { recut } from './recut-timeline.mjs';
-import { extended } from './extended-timeline.mjs';
+import { extended, showcase } from './extended-timeline.mjs';
 
 const run = promisify(execute);
 const [logoPath, browserExecutable, ...options] = process.argv.slice(2);
-const longCut = options.includes('--extended');
-const timeline = longCut ? extended : recut;
+const editorial = options.includes('--showcase');
+const longCut = editorial || options.includes('--extended');
+const timeline = editorial ? showcase : longCut ? extended : recut;
 const duration = longCut ? 300 : 165;
-const work = resolve(project, longCut ? 'work/extended' : 'work/recut');
+const work = resolve(project, editorial ? 'work/showcase' : longCut ? 'work/extended' : 'work/recut');
 const output = resolve(out, 'replay_submission.mp4');
 await mkdir(work, { recursive: true });
 const graphics = index => resolve(work, `graphic-${index}.png`);
@@ -25,9 +26,10 @@ if (!options.includes('--assemble-only')) {
   const puppeteerInstance = await openBrowser('chrome', { browserExecutable });
   try {
     for (const [index, shot] of timeline.entries()) {
-      if (!shot.card && !shot.title) continue;
-      const inputProps = shot.card ? { variant: shot.card, item: shot.item ?? 0 } : { section: shot.section, title: shot.title };
-      const id = shot.card ? 'RecutCard' : 'RecutOverlay';
+      if (!shot.card && !shot.title && !shot.opener) continue;
+      const inputProps = shot.opener ? {} : shot.card ? { variant: shot.card, item: shot.item ?? 0, concise: shot.concise ?? false }
+        : { section: shot.section, title: shot.title, editorial };
+      const id = shot.opener ? 'OpeningLabels' : shot.card ? 'RecutCard' : 'RecutOverlay';
       const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance });
       await renderStill({ serveUrl, composition, inputProps, puppeteerInstance, output: graphics(index), imageFormat: 'png' });
     }
@@ -63,9 +65,17 @@ if (!options.includes('--graphics-only') && !options.includes('--stills-only')) 
   for (const [index, shot] of timeline.entries()) {
     const duration = shot.to - shot.from;
     const part = resolve(work, `part-${index}.mp4`);
-    const fit = 'fps=30,scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:0x050a08,setsar=1,tpad=stop_mode=clone:stop_duration=10';
+    const fit = (shot.crop ? `crop=${shot.crop},` : '') +
+      'fps=30,scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:0x050a08,setsar=1,tpad=stop_mode=clone:stop_duration=10';
     let input;
-    if (shot.card) {
+    if (shot.opener) {
+      input = shot.views.flatMap(source => ['-i', resolve(repo, source)]);
+      input.push('-i', graphics(index), '-filter_complex', [
+        ...shot.views.map((_, i) => `[${i}:v]fps=30,crop=640:1080,setsar=1[view${i}]`),
+        '[view0][view1][view2]hstack=inputs=3[views]',
+        '[views][3:v]overlay',
+      ].join(';'));
+    } else if (shot.card) {
       input = ['-loop', '1', '-framerate', '30', '-i', graphics(index)];
     } else if (shot.metric !== undefined) {
       input = ['-ss', String(shot.metric * 2.5), '-t', '2.5', '-i', metricsVideo,
