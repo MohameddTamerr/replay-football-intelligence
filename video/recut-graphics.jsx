@@ -42,8 +42,10 @@ function Card({ variant, item, concise }) {
 function Overlay({ section, title, editorial }) {
   if (editorial) {
     return <AbsoluteFill style={{ color: white, fontFamily }}>
-      <div style={{ position: 'absolute', left: 112, bottom: 96, padding: '12px 20px', background: '#050a08ee',
-        fontSize: 30, fontWeight: 700, borderLeft: '3px solid #b8ff3d' }}>{title}</div>
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 220,
+        background: 'linear-gradient(transparent, rgba(5, 10, 8, .84))' }} />
+      <div style={{ position: 'absolute', left: 84, right: 84, bottom: 55, textAlign: 'center',
+        fontFamily: 'Segoe UI, sans-serif', fontSize: 34, fontWeight: 600 }}>{title}</div>
     </AbsoluteFill>;
   }
   return <AbsoluteFill style={{ color: white, fontFamily }}>
@@ -58,11 +60,12 @@ function Overlay({ section, title, editorial }) {
 function OpeningLabels() {
   return <AbsoluteFill style={{ color: white, fontFamily }}>
     {['TACTICAL', 'THIRD PERSON', 'FIRST PERSON'].map((view, index) =>
-      <div key={view} style={{ position: 'absolute', top: 54, left: index * 640 + 38, background: '#050a08ed',
-        padding: '12px 17px', color: accent, fontSize: 23, fontWeight: 700, letterSpacing: '0.08em' }}>{view}</div>
+      <div key={view} style={{ position: 'absolute', top: 65, left: index * 640, width: 640, textAlign: 'center',
+        color: white, fontSize: 22, fontWeight: 700, letterSpacing: '0.12em',
+        textShadow: '0 1px 5px #050a08' }}>{view}</div>
     )}
     {[640, 1280].map(x => <div key={x} style={{ position: 'absolute', left: x - 1, width: 2, height: '100%', background: ink }} />)}
-    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: '#050a08ed',
+    <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(transparent,#050a08ec)',
       display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '28px 66px' }}>
       <div style={{ fontSize: 64, fontWeight: 700, letterSpacing: '-0.045em' }}>One play. Three views.</div>
       <div style={{ color: accent, fontSize: 26, fontFamily: 'monospace', fontWeight: 700 }}>FRAME 22 / 00:00.880</div>

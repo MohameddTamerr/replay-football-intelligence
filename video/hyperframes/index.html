@@ -11,9 +11,10 @@
     #viewer-chapter { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #050a08; }
     video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
     .label {
-      position: absolute; left: 195px; top: 113px; z-index: 2;
-      padding: 14px 21px; border-left: 4px solid #b8ff3d; background: #050a08; color: #edf7f1;
-      font: 700 30px "Century Gothic", sans-serif;
+      position: absolute; inset: 0 0 auto; z-index: 2; height: 180px;
+      padding: 76px 80px 0; text-align: center; color: #edf7f1;
+      background: linear-gradient(rgba(5, 10, 8, .82), transparent);
+      font: 600 34px "Segoe UI", sans-serif;
     }
   </style>
 </head>
@@ -23,9 +24,9 @@
       data-start="0" data-duration="9" data-track-index="0"></video>
     <video id="follow-camera" class="clip" src="assets/third-person.mp4" preload="auto" muted
       data-start="9" data-duration="7" data-track-index="0"></video>
-    <div id="selection-label" class="clip label" data-start="0" data-duration="5.8" data-track-index="1" data-track-kind="graphics">Select a tracked player</div>
-    <div id="switch-label" class="clip label" data-start="5.8" data-duration="3.2" data-track-index="1" data-track-kind="graphics">Switch to third person</div>
-    <div id="follow-label" class="clip label" data-start="9" data-duration="7" data-track-index="1" data-track-kind="graphics">Third person · following P011</div>
+    <div id="selection-label" class="clip label" data-start="0" data-duration="5.8" data-track-index="1" data-track-kind="graphics">Change the player from P009 to P019.</div>
+    <div id="switch-label" class="clip label" data-start="5.8" data-duration="3.2" data-track-index="1" data-track-kind="graphics">Now switch from Tactical to Third Person.</div>
+    <div id="follow-label" class="clip label" data-start="9" data-duration="7" data-track-index="1" data-track-kind="graphics">On this run, the camera follows P011.</div>
   </main>
   <script src="assets/gsap.min.js"></script>
   <script>

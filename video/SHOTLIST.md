@@ -1,6 +1,6 @@
 # RE:PLAY five-minute submission
 
-The cut runs 5:00 at 1920 × 1080, 30 fps, silent H.264. It opens with three synchronized views of frame 22 and uses short captions only where the footage needs a label. Remotion provides the opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts.
+The cut runs 5:00 at 1920 × 1080, 30 fps, silent H.264. It opens with three synchronized views of frame 22. Each footage segment has a short explanation set directly over the image. Remotion provides the captions, opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts.
 
 | Program time | Shot | Source |
 | --- | --- | --- |
