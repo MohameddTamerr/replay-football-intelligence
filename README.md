@@ -10,7 +10,7 @@
 <p align="center"><strong>AI Sports Intelligence &amp; Mixed Reality Training Platform</strong></p>
 <p align="center">Arab Academy for Science, Technology &amp; Maritime Transport</p>
 
-RE:PLAY turns football broadcast footage into an interactive 3D reconstruction. A coach can review a moment on the pitch, select a player, and replay the same decision from tactical, third-person, or first-person views.
+A coach can pause a match and point out a passing option. RE:PLAY gives the player a way to revisit that choice from the pitch. It reconstructs the play from broadcast footage so you can select a player and switch between tactical, third-person, and first-person views.
 
 ## Watch the five-minute demo
 
@@ -29,6 +29,15 @@ RE:PLAY turns football broadcast footage into an interactive 3D reconstruction. 
 | [3:17](https://www.youtube.com/watch?v=22JeDOkJAJc&t=197s) | Coach review, annotations, and calibration coverage |
 | [4:10](https://www.youtube.com/watch?v=22JeDOkJAJc&t=250s) | Validation results, calibration limits, and headset features on the roadmap |
 
+## One decision, two points of view
+
+<p align="center">
+  <a href="docs/screenshots/README.md"><img src="docs/screenshots/01_tactical.png" width="390" alt="Overhead tactical view with the player occupancy panel"></a>
+  <a href="docs/screenshots/README.md"><img src="docs/screenshots/03_first_person.png" width="390" alt="Reconstructed view from P019 at player height"></a>
+</p>
+
+Both views freeze the same play at **0.880 s**. On the left, see the team shape and P019's position. On the right, see the play from P019's reconstructed eye level. [Explore the three captures](docs/screenshots/README.md)
+
 ## Try the prototype
 
 ### Tactical 3D viewer
@@ -45,7 +54,7 @@ Open the local URL printed by Vite and append `?scenario=full-30s` to load the b
 
 ### Desktop and mobile UI prototype
 
-Open `viewer/ui-b/index.html` in your browser to explore the bundled sample screens. [UI B folder](viewer/ui-b/) · [UI B guide](viewer/ui-b/README.txt)
+Open `viewer/ui-b/index.html` in your browser to explore the bundled sample screens. [UI B walkthrough](viewer/ui-b/README.md)
 
 ## Documentation
 

@@ -1,22 +1,36 @@
-# RE:PLAY proposal screenshots
+# One play, three views
 
-All three captures use the 30-second test clip `data/test/sample_match.mp4` and the viewer's `sample_match_30s.json` reconstruction. The selected moment is **0.880 s, source frame 22**, the event peak for Stage 11 decision mistake `d_mistake_act_b_0001` in `outputs/sample_match/mistakes/decision_mistakes.jsonl`. The upstream analysis used frame 10 for the decision itself.
+What changes when you stop watching the broadcast and step onto the pitch? These three captures show the same reconstructed play at **0.880 s (source frame 22)**. The [30-second scenario](../../viewer/tactical-3d/public/data/sample_match_30s.json) comes from `data/test/sample_match.mp4`.
 
-| File | What the viewer shows at the selected moment |
-| --- | --- |
-| `01_tactical.png` | The overhead Three.js reconstruction alongside the live Coach Mode position-occupancy heatmap, with P019's position marked at 0.880 s. |
-| `02_heatmap.png` | The same P019 heatmap in focus, with its trajectory, observation legend, and selected-moment marker. The occupancy cells summarize the clip. |
-| `03_first_person.png` | P019's reconstructed eye-level view at frame 22, oriented by the viewer's approximate body-heading mode. |
+## 1. See the shape of the play
 
-P019 has an observed position at the event peak, and Stage 11 lists track 19 as its reference passing alternative. The continuous reconstruction has no sample for the mistake actor, P030, at frame 22. An actor-eye view would need a verified reconstruction sample for P030 at that frame. The viewer reports the missing ball sample and labels the camera heading as simulated.
+[![Overhead reconstruction with a position-occupancy panel](01_tactical.png)](01_tactical.png)
 
-## Regenerate
+The overhead Three.js view shows the team shape around the play. The Coach Mode panel marks P019's position at the selected instant.
 
-Use the REPLAY workspace with the current `viewer/tactical-3d` source and the test clip present. The viewer and its exported scenario were local to this workspace when these screenshots were made, so a bare checkout of the capture commit needs those inputs restored. Install Google Chrome and run these commands from the repo root. Save the supplied standalone transparent PNG wordmark as `replay-logo.png` in the repo root for the second command.
+## 2. Follow the player's movement
 
-```sh
-npm install --prefix viewer/tactical-3d --save-dev --save-exact playwright@1.60.0
-node scripts/capture-screenshots.mjs ./replay-logo.png
+[![Position-occupancy heatmap with P019's path and observation legend](02_heatmap.png)](02_heatmap.png)
+
+The occupancy cells summarize where P019 spent time across the clip. The path, observation legend, and marker let you compare that overall pattern with the position at frame 22.
+
+## 3. Look from player height
+
+[![Reconstructed eye-level view from player P019](03_first_person.png)](03_first_person.png)
+
+P019 is the reference passing option in the Stage 11 analysis. This camera uses P019's observed position and the viewer's simulated body heading. The reconstruction has no P030 sample at frame 22, so an eye-level view from the player who made the decision would require a verified position for that instant. The viewer also flags the missing ball sample.
+
+**Why this frame?** Frame 22 is the event peak for Stage 11 mistake `d_mistake_act_b_0001`. The analysis used frame 10 for the decision itself. [Decision records](../../outputs/sample_match/mistakes/decision_mistakes.jsonl)
+
+## Regenerate the PNGs
+
+Install Google Chrome and place the original `sample_match.mp4` at `data/test/sample_match.mp4`. The [capture script](../../scripts/capture-screenshots.mjs) checks the file hash against the bundled scenario. From the repository root in Windows PowerShell, run:
+
+```powershell
+npm.cmd ci --prefix viewer/tactical-3d
+node scripts/capture-screenshots.mjs docs/media/replay-wordmark.png
 ```
 
-The script also accepts an absolute path to the supplied wordmark. It launches the viewer locally, verifies the source clip hash, and saves 3840 × 2160 PNGs from a 1920 × 1080 viewport at device scale factor 2. The capture layout uses the viewer's dark theme and existing rendered panels, with the supplied logo shown in white.
+Each PNG is **3840 × 2160**, captured from the running viewer at a 1920 × 1080 viewport with device scale factor 2.
+
+[Watch the same play in the demo](https://www.youtube.com/watch?v=22JeDOkJAJc&t=95s) · [Project overview](../../README.md)
