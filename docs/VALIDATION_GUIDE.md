@@ -2,6 +2,21 @@
 
 [Back to the project overview](../README.md)
 
+## Follow the evidence
+
+Start with the [environment setup](#quickstart--environment-setup), then jump to the stage you want to inspect. Each stage pairs runnable commands with artifacts you can use to check the result.
+
+| Stage | What to look for |
+| --- | --- |
+| [0 · Foundations](#validate-stage-0) | Validation manifest and pipeline diagnostics |
+| [1 · Ingestion](#validate-stage-1-video-ingestion--metadata-api) | Frame timestamps and clip boundaries |
+| [2 · Calibration](#validate-stage-2-camera-calibration-baselines) | Pitch lines aligned with the broadcast |
+| [3 · Detection](#validate-stage-3-player--referee--goalkeeper--ball-detection) | Player, official, and ball detections |
+| [4 · Tracking](#validate-stage-4-multi-object-tracking--reid) | Identities that follow players across frames |
+| [5 · Team and jersey](#validate-stage-5-team-affiliation--jersey-number-recognition) | Team assignment and jersey evidence |
+| [6 · Reconstruction](#validate-stage-6-game-state-reconstruction) | Observations mapped onto a metric pitch |
+| [7 · Action spotting](#validate-stage-7-team-ball-action-spotting) | Candidate actions aligned with the ball and play |
+
 ## Current Status: Stage 0 (Project Foundation & Data Contracts)
 
 > [!NOTE]
