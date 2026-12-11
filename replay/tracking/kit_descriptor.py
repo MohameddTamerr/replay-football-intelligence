@@ -33,31 +33,32 @@ class KitDescriptorExtractor:
         self.torso_x1_ratio = torso_x1_ratio
         self.torso_x2_ratio = torso_x2_ratio
 
-    def extract_descriptor(self, crop_rgb: np.ndarray) -> np.ndarray:
+    def extract_descriptor(self, crop: np.ndarray, is_bgr: bool = True) -> np.ndarray:
         """Extract a normalized 32-bin concatenated HSV color descriptor from the torso region.
         
         Args:
-            crop_rgb: RGB image crop of a detected person (H, W, 3).
+            crop: BGR or RGB image crop of a detected person (H, W, 3).
+            is_bgr: True if input crop is in BGR format (default).
             
         Returns:
             1D float32 array normalized to sum to 1.0 (length = h_bins + s_bins + v_bins).
         """
-        if crop_rgb is None or crop_rgb.size == 0 or crop_rgb.shape[0] < 10 or crop_rgb.shape[1] < 6:
+        if crop is None or crop.size == 0 or crop.shape[0] < 10 or crop.shape[1] < 6:
             # Fallback zero vector
             return np.zeros(self.h_bins + self.s_bins + self.v_bins, dtype=np.float32)
 
-        h, w = crop_rgb.shape[:2]
+        h, w = crop.shape[:2]
         y1 = int(round(h * self.torso_y1_ratio))
         y2 = int(round(h * self.torso_y2_ratio))
         x1 = int(round(w * self.torso_x1_ratio))
         x2 = int(round(w * self.torso_x2_ratio))
 
-        torso = crop_rgb[y1:y2, x1:x2]
+        torso = crop[y1:y2, x1:x2]
         if torso.size == 0:
-            torso = crop_rgb
+            torso = crop
 
-        # Convert to HSV (OpenCV H: 0-179, S: 0-255, V: 0-255)
-        hsv = cv2.cvtColor(torso, cv2.COLOR_RGB2HSV)
+        conv = cv2.COLOR_BGR2HSV if is_bgr else cv2.COLOR_RGB2HSV
+        hsv = cv2.cvtColor(torso, conv)
 
         # Compute 1D histograms for H, S, V independently to prevent sparsity
         h_hist = cv2.calcHist([hsv], [0], None, [self.h_bins], [0, 180]).flatten()

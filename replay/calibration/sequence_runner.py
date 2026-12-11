@@ -51,15 +51,23 @@ class CalibrationSequenceRunner:
         t0 = time.time()
         results: List[CalibrationResult] = []
 
-        frame_count = 0
-        for vf in video_reader.iter_frames(sample_fps=target_fps):
-            frame_count += 1
-            res = self.calibrator.calibrate_frame(
-                vf,
-                frame_id=vf.frame_id,
-                timestamp_ms=vf.timestamp_ms,
-            )
-            results.append(res)
+        vpath = getattr(video_reader, "path", getattr(video_reader, "video_path", None))
+        if hasattr(self.calibrator, "calibrate_video_frames") and vpath is not None:
+            fps = getattr(video_reader, "fps", 25.0)
+            frame_cnt = getattr(video_reader, "frame_count", 0)
+            step = max(1, int(round(fps / target_fps)))
+            sample_frame_indices = list(range(0, frame_cnt, step))
+            results = self.calibrator.calibrate_video_frames(vpath, sample_frame_indices)
+        else:
+            frame_count = 0
+            for vf in video_reader.iter_frames(sample_fps=target_fps):
+                frame_count += 1
+                res = self.calibrator.calibrate_frame(
+                    vf,
+                    frame_id=vf.frame_id,
+                    timestamp_ms=vf.timestamp_ms,
+                )
+                results.append(res)
 
         total_runtime = max(0.001, time.time() - t0)
 

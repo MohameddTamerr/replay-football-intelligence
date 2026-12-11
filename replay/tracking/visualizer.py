@@ -89,14 +89,15 @@ def draw_track_overlay(
             continue
 
         # Human bounding box
+        pid = t.metadata.get("player_id", f"P{t.track_id:03d}") if hasattr(t, "metadata") and isinstance(t.metadata, dict) else f"P{t.track_id:03d}"
         if t.is_predicted:
             # Dashed/muted box for motion predictions
             cv2.rectangle(canvas, (x1, y1), (x2, y2), color, 1, lineType=cv2.LINE_AA)
-            label = f"{t.class_name} T{t.track_id:03d} [PRED]"
+            label = f"{t.class_name} {pid} (T{t.track_id:03d}) [PRED]"
             bg_color = (60, 60, 60)
         else:
             cv2.rectangle(canvas, (x1, y1), (x2, y2), color, 2, lineType=cv2.LINE_AA)
-            label = f"{t.class_name} T{t.track_id:03d}"
+            label = f"{t.class_name} {pid} (T{t.track_id:03d})"
             bg_color = color
 
         # Text banner

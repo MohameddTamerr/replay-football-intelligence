@@ -37,8 +37,18 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    video_path = WORKSPACE_ROOT / "data" / "test" / "sample_match.mp4"
-    output_dir = WORKSPACE_ROOT / "outputs" / "validation" / "stage_02"
+    import argparse
+    parser = argparse.ArgumentParser(description="Stage 2 Benchmark comparing Baseline A and Baseline B")
+    parser.add_argument("--video", default="data/test/sample_match.mp4", help="Path to input video")
+    parser.add_argument("--output-dir", default="outputs/validation/stage_02", help="Path to output directory")
+    parser.add_argument("--fps", type=float, default=2.0, help="Sampling FPS for calibration")
+    args = parser.parse_args()
+
+    v_p = Path(args.video)
+    video_path = v_p if v_p.is_absolute() else (WORKSPACE_ROOT / v_p).resolve()
+
+    o_p = Path(args.output_dir)
+    output_dir = o_p if o_p.is_absolute() else (WORKSPACE_ROOT / o_p).resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
     logger.info(f"Loading test video from {video_path}...")
@@ -48,8 +58,8 @@ def main() -> None:
 
     pitch_model = PitchModel()
 
-    # 1. Sample frames at ~2 FPS (step = 12 for 25 FPS video -> 63 sampled frames)
-    target_fps = 2.0
+    # 1. Sample frames at specified target FPS
+    target_fps = args.fps
     step = max(1, int(round(reader.fps / target_fps)))
     sample_frame_indices = list(range(0, reader.frame_count, step))
     logger.info(f"Sampled {len(sample_frame_indices)} frames at {target_fps} FPS (step={step})")
@@ -334,16 +344,16 @@ def main() -> None:
             "p90_distance_improvement_percent": f"{p90_improvement_pct}%",
         },
         "artifacts": {
-            "backend_comparison_contact_sheet": "outputs/validation/stage_02/backend_comparison_contact_sheet.jpg",
-            "backend_comparison_video": "outputs/validation/stage_02/backend_comparison.mp4",
-            "calibration_overlay_video": "outputs/validation/stage_02/calibration_overlay.mp4",
-            "calibration_contact_sheet": "outputs/validation/stage_02/calibration_contact_sheet.jpg",
-            "topdown_contact_sheet": "outputs/validation/stage_02/topdown_contact_sheet.jpg",
-            "calibration_metrics_baseline_a": "outputs/validation/stage_02/calibration_metrics_baseline_a.json",
-            "calibration_metrics_baseline_b": "outputs/validation/stage_02/calibration_metrics_baseline_b.json",
-            "calibration_backend_comparison": "outputs/validation/stage_02/calibration_backend_comparison.json",
-            "calibration_samples_baseline_a": "outputs/validation/stage_02/calibration_samples_baseline_a.csv",
-            "calibration_samples_baseline_b": "outputs/validation/stage_02/calibration_samples_baseline_b.csv",
+            "backend_comparison_contact_sheet": str((output_dir / "backend_comparison_contact_sheet.jpg").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "backend_comparison_video": str((output_dir / "backend_comparison.mp4").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_overlay_video": str((output_dir / "calibration_overlay.mp4").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_contact_sheet": str((output_dir / "calibration_contact_sheet.jpg").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "topdown_contact_sheet": str((output_dir / "topdown_contact_sheet.jpg").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_metrics_baseline_a": str((output_dir / "calibration_metrics_baseline_a.json").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_metrics_baseline_b": str((output_dir / "calibration_metrics_baseline_b.json").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_backend_comparison": str((output_dir / "calibration_backend_comparison.json").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_samples_baseline_a": str((output_dir / "calibration_samples_baseline_a.csv").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
+            "calibration_samples_baseline_b": str((output_dir / "calibration_samples_baseline_b.csv").relative_to(WORKSPACE_ROOT)).replace("\\", "/"),
         },
     }
 

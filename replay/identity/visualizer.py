@@ -24,6 +24,8 @@ import cv2
 import numpy as np
 
 from replay.identity.jersey_recognizer import extract_and_enhance_roi
+from replay.identity.manager import PlayerIdentityManager
+from replay.tracking.smoothing import BoxSmoothingFilter
 
 
 PALETTE = {
@@ -263,6 +265,200 @@ class IdentityVisualizer:
 
             cv2.rectangle(overlay, (15, 15), (520, 50), (20, 20, 20), -1)
             cv2.putText(overlay, f"STAGE 5: IDENTITY (STRICT POLICY) | F{fid:03d} / {total_frames:03d}", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 255, 255), 2, cv2.LINE_AA)
+            writer.write(overlay)
+
+        cap.release()
+        writer.release()
+        return out_path
+
+    def _get_player_id_map(self) -> Dict[int, str]:
+        """Compute persistent player ID mapping using PlayerIdentityManager."""
+        tracklets = []
+        for tid, tlist in self.tracks_by_id.items():
+            if not tlist:
+                continue
+            sf = min(t["frame_id"] for t in tlist)
+            ef = max(t["frame_id"] for t in tlist)
+            cname = tlist[0].get("class_name", "player")
+            tracklets.append({
+                "track_id": tid,
+                "class_name": cname,
+                "start_frame": sf,
+                "end_frame": ef,
+            })
+
+        team_assignments = {
+            tid: attr.get("team", {})
+            for tid, attr in self.attributes_by_id.items()
+        }
+        jersey_assignments = {
+            tid: attr.get("jersey", {})
+            for tid, attr in self.attributes_by_id.items()
+        }
+
+        manager = PlayerIdentityManager()
+        resolved = manager.resolve_identities(
+            tracklets=tracklets,
+            track_observations_by_id=self.tracks_by_id,
+            team_assignments=team_assignments,
+            jersey_assignments=jersey_assignments,
+        )
+        return resolved["track_to_player"]
+
+    def generate_team_overlay_fixed(self, out_filename: str = "team_overlay_fixed.mp4") -> str:
+        """Render team_overlay_fixed.mp4 with persistent player IDs, CMC, and adaptive smoothing."""
+        out_path = os.path.join(self.output_dir, out_filename)
+        cap = cv2.VideoCapture(self.video_path)
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 25.0)
+        w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
+        h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max(self.tracks_by_frame.keys(), default=-1) + 1 if self.tracks_by_frame else 1))
+
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        writer = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
+
+        player_map = self._get_player_id_map()
+        box_filters: Dict[int, BoxSmoothingFilter] = {}
+
+        for fid in range(total_frames):
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            overlay = frame.copy()
+            timestamp = fid * (1.0 / fps)
+
+            for t in self.tracks_by_frame.get(fid, []):
+                tid = t["track_id"]
+                cname = t["class_name"]
+                bbox = t["bbox"]
+                is_pred = bool(t.get("is_predicted", False))
+
+                raw_box = [bbox["x1"], bbox["y1"], bbox["x2"], bbox["y2"]]
+                if tid not in box_filters:
+                    box_filters[tid] = BoxSmoothingFilter()
+                smoothed = box_filters[tid].filter_box(raw_box, timestamp)
+
+                x1, y1 = int(round(smoothed[0])), int(round(smoothed[1]))
+                x2, y2 = int(round(smoothed[2])), int(round(smoothed[3]))
+
+                attr = self.attributes_by_id.get(tid, {})
+                tinfo = attr.get("team", {})
+                tlabel = tinfo.get("label", "UNKNOWN")
+                tconf = tinfo.get("confidence", 0.0)
+
+                pid = player_map.get(tid, f"P{tid:03d}")
+                pred_tag = " [PRED]" if is_pred else ""
+
+                if cname == "referee":
+                    col = PALETTE["REFEREE"]
+                    txt = f"{pid} | REF{pred_tag}"
+                elif cname == "goalkeeper":
+                    col = PALETTE["GOALKEEPER"]
+                    gk_side = f" | {tlabel}?" if tlabel in ("TEAM_A", "TEAM_B") else " | UNKNOWN"
+                    txt = f"{pid} (T{tid:03d}) | GK{gk_side}{pred_tag}"
+                elif cname == "ball":
+                    col = PALETTE["BALL"]
+                    txt = "BALL"
+                elif tlabel in ("TEAM_A", "TEAM_B"):
+                    col = PALETTE[tlabel]
+                    txt = f"{pid} (T{tid:03d}) | {tlabel} ({tconf:.2f}){pred_tag}"
+                else:
+                    col = PALETTE["UNKNOWN"]
+                    txt = f"{pid} (T{tid:03d}) | UNK ({tconf:.2f}){pred_tag}"
+
+                thickness = 1 if is_pred else 2
+                cv2.rectangle(overlay, (x1, y1), (x2, y2), col, thickness)
+                t_size, _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+                cv2.rectangle(overlay, (x1, max(0, y1 - 18)), (x1 + t_size[0] + 6, y1), (20, 20, 20), -1)
+                cv2.putText(overlay, txt, (x1 + 3, y1 - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1, cv2.LINE_AA)
+
+            cv2.rectangle(overlay, (15, 15), (550, 50), (20, 20, 20), -1)
+            cv2.putText(overlay, f"STAGE 5: TEAM AFFILIATION (FIXED) | F{fid:03d} / {total_frames:03d}", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 255, 255), 2, cv2.LINE_AA)
+            writer.write(overlay)
+
+        cap.release()
+        writer.release()
+        return out_path
+
+    def generate_identity_overlay_fixed(self, out_filename: str = "identity_overlay_fixed.mp4") -> str:
+        """Render identity_overlay_fixed.mp4 with persistent player IDs, CMC, and adaptive smoothing."""
+        out_path = os.path.join(self.output_dir, out_filename)
+        cap = cv2.VideoCapture(self.video_path)
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 25.0)
+        w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 1920)
+        h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 1080)
+        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or (max(self.tracks_by_frame.keys(), default=-1) + 1 if self.tracks_by_frame else 1))
+
+        fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+        writer = cv2.VideoWriter(out_path, fourcc, fps, (w, h))
+
+        player_map = self._get_player_id_map()
+        box_filters: Dict[int, BoxSmoothingFilter] = {}
+
+        for fid in range(total_frames):
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            overlay = frame.copy()
+            timestamp = fid * (1.0 / fps)
+
+            for t in self.tracks_by_frame.get(fid, []):
+                tid = t["track_id"]
+                cname = t["class_name"]
+                bbox = t["bbox"]
+                is_pred = bool(t.get("is_predicted", False))
+
+                raw_box = [bbox["x1"], bbox["y1"], bbox["x2"], bbox["y2"]]
+                if tid not in box_filters:
+                    box_filters[tid] = BoxSmoothingFilter()
+                smoothed = box_filters[tid].filter_box(raw_box, timestamp)
+
+                x1, y1 = int(round(smoothed[0])), int(round(smoothed[1]))
+                x2, y2 = int(round(smoothed[2])), int(round(smoothed[3]))
+
+                attr = self.attributes_by_id.get(tid, {})
+                tinfo = attr.get("team", {})
+                tlabel = tinfo.get("label", "UNKNOWN")
+
+                jinfo = attr.get("jersey", {})
+                jstat = jinfo.get("status", "UNKNOWN")
+                jnum = jinfo.get("number")
+
+                if jstat == "CONFIDENT" and jnum is not None:
+                    num_str = f"#{jnum}"
+                else:
+                    num_str = "#?"
+
+                pid = player_map.get(tid, f"P{tid:03d}")
+                pred_tag = " [PRED]" if is_pred else ""
+
+                if cname == "referee":
+                    col = PALETTE["REFEREE"]
+                    txt = f"{pid} | REF{pred_tag}"
+                elif cname == "ball":
+                    col = PALETTE["BALL"]
+                    txt = "BALL"
+                elif cname == "goalkeeper":
+                    col = PALETTE["GOALKEEPER"]
+                    gk_team = f"GK({tlabel})" if tlabel in ("TEAM_A", "TEAM_B") else "GK"
+                    txt = f"{pid} (T{tid:03d}) | {gk_team} | {num_str}{pred_tag}"
+                elif tlabel in ("TEAM_A", "TEAM_B"):
+                    col = PALETTE[tlabel]
+                    txt = f"{pid} (T{tid:03d}) | {tlabel} | {num_str}{pred_tag}"
+                else:
+                    col = PALETTE["UNKNOWN"]
+                    txt = f"{pid} (T{tid:03d}) | TEAM? | {num_str}{pred_tag}"
+
+                thickness = 1 if is_pred else 2
+                cv2.rectangle(overlay, (x1, y1), (x2, y2), col, thickness)
+                t_size, _ = cv2.getTextSize(txt, cv2.FONT_HERSHEY_SIMPLEX, 0.45, 1)
+                cv2.rectangle(overlay, (x1, max(0, y1 - 18)), (x1 + t_size[0] + 6, y1), (20, 20, 20), -1)
+                cv2.putText(overlay, txt, (x1 + 3, y1 - 4), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1, cv2.LINE_AA)
+
+            cv2.rectangle(overlay, (15, 15), (580, 50), (20, 20, 20), -1)
+            cv2.putText(overlay, f"STAGE 5: IDENTITY STABILITY (FIXED) | F{fid:03d} / {total_frames:03d}", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (255, 255, 255), 2, cv2.LINE_AA)
             writer.write(overlay)
 
         cap.release()

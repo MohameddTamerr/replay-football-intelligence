@@ -16,7 +16,12 @@ class KalmanBoxTracker:
 
     count = 0
 
-    def __init__(self, bbox: list[float] | tuple[float, float, float, float]):
+    def __init__(
+        self,
+        bbox: list[float] | tuple[float, float, float, float],
+        pos_process_noise: float = 1.0,
+        vel_process_noise: float = 1.0,
+    ):
         """Initialize filter with initial bounding box [x1, y1, x2, y2]."""
         # 8-state vector, 4-measurement vector
         self._dim_x = 8
@@ -37,11 +42,11 @@ class KalmanBoxTracker:
         self.R[2, 2] = 10.0
         self.R[3, 3] = 1.0
 
-        # Process covariance Q
+        # Process covariance Q - responsive velocity noise prevents inertia lag during fast accelerations
         self.Q = np.eye(self._dim_x, dtype=np.float32)
         for i in range(4):
-            self.Q[i, i] = 1.0
-            self.Q[i + 4, i + 4] = 0.01
+            self.Q[i, i] = float(pos_process_noise)
+            self.Q[i + 4, i + 4] = float(vel_process_noise)
 
         # Error covariance P
         self.P = np.eye(self._dim_x, dtype=np.float32) * 10.0
@@ -112,6 +117,55 @@ class KalmanBoxTracker:
         I = np.eye(self._dim_x, dtype=np.float32)
         self.P = np.dot(I - np.dot(K, self.H), self.P)
 
+    def apply_camera_motion(self, M: np.ndarray) -> None:
+        """Compensate state vector and covariance for camera motion using 2x3 affine matrix M.
+
+        Transforms [cx, cy] by M:
+            cx' = M[0,0]*cx + M[0,1]*cy + M[0,2]
+            cy' = M[1,0]*cx + M[1,1]*cy + M[1,2]
+        Scales height h by scale factor:
+            s = sqrt(M[0,0]^2 + M[0,1]^2)
+            h' = h * s
+        Rotates/scales velocities [vx, vy]:
+            vx' = M[0,0]*vx + M[0,1]*vy
+            vy' = M[1,0]*vx + M[1,1]*vy
+            vh' = vh * s
+        """
+        if M is None or M.shape != (2, 3):
+            return
+
+        cx = float(self.x[0, 0])
+        cy = float(self.x[1, 0])
+        h = float(self.x[3, 0])
+        vx = float(self.x[4, 0])
+        vy = float(self.x[5, 0])
+        vh = float(self.x[7, 0])
+
+        new_cx = M[0, 0] * cx + M[0, 1] * cy + M[0, 2]
+        new_cy = M[1, 0] * cx + M[1, 1] * cy + M[1, 2]
+
+        scale = float(np.sqrt(M[0, 0] ** 2 + M[0, 1] ** 2))
+        if scale <= 1e-4:
+            scale = 1.0
+
+        new_h = h * scale
+        new_vx = M[0, 0] * vx + M[0, 1] * vy
+        new_vy = M[1, 0] * vx + M[1, 1] * vy
+        new_vh = vh * scale
+
+        self.x[0, 0] = new_cx
+        self.x[1, 0] = new_cy
+        self.x[3, 0] = new_h
+        self.x[4, 0] = new_vx
+        self.x[5, 0] = new_vy
+        self.x[7, 0] = new_vh
+
+        # Transform 2D position and velocity covariance
+        R_rot = M[:2, :2]
+        self.P[:2, :2] = np.dot(np.dot(R_rot, self.P[:2, :2]), R_rot.T)
+        self.P[4:6, 4:6] = np.dot(np.dot(R_rot, self.P[4:6, 4:6]), R_rot.T)
+
     def get_state(self) -> list[float]:
         """Return current bounding box estimate [x1, y1, x2, y2]."""
         return self._x_to_bbox(self.x)
+

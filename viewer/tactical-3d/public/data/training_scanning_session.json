@@ -1,0 +1,3980 @@
+{
+  "schema_version": "replay.scanning-session.v1",
+  "session_id": "e26c67fc-cf69-4510-a096-ca5c96882d12",
+  "scenario_id": "sample-match-real-10s",
+  "focal_player_id": "track:8",
+  "scanning_mode": "free_training",
+  "claim_boundary": "Camera/head-orientation metrics only; object visibility does not prove attention or eye fixation.",
+  "started_at": "2026-10-18T16:50:36.181Z",
+  "ended_at": "2026-10-18T16:50:55.500Z",
+  "samples": [
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.008184426510308878,
+        0.883749179605579,
+        0.01546719076913289,
+        0.46763358382271375
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.009941699959526462,
+        0.8228155026553579,
+        0.014400741627384783,
+        0.5680391094216197
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.010248119126353032,
+        0.8104495499476808,
+        0.014184315191363026,
+        0.5855470162561891
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.010322928373743993,
+        0.8073441003725034,
+        0.01412996423353321,
+        0.5898214008106714
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.010341374543526833,
+        0.8065730519650619,
+        0.014116469498449628,
+        0.5908753617347872
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.010345912165834546,
+        0.8063830556184773,
+        0.014113144220377483,
+        0.591134628382638
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.8762280293674125,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0103470314776903,
+        0.8063361688244784,
+        0.014112323617083119,
+        0.5911985826329323
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -1.9602280293674126,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.01022334370285295,
+        0.811470425946593,
+        0.014202182289825886,
+        0.584131431336985
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_active",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.472228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0077853354944728064,
+        0.8954436067819835,
+        0.015671862987372193,
+        0.4448308985839633
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_active",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.00574001184707392,
+        0.9445270253677982,
+        0.01653091050884142,
+        0.3279671928891709
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.00518449148599234,
+        0.954957430248651,
+        0.01671346123002096,
+        0.29622641285786366
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050823908119984286,
+        0.9567475477930152,
+        0.016744791485409173,
+        0.2903926842291244
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.005055413259580143,
+        0.957214044355646,
+        0.01675295600873389,
+        0.28885126717750687
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.005050146074741505,
+        0.957304808537219,
+        0.016754544544077692,
+        0.2885503159126027
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.005049183610355922,
+        0.9573213825797916,
+        0.016754834619435176,
+        0.28849532356220303
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.005048930071191788,
+        0.9573257480576756,
+        0.016754911023097847,
+        0.2884808370889756
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.005048883723638341,
+        0.9573265460514135,
+        0.016754924989414017,
+        0.2884781889277164
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488715413673285,
+        0.9573267557995832,
+        0.01675492866038174,
+        0.288477492869009
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.00504886931156854,
+        0.9573267941910694,
+        0.01675492933230134,
+        0.28847736546494274
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.556228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0050488688685990935,
+        0.9573268018178789,
+        0.016754929465784132,
+        0.288477340154987
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -2.640228029367413,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.004902750733298677,
+        0.9598029783458308,
+        0.01679826697915144,
+        0.28012858479672664
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_active",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.1522280293674134,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        -0.0021828916500110694,
+        0.9920371576045336,
+        0.017362422708251935,
+        0.12472393192030967
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_active",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0002400320405925746,
+        0.9997528133574275,
+        0.017497460469313806,
+        -0.013714716389798556
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0007130545155981572,
+        0.9990164593016294,
+        0.01748457295771034,
+        -0.04074181275029518
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0007993985525507195,
+        0.9988030598824605,
+        0.017480838086599004,
+        -0.045675254035180524
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008221905389096168,
+        0.9987426564677377,
+        0.017479780918919954,
+        -0.046977520299720646
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008266283140141973,
+        0.9987306975337858,
+        0.017479571616209038,
+        -0.04723108156100381
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008274427420312601,
+        0.9987284958031795,
+        0.017479533081989643,
+        -0.04727761555390888
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008276563409277979,
+        0.9987279179986801,
+        0.017479522969378554,
+        -0.04728981995912061
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008276981920697314,
+        0.9987278047700112,
+        0.017479520987674545,
+        -0.04729221120880875
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277063411048296,
+        0.9987277827220506,
+        0.017479520601795844,
+        -0.04729267682042021
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.000827707937231341,
+        0.9987277784035588,
+        0.017479520526214522,
+        -0.04729276801833849
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    },
+    {
+      "scenario_timestamp_ms": 9960,
+      "source_timestamp_ms": 9960,
+      "source_frame_id": 249,
+      "camera_yaw_rad": -3.2362280293674135,
+      "camera_pitch_rad": -0.035,
+      "camera_orientation_quaternion_xyzw": [
+        0.0008277081321025138,
+        0.9987277778763134,
+        0.017479520516986785,
+        -0.047292779152697306
+      ],
+      "camera_position_xyz_m": [
+        -4.839999999999999,
+        1.7200000000000002,
+        1.5299999999999998
+      ],
+      "scanning_mode": "free_training",
+      "orientation_state": "USER_CONTROLLED_VIEWING_DIRECTION",
+      "user_input_provenance": "desktop_mouse_orientation_hold",
+      "decision_active": false
+    }
+  ],
+  "events": [
+    {
+      "type": "RIGHT_HEAD_TURN",
+      "scenario_timestamp_ms": 9960,
+      "angular_change_rad": -0.5120000000000005,
+      "provenance": "derived_from_user_controlled_camera_orientation"
+    },
+    {
+      "type": "BACKWARD_SCANNING",
+      "scenario_timestamp_ms": 9960,
+      "yaw_rad": -2.472228029367413,
+      "provenance": "derived_from_user_controlled_camera_orientation"
+    },
+    {
+      "type": "RIGHT_HEAD_TURN",
+      "scenario_timestamp_ms": 9960,
+      "angular_change_rad": -0.5120000000000005,
+      "provenance": "derived_from_user_controlled_camera_orientation"
+    }
+  ],
+  "decision": null,
+  "metrics": {
+    "sample_count": 179,
+    "head_turn_count": 2,
+    "backward_scan_count": 1,
+    "angular_movement_rad": 1.3600000000000012,
+    "horizontal_coverage_fraction": 0.3333333333333333,
+    "scan_before_receiving": null,
+    "scan_before_receiving_reason": "No independently verified receiving event is available in this scenario."
+  }
+}

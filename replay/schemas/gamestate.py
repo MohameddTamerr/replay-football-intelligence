@@ -40,6 +40,10 @@ class EntityState(BaseModel):
     jersey_confidence: Optional[float] = Field(None, ge=0.0, le=1.0, description="Confidence of jersey number recognition")
     jersey_status: str = Field("UNKNOWN", description="Stage 5 jersey status: 'CONFIDENT', 'LOW_CONFIDENCE', 'UNKNOWN', 'CONFLICTING'")
 
+    player_id: Optional[str] = Field(None, description="Persistent match-specific player identity (e.g., 'P034')")
+    team_id: Optional[str] = Field(None, description="Persistent canonical team identity (e.g., 'TEAM_A')")
+    identity_confidence: Optional[float] = Field(None, ge=0.0, le=1.0, description="Confidence of persistent player identity")
+
     image_bbox: PixelBoundingBox = Field(..., description="Image bounding box in pixel coordinates")
     image_anchor_point: Tuple[float, float] = Field(..., description="Foot / ground contact anchor (u, v) = ((x1+x2)/2, y2)")
 
@@ -87,6 +91,11 @@ class BallState(BaseModel):
 
     is_predicted: bool = Field(False, description="True if tracking Kalman prediction, False if directly detected")
     detection_id: Optional[str] = Field(None, description="Upstream detection ID if directly observed")
+    source: str = Field("DETECTED", description="Ball observation source: DETECTED, TRACKED_OPTICAL_FLOW, PREDICTED_KALMAN, INTERPOLATED, UNKNOWN")
+    motion_state: str = Field("FLOOR", description="Vertical flight state: FLOOR, AIR, UNCERTAIN, UNKNOWN")
+    motion_state_confidence: Optional[float] = Field(None, ge=0.0, le=1.0, description="Confidence of motion state")
+    elevation_method: str = Field("KINEMATIC_INFERENCE", description="Method used for elevation estimation: KINEMATIC_INFERENCE, NONE, UNKNOWN")
+    elevation_confidence: Optional[float] = Field(None, ge=0.0, le=1.0, description="Confidence of 3D elevation approximation")
 
     projection_status: ProjectionStatus = Field(ProjectionStatus.VALID_ON_PITCH, description="Planar projection validity")
     ground_plane_assumption: bool = Field(True, description="Always True: explicitly documents that projection assumes Z=0 turf plane")

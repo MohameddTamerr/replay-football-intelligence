@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "purpose": "Controlled Stage 5b integration test only. Not a real match roster.",
+  "players": [
+    {
+      "player_id": "synthetic-team-a-1",
+      "name": "SYNTHETIC PLAYER 1",
+      "jersey_number": 1,
+      "team_id": "TEAM_A",
+      "primary_position": "player",
+      "participation_status": "active"
+    }
+  ]
+}
