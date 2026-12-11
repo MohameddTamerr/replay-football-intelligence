@@ -333,6 +333,18 @@
     }
   }
 
+  function buildQuery() {
+    const params = new URLSearchParams(query);
+    if (theme === 'dark') params.set('theme', 'dark');
+    else params.delete('theme');
+    if (role !== 'admin') params.set('role', role);
+    else params.delete('role');
+    if (clubTheme !== 'default') params.set('clubTheme', clubTheme);
+    else params.delete('clubTheme');
+    const str = params.toString();
+    return str ? `?${str}` : '';
+  }
+
   const screens = [...document.querySelectorAll('.screen')];
   let activeRoute;
   function applyTheme() {
@@ -346,7 +358,7 @@
       const h1 = root('home').querySelector('.hero-title h1');
       if (h1) h1.innerHTML = `${ct.headline}<br/><em>${ct.em}</em>`;
     }
-    root('more').querySelector('[data-other-layout]').search = new URLSearchParams({ theme, role, clubTheme });
+    root('more').querySelector('[data-other-layout]').search = buildQuery();
     syncRoleButtons();
   }
 
@@ -357,10 +369,7 @@
     if (rolesApi && role === 'login') {
       for (const screen of screens) screen.hidden = screen !== roleStage;
       roleStage.innerHTML = rolesApi.renderAuthScreen(authScreen);
-      query.set('theme', theme);
-      query.set('role', 'login');
-      query.set('clubTheme', clubTheme);
-      const wanted = `?${query}#${authScreen}`;
+      const wanted = `${buildQuery()}#${authScreen}`;
       if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
       return;
     }
@@ -403,10 +412,7 @@
       comparison.classList.remove('screen-expanded');
       updateFullscreen();
     }
-    query.set('theme', theme);
-    query.set('role', role);
-    query.set('clubTheme', clubTheme);
-    const wanted = `?${query}#${route}`;
+    const wanted = `${buildQuery()}#${route}`;
     if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
     if (activeRoute !== route) window.scrollTo(0, 0);
     activeRoute = route;
