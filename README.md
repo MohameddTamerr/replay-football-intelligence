@@ -2,6 +2,11 @@
 
 RE:PLAY is an end-to-end computer vision and spatial intelligence platform designed to ingest raw football broadcast video, reconstruct the canonical ground-truth state of the match on a standardized pitch, detect high-leverage tactical decisions and mistakes, evaluate counterfactual alternatives, and recreate situations for interactive 2D analysis, 3D simulation, and VR cognitive training.
 
+## Interfaces
+
+- [UI B](viewer/ui-b/index.html) is the standalone desktop and mobile prototype. Open `viewer/ui-b/index.html` directly in a browser to browse the ten screens, or see the [included guide](viewer/ui-b/README.txt). It uses its bundled sample data and assets.
+- [Tactical 3D](viewer/tactical-3d/index.html) is the separate reconstruction viewer. Run `npm.cmd ci` followed by `npm.cmd run dev` from `viewer/tactical-3d` on Windows. Append `?scenario=full-30s` to the printed local URL for the full scenario. Put the original 30-second match clip at `viewer/tactical-3d/public/data/sample_match_source.mp4` to enable synchronized video playback.
+
 ---
 
 ## Current Status: Stage 0 (Project Foundation & Data Contracts)
