@@ -1,0 +1,966 @@
+(function () {
+  const ROLES = {
+    admin: {
+      label: 'Admin',
+      badge: '01',
+      nav: [
+        { id: 'home', label: 'HOME' },
+        { id: 'teams', label: 'TEAMS' },
+        { id: 'matches', label: 'MATCHES' },
+        { id: 'analysis', label: 'ANALYSIS' },
+        { id: 'more', label: 'MORE' },
+      ],
+    },
+    club: {
+      label: 'Club',
+      badge: 'NF',
+      nav: [
+        { id: 'home', label: 'HOME' },
+        { id: 'teams', label: 'TEAMS' },
+        { id: 'matches', label: 'MATCHES' },
+        { id: 'analysis', label: 'ANALYSIS' },
+        { id: 'more', label: 'MORE' },
+      ],
+    },
+    coach: {
+      label: 'Coach',
+      badge: 'MH',
+      nav: [
+        { id: 'home', label: 'HOME' },
+        { id: 'players', label: 'PLAYERS' },
+        { id: 'train', label: 'TRAIN' },
+        { id: 'matches', label: 'MATCHES' },
+        { id: 'more', label: 'MORE' },
+      ],
+    },
+    player: {
+      label: 'Player',
+      badge: 'OK',
+      nav: [
+        { id: 'home', label: 'HOME' },
+        { id: 'clips', label: 'CLIPS' },
+        { id: 'progress', label: 'PROGRESS' },
+        { id: 'me', label: 'ME' },
+        { id: 'more', label: 'MORE' },
+      ],
+    },
+    support: {
+      label: 'Support',
+      badge: 'SD',
+      nav: [
+        { id: 'home', label: 'HOME' },
+        { id: 'chat', label: 'CHAT' },
+        { id: 'reports', label: 'REPORTS' },
+        { id: 'inbox', label: 'INBOX' },
+        { id: 'more', label: 'MORE' },
+      ],
+    },
+    maint: {
+      label: 'Maint',
+      badge: 'MT',
+      nav: [
+        { id: 'home', label: 'HOME' },
+        { id: 'jobs', label: 'JOBS' },
+        { id: 'devices', label: 'DEVICES' },
+        { id: 'pulse', label: 'PULSE' },
+        { id: 'more', label: 'MORE' },
+      ],
+    },
+  };
+
+  const CLUB_THEMES = {
+    default: { label: 'RE:PLAY Default', headline: 'EVERY MISTAKE', em: 'IS A LESSON' },
+    nile: { label: 'Nile FC (Emerald)', headline: 'NILE FC IS', em: 'IMPROVING' },
+    zohour: { label: 'El Zohour (Crimson)', headline: 'EL ZOHOUR IS', em: 'IMPROVING' },
+  };
+
+  function sparkBars(values, cls = '') {
+    return values.map(v => `<i class="${cls}" style="height:${v}%"></i>`).join('');
+  }
+
+  function renderPitchHome(cfg) {
+    const pitchClass = cfg.maintCanvas ? 'pitch maint-canvas' : 'pitch';
+    const pitchBg = cfg.maintCanvas
+      ? `<svg class="maint-wave" viewBox="0 0 1441 803" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8112D" stop-opacity=".38"/><stop offset="1" stop-color="#E8112D" stop-opacity=".02"/></linearGradient></defs>
+          <path d="M0 520 L160 470 L320 510 L480 390 L640 430 L800 310 L960 350 L1120 260 L1280 290 L1441 220 L1441 803 L0 803 Z" fill="url(#mw)"/>
+          <path d="M0 520 L160 470 L320 510 L480 390 L640 430 L800 310 L960 350 L1120 260 L1280 290 L1441 220" stroke="#E8112D" stroke-width="3" fill="none"/>
+        </svg>`
+      : `<div class="stripes"></div>
+        <div class="lines"><i class="half"></i><i class="circle"></i><i class="box-l"></i><i class="box-r"></i></div>
+        <div class="dots">
+          <svg width="1441" height="803" viewBox="0 0 1441 803" fill="none">
+            <line x1="332" y1="327" x2="556" y2="449" stroke="#FFD200" stroke-width="4"/>
+            <line x1="556" y1="449" x2="821" y2="260" stroke="#00C46A" stroke-width="3" stroke-dasharray="7 6"/>
+          </svg>
+          <i class="y" style="left:16%;top:57%">1</i><i class="y" style="left:28%;top:68%">5</i>
+          <i class="y" style="left:22%;top:39%">8</i><i class="r" style="left:34%;top:42%">6</i>
+          <i class="r" style="left:44%;top:58%">3</i><i class="y" style="left:56%;top:31%">9</i>
+          <i class="r" style="left:65%;top:42%">9</i><i class="y sel" style="left:37%;top:54%">10</i>
+        </div>`;
+
+    return `
+      <div class="${pitchClass}">
+        ${pitchBg}
+        <div class="hero-title cut">
+          <span class="tag${cfg.tagClass ? ' ' + cfg.tagClass : ''}">${cfg.eyebrow}</span>
+          <h1>${cfg.title}<br/><em>${cfg.em}</em></h1>
+        </div>
+        <div class="statcard cut">
+          ${cfg.stats.map(s => `<div class="r"><i class="bar ${s.color || ''}"></i><b>${s.value}</b><span>${s.label}</span></div>`).join('')}
+        </div>
+        <div class="ribbon">${cfg.ribbon}</div>
+        <div class="actionbar cut">
+          ${cfg.actions.map(a => `<div class="c"><i class="bar ${a.color || ''}"></i><div><b>${a.value}</b><span>${a.label}</span></div></div>`).join('')}
+        </div>
+        <aside class="rail">
+          <div class="sec">TODAY</div>
+          <div class="today">
+            ${cfg.today.map(t => `<div><i class="bar ${t.color || ''}"></i><div><b>${t.value}</b><span>${t.label}</span></div></div>`).join('')}
+          </div>
+          <div class="hr"></div>
+          <div class="sec" style="display:flex;justify-content:space-between"><span>${cfg.trendLabel}</span><span style="letter-spacing:0;text-transform:none;font-weight:600">${cfg.trendSub || 'last 7 days'}</span></div>
+          <div class="big" style="margin-top:10px"><b>${cfg.trendValue}</b><em>${cfg.trendDelta}</em></div>
+          <div class="spark">
+            <svg width="322" height="72" viewBox="0 0 322 86" fill="none">
+              <defs><linearGradient id="g-${cfg.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8112D" stop-opacity=".28"/><stop offset="1" stop-color="#E8112D" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12 L322 86 L0 86 Z" fill="url(#g-${cfg.id})"/>
+              <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12" stroke="#E8112D" stroke-width="2.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="hr" style="margin:14px 0 0"></div>
+          <div class="sec" style="margin-top:14px">LIVE FEED</div>
+          <div class="feed">
+            ${cfg.feed.map(f => `<div class="row"><i class="bar ${f.color || ''}" style="height:34px"></i><div><div class="m">${f.title}</div><div class="s">${f.sub}</div></div><span class="tc ${f.tc || ''}">${f.tag}</span></div>`).join('')}
+          </div>
+        </aside>
+      </div>
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.statusLeft || 'DEMO WORKSPACE'}</span><span class="right">Local browser data</span></div>`;
+  }
+
+  function renderSplitDetail(cfg) {
+    const first = cfg.items[0];
+    return `
+      <div class="role-split">
+        <div class="role-split-left">
+          <div class="pagehead">
+            <div class="eyebrow"><i class="sq"></i>${cfg.eyebrow}</div>
+            <h1>${cfg.title} <em>${cfg.em}</em></h1>
+            ${cfg.subtitle ? `<p>${cfg.subtitle}</p>` : ''}
+          </div>
+          <div class="club-list" data-split-list="${cfg.id}">
+            ${cfg.items.map((item, i) => `
+              <button type="button" class="club ${item.color || ''} ${i === 0 ? 'on' : ''}" data-split-item="${i}">
+                <span><strong>${item.name}</strong><small>${item.meta}</small></span>
+                <b>${item.metric}</b>
+              </button>`).join('')}
+            ${cfg.addLabel ? `<button type="button" class="addclub" data-role-toast="${cfg.addLabel} opened in demo mode">${cfg.addLabel}</button>` : ''}
+          </div>
+        </div>
+        <div class="detail cut" data-split-detail="${cfg.id}">
+          <div class="top">
+            <div>
+              <span class="tag ${first.tagClass || 'red'}" data-d-tag>${first.badge || 'NEEDS ATTENTION'}</span>
+              <h2 data-d-name>${first.detailTitle || first.name}</h2>
+            </div>
+            <div class="hours"><b data-d-metric>${first.metric}</b><span data-d-metric-sub>${first.metricSub || 'LAST 30 DAYS'}</span></div>
+          </div>
+          <div class="lede" data-d-lede>${first.lede}</div>
+          <p class="note" data-d-note>${first.note}</p>
+          <div class="sub">${cfg.chartTitle}</div>
+          <div class="chart">${sparkBars(first.bars, first.barColor || 'y')}</div>
+          <div class="axis"><span>${cfg.axisLeft || '30 DAYS AGO'}</span><span>${cfg.axisRight || 'TODAY'}</span></div>
+          <div class="detail-actions">
+            <div class="team-comparison">
+              ${cfg.items.map(it => `<div class="teamrow"><span>${it.short || it.name}</span><div class="track"><i class="${it.color || ''}" style="width:${it.pct}%"></i></div><b>${it.metric}</b></div>`).join('')}
+            </div>
+            <button class="open" type="button" ${cfg.ctaReview ? `data-review-time="${cfg.ctaReview}"` : `data-role-toast="${cfg.ctaLabel} triggered"`}>${cfg.ctaLabel}</button>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+  }
+
+  function renderReport(cfg) {
+    return `
+      <div class="role-report">
+        <div class="pagehead">
+          <div class="eyebrow"><i class="sq"></i>${cfg.eyebrow}</div>
+          <h1>${cfg.title} <em>${cfg.em}</em></h1>
+        </div>
+        <div class="role-report-grid">
+          <div class="topfind cut">
+            <span class="tag ${cfg.heroTagClass || 'red'}">${cfg.heroTag}</span>
+            <div class="big" style="${cfg.heroGreen ? 'color:var(--green)' : ''}">${cfg.heroValue}</div>
+            <h3>${cfg.heroTitle}</h3>
+            <p>${cfg.heroNote}</p>
+            <div class="sub" style="margin-top:30px">${cfg.chartTitle}</div>
+            <div class="minchart">
+              ${cfg.buckets.map(b => `<div class="${b.hot || ''}"><i style="height:${b.h}%"></i><span>${b.label}</span></div>`).join('')}
+            </div>
+            ${cfg.heroCta ? `<button type="button" class="app-cta" style="margin-top:18px" data-role-toast="${cfg.heroCta} complete">${cfg.heroCta}</button>` : ''}
+          </div>
+          <div class="role-report-right">
+            <div class="findings">
+              ${cfg.rows.map(r => `
+                <div class="finding">
+                  <span class="n ${r.color || ''}">${r.num}</span>
+                  <div><h4>${r.title}</h4><p>${r.sub}</p></div>
+                  ${r.action ? `<button type="button" class="app-cta" data-toggle-sent>${r.action}</button>` : `<b class="${r.color || ''}">${r.value}</b>`}
+                </div>`).join('')}
+            </div>
+            <div class="panels">
+              ${cfg.panels.map(p => `
+                <div class="panel cut">
+                  <h4>${p.title}</h4>
+                  ${p.bars.map(b => `<div class="row"><span>${b.label}</span><i class="${b.color || ''}" style="width:${b.w}px"></i><b>${b.val || ''}</b></div>`).join('')}
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+  }
+
+  function renderListScreen(cfg) {
+    return `
+      <div class="role-list-page">
+        <div class="pagehead">
+          <div class="eyebrow"><i class="sq"></i>${cfg.eyebrow}</div>
+          <h1>${cfg.title} <em>${cfg.em}</em></h1>
+        </div>
+        <div class="role-list-grid">
+          <div class="workspace-card cut">
+            <span class="tag ${cfg.heroTagClass || ''}">${cfg.heroTag}</span>
+            <h2 style="margin-top:14px;font-size:44px;line-height:1">${cfg.heroValue}</h2>
+            <p style="font-weight:800;color:var(--navy);margin-top:10px">${cfg.heroTitle}</p>
+            <p>${cfg.heroNote}</p>
+            <button type="button" class="app-cta" ${cfg.ctaReview ? `data-review-time="${cfg.ctaReview}"` : `data-role-toast="${cfg.ctaLabel} opened"`}>${cfg.ctaLabel}</button>
+          </div>
+          <div class="findings" style="position:static;width:auto">
+            ${cfg.items.map(it => `
+              <div class="finding">
+                <span class="n ${it.color || ''}">${it.left}</span>
+                <div><h4>${it.title}</h4><p>${it.sub}</p></div>
+                <b class="${it.color || ''}" ${it.toggleRead ? 'data-toggle-read style="cursor:pointer"' : ''}>${it.right}</b>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+  }
+
+  function renderProfileCards(cfg) {
+    return `
+      <div class="role-list-page">
+        <div class="pagehead">
+          <div class="eyebrow"><i class="sq"></i>${cfg.eyebrow}</div>
+          <h1>${cfg.title} <em>${cfg.em}</em></h1>
+        </div>
+        <div class="workspace-card cut" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:18px">
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="avatar" style="width:56px;height:56px;font-size:18px">${cfg.avatar}</span>
+            <div><h2 style="margin:0">${cfg.name}</h2><p style="margin:4px 0 0">${cfg.roleLine}</p></div>
+          </div>
+          <div class="review-actions" style="margin:0">
+            <button type="button" class="app-cta" data-role-toast="Profile editor opened">EDIT PROFILE</button>
+            <button type="button" data-open-auth="login">LOG OUT</button>
+          </div>
+        </div>
+        <div class="role-tiles-grid">
+          ${cfg.cards.map(c => `<div class="workspace-card cut"><span class="eyebrow">${c.num} · ${c.label}</span><h2 style="margin-top:8px">${c.value}</h2><p style="margin:4px 0 0">${c.sub}</p></div>`).join('')}
+        </div>
+      </div>
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+  }
+
+  function renderMoreMenu(cfg, currentRole, currentClubTheme, currentTheme) {
+    return `
+      <div class="role-list-page">
+        <div class="pagehead">
+          <div class="eyebrow"><i class="sq"></i>${cfg.eyebrow}</div>
+          <h1>MORE <em>OPTIONS</em></h1>
+        </div>
+        <div class="workspace-card cut" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:18px">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span class="avatar" style="width:48px;height:48px;font-size:15px">${cfg.avatar}</span>
+            <div><h2 style="margin:0">${cfg.name}</h2><p style="margin:4px 0 0">${cfg.sub}</p></div>
+          </div>
+          <div class="review-actions" style="margin:0">
+            <button type="button" data-theme="light" aria-pressed="${currentTheme === 'light'}">Light</button>
+            <button type="button" data-theme="dark" aria-pressed="${currentTheme === 'dark'}">Dark</button>
+          </div>
+        </div>
+        <div class="role-tiles-grid">
+          ${cfg.tiles.map(t => `<button type="button" class="workspace-card cut role-tile-btn" ${t.route ? `data-role-route="${t.route}"` : `data-role-toast="${t.label} opened"`}><span class="eyebrow">${t.tag}</span><h2 style="margin-top:8px">${t.label}</h2><p style="margin:4px 0 0">${t.sub}</p></button>`).join('')}
+        </div>
+        <div class="workspace-card" style="margin-top:16px">
+          <h2>Switch Role & Club Theme</h2>
+          <p>Preview any Figma role workspace, club branding, or Login & Onboarding screen.</p>
+          <div class="review-actions">
+            ${Object.entries(ROLES).map(([id, r]) => `<button type="button" data-switch-role="${id}" aria-pressed="${currentRole === id}">${r.label}</button>`).join('')}
+            <button type="button" data-open-auth="login">Login & Onboarding</button>
+          </div>
+          <div class="review-actions">
+            ${Object.entries(CLUB_THEMES).map(([id, ct]) => `<button type="button" data-club-theme="${id}" aria-pressed="${currentClubTheme === id}">${ct.label}</button>`).join('')}
+            <a href="design-frames.html">Design gallery</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderAuthScreen(screen) {
+    const isLogin = screen === 'login';
+    const slides = {
+      splash1: { step: 0, title: "THE GAME DOESN'T END", em: 'AT FULL TIME', copy: 'Turn every match mistake into a 3D mixed-reality replay your players actually remember.', next: 'splash2', btn: 'NEXT →' },
+      splash2: { step: 1, title: 'ONE PLATFORM.', em: 'ENDLESS MOVES.', copy: 'Switch between tactical bird-eye, third-person, and first-person player perspective.', next: 'splash3', btn: 'NEXT →' },
+      splash3: { step: 2, title: 'TRAIN SMARTER.', em: 'DOMINATE.', copy: 'Track club activity, coach feedback, and player progress across every squad.', next: 'workspace', btn: 'GET STARTED' },
+    };
+    const slide = slides[screen];
+    return `
+      <div class="auth-stage">
+        <div class="auth-left">
+          <div class="eyebrow"><i class="sq"></i>RE:PLAY · ${isLogin ? 'SIGN IN' : 'ONBOARDING'}</div>
+          ${isLogin ? `
+            <h1>WELCOME <em>BACK</em></h1>
+            <p class="auth-copy">Sign in to your RE:PLAY control room or choose a role workspace.</p>
+            <form class="auth-form" data-auth-login>
+              <label>Email<input type="email" value="admin@nilefc.com" required/></label>
+              <label>Password<input type="password" value="••••••••••" required/></label>
+              <div class="auth-row"><a href="#login" data-role-toast="Password reset link sent">Forgot Password?</a></div>
+              <button type="submit" class="app-cta" style="width:100%;height:46px">LOG IN</button>
+              <p class="auth-switch">New to RE:PLAY? <button type="button" data-open-auth="splash1">CREATE AN ACCOUNT</button></p>
+            </form>
+          ` : `
+            <h1>${slide.title}<br/><em>${slide.em}</em></h1>
+            <p class="auth-copy">${slide.copy}</p>
+            <div class="auth-dots">${[0, 1, 2].map(i => `<button type="button" class="${i === slide.step ? 'on' : ''}" data-open-auth="splash${i + 1}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>
+            <div class="review-actions">
+              ${slide.next === 'workspace'
+                ? `<button type="button" class="app-cta" data-exit-auth>${slide.btn}</button>`
+                : `<button type="button" class="app-cta" data-open-auth="${slide.next}">${slide.btn}</button>`}
+              <button type="button" data-open-auth="login">Sign in</button>
+            </div>
+          `}
+        </div>
+        <div class="auth-right">
+          <div class="auth-stripes"><i></i><i></i><i></i></div>
+          <div class="pitch auth-pitch">
+            <div class="stripes"></div>
+            <div class="lines"><i class="half"></i><i class="circle"></i></div>
+            <div class="dots"><i class="y" style="left:32%;top:42%">8</i><i class="y sel" style="left:50%;top:54%">10</i><i class="r" style="left:66%;top:36%">6</i></div>
+            <div class="actionbar cut" style="left:24px;bottom:24px;top:auto;width:auto">
+              <div class="c"><i class="bar"></i><div><b>#10</b><span>pass chosen</span></div></div>
+              <div class="c"><i class="bar green"></i><div><b>21 → 92</b><span>best option</span></div></div>
+              <div class="c"><i class="bar red"></i><div><b>MR</b><span>ready to send</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  const ROLE_SCREENS = {
+    club: (clubTheme) => {
+      const ct = CLUB_THEMES[clubTheme] || CLUB_THEMES.nile;
+      return {
+        home: renderPitchHome({
+          id: 'club-home',
+          eyebrow: 'CLUB · DASHBOARD',
+          title: clubTheme === 'default' ? 'NILE FC IS' : ct.headline,
+          em: clubTheme === 'default' ? 'IMPROVING' : ct.em,
+          stats: [
+            { value: '128', label: 'MATCHES' },
+            { value: '342', label: 'MISTAKES', color: 'red' },
+            { value: '57', label: 'VR SESSIONS', color: 'blue' },
+            { value: '4', label: 'TEAMS', color: 'green' },
+          ],
+          ribbon: 'AI FLAGGED A MISTAKE · 32:36',
+          actions: [
+            { value: '#10', label: 'pass chosen' },
+            { value: '21 → 92', label: 'best option', color: 'green' },
+            { value: 'MR', label: 'ready to send', color: 'red' },
+          ],
+          today: [
+            { value: '3', label: 'Renewals due' },
+            { value: '2', label: 'Idle teams', color: 'red' },
+            { value: '11', label: 'Processed', color: 'green' },
+          ],
+          trendLabel: 'MISTAKES FOUND',
+          trendValue: '342',
+          trendDelta: '+18% vs last week',
+          feed: [
+            { title: 'Wrong pass chosen', sub: '#10 · First team', tag: '32:36', tc: 'red', color: 'red' },
+            { title: 'Late press', sub: '#6 · U18', tag: '28:12', tc: 'yellow' },
+            { title: 'Lost his mark', sub: '#4 · First team', tag: '19:40', tc: 'red', color: 'red' },
+            { title: 'Shape broke', sub: '#8 · U15', tag: '11:05', tc: 'blue', color: 'blue' },
+          ],
+        }),
+        teams: renderSplitDetail({
+          id: 'club-teams',
+          eyebrow: 'CLUB · SQUADS',
+          title: 'ALL MY',
+          em: 'TEAMS',
+          subtitle: '4 teams · 86 players · 112h worked this month',
+          addLabel: '+ ADD TEAM',
+          chartTitle: 'DAILY ACTIVITY · LAST 30 DAYS',
+          ctaLabel: 'OPEN U13',
+          items: [
+            { name: 'First team', short: 'FIRST', meta: 'SENIOR · Active today', metric: '48h', pct: 88, color: '', badge: 'ON TRACK', tagClass: '', lede: 'HIGHEST ACTIVITY IN THE CLUB', note: '48h logged across 26 players.', bars: [55, 70, 62, 80, 90, 72, 65, 84, 78, 92, 68, 74] },
+            { name: 'U18', short: 'U18', meta: 'YOUTH · Active yesterday', metric: '31h', pct: 58, color: '', badge: 'ACTIVE', tagClass: '', lede: 'STEADY WEEKLY SESSIONS', note: '31h logged with 9 MR clips reviewed.', bars: [45, 58, 52, 66, 70, 40, 50, 62, 54, 48, 60, 52] },
+            { name: 'U15', short: 'U15', meta: 'YOUTH · Active 3 days ago', metric: '24h', pct: 44, color: 'y', badge: 'WATCH', tagClass: '', lede: 'SLIGHT DIP THIS WEEK', note: '24h logged. 3 days since last MR review.', bars: [60, 48, 40, 55, 38, 30, 44, 36, 28, 22, 18, 12] },
+            { name: 'U13', short: 'U13', meta: 'YOUTH · Idle 6 days', metric: '9h', pct: 18, color: 'r', badge: 'NEEDS ATTENTION', tagClass: 'red', lede: 'BARELY USED THE APP THIS MONTH', note: '9h worked vs 31h for U18. Idle for 6 days.', bars: [62, 80, 44, 70, 30, 14, 10, 8, 6, 4, 2, 2], barColor: 'r' },
+          ],
+        }),
+        analysis: renderReport({
+          eyebrow: 'CLUB · REPORTS',
+          title: 'WHAT YOU',
+          em: 'SHOULD KNOW',
+          heroTag: 'TOP FINDING',
+          heroValue: '38%',
+          heroTitle: 'LATE PRESSING IS THE TOP MISTAKE',
+          heroNote: 'Across all teams. Most happen after minute 60.',
+          chartTitle: 'MISTAKES BY MINUTE',
+          buckets: [
+            { label: '0-15', h: 35 }, { label: '15-30', h: 46 }, { label: '30-45', h: 58 },
+            { label: '45-60', h: 66 }, { label: '60-75', h: 96, hot: 'hot' }, { label: '75-90', h: 88, hot: 'hot2' },
+          ],
+          rows: [
+            { num: '02', title: 'U13 barely used the app', sub: '9h this month vs 31h for U18.', value: '9h' },
+            { num: '03', color: 'g', title: 'Fixed in MR is going up', sub: 'Players who replay their mistake repeat it less.', value: '+12%' },
+            { num: '04', color: 'b', title: '3 players repeat the same mistake', sub: '#4, #6 and #8 across two teams, 4+ times each.', value: '3' },
+          ],
+          panels: [
+            { title: 'HOURS BY TEAM', bars: [{ label: 'FIRST', w: 190 }, { label: 'U18', w: 130 }, { label: 'U15', w: 100, color: 'y' }, { label: 'U13', w: 42, color: 'r' }] },
+            { title: 'TOP MISTAKE TYPES', bars: [{ label: 'PASS', w: 180, color: 'r' }, { label: 'MARK', w: 150, color: 'r' }, { label: 'PRESS', w: 104, color: 'y' }, { label: 'SHAPE', w: 80, color: 'y' }] },
+          ],
+        }),
+        matches: renderListScreen({
+          eyebrow: 'CLUB · MATCHES',
+          title: 'ALL',
+          em: 'MATCHES',
+          heroTag: 'NEXT MATCH',
+          heroValue: '5 DAYS',
+          heroTitle: 'NILE FC vs EL SHAMS',
+          heroNote: '5 days to kick off. Prep session and 3D match review ready.',
+          ctaLabel: 'PREP SESSION',
+          ctaReview: 32600,
+          items: [
+            { left: 'W', color: 'g', title: 'Nile FC vs El Shams', sub: 'League · 2 – 1', right: '2-1' },
+            { left: 'D', color: '', title: 'Nile FC vs Nasr', sub: 'League · 1 – 1', right: '1-1' },
+            { left: 'W', color: 'g', title: 'Nile FC vs Maadi', sub: 'Cup · 3 – 0', right: '3-0' },
+            { left: 'L', color: 'b', title: 'Heliopolis vs Nile FC', sub: 'League · 1 – 0', right: '0-1' },
+            { left: 'W', color: 'g', title: 'Nile FC vs El Entag', sub: 'League · 2 – 0', right: '2-0' },
+          ],
+        }),
+        more: (theme) => renderMoreMenu({
+          eyebrow: 'CLUB · SETTINGS',
+          avatar: 'NF',
+          name: 'NILE FC',
+          sub: 'Club workspace · Pro plan',
+          tiles: [
+            { tag: '01', label: 'SETTINGS', sub: 'Club preferences & branding' },
+            { tag: '02', label: 'BILLING', sub: '4 teams · 86 active players' },
+            { tag: '03', label: 'HELP', sub: '24/7 support desk', route: 'help' },
+            { tag: '04', label: 'PRIVACY', sub: 'Data & video permissions' },
+          ],
+        }, 'club', clubTheme, theme),
+      };
+    },
+
+    coach: (clubTheme) => ({
+      home: renderPitchHome({
+        id: 'coach-home',
+        eyebrow: 'COACH · MATCH PREP',
+        title: 'READY FOR',
+        em: 'SATURDAY',
+        stats: [
+          { value: '24', label: 'PLAYERS' },
+          { value: '6', label: 'MISTAKES', color: 'red' },
+          { value: '9', label: 'VR SESSIONS', color: 'blue' },
+          { value: '3', label: 'CLIPS', color: 'green' },
+        ],
+        ribbon: 'CLIP READY FOR #10 · 32:36',
+        actions: [
+          { value: '#10', label: 'pass chosen' },
+          { value: '21 → 92', label: 'best option', color: 'green' },
+          { value: 'SEND', label: 'to MR headset', color: 'red' },
+        ],
+        today: [
+          { value: '3', label: 'Clips queued' },
+          { value: '2', label: 'Unwatched', color: 'red' },
+          { value: '9', label: 'Completed', color: 'green' },
+        ],
+        trendLabel: 'MISTAKES THIS WEEK',
+        trendValue: '27',
+        trendDelta: '-14% vs last week',
+        feed: [
+          { title: 'Wrong pass chosen', sub: 'Omar #10 · 32:36', tag: 'SEND', tc: 'red', color: 'red' },
+          { title: 'Late press', sub: 'Karim #6 · 28:12', tag: 'SEND', tc: 'yellow' },
+          { title: 'Lost his mark', sub: 'Adam #4 · 19:40', tag: 'SENT', tc: 'blue', color: 'blue' },
+        ],
+      }),
+      players: renderSplitDetail({
+        id: 'coach-players',
+        eyebrow: 'COACH · SQUAD',
+        title: 'MY',
+        em: 'PLAYERS',
+        subtitle: '24 active players · First team',
+        addLabel: '+ ADD PLAYER',
+        chartTitle: 'MISTAKES & MR REPLAYS · LAST 30 DAYS',
+        ctaLabel: 'SEND TO MR',
+        ctaReview: 32600,
+        items: [
+          { name: 'Omar #10', short: '#10 OMAR', meta: 'MIDFIELDER · 5 mistakes', metric: '5', pct: 88, color: 'r', badge: 'NEEDS ATTENTION', tagClass: 'red', detailTitle: '#10 OMAR', lede: 'REPEATS THE SAME MISTAKE', note: 'Missed the weak-side switch 5 times in the last 3 matches.', bars: [40, 62, 55, 78, 84, 64, 70, 88, 92, 74, 80, 90], barColor: 'r' },
+          { name: 'Karim #6', short: '#6 KARIM', meta: 'DEFENSIVE MID · 3 mistakes', metric: '3', pct: 56, color: 'y', badge: 'REVIEWING', tagClass: '', detailTitle: '#6 KARIM', lede: 'LATE PRESSING AFTER 60 MIN', note: '3 late-press clips queued for MR.', bars: [30, 44, 52, 48, 60, 40, 35, 50, 46, 38, 42, 30] },
+          { name: 'Adam #4', short: '#4 ADAM', meta: 'CENTER BACK · 1 mistake', metric: '1', pct: 24, color: '', badge: 'IMPROVING', tagClass: '', detailTitle: '#4 ADAM', lede: 'MARKING FIXED IN MR', note: 'Completed 4 MR sessions this week.', bars: [60, 50, 44, 32, 28, 22, 18, 16, 12, 10, 8, 6] },
+          { name: 'Ziad #8', short: '#8 ZIAD', meta: 'MIDFIELDER · 0 mistakes', metric: '0', pct: 10, color: '', badge: 'ON FORM', tagClass: '', detailTitle: '#8 ZIAD', lede: 'ZERO REPEATED MISTAKES', note: '100% pass-option accuracy in drills.', bars: [20, 18, 15, 12, 10, 8, 8, 6, 4, 4, 2, 2] },
+        ],
+      }),
+      train: renderReport({
+        eyebrow: 'COACH · TRAIN',
+        title: 'SEND IT',
+        em: 'TO MR',
+        heroTag: 'QUEUE',
+        heroValue: '3',
+        heroTitle: 'THREE CLIPS READY TO SEND',
+        heroNote: 'Assign clips directly to player headsets before Saturday training.',
+        chartTitle: 'MISTAKES BY MINUTE',
+        buckets: [
+          { label: '0-15', h: 30 }, { label: '15-30', h: 42 }, { label: '30-45', h: 64 },
+          { label: '45-60', h: 52 }, { label: '60-75', h: 92, hot: 'hot' }, { label: '75-90', h: 78, hot: 'hot2' },
+        ],
+        rows: [
+          { num: '01', title: 'Wrong pass chosen · #10 Omar', sub: '32:36 · Carry decision', action: 'SEND' },
+          { num: '02', color: 'g', title: 'Late press · #6 Karim', sub: '28:12 · Midfield trigger', action: 'SEND' },
+          { num: '03', color: 'b', title: 'Lost his mark · #4 Adam', sub: '19:40 · Corner setup', action: 'SENT' },
+        ],
+        panels: [
+          { title: 'MISTAKES BY PLAYER', bars: [{ label: '#10', w: 180, color: 'r', val: '5' }, { label: '#6', w: 118, color: 'y', val: '3' }, { label: '#4', w: 56, val: '1' }] },
+          { title: 'MISTAKE TYPES', bars: [{ label: 'PASS', w: 170, color: 'r' }, { label: 'PRESS', w: 130, color: 'y' }, { label: 'MARK', w: 80 }] },
+        ],
+      }),
+      matches: renderListScreen({
+        eyebrow: 'COACH · MATCHES',
+        title: 'MY TEAM',
+        em: 'MATCHES',
+        heroTag: 'NEXT MATCH',
+        heroValue: '5 DAYS',
+        heroTitle: 'NILE FC vs EL SHAMS',
+        heroNote: 'Lineup & 3D tactical review ready for squad walkthrough.',
+        ctaLabel: 'OPEN LINEUP',
+        ctaReview: 32600,
+        items: [
+          { left: 'W', color: 'g', title: 'Nile FC vs El Shams', sub: 'First team · 4 – 1', right: '4-1' },
+          { left: 'D', color: '', title: 'Nile FC vs Nasr', sub: 'First team · 1 – 1', right: '1-1' },
+          { left: 'W', color: 'g', title: 'Nile FC vs Maadi', sub: 'First team · 3 – 0', right: '3-0' },
+          { left: 'L', color: 'b', title: 'Heliopolis vs Nile FC', sub: 'First team · 0 – 1', right: '0-1' },
+        ],
+      }),
+      more: (theme) => renderMoreMenu({
+        eyebrow: 'COACH · SETTINGS',
+        avatar: 'MH',
+        name: 'MAHMOUD HASSAN',
+        sub: 'Head Coach · First team',
+        tiles: [
+          { tag: '01', label: 'SETTINGS', sub: 'Coach notifications & MR defaults' },
+          { tag: '02', label: 'LINEUPS', sub: 'Starting XI & formations' },
+          { tag: '03', label: 'HELP', sub: 'Support & guides', route: 'help' },
+          { tag: '04', label: 'PRIVACY', sub: 'Squad sharing rules' },
+        ],
+      }, 'coach', clubTheme, theme),
+    }),
+
+    player: (clubTheme) => ({
+      home: renderPitchHome({
+        id: 'player-home',
+        eyebrow: 'PLAYER · OMAR #10',
+        title: 'FIX IT. THEN',
+        em: 'REPLAY IT',
+        stats: [
+          { value: '5', label: 'OPEN CLIPS', color: 'red' },
+          { value: '12', label: 'FIXED', color: 'green' },
+          { value: '6.5h', label: 'TRAINED', color: 'blue' },
+          { value: '5', label: 'STREAK' },
+        ],
+        ribbon: 'YOUR COACH SENT YOU A CLIP · 32:36',
+        actions: [
+          { value: '#10', label: 'pass chosen' },
+          { value: '21 → 92', label: 'best option', color: 'green' },
+          { value: 'PLAY', label: 'open in 3D', color: 'red' },
+        ],
+        today: [
+          { value: '3', label: 'New clips' },
+          { value: '1', label: 'Due today', color: 'red' },
+          { value: '2', label: 'Replayed', color: 'green' },
+        ],
+        trendLabel: 'MY MISTAKES',
+        trendValue: '5',
+        trendDelta: '-22% this month',
+        feed: [
+          { title: 'Wrong pass chosen', sub: 'Coach Mahmoud · 32:36', tag: 'PLAY', tc: 'red', color: 'red' },
+          { title: 'Late press', sub: 'Coach Mahmoud · 28:12', tag: 'NEW', tc: 'yellow' },
+          { title: 'Shape broke', sub: 'Fixed in MR', tag: 'FIXED', tc: 'blue', color: 'blue' },
+        ],
+      }),
+      clips: renderSplitDetail({
+        id: 'player-clips',
+        eyebrow: 'PLAYER · MY CLIPS',
+        title: 'MY',
+        em: 'CLIPS',
+        subtitle: '5 open clips from Coach Mahmoud',
+        addLabel: '+ ASK MY COACH',
+        chartTitle: 'ATTEMPTS · LAST 30 DAYS',
+        ctaLabel: 'REPLAY IT',
+        ctaReview: 32600,
+        items: [
+          { name: 'Wrong pass', short: 'PASS 32:36', meta: 'NEW · From Coach', metric: '32:36', pct: 90, color: 'r', badge: 'FROM YOUR COACH', tagClass: 'red', detailTitle: 'WRONG PASS CHOSEN', lede: 'OPEN OPTION ON THE WEAK SIDE', note: 'You carried into traffic instead of switching to #9.', bars: [20, 35, 50, 44, 70, 82, 68, 90, 84, 76, 88, 92], barColor: 'r' },
+          { name: 'Late press', short: 'PRESS 28:12', meta: 'NEW · From Coach', metric: '28:12', pct: 65, color: 'y', badge: 'NEW CLIP', tagClass: '', detailTitle: 'LATE PRESS', lede: 'TRIGGER 1.2S EARLIER', note: 'Close the passing lane before the pivot turns.', bars: [30, 40, 45, 55, 48, 60, 52, 64, 58, 70, 62, 66] },
+          { name: 'Lost his mark', short: 'MARK 19:40', meta: 'OPEN · 2 attempts', metric: '19:40', pct: 45, color: 'y', badge: 'IN PROGRESS', tagClass: '', detailTitle: 'LOST HIS MARK', lede: 'CHECK SHOULDER ON CROSS', note: '2 MR attempts completed.', bars: [40, 50, 42, 38, 30, 34, 28, 24, 20, 18, 14, 12] },
+          { name: 'Shape broke', short: 'SHAPE 11:05', meta: 'FIXED · 4 attempts', metric: 'FIXED', pct: 100, color: '', badge: 'FIXED IN MR', tagClass: '', detailTitle: 'SHAPE BROKE', lede: 'CLEARED BY COACH', note: 'Great recovery spacing in your last 3 replays.', bars: [15, 25, 35, 45, 60, 72, 80, 86, 90, 94, 96, 100] },
+        ],
+      }),
+      progress: renderReport({
+        eyebrow: 'PLAYER · PROGRESS',
+        title: 'MY',
+        em: 'PROGRESS',
+        heroTag: 'THIS MONTH',
+        heroTagClass: '',
+        heroGreen: true,
+        heroValue: '12',
+        heroTitle: 'MISTAKES FIXED THIS MONTH',
+        heroNote: 'Your decision speed improved by 18% after MR replays.',
+        chartTitle: 'WEEKLY REPLAYS',
+        buckets: [
+          { label: 'W1', h: 42 }, { label: 'W2', h: 58 }, { label: 'W3', h: 74 }, { label: 'W4', h: 94, hot: 'hot' },
+        ],
+        rows: [
+          { num: '02', color: 'g', title: 'Pass choice', sub: 'Weak-side vision & timing', value: '+52%' },
+          { num: '03', color: '', title: 'Press timing', sub: 'Needs 1s faster trigger after min 60', value: '-8%' },
+          { num: '04', color: 'b', title: 'Marking', sub: 'Shoulder checks in the box', value: '+12%' },
+        ],
+        panels: [
+          { title: 'HOURS TRAINED', bars: [{ label: 'MR', w: 170 }, { label: 'VIDEO', w: 120, color: 'y' }, { label: 'PITCH', w: 195 }] },
+          { title: 'MISTAKES BY TYPE', bars: [{ label: 'PASS', w: 140, color: 'r' }, { label: 'PRESS', w: 110, color: 'y' }, { label: 'MARK', w: 60 }] },
+        ],
+      }),
+      me: renderProfileCards({
+        eyebrow: 'PLAYER · PROFILE',
+        avatar: 'OK',
+        name: 'Omar Khaled',
+        roleLine: '#10 Midfielder · Nile FC · First team',
+        cards: [
+          { num: '01', label: 'POSITION', value: 'CAM / #10', sub: 'Right-footed playmaker' },
+          { num: '02', label: 'MATCHES', value: '22', sub: '1,840 minutes played' },
+          { num: '03', label: 'STREAK', value: '5 DAYS', sub: 'Active MR training streak' },
+          { num: '04', label: 'BADGES', value: '8 EARNED', sub: 'Vision Pro · Quick Switch' },
+          { num: '05', label: 'COACH', value: 'MAHMOUD H.', sub: 'First team head coach' },
+          { num: '06', label: 'TEAM', value: 'NILE FC', sub: 'Senior squad' },
+        ],
+      }),
+      more: (theme) => renderMoreMenu({
+        eyebrow: 'PLAYER · SETTINGS',
+        avatar: 'OK',
+        name: 'OMAR KHALED',
+        sub: '#10 Midfielder · Nile FC',
+        tiles: [
+          { tag: '01', label: 'SETTINGS', sub: 'Headset & audio preferences' },
+          { tag: '02', label: 'HELP', sub: 'Ask your coach or support', route: 'help' },
+          { tag: '03', label: 'PRIVACY', sub: 'Clip visibility settings' },
+          { tag: '04', label: 'SHARE', sub: 'Export highlight card' },
+        ],
+      }, 'player', clubTheme, theme),
+    }),
+
+    support: (clubTheme) => ({
+      home: renderPitchHome({
+        id: 'support-home',
+        eyebrow: 'SUPPORT · DESK',
+        title: 'HELP THEM',
+        em: 'FAST',
+        stats: [
+          { value: '14', label: 'OPEN', color: 'red' },
+          { value: '3', label: 'URGENT', color: 'red' },
+          { value: '52m', label: 'AVG REPLY', color: 'blue' },
+          { value: '96%', label: 'SOLVED', color: 'green' },
+        ],
+        ribbon: 'NEW TICKET · NILE FC · 3 MIN AGO',
+        actions: [
+          { value: '#4821', label: 'ticket id' },
+          { value: '52m', label: 'avg reply', color: 'green' },
+          { value: '3', label: 'urgent queue', color: 'red' },
+        ],
+        today: [
+          { value: '14', label: 'Open' },
+          { value: '3', label: 'Urgent', color: 'red' },
+          { value: '41', label: 'Closed', color: 'green' },
+        ],
+        trendLabel: 'TICKETS TODAY',
+        trendValue: '58',
+        trendDelta: '96% first-day solve',
+        feed: [
+          { title: 'Nile FC: login problem', sub: 'Coach cannot sign in · 2m', tag: 'URGENT', tc: 'red', color: 'red' },
+          { title: 'El Shams: add a coach', sub: 'Seat invite pending · 14m', tag: 'OPEN', tc: 'yellow' },
+          { title: 'Nasr: invoice copy', sub: 'Billing PDF request · 31m', tag: 'OPEN', tc: 'blue', color: 'blue' },
+        ],
+      }),
+      chat: renderSplitDetail({
+        id: 'support-chat',
+        eyebrow: 'SUPPORT · LIVE CHAT',
+        title: 'TALK TO',
+        em: 'NILE FC',
+        subtitle: '14 open conversations · 52m average reply',
+        addLabel: '+ NEW CHAT',
+        chartTitle: 'MESSAGES · LAST 30 DAYS',
+        ctaLabel: 'REPLY NOW',
+        items: [
+          { name: 'Nile FC', short: 'NILE FC', meta: 'NEW · Ticket #4821', metric: '2m', pct: 95, color: 'r', badge: 'URGENT · #4821', tagClass: 'red', detailTitle: 'COACH CANNOT SIGN IN', lede: 'SSO TOKEN EXPIRED ON HEADSET', note: 'Coach Mahmoud requested a fresh pairing code 2 minutes ago.', bars: [30, 45, 60, 75, 80, 90, 88, 95, 72, 84, 91, 96], barColor: 'r' },
+          { name: 'El Shams', short: 'EL SHAMS', meta: 'OPEN · Ticket #4819', metric: '14m', pct: 65, color: 'y', badge: 'OPEN', tagClass: '', detailTitle: 'ADD A NEW COACH SEAT', lede: 'PRO PLAN SEAT LIMIT CHECK', note: 'Admin asked to upgrade from 4 to 5 coach accounts.', bars: [25, 32, 48, 52, 44, 60, 56, 48, 42, 50, 46, 40] },
+          { name: 'Nasr', short: 'NASR', meta: 'OPEN · Ticket #4814', metric: '31m', pct: 45, color: 'y', badge: 'BILLING', tagClass: '', detailTitle: 'INVOICE PDF COPY', lede: 'MONTHLY RECEIPT RESEND', note: 'Requested November VAT invoice copy.', bars: [20, 22, 28, 34, 30, 26, 24, 28, 32, 26, 22, 20] },
+          { name: 'Maadi', short: 'MAADI', meta: 'SOLVED · Ticket #4802', metric: 'OK', pct: 20, color: '', badge: 'SOLVED', tagClass: '', detailTitle: 'VIDEO NOT LOADING', lede: 'RESOLVED VIA CACHE CLEAR', note: 'Confirmed playback working on desktop & mobile.', bars: [40, 35, 30, 25, 20, 15, 12, 10, 8, 6, 4, 4] },
+        ],
+      }),
+      reports: renderReport({
+        eyebrow: 'SUPPORT · REPORTS',
+        title: 'DESK',
+        em: 'NUMBERS',
+        heroTag: 'SLA',
+        heroTagClass: '',
+        heroGreen: true,
+        heroValue: '96%',
+        heroTitle: 'TICKETS SOLVED ON THE FIRST DAY',
+        heroNote: 'Average response time is 52 minutes across all 48 clubs.',
+        chartTitle: 'TICKETS BY DAY',
+        buckets: [
+          { label: 'MON', h: 68 }, { label: 'TUE', h: 82 }, { label: 'WED', h: 74 },
+          { label: 'THU', h: 90, hot: 'hot' }, { label: 'FRI', h: 55 }, { label: 'SAT', h: 64 },
+        ],
+        rows: [
+          { num: '02', color: '', title: 'Login problems', sub: 'Headset pairing & SSO resets', value: '31%' },
+          { num: '03', color: 'b', title: 'Billing questions', sub: 'Invoices & seat upgrades', value: '22%' },
+          { num: '04', color: 'g', title: 'Video not loading', sub: 'Range-request & codec checks', value: '14%' },
+        ],
+        panels: [
+          { title: 'REPLY TIME BY CLUB', bars: [{ label: 'NILE', w: 96 }, { label: 'SHAMS', w: 120, color: 'y' }, { label: 'NASR', w: 145, color: 'y' }] },
+          { title: 'TOP REASONS', bars: [{ label: 'LOGIN', w: 185, color: 'r' }, { label: 'BILLING', w: 132, color: 'y' }, { label: 'VIDEO', w: 84 }] },
+        ],
+      }),
+      inbox: renderListScreen({
+        eyebrow: 'SUPPORT · INBOX',
+        title: 'ALL',
+        em: 'TICKETS',
+        heroTag: 'QUEUE',
+        heroTagClass: 'red',
+        heroValue: '14 OPEN',
+        heroTitle: 'NEXT UP: NILE FC · LOGIN PROBLEM',
+        heroNote: '3 urgent tickets waiting for first response.',
+        ctaLabel: 'OPEN TICKET',
+        items: [
+          { left: '#4821', color: '', title: 'Nile FC · Login problem', sub: 'Coach cannot sign in · 2m ago', right: 'URGENT' },
+          { left: '#4819', color: 'b', title: 'El Shams · Add a coach', sub: 'Seat upgrade · 14m ago', right: 'OPEN' },
+          { left: '#4814', color: 'b', title: 'Nasr · Invoice copy', sub: 'Billing PDF · 31m ago', right: 'OPEN' },
+          { left: '#4802', color: 'g', title: 'Maadi · Video not loading', sub: 'Resolved · 2h ago', right: 'SOLVED' },
+        ],
+      }),
+      more: (theme) => renderMoreMenu({
+        eyebrow: 'SUPPORT · DESK',
+        avatar: 'SD',
+        name: 'SUPPORT DESK',
+        sub: '14 open · 41 closed · 52m avg',
+        tiles: [
+          { tag: '01', label: 'SETTINGS', sub: 'Routing & SLA alerts' },
+          { tag: '02', label: 'MACROS', sub: 'Saved reply templates' },
+          { tag: '03', label: 'HELP', sub: 'Internal runbooks', route: 'help' },
+          { tag: '04', label: 'PRIVACY', sub: 'Customer data access logs' },
+        ],
+      }, 'support', clubTheme, theme),
+    }),
+
+    maint: (clubTheme) => ({
+      home: renderPitchHome({
+        id: 'maint-home',
+        maintCanvas: true,
+        eyebrow: 'MAINT · OPERATIONS',
+        title: 'EVERYTHING',
+        em: 'RUNNING',
+        tagClass: 'red',
+        stats: [
+          { value: '99.9%', label: 'UPTIME', color: 'green' },
+          { value: '1', label: 'FAILED JOB', color: 'red' },
+          { value: '4', label: 'QUEUED' },
+          { value: '38', label: 'DEVICES', color: 'blue' },
+        ],
+        ribbon: '1 JOB FAILED · DAILY BACKUP · 01:40',
+        actions: [
+          { value: '99.9%', label: 'uptime', color: 'green' },
+          { value: '1', label: 'failed job', color: 'red' },
+          { value: '4', label: 'queued' },
+        ],
+        today: [
+          { value: '1', label: 'Failed', color: 'red' },
+          { value: '4', label: 'Queued' },
+          { value: '213', label: 'Completed', color: 'green' },
+        ],
+        trendLabel: 'JOBS TODAY',
+        trendValue: '218',
+        trendDelta: '1 retry pending',
+        feed: [
+          { title: 'Daily backup', sub: 'Storage timeout · 01:40', tag: 'FAIL', tc: 'red', color: 'red' },
+          { title: 'AI analysis', sub: 'Match 15 · Stage 11', tag: 'RUN', tc: 'yellow' },
+          { title: 'Video upload', sub: 'Nile FC · 750 frames', tag: 'WAIT', tc: 'blue', color: 'blue' },
+          { title: 'Report email', sub: 'Weekly digest', tag: 'OK', tc: '', color: 'green' },
+        ],
+      }),
+      jobs: renderSplitDetail({
+        id: 'maint-jobs',
+        eyebrow: 'MAINT · JOBS',
+        title: 'JOB',
+        em: 'QUEUE',
+        subtitle: '218 jobs today · 1 failed · 4 queued',
+        addLabel: '+ NEW JOB',
+        chartTitle: 'JOBS PER HOUR · LAST 30 HOURS',
+        axisLeft: '30 HOURS AGO',
+        axisRight: 'NOW',
+        ctaLabel: 'RETRY NOW',
+        items: [
+          { name: 'Daily backup', short: 'BACKUP', meta: 'FAIL · 2x retries', metric: 'FAIL', pct: 95, color: 'r', badge: 'JOB #01 · FAILED', tagClass: 'red', detailTitle: '#01 DAILY BACKUP', lede: 'STORAGE TIMEOUT AT 01:40', note: 'Snapshot upload stalled after 2 retries. Ready for manual retry.', bars: [80, 75, 82, 90, 88, 70, 60, 50, 45, 85, 92, 96], barColor: 'r' },
+          { name: 'AI analysis', short: 'AI JOB', meta: 'RUN · 62% complete', metric: 'RUN', pct: 62, color: 'y', badge: 'RUNNING', tagClass: '', detailTitle: 'AI RECONSTRUCTION', lede: 'STAGE 11 TRACKING', note: 'Processing 750 frames at 25 fps.', bars: [40, 50, 60, 70, 65, 72, 68, 74, 62, 66, 70, 64] },
+          { name: 'Video upload', short: 'UPLOAD', meta: 'WAIT · Queued', metric: 'WAIT', pct: 40, color: 'y', badge: 'QUEUED', tagClass: '', detailTitle: 'BROADCAST INGEST', lede: 'WAITING FOR WORKER SLOT', note: 'sample_match.mp4 queued behind AI analysis.', bars: [20, 30, 28, 35, 40, 32, 38, 44, 36, 40, 42, 38] },
+          { name: 'Report email', short: 'EMAIL', meta: 'OK · Finished', metric: 'OK', pct: 18, color: '', badge: 'HEALTHY', tagClass: '', detailTitle: 'WEEKLY CLUB DIGEST', lede: 'DELIVERED TO 48 CLUBS', note: '0 bounces in the last 24h.', bars: [22, 24, 20, 18, 22, 20, 18, 16, 18, 20, 16, 14] },
+        ],
+      }),
+      devices: renderReport({
+        eyebrow: 'MAINT · DEVICES',
+        title: 'HEADSETS',
+        em: 'FLEET',
+        heroTag: 'FLEET',
+        heroTagClass: '',
+        heroGreen: true,
+        heroValue: '38',
+        heroTitle: 'HEADSETS ONLINE',
+        heroNote: '1 offline, 1 update pending, 1 low battery across 4 clubs.',
+        chartTitle: 'ISSUES BY HOUR',
+        buckets: [
+          { label: '00h', h: 18 }, { label: '04h', h: 14 }, { label: '08h', h: 32 },
+          { label: '12h', h: 54 }, { label: '16h', h: 78, hot: 'hot' }, { label: '20h', h: 40 },
+        ],
+        rows: [
+          { num: '02', color: '', title: 'Headset 17 offline', sub: 'U13 locker · last seen 2h ago', value: 'OFF' },
+          { num: '03', color: 'b', title: 'Headset 24 needs update', sub: 'Firmware v2.4.1 ready', value: 'UPD' },
+          { num: '04', color: '', title: 'Headset 31 low battery', sub: 'First team · plug in charger', value: '12%' },
+        ],
+        panels: [
+          { title: 'BATTERY LEVELS', bars: [{ label: '80-100%', w: 190 }, { label: '40-79%', w: 120, color: 'y' }, { label: '< 20%', w: 42, color: 'r' }] },
+          { title: 'STATUS', bars: [{ label: 'ONLINE', w: 195 }, { label: 'UPDATE', w: 50, color: 'y' }, { label: 'OFF', w: 30, color: 'r' }] },
+        ],
+      }),
+      pulse: renderListScreen({
+        eyebrow: 'MAINT · PULSE',
+        title: 'SYSTEM',
+        em: 'PULSE',
+        heroTag: 'UPTIME',
+        heroTagClass: '',
+        heroValue: '99.9%',
+        heroTitle: 'API · STORAGE · LATENCY 120 MS',
+        heroNote: '6 of 7 core services healthy. Storage experiencing elevated latency.',
+        ctaLabel: 'RUN CHECK',
+        items: [
+          { left: 'OK', color: 'g', title: 'Core API', sub: '120 ms average latency', right: 'OK' },
+          { left: 'OK', color: 'g', title: 'Database', sub: '40 ms query p95', right: 'OK' },
+          { left: 'SLOW', color: '', title: 'Storage', sub: 'Backup bucket timeout warning', right: 'SLOW' },
+          { left: 'BUSY', color: 'b', title: 'AI analysis', sub: '62% GPU utilization', right: 'BUSY' },
+          { left: 'OK', color: 'g', title: 'Video encoder & CDN', sub: 'All edge nodes healthy', right: 'OK' },
+        ],
+      }),
+      more: (theme) => renderMoreMenu({
+        eyebrow: 'MAINT · SETTINGS',
+        avatar: 'MT',
+        name: 'MAINTENANCE',
+        sub: '1 failed · 4 queued · 38 devices',
+        tiles: [
+          { tag: '01', label: 'SETTINGS', sub: 'Worker concurrency & retries' },
+          { tag: '02', label: 'ALERTS', sub: 'Pager & threshold rules', route: 'alerts' },
+          { tag: '03', label: 'LOGS', sub: 'System & job audit stream' },
+          { tag: '04', label: 'HELP', sub: 'Infrastructure runbooks', route: 'help' },
+        ],
+      }, 'maint', clubTheme, theme),
+    }),
+  };
+
+  const ADMIN_EXTRA = {
+    help: () => renderSplitDetail({
+      id: 'admin-help',
+      eyebrow: 'ADMIN · HELP',
+      title: 'NEED',
+      em: 'HELP?',
+      subtitle: 'Quick guides & 24/7 support desk',
+      addLabel: '+ SEND FEEDBACK',
+      chartTitle: 'REPLY TIME · LAST 30 DAYS',
+      ctaLabel: 'START CHAT',
+      items: [
+        { name: 'Add a coach', short: 'ADD COACH', meta: 'GUIDE · 4 min read', metric: '4m', pct: 80, color: '', badge: 'TALK TO US', tagClass: '', detailTitle: '24/7 SUPPORT IS ONLINE', lede: 'AVERAGE REPLY TIME: 52 MIN', note: 'Invite coaches from Teams → Open → Manage accounts, or start a live chat with support.', bars: [45, 50, 48, 52, 40, 38, 42, 46, 50, 44, 48, 52] },
+        { name: 'Renew a plan', short: 'RENEW', meta: 'BILLING · 3 min read', metric: '3m', pct: 60, color: 'y', badge: 'BILLING', tagClass: '', detailTitle: 'RENEW CLUB PLAN', lede: '3 RENEWALS DUE THIS MONTH', note: 'Review active seats and export VAT invoices from Billing.', bars: [30, 35, 40, 38, 42, 36, 32, 34, 38, 30, 28, 32] },
+        { name: 'Export a report', short: 'EXPORT', meta: 'REPORTS · 2 min read', metric: '2m', pct: 45, color: '', badge: 'REPORTS', tagClass: '', detailTitle: 'EXPORT MATCH PDF', lede: 'SHARE WITH COACHES & BOARD', note: 'Download coverage and mistake summaries from Analysis.', bars: [25, 28, 30, 26, 24, 22, 26, 28, 30, 24, 22, 20] },
+        { name: 'Contact support', short: 'LIVE CHAT', meta: 'ONLINE NOW · 52m avg', metric: 'NOW', pct: 95, color: 'r', badge: 'LIVE DESK', tagClass: 'red', detailTitle: 'LIVE SUPPORT DESK', lede: 'CONNECT WITH AN ENGINEER', note: 'Include your match ID or club name for fastest triage.', bars: [55, 60, 58, 62, 64, 52, 48, 54, 58, 52, 50, 52] },
+      ],
+    }),
+    profile: () => renderProfileCards({
+      eyebrow: 'ADMIN · PROFILE',
+      avatar: '01',
+      name: 'Admin · Nile FC',
+      roleLine: 'Pro Plan · 4 Teams · 86 Players',
+      cards: [
+        { num: '01', label: 'CLUB', value: 'NILE FC', sub: 'Primary organization' },
+        { num: '02', label: 'PLAN', value: 'PRO', sub: '3 renewals due this month' },
+        { num: '03', label: 'TEAMS', value: '4 SQUADS', sub: 'First team, U18, U15, U13' },
+        { num: '04', label: 'PLAYERS', value: '86', sub: 'Active player accounts' },
+        { num: '05', label: 'LANGUAGE', value: 'ENGLISH', sub: 'Workspace locale' },
+        { num: '06', label: 'SECURITY', value: '2FA ON', sub: 'Last audit passed' },
+      ],
+    }),
+    alerts: () => renderListScreen({
+      eyebrow: 'ADMIN · ALERTS',
+      title: 'ALL',
+      em: 'ALERTS',
+      heroTag: 'TODAY',
+      heroTagClass: 'red',
+      heroValue: '3 NEW',
+      heroTitle: 'U13 IDLE FOR 6 DAYS',
+      heroNote: '9h logged this month vs 31h for U18. Click any badge below to mark read/unread.',
+      ctaLabel: 'OPEN U13',
+      items: [
+        { left: '01', color: '', title: 'U13 has been idle for 6 days', sub: 'Activity alert · Today', right: 'UNREAD', toggleRead: true },
+        { left: '02', color: '', title: '3 renewals due this month', sub: 'Billing reminder · Today', right: 'UNREAD', toggleRead: true },
+        { left: '03', color: 'b', title: 'Match 15 processed (750 frames)', sub: 'Reconstruction ready · Today', right: 'UNREAD', toggleRead: true },
+        { left: '04', color: 'g', title: 'New coach added to U13', sub: 'Account audit · Yesterday', right: 'READ', toggleRead: true },
+        { left: '05', color: 'g', title: 'Weekly report exported', sub: 'Analysis PDF · 2 days ago', right: 'READ', toggleRead: true },
+      ],
+    }),
+    'admin-matches': () => renderListScreen({
+      eyebrow: 'ADMIN · MATCHES',
+      title: 'ALL',
+      em: 'MATCHES',
+      heroTag: 'NEXT MATCH',
+      heroTagClass: '',
+      heroValue: '5 DAYS',
+      heroTitle: 'NILE FC vs EL SHAMS',
+      heroNote: 'Open the 3D match comparison to inspect the flagged carry at 32.6 s.',
+      ctaLabel: 'OPEN MATCH',
+      ctaReview: 32600,
+      items: [
+        { left: 'W', color: 'g', title: 'Nile FC vs El Shams', sub: 'First team · League', right: '2-1 W' },
+        { left: 'D', color: '', title: 'Nile FC vs Nasr', sub: 'First team · League', right: '1-1 D' },
+        { left: 'W', color: 'g', title: 'Nile FC vs Maadi', sub: 'U18 · Cup', right: '3-0 W' },
+        { left: 'L', color: 'b', title: 'Heliopolis vs Nile FC', sub: 'U15 · League', right: '0-1 L' },
+        { left: 'W', color: 'g', title: 'Nile FC vs El Entag', sub: 'First team · League', right: '2-0 W' },
+      ],
+    }),
+  };
+
+  window.replayRoles = {
+    ROLES,
+    CLUB_THEMES,
+    ROLE_SCREENS,
+    ADMIN_EXTRA,
+    renderAuthScreen,
+  };
+})();
