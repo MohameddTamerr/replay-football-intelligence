@@ -5,14 +5,14 @@
 <link rel="stylesheet" href="assets/ui.css"/>
 </head>
 <body class="light">
-
-<section class="stage screen" id="web-home" data-screen="web-home">
-  <div class="wnav">
-    <img class="logo" src="img/logo-light.png" alt="RE:PLAY"/>
+<header class="wnav site-header">
+    <img class="logo" src="img/replay-wordmark-navy.svg" alt="RE:PLAY"/>
     <nav><a href="#home" data-page="home" class="on">HOME</a><a href="#teams" data-page="teams" class="">TEAMS</a><a href="#matches" data-page="matches" class="">MATCHES</a><a href="#analysis" data-page="analysis" class="">ANALYSIS</a><a href="#more" data-page="more" class="">MORE</a></nav>
     <div class="right"><span class="live"><i></i>LIVE</span><span class="avatar">01</span></div>
-  </div>
-  <div class="yline"></div>
+  </header>
+<main class="site-pages">
+
+<section class="stage screen" id="web-home" data-screen="web-home">
   <div class="pitch">
     <div class="stripes"></div>
     <div class="lines"><i class="half"></i><i class="circle"></i><i class="box-l"></i><i class="box-r"></i></div>
@@ -70,12 +70,6 @@
 </section>
 
 <section class="stage screen" id="web-teams" data-screen="web-teams" hidden>
-  <div class="wnav">
-    <img class="logo" src="img/logo-light.png" alt="RE:PLAY"/>
-    <nav><a href="#home" data-page="home" >HOME</a><a href="#teams" data-page="teams" class="on" class="">TEAMS</a><a href="#matches" data-page="matches" class="">MATCHES</a><a href="#analysis" data-page="analysis" class="">ANALYSIS</a><a href="#more" data-page="more" class="">MORE</a></nav>
-    <div class="right"><span class="live"><i></i>LIVE</span><span class="avatar">01</span></div>
-  </div>
-  <div class="yline"></div>
   <div class="pagehead">
     <div class="eyebrow"><i class="sq"></i>ADMIN · TEAMS</div>
     <h1>MY <em>TEAMS</em></h1>
@@ -91,7 +85,7 @@
         <span class="tag red">NEEDS ATTENTION</span>
         <h2 id="detailName">U13</h2>
       </div>
-      <div class="hours"><b id="detailHours">9h</b><span>THIS MONTH</span></div>
+      <div class="hours"><b id="detailHours">9h</b><span>LAST 30 DAYS</span></div>
     </div>
     <div class="lede" id="detailLede">BARELY USED THE APP THIS MONTH</div>
     <p class="note" id="detailNote">9h worked vs 31h for U18. Idle for 6 days. Worth a call to the coach.</p>
@@ -109,12 +103,6 @@
 </section>
 
 <section class="stage screen" id="web-analysis" data-screen="web-analysis" hidden>
-  <div class="wnav">
-    <img class="logo" src="img/logo-light.png" alt="RE:PLAY"/>
-    <nav><a href="#home" data-page="home" >HOME</a><a href="#teams" data-page="teams" class="">TEAMS</a><a href="#matches" data-page="matches" class="">MATCHES</a><a href="#analysis" data-page="analysis" class="on" class="">ANALYSIS</a><a href="#more" data-page="more" class="">MORE</a></nav>
-    <div class="right"><span class="live"><i></i>LIVE</span><span class="avatar">01</span></div>
-  </div>
-  <div class="yline"></div>
   <div class="pagehead">
     <div class="eyebrow"><i class="sq"></i>ADMIN · ANALYSIS</div>
     <h1>WHAT YOU <em>SHOULD KNOW</em></h1>
@@ -151,5 +139,9 @@
   </div>
   <div class="statusbar"><span class="liveblock"><i style="width:7px;height:7px;border-radius:50%;background:#fff;display:block"></i>LIVE · MATCH 15</span><span class="match">NILE FC · 32:40</span><span class="right">Sample data</span></div>
 </section>
+</main>
+<script src="assets/match-data.js"></script>
+<script src="assets/teams.js"></script>
+<script src="assets/roles.js"></script>
 <script src="assets/ui.js"></script>
 </body></html>

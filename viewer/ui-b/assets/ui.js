@@ -1,81 +1,506 @@
 (function () {
-  var params = new URLSearchParams(location.search);
-  var theme = params.get('theme') === 'dark' ? 'dark' : 'light';
-  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
-  var isMobile = !!document.querySelector('.mstage');
-  var routes = ['home', 'teams', 'analysis', 'matches', 'more'];
-  var prefix = isMobile ? 'm-' : 'web-';
+  const query = new URLSearchParams(location.search);
+  let theme = query.get('theme') === 'dark' ? 'dark' : 'light';
+  const rolesApi = window.replayRoles;
+  let role = rolesApi?.ROLES[query.get('role')] ? query.get('role') : (query.get('role') === 'login' ? 'login' : 'admin');
+  let clubTheme = rolesApi?.CLUB_THEMES[query.get('clubTheme')] ? query.get('clubTheme') : 'default';
+  let authScreen = 'login';
+  const mobile = Boolean(document.querySelector('.mstage'));
+  const prefix = mobile ? 'm-' : 'web-';
+  const routes = ['home', 'teams', 'matches', 'analysis', 'more'];
+  const match = window.replaySampleMatch;
+  const teams = window.replayTeams;
+  const root = route => document.getElementById(prefix + route);
+  const observed = match.segments.reduce((sum, section) => sum + section.observed, 0);
+  const inferred = match.segments.reduce((sum, section) => sum + section.inferred, 0);
+  const missing = match.frameCount - observed - inferred;
+  const moment = match.moments[0];
+  const recordings = {
+    tactical: { title: 'Tactical', file: 'match-tactical.mp4' },
+    third: { title: 'Third person', file: 'match-third-person.mp4' },
+    first: { title: 'First person', file: 'match-first-person.mp4' },
+  };
+  const requestedTime = Number(query.get('t'));
+  let reviewMs = query.has('t') && Number.isFinite(requestedTime)
+    ? Math.max(0, Math.min(match.duration, requestedTime * 1000)) : 0;
+  let selectedBucket = 0;
 
+  function time(ms) {
+    return `${(ms / 1000).toFixed(ms % 1000 ? 3 : 0)} s`;
+  }
+
+  function addRoute(route, title, emphasis, panels) {
+    const section = document.createElement('section');
+    section.id = prefix + route;
+    section.className = `stage screen${mobile ? ' mstage' : ''}`;
+    section.dataset.screen = section.id;
+    section.hidden = true;
+    const heading = `<div class="eyebrow"><i class="sq"></i>ADMIN · ${route.toUpperCase()}</div><h1>${title} <em>${emphasis}</em></h1>`;
+    if (mobile) {
+      section.insertAdjacentHTML('beforeend', `<div class="mbody">${heading}<div class="workspace-page">${panels}</div></div>`);
+    } else {
+      section.insertAdjacentHTML('beforeend', `<div class="pagehead">${heading}</div><div class="workspace-page">${panels}</div>`);
+    }
+    document.querySelector('.site-pages').append(section);
+  }
+
+  addRoute('matches', 'MATCH', 'REVIEW', `
+    <section class="match-comparison" aria-label="Compare the broadcast and 3D recordings">
+      <div class="comparison-toolbar">
+        <div class="camera-buttons" role="group" aria-label="Recorded camera views">
+          ${Object.entries(recordings).map(([camera, recording]) => `<button type="button" data-camera="${camera}" aria-pressed="${camera === 'tactical'}">${recording.title}</button>`).join('')}
+        </div>
+        <button type="button" class="full-comparison" aria-pressed="false">Full screen</button>
+      </div>
+      <div class="comparison-panels">
+        <div class="workspace-card replay-panel">
+          <header><h2>Original broadcast</h2><span data-match-time></span></header>
+          <div class="replay-figure"><video data-match-video aria-label="Sample match broadcast" controls playsinline preload="metadata"></video></div>
+          <p data-video-error hidden>Source video unavailable. Add sample_match_source.mp4 to this site's media folder.</p>
+        </div>
+        <div class="workspace-card replay-panel">
+          <header><h2 data-recording-title>Tactical reconstruction</h2><span>Source frame timing · ${time(match.duration)}</span></header>
+          <div class="replay-figure"><video data-camera-video aria-label="Recorded tactical reconstruction" muted playsinline preload="auto"></video></div>
+          <p data-camera-error hidden>This recording is unavailable. Check this site's media folder or choose another camera.</p>
+        </div>
+      </div>
+      <div class="comparison-footer comparison-transport">
+        <button class="app-cta" type="button" data-play-both>Play both</button>
+        <label class="comparison-scrub">Match timeline <input type="range" data-comparison-scrub min="0" max="${match.duration}" step="40" value="0"></label>
+        <output data-comparison-time></output>
+        <div class="review-actions"><button type="button" data-review-time="${moment.time}">Jump to flagged carry</button></div>
+      </div>
+    </section>`);
+  root('matches').classList.add('match-stage');
+  addRoute('more', 'WORKSPACE', 'SETTINGS', `
+    <div class="workspace-card"><h2>Appearance</h2><p>Choose a theme for the current workspace.</p><div class="review-actions"><button data-theme="light" type="button">Light</button><button data-theme="dark" type="button">Dark</button></div></div>
+    <div class="workspace-card"><h2>Views and data</h2><p>Club activity is demo data. Added clubs and activity stay in this browser. Match review uses the bundled reconstruction.</p>
+    <div class="review-actions"><a href="${mobile ? 'web.html' : 'mobile.html'}" data-other-layout>${mobile ? 'Desktop layout' : 'Mobile layout'}</a><a href="design-frames.html">Design gallery</a></div></div>
+    <div class="workspace-card"><h2>Admin extra</h2><p>Open the additional Admin screens from the Figma file.</p>
+    <div class="review-actions"><button type="button" data-admin-extra="help">Help</button><button type="button" data-admin-extra="profile">Profile</button><button type="button" data-admin-extra="alerts">Alerts</button><button type="button" data-admin-extra="admin-matches">All Matches</button></div></div>
+    <div class="workspace-card"><h2>Roles & Club Themes</h2><p>Switch between all Figma role workspaces, club branding, and Login & Onboarding.</p>
+    <div class="review-actions" data-role-buttons></div><div class="review-actions" data-club-theme-buttons></div></div>`);
+
+  const comparison = root('matches').querySelector('.match-comparison');
+  const video = comparison.querySelector('[data-match-video]');
+  const cameraVideo = comparison.querySelector('[data-camera-video]');
+  const videoError = comparison.querySelector('[data-video-error]');
+  const cameraError = comparison.querySelector('[data-camera-error]');
+  const fullscreenButton = comparison.querySelector('.full-comparison');
+  const playBoth = comparison.querySelector('[data-play-both]');
+  const comparisonScrub = comparison.querySelector('[data-comparison-scrub]');
+  let videoInitialized = false;
+  let pendingSeek = false;
+  function updateMatchTime() {
+    comparison.querySelector('[data-match-time]').textContent = time(reviewMs);
+    comparison.querySelector('[data-comparison-time]').textContent = `${time(reviewMs)} / ${time(match.duration)}`;
+    comparisonScrub.value = reviewMs;
+  }
+
+  function syncRecording(force = false) {
+    if (cameraVideo.readyState < 1) return;
+    const target = Math.min(cameraVideo.duration, reviewMs / 1000);
+    if ((force || !cameraVideo.seeking) && Math.abs(cameraVideo.currentTime - target) > (force ? .005 : .1)) cameraVideo.currentTime = target;
+  }
+
+  function playRecording() {
+    if (video.paused || video.ended || video.seeking || video.readyState < 3 || cameraVideo.readyState < 2) return;
+    syncRecording();
+    void cameraVideo.play().catch(() => {});
+  }
+  function seekMatch(ms) {
+    reviewMs = Math.max(0, Math.min(match.duration, ms));
+    pendingSeek = video.readyState < 1 || Math.abs(video.currentTime * 1000 - reviewMs) >= 1;
+    if (pendingSeek && video.readyState >= 1) video.currentTime = reviewMs / 1000;
+    syncRecording(true);
+    updateMatchTime();
+  }
+  video.addEventListener('loadedmetadata', () => seekMatch(reviewMs));
+  video.addEventListener('seeked', () => {
+    pendingSeek = false;
+    syncRecording(true);
+    playRecording();
+  });
+  video.addEventListener('seeking', () => {
+    if (!pendingSeek) { reviewMs = Math.round(video.currentTime * 1000); updateMatchTime(); }
+    cameraVideo.pause();
+    syncRecording(true);
+  });
+  video.addEventListener('timeupdate', () => {
+    if (!pendingSeek) { reviewMs = Math.round(video.currentTime * 1000); updateMatchTime(); }
+    syncRecording();
+  });
+  video.addEventListener('play', () => { playBoth.textContent = 'Pause both'; });
+  video.addEventListener('playing', playRecording);
+  video.addEventListener('waiting', () => cameraVideo.pause());
+  function pauseRecording() {
+    cameraVideo.pause();
+    playBoth.textContent = 'Play both';
+  }
+  video.addEventListener('pause', pauseRecording);
+  video.addEventListener('ended', pauseRecording);
+  video.addEventListener('ratechange', () => { cameraVideo.playbackRate = video.playbackRate; });
+  video.addEventListener('error', () => { videoError.hidden = false; });
+  cameraVideo.addEventListener('error', () => { cameraError.hidden = false; });
+  cameraVideo.addEventListener('loadedmetadata', () => {
+    cameraVideo.playbackRate = video.playbackRate;
+    syncRecording(true);
+  });
+  cameraVideo.addEventListener('canplay', playRecording);
+  comparisonScrub.addEventListener('input', () => seekMatch(Number(comparisonScrub.value)));
+  playBoth.addEventListener('click', () => {
+    if (!video.paused) { video.pause(); return; }
+    if (video.ended) seekMatch(0);
+    void video.play().catch(() => {});
+  });
+
+  function setRecording(camera) {
+    const recording = recordings[camera];
+    comparison.querySelector('[data-recording-title]').textContent = `${recording.title} reconstruction`;
+    cameraVideo.setAttribute('aria-label', `Recorded ${recording.title.toLowerCase()} reconstruction`);
+    for (const button of comparison.querySelectorAll('[data-camera]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.camera === camera));
+    }
+    const source = new URL(`media/${recording.file}`, location.href).href;
+    if (cameraVideo.src !== source) {
+      cameraError.hidden = true;
+      cameraVideo.src = source;
+    }
+    syncRecording(true);
+    updateMatchTime();
+  }
+
+  function updateFullscreen() {
+    const fullscreen = document.fullscreenElement === comparison || comparison.classList.contains('screen-expanded');
+    fullscreenButton.setAttribute('aria-pressed', String(fullscreen));
+    fullscreenButton.textContent = fullscreen ? 'Exit full screen' : 'Full screen';
+  }
+
+  fullscreenButton.addEventListener('click', async () => {
+    if (document.fullscreenElement === comparison) await document.exitFullscreen();
+    else if (comparison.classList.contains('screen-expanded')) comparison.classList.remove('screen-expanded');
+    else {
+      try { await comparison.requestFullscreen(); }
+      catch { comparison.classList.add('screen-expanded'); }
+    }
+    updateFullscreen();
+  });
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  comparison.addEventListener('click', event => {
+    const button = event.target.closest('button[data-camera]');
+    if (button) setRecording(button.dataset.camera);
+  });
+
+  function setupHome() {
+    const home = root('home');
+    if (mobile) {
+      home.querySelector('.mhero').innerHTML = `<span class="pill">SAMPLE</span><b>${match.frameCount}</b><span>RECONSTRUCTED FRAMES</span>`;
+      home.querySelector('.mtiles').innerHTML = `<div class="mtile"><b>${match.tracks}</b><span>TRACKS</span></div><div class="mtile b"><b>${observed}</b><span>BALL OBSERVED</span></div><div class="mtile g"><b data-club-count></b><span>DEMO CLUBS</span></div>`;
+      home.querySelector('.mlabel span').textContent = 'MATCH REVIEW';
+      home.querySelectorAll('.mrow').forEach(row => row.remove());
+      home.querySelector('.mbody').insertAdjacentHTML('beforeend', `<button type="button" class="mrow" data-review-time="${moment.time}"><div class="t">Flagged carry</div><div class="s">Open the source clip</div><span class="mtag">${time(moment.time)}</span></button><button type="button" class="mrow y" data-page="analysis"><div class="t">Reconstruction coverage</div><div class="s">Explore ball samples by interval</div></button>`);
+      return;
+    }
+    home.querySelector('.statcard').innerHTML = `<div class="r"><i class="bar"></i><b>1</b><span>SAMPLE MATCH</span></div><div class="r"><i class="bar red"></i><b>${match.moments.length}</b><span>FLAGGED EVENT</span></div><div class="r"><i class="bar blue"></i><b>${match.tracks}</b><span>PLAYER TRACKS</span></div><div class="r"><i class="bar green"></i><b data-club-count></b><span>DEMO CLUBS</span></div>`;
+    home.querySelector('.ribbon').outerHTML = `<button type="button" class="ribbon" data-review-time="${moment.time}">REVIEW FLAGGED CARRY · ${time(moment.time)}</button>`;
+    home.querySelector('.actionbar').innerHTML = `<div class="c"><i class="bar"></i><div><b>P${String(moment.actor).padStart(3, '0')}</b><span>Flagged track</span></div></div><div class="c"><i class="bar green"></i><div><b>P${String(moment.reference).padStart(3, '0')}</b><span>Reference passing option</span></div></div>`;
+    const dots = home.querySelector('.dots');
+    dots.replaceChildren(...match.positions.map(point => {
+      const marker = document.createElement('i');
+      marker.className = `${point.team === 'TEAM_A' ? 'y' : 'r'}${point.id === moment.reference ? ' sel' : ''}`;
+      marker.style.left = `${point.x}%`;
+      marker.style.top = `${point.y}%`;
+      marker.textContent = point.id;
+      marker.title = point.name;
+      return marker;
+    }));
+    const rail = home.querySelector('.rail');
+    rail.innerHTML = `<div class="sec">SAMPLE MATCH</div><div class="big home-action"><b>${time(match.duration)}</b></div><div class="hr"></div><div class="sec">BALL OBSERVATIONS</div><div class="big home-action"><b>${observed}</b></div><p class="coverage-detail">Observed across ${match.frameCount} source frames</p><button class="app-cta home-action" type="button" data-page="analysis">Inspect coverage</button><div class="hr"></div><div class="sec">REVIEW QUEUE</div><div class="feed"><button type="button" class="row" data-review-time="${moment.time}"><i class="bar red"></i><div><div class="m">Flagged carry</div><div class="s">Stage 11 decision analysis</div></div><span class="tc red">${time(moment.time)}</span></button></div>`;
+  }
+
+  function setupAnalysis() {
+    const analysis = root('analysis');
+    const chart = `<h3>BALL OBSERVATIONS BY CLIP TIME</h3><div class="minchart" role="group" aria-label="Ball observations by clip interval"></div><p class="coverage-detail" aria-live="polite"></p><button type="button" class="app-cta review-bucket">Review interval</button>`;
+    const coverage = Math.round(observed / match.frameCount * 100);
+    if (mobile) {
+      analysis.querySelector('.mhero').outerHTML = `<div class="workspace-card home-action"><h2>${coverage}% observed</h2>${chart}</div>`;
+      analysis.querySelector('.mtiles').innerHTML = `<div class="mtile g"><b>${observed}</b><span>OBSERVED</span></div><div class="mtile b"><b>${inferred}</b><span>INFERRED</span></div><div class="mtile"><b>${missing}</b><span>MISSING</span></div>`;
+      analysis.querySelectorAll('.mrow').forEach(row => row.remove());
+      analysis.querySelector('.mlabel span').textContent = 'TEAM ACTIVITY · DEMO';
+      analysis.querySelector('.mbody').insertAdjacentHTML('beforeend', '<div class="panel mobile-hours"><div data-team-hours></div></div>');
+    } else {
+      analysis.querySelector('.topfind').innerHTML = `<span class="tag red">SOURCE COVERAGE</span><div class="big">${coverage}%</div><p>${observed} of ${match.frameCount} frames have an observed ball position.</p>${chart}`;
+      analysis.querySelector('.findings').innerHTML = `<div class="finding"><span class="n g">01</span><div><h4>Observed ball positions</h4><p>Linked to the source frame.</p></div><b class="g">${observed}</b></div><div class="finding"><span class="n b">02</span><div><h4>Inferred ball positions</h4><p>Estimated by reconstruction.</p></div><b class="b">${inferred}</b></div><div class="finding"><span class="n">03</span><div><h4>Missing ball positions</h4><p>No ball position in the reconstruction.</p></div><b>${missing}</b></div>`;
+      analysis.querySelector('.panels').innerHTML = `<div class="panel cut"><h4>TEAM ACTIVITY · DEMO WORKSPACE</h4><div data-team-hours></div></div><div class="panel cut"><h4>FLAGGED EVENT</h4><p class="coverage-detail">Review the carry at ${time(moment.time)} and open the same moment in 3D.</p><button type="button" class="app-cta" data-review-time="${moment.time}">Review carry</button></div>`;
+    }
+    const graph = analysis.querySelector('.minchart');
+    graph.replaceChildren(...match.segments.map((section, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'bucket';
+      button.dataset.bucket = index;
+      button.style.setProperty('--height', `${section.observed / section.frames * 80}%`);
+      button.innerHTML = `<i></i><span>${section.start / 1000}–${section.end / 1000}</span>`;
+      button.setAttribute('aria-label', `${section.start / 1000} to ${section.end / 1000} seconds: ${section.observed} observed frames`);
+      return button;
+    }));
+    selectBucket(0);
+  }
+
+  function selectBucket(index) {
+    selectedBucket = index;
+    const section = match.segments[index];
+    root('analysis').querySelector('.minchart').setAttribute('data-has-selection', '');
+    root('analysis').querySelectorAll('[data-bucket]').forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    root('analysis').querySelector('.coverage-detail').textContent = `${time(section.start)}–${time(section.end)} · ${section.observed} observed · ${section.inferred} inferred · ${section.frames - section.observed - section.inferred} missing`;
+  }
+
+  function updateTeamTotals() {
+    document.querySelectorAll('[data-club-count]').forEach(node => { node.textContent = teams.clubs.length; });
+    const peak = Math.max(1, ...teams.clubs.map(teams.total));
+    root('analysis').querySelector('[data-team-hours]').replaceChildren(...teams.clubs.map(club => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'row';
+      row.dataset.showClub = club.id;
+      row.innerHTML = '<span></span><i></i><b></b>';
+      row.querySelector('span').textContent = club.name;
+      row.querySelector('i').style.width = `${teams.total(club) / peak * 55}%`;
+      row.querySelector('i').className = club.color;
+      row.querySelector('b').textContent = teams.hours(teams.total(club));
+      return row;
+    }));
+  }
+
+  const roleStage = document.createElement('section');
+  roleStage.id = 'role-stage';
+  roleStage.className = `stage screen role-stage${mobile ? ' mstage' : ''}`;
+  roleStage.hidden = true;
+  document.querySelector('.site-pages').append(roleStage);
+
+  const headerRight = document.querySelector('.site-header .right');
+  const roleSelect = document.createElement('select');
+  roleSelect.className = 'role-select';
+  roleSelect.setAttribute('aria-label', 'Workspace role');
+  if (rolesApi) {
+    roleSelect.innerHTML = `${Object.entries(rolesApi.ROLES).map(([id, r]) => `<option value="${id}">${r.label}</option>`).join('')}<option value="login">Login & Onboarding</option>`;
+    headerRight.prepend(roleSelect);
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    let el = document.querySelector('.ui-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'ui-toast';
+      el.setAttribute('role', 'status');
+      document.body.append(el);
+    }
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2400);
+  }
+
+  function renderNavForRole() {
+    if (!rolesApi) return;
+    const isAuth = role === 'login';
+    const navEl = document.querySelector('.wnav nav, .mtabs');
+    if (navEl) navEl.hidden = isAuth;
+    roleSelect.value = role;
+    if (isAuth) return;
+    const cfg = rolesApi.ROLES[role];
+    const avatarEl = document.querySelector('.site-header .avatar');
+    if (avatarEl) avatarEl.textContent = cfg.badge;
+    if (navEl) {
+      navEl.innerHTML = cfg.nav.map(item =>
+        mobile
+          ? `<a href="#${item.id}" data-page="${item.id}"><span>${item.label}</span></a>`
+          : `<a href="#${item.id}" data-page="${item.id}">${item.label}</a>`
+      ).join('');
+    }
+  }
+
+  function syncRoleButtons() {
+    if (!rolesApi) return;
+    const roleBox = root('more').querySelector('[data-role-buttons]');
+    const ctBox = root('more').querySelector('[data-club-theme-buttons]');
+    if (roleBox) {
+      roleBox.innerHTML = `${Object.entries(rolesApi.ROLES).map(([id, r]) => `<button type="button" data-switch-role="${id}" aria-pressed="${role === id}">${r.label}</button>`).join('')}<button type="button" data-open-auth="login">Login & Onboarding</button>`;
+    }
+    if (ctBox) {
+      ctBox.innerHTML = Object.entries(rolesApi.CLUB_THEMES).map(([id, ct]) => `<button type="button" data-club-theme="${id}" aria-pressed="${clubTheme === id}">${ct.label}</button>`).join('');
+    }
+  }
+
+  const screens = [...document.querySelectorAll('.screen')];
+  let activeRoute;
   function applyTheme() {
     document.body.className = theme;
-    document.querySelectorAll('.mtop .logo, .wnav .logo').forEach(function (logo) {
-      logo.src = theme === 'dark' ? 'img/logo-dark.png' : 'img/logo-light.png';
-    });
+    document.body.dataset.clubTheme = clubTheme;
+    const wordmark = theme === 'dark' ? 'replay-wordmark-white.png' : 'replay-wordmark-navy.svg';
+    document.querySelectorAll('.logo').forEach(logo => { logo.src = `img/${wordmark}`; });
+    document.querySelectorAll('[data-theme]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === theme)));
+    if (rolesApi && !mobile) {
+      const ct = rolesApi.CLUB_THEMES[clubTheme] || rolesApi.CLUB_THEMES.default;
+      const h1 = root('home').querySelector('.hero-title h1');
+      if (h1) h1.innerHTML = `${ct.headline}<br/><em>${ct.em}</em>`;
+    }
+    root('more').querySelector('[data-other-layout]').search = new URLSearchParams({ theme, role, clubTheme });
+    syncRoleButtons();
   }
 
-  function go(route) {
-    if (routes.indexOf(route) === -1) route = 'home';
-    var target = document.getElementById(prefix + route);
-    if (!target) { target = document.getElementById(prefix + 'home'); route = 'home'; }
-    screens.forEach(function (s) { s.hidden = s !== target; });
-    document.querySelectorAll('[data-page]').forEach(function (a) {
-      a.classList.toggle('on', a.getAttribute('data-page') === route);
-    });
-    var want = '?theme=' + theme + '#' + route;
-    if (location.search + location.hash !== want) history.replaceState(null, '', want);
-    fit();
-  }
+  let authInit = location.hash.slice(1);
+  if (['login', 'splash1', 'splash2', 'splash3'].includes(authInit)) authScreen = authInit;
 
-  function fit() {
-    var shown = screens.filter(function (s) { return !s.hidden; })[0];
-    if (!shown) return;
-    var w = shown.offsetWidth, h = shown.offsetHeight;
-    var vw = window.innerWidth, vh = window.innerHeight - (isMobile ? 24 : 0);
-    var scale = Math.min(vw / w, vh / h, isMobile ? 1 : 1);
-    shown.style.transform = 'scale(' + scale + ')';
-    shown.style.position = 'absolute';
-    shown.style.left = Math.max(0, (vw - w * scale) / 2) + 'px';
-    shown.style.top = Math.max(0, (vh - h * scale) / 2) + 'px';
-    document.body.style.height = Math.max(vh, h * scale) + 'px';
-  }
-
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest('[data-page]');
-    if (link) { e.preventDefault(); go(link.getAttribute('data-page')); return; }
-    var club = e.target.closest('[data-club]');
-    if (club) {
-      document.querySelectorAll('.club').forEach(function (c) { c.classList.remove('on'); });
-      club.classList.add('on');
-      var name = club.getAttribute('data-club');
-      var hours = club.querySelector('b').textContent;
-      var state = club.querySelector('p').textContent;
-      document.getElementById('detailName').textContent = name;
-      document.getElementById('detailHours').textContent = hours;
-      document.getElementById('openName').textContent = name;
-      var idle = /Idle ([0-9]+) days/i.exec(state);
-      document.getElementById('detailLede').textContent = idle ? 'BARELY USED THE APP THIS MONTH' : 'ACTIVE THIS MONTH';
-      document.getElementById('detailNote').textContent = idle
-        ? hours + ' worked. ' + state + '. Worth a call to the coach.'
-        : hours + ' worked. ' + state + '.';
+  function go(route, update = 'push') {
+    if (rolesApi && role === 'login') {
+      for (const screen of screens) screen.hidden = screen !== roleStage;
+      roleStage.innerHTML = rolesApi.renderAuthScreen(authScreen);
+      query.set('theme', theme);
+      query.set('role', 'login');
+      query.set('clubTheme', clubTheme);
+      const wanted = `?${query}#${authScreen}`;
+      if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
       return;
     }
-    var themeBtn = e.target.closest('[data-theme]');
-    if (themeBtn) {
-      theme = themeBtn.getAttribute('data-theme');
-      applyTheme();
-      history.replaceState(null, '', '?theme=' + theme + (location.hash || '#home'));
-      return;
+
+    const activeCfg = rolesApi ? rolesApi.ROLES[role] : null;
+    const validRoutes = activeCfg ? activeCfg.nav.map(n => n.id) : routes;
+    const isAdminExtra = role === 'admin' && rolesApi && Boolean(rolesApi.ADMIN_EXTRA[route]);
+    if (!isAdminExtra && !validRoutes.includes(route)) route = validRoutes[0];
+
+    renderNavForRole();
+    for (const link of document.querySelectorAll('nav [data-page], .mtabs [data-page]')) {
+      const targetPage = isAdminExtra ? 'more' : route;
+      const active = link.dataset.page === targetPage;
+      link.classList.toggle('on', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+
+    if (isAdminExtra) {
+      for (const screen of screens) screen.hidden = screen !== roleStage;
+      roleStage.innerHTML = rolesApi.ADMIN_EXTRA[route]();
+    } else if (role !== 'admin' && rolesApi) {
+      for (const screen of screens) screen.hidden = screen !== roleStage;
+      const rendered = rolesApi.ROLE_SCREENS[role](clubTheme)[route];
+      roleStage.innerHTML = typeof rendered === 'function' ? rendered(theme) : rendered;
+    } else {
+      for (const screen of screens) screen.hidden = screen !== root(route);
+    }
+
+    if (role === 'admin' && route === 'matches') {
+      if (!videoInitialized) {
+        videoInitialized = true;
+        video.src = 'media/sample_match_source.mp4';
+        setRecording('tactical');
+      }
+      updateMatchTime();
+    } else {
+      video.pause();
+      cameraVideo.pause();
+      comparison.classList.remove('screen-expanded');
+      updateFullscreen();
+    }
+    query.set('theme', theme);
+    query.set('role', role);
+    query.set('clubTheme', clubTheme);
+    const wanted = `?${query}#${route}`;
+    if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
+    if (activeRoute !== route) window.scrollTo(0, 0);
+    activeRoute = route;
+  }
+
+  function openReview(ms) {
+    role = 'admin';
+    seekMatch(ms);
+    go('matches');
+  }
+
+  roleSelect.addEventListener('change', () => {
+    role = roleSelect.value;
+    if (role === 'login') authScreen = 'login';
+    renderNavForRole();
+    go(role === 'login' ? 'login' : 'home');
+  });
+
+  document.addEventListener('submit', event => {
+    if (event.target.matches('[data-auth-login]')) {
+      event.preventDefault();
+      role = 'admin';
+      renderNavForRole();
+      go('home');
+      showToast('Signed in to RE:PLAY');
     }
   });
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 't' || e.key === 'T') {
-      theme = theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
+  document.addEventListener('click', event => {
+    const page = event.target.closest('[data-page]');
+    const themeButton = event.target.closest('[data-theme]');
+    const review = event.target.closest('[data-review-time]');
+    const bucket = event.target.closest('[data-bucket]');
+    const club = event.target.closest('[data-show-club]');
+    const switchRole = event.target.closest('[data-switch-role]');
+    const ctBtn = event.target.closest('[data-club-theme]');
+    const adminExtraBtn = event.target.closest('[data-admin-extra]');
+    const roleRouteBtn = event.target.closest('[data-role-route]');
+    const openAuthBtn = event.target.closest('[data-open-auth]');
+    const exitAuthBtn = event.target.closest('[data-exit-auth]');
+    const splitItem = event.target.closest('[data-split-item]');
+    const toggleSent = event.target.closest('[data-toggle-sent]');
+    const toggleRead = event.target.closest('[data-toggle-read]');
+    const toastBtn = event.target.closest('[data-role-toast]');
+
+    if (page) { event.preventDefault(); go(page.dataset.page); }
+    else if (themeButton) { theme = themeButton.dataset.theme; applyTheme(); go(location.hash.slice(1), 'replace'); }
+    else if (switchRole) { role = switchRole.dataset.switchRole; renderNavForRole(); go('home'); }
+    else if (ctBtn) { clubTheme = ctBtn.dataset.clubTheme; applyTheme(); go(location.hash.slice(1), 'replace'); }
+    else if (adminExtraBtn) { role = 'admin'; go(adminExtraBtn.dataset.adminExtra); }
+    else if (roleRouteBtn) { role = 'admin'; go(roleRouteBtn.dataset.roleRoute); }
+    else if (openAuthBtn) { role = 'login'; authScreen = openAuthBtn.dataset.openAuth; renderNavForRole(); go(authScreen); }
+    else if (exitAuthBtn) { role = 'admin'; renderNavForRole(); go('home'); }
+    else if (splitItem) {
+      const list = splitItem.closest('[data-split-list]');
+      const detail = list.closest('.role-split').querySelector('[data-split-detail]');
+      list.querySelectorAll('[data-split-item]').forEach(btn => btn.classList.toggle('on', btn === splitItem));
+      detail.querySelector('[data-d-name]').textContent = splitItem.querySelector('strong').textContent.toUpperCase();
+      detail.querySelector('[data-d-metric]').textContent = splitItem.querySelector('b').textContent;
+      detail.querySelector('[data-d-note]').textContent = splitItem.querySelector('small').textContent;
     }
+    else if (toggleSent) {
+      const sent = toggleSent.textContent.trim() === 'SENT';
+      toggleSent.textContent = sent ? 'SEND' : 'SENT';
+      showToast(sent ? 'Clip returned to queue' : 'Clip sent to MR headset');
+    }
+    else if (toggleRead) {
+      const isRead = toggleRead.textContent.trim() === 'READ';
+      toggleRead.textContent = isRead ? 'UNREAD' : 'READ';
+    }
+    else if (toastBtn) { showToast(toastBtn.dataset.roleToast); }
+    else if (review) openReview(Number(review.dataset.reviewTime));
+    else if (bucket) selectBucket(Number(bucket.dataset.bucket));
+    else if (event.target.closest('.review-bucket')) openReview(match.segments[selectedBucket].start);
+    else if (club) { teams.select(club.dataset.showClub); go('teams'); }
   });
 
-  window.addEventListener('resize', fit);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && comparison.classList.contains('screen-expanded')) {
+      comparison.classList.remove('screen-expanded');
+      updateFullscreen();
+    }
+    if (event.key.toLowerCase() !== 't' || event.ctrlKey || event.metaKey || event.altKey || event.target.closest('input, textarea, select, dialog, [contenteditable]')) return;
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    go(location.hash.slice(1), 'replace');
+  });
+  window.addEventListener('hashchange', () => go(location.hash.slice(1), 'replace'));
+  window.addEventListener('replay-teams-change', updateTeamTotals);
+  setupHome();
+  setupAnalysis();
+  updateTeamTotals();
+  document.querySelectorAll('.live').forEach(label => { label.textContent = 'DEMO'; });
+  document.querySelectorAll('.statusbar').forEach(bar => { bar.innerHTML = '<span class="match">RE:PLAY · DEMO WORKSPACE</span><span class="right">Local browser data</span>'; });
   applyTheme();
-  go((location.hash || '#home').slice(1).split('?')[0]);
+  go(location.hash.slice(1), 'replace');
 })();

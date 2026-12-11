@@ -1,35 +1,15 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>RE:PLAY · UI B screens</title>
-<style>
-@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:#0B1226;color:#fff;font-family:Inter,system-ui,sans-serif;padding:44px 40px 90px}
-h1{font-size:32px;font-weight:900;letter-spacing:-.02em;margin:0 0 8px}
-p.lede{color:#8B97B8;margin:0 0 36px;font-size:14px;max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
-a.card{display:block;background:#111B3E;border:1px solid rgba(255,255,255,.09);padding:12px;transition:.15s;text-decoration:none;color:inherit}
-a.card:hover{border-color:#FFD200;transform:translateY(-2px)}
-a.card img{width:100%;display:block;border:1px solid rgba(255,255,255,.06)}
-a.card b{display:block;margin-top:10px;font-size:13px;letter-spacing:.04em}
-a.card span{display:block;margin-top:3px;font-size:11px;color:#8B97B8}
-.note{margin-top:34px;font-size:12.5px;color:#8B97B8;max-width:80ch;line-height:1.6}
-</style></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RE:PLAY</title>
+  <script>
+    const page = matchMedia('(max-width: 600px)').matches ? 'mobile.html' : 'web.html';
+    location.replace(page + location.search + (location.hash || '#teams'));
+  </script>
+</head>
 <body>
-<h1>RE:PLAY · UI B, all screens</h1>
-<p class="lede">Every screen from the Figma file, rebuilt as a live page. The thumbnails are the design frames; click one to open the working page.</p>
-<div class="grid">
-    <a class="card" href="web.html?theme=light#home"><img src="img/frames/web-home-light.png" alt="Web · Home (light)"/><b>Web · Home (light)</b><span>1441×901 · live page</span></a>
-    <a class="card" href="web.html?theme=light#teams"><img src="img/frames/web-teams-light.png" alt="Web · Teams (light)"/><b>Web · Teams (light)</b><span>1441×901 · live page</span></a>
-    <a class="card" href="web.html?theme=light#analysis"><img src="img/frames/web-analysis-light.png" alt="Web · Analysis (light)"/><b>Web · Analysis (light)</b><span>1441×901 · live page</span></a>
-    <a class="card" href="web.html?theme=dark#analysis"><img src="img/frames/web-analysis-dark.png" alt="Web · Analysis (dark)"/><b>Web · Analysis (dark)</b><span>1441×901 · live page</span></a>
-    <a class="card" href="mobile.html?theme=light#home"><img src="img/frames/mobile-home-light.png" alt="Mobile · Home (light)"/><b>Mobile · Home (light)</b><span>391×845 · live page</span></a>
-    <a class="card" href="mobile.html?theme=light#teams"><img src="img/frames/mobile-teams-light.png" alt="Mobile · Teams (light)"/><b>Mobile · Teams (light)</b><span>391×845 · live page</span></a>
-    <a class="card" href="mobile.html?theme=light#analysis"><img src="img/frames/mobile-analysis-light.png" alt="Mobile · Analysis (light)"/><b>Mobile · Analysis (light)</b><span>391×845 · live page</span></a>
-    <a class="card" href="mobile.html?theme=dark#home"><img src="img/frames/mobile-home-dark.png" alt="Mobile · Home (dark)"/><b>Mobile · Home (dark)</b><span>391×845 · live page</span></a>
-    <a class="card" href="mobile.html?theme=dark#teams"><img src="img/frames/mobile-teams-dark.png" alt="Mobile · Teams (dark)"/><b>Mobile · Teams (dark)</b><span>391×845 · live page</span></a>
-    <a class="card" href="mobile.html?theme=dark#analysis"><img src="img/frames/mobile-analysis-dark.png" alt="Mobile · Analysis (dark)"/><b>Mobile · Analysis (dark)</b><span>391×845 · live page</span></a>
-</div>
-<p class="note">Inside a page: the top nav and the tab bar switch screens, the club list on Teams drives the detail panel, T flips light and dark. No frameworks, no external requests, works offline.</p>
-</body></html>
+  <a href="web.html#teams">Open RE:PLAY</a>
+</body>
+</html>

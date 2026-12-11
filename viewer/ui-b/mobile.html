@@ -4,10 +4,11 @@
 <title>RE:PLAY mobile</title>
 <link rel="stylesheet" href="assets/ui.css"/>
 </head>
-<body class="light">
+<body class="light" data-layout="mobile">
+<header class="mtop site-header"><img class="logo" src="img/replay-wordmark-navy.svg" alt="RE:PLAY"/><div class="right"><span class="live"><i></i>LIVE</span><span class="avatar"></span></div></header>
+<main class="site-pages">
 
 <section class="stage mstage screen" id="m-home" data-screen="m-home">
-  <div class="mtop"><img class="logo" src="img/logo-light.png" alt="RE:PLAY"/><div class="right"><span class="live"><i></i>LIVE</span><span class="avatar"></span></div></div><div class="mline"></div>
   <div class="mbody">
     <div class="eyebrow"><i class="sq"></i>ADMIN · CONTROL ROOM</div>
     <h1>CONTROL <em>ROOM</em></h1>
@@ -28,11 +29,9 @@
     <div class="mrow y"><div class="t">19:40</div><div class="s">Lost mark · <b>#4</b></div><span class="mtag y">OPEN</span></div>
     <div class="mrow b"><div class="t">11:05</div><div class="s">Shape broke · <b>#8</b></div><span class="mtag b">OPEN</span></div>
   </div>
-  <div class="mtabs"><a href="#home" data-page="home" class="on"><span>HOME</span></a><a href="#teams" data-page="teams"><span>TEAMS</span></a><a href="#matches" data-page="matches"><span>MATCHES</span></a><a href="#analysis" data-page="analysis"><span>ANALYSIS</span></a><a href="#more" data-page="more"><span>MORE</span></a></div>
 </section>
 
 <section class="stage mstage screen" id="m-teams" data-screen="m-teams" hidden>
-  <div class="mtop"><img class="logo" src="img/logo-light.png" alt="RE:PLAY"/><div class="right"><span class="live"><i></i>LIVE</span><span class="avatar"></span></div></div><div class="mline"></div>
   <div class="mbody">
     <div class="eyebrow"><i class="sq"></i>ADMIN · TEAMS</div>
     <h1>MY <em>TEAMS</em></h1>
@@ -53,11 +52,9 @@
     <div class="mrow y"><div class="t">U15</div><div class="s">Active 3 days ago</div><span class="mtag y">24h</span></div>
     <div class="mrow"><div class="t">U13</div><div class="s">Idle 6 days</div><span class="mtag">9h</span></div>
   </div>
-  <div class="mtabs"><a href="#home" data-page="home"><span>HOME</span></a><a href="#teams" data-page="teams" class="on"><span>TEAMS</span></a><a href="#matches" data-page="matches"><span>MATCHES</span></a><a href="#analysis" data-page="analysis"><span>ANALYSIS</span></a><a href="#more" data-page="more"><span>MORE</span></a></div>
 </section>
 
 <section class="stage mstage screen" id="m-analysis" data-screen="m-analysis" hidden>
-  <div class="mtop"><img class="logo" src="img/logo-light.png" alt="RE:PLAY"/><div class="right"><span class="live"><i></i>LIVE</span><span class="avatar"></span></div></div><div class="mline"></div>
   <div class="mbody">
     <div class="eyebrow"><i class="sq"></i>ADMIN · ANALYSIS</div>
     <h1>KEY <em>FINDINGS</em></h1>
@@ -78,7 +75,11 @@
     <div class="mrow y"><div class="t">U13 barely used</div><div class="s">9h vs 31h for U18</div><span class="mtag y">9h</span></div>
     <div class="mrow g"><div class="t">MR fixes rising</div><div class="s">Replay works</div><span class="mtag g">+12%</span></div>
   </div>
-  <div class="mtabs"><a href="#home" data-page="home"><span>HOME</span></a><a href="#teams" data-page="teams"><span>TEAMS</span></a><a href="#matches" data-page="matches"><span>MATCHES</span></a><a href="#analysis" data-page="analysis" class="on"><span>ANALYSIS</span></a><a href="#more" data-page="more"><span>MORE</span></a></div>
 </section>
+</main>
+<nav class="mtabs" aria-label="Main navigation"><a href="#home" data-page="home" class="on"><span>HOME</span></a><a href="#teams" data-page="teams"><span>TEAMS</span></a><a href="#matches" data-page="matches"><span>MATCHES</span></a><a href="#analysis" data-page="analysis"><span>ANALYSIS</span></a><a href="#more" data-page="more"><span>MORE</span></a></nav>
+<script src="assets/match-data.js"></script>
+<script src="assets/teams.js"></script>
+<script src="assets/roles.js"></script>
 <script src="assets/ui.js"></script>
 </body></html>
