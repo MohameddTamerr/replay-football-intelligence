@@ -2,6 +2,23 @@
 
 The cut runs 5:00 at 1920 × 1080, 30 fps, H.264. It opens with three synchronized views of frame 22. Each footage segment has a short explanation set directly over the image. Remotion provides the captions, opening graphics, cards, and count-ups. HyperFrames renders the player-picker and camera chapter. FFmpeg assembles the footage with hard cuts. The full-narration export reads all 41 English caption lines, timed to the shots in `video/narration.json`.
 
+## Explainer opening and calibration cut
+
+`video/out/replay_submission_explainer_cut.mp4` runs 5:00. These shots replace the first 14 seconds and the calibration and headset cards between 04:28 and 04:50 in the music version. Other program times follow the table below.
+
+| Program time | Shot | Source |
+| --- | --- | --- |
+| 00:00–00:03.100 | Where would you pass? Broadcast into the recorded player view | First 3.100 s of `video/work/stronger-opening/hook-render.mp4` |
+| 00:03.100–00:07.100 | Synchronized broadcast and 3D replay | `viewer/ui-b/media/sample_match_source.mp4` and `viewer/ui-b/media/match-tactical.mp4`, both from 0.880 s |
+| 00:07.100–00:09 | Coach review | `video/work/captures/coach-source.mp4` |
+| 00:09–00:11 | Player-height replay | `viewer/ui-b/media/match-first-person.mp4`, from 0.880 s |
+| 00:11–00:14 | RE:PLAY title and university credit | Original title card at 00:05 in the earlier export |
+| 04:28–04:34 | Calibration evidence with the missing-frame count | `data/test/known_true_replay.mp4`, source 01:16–01:22, and `outputs/validation/cv41/known_true_replay_fullspan/scenario_summary.json` |
+| 04:34–04:42 | Calibration count and why it affects player positions | Still from the same source interval |
+| 04:42–04:50 | Planned headset features | `docs/PHASE3D15_COACH_INTELLIGENCE.md` and `replay/core/stage_catalog.py` |
+
+## Original five-minute cut
+
 | Program time | Shot | Source |
 | --- | --- | --- |
 | 00:00–00:05 | One play, three views | Live captures `orbit.mp4`, `hero-third.mp4`, and `hero-first.mp4` from `video/work/captures/`. All use source frame 22 at 0.880 s. The player cameras use P019. |
