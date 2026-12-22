@@ -53,6 +53,7 @@ class TrackAttributes(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     track_id: int = Field(..., ge=1, description="Persistent visual track ID matching Stage 4 canonical track")
+    player_id: Optional[str] = Field(None, description="Persistent player identity (e.g. P007)")
     class_name: str = Field(..., description="Canonical entity class: player, goalkeeper, referee, ball")
     team: TeamAffiliation = Field(..., description="Team affiliation decision")
     jersey: JerseyRecognition = Field(..., description="Jersey recognition decision")

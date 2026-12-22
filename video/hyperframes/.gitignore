@@ -1,0 +1,5 @@
+assets/
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+renders/

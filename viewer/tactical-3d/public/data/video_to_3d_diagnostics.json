@@ -1,0 +1,1151 @@
+{
+  "scope": "diagnostics_without_independent_identity_or_position_ground_truth",
+  "synchronization": {
+    "scenario_frames": 250,
+    "first_frame": 0,
+    "last_frame": 249,
+    "first_source_timestamp_ms": 0,
+    "last_source_timestamp_ms": 9960,
+    "constant_40ms_steps": true,
+    "frame_timestamp_formula_holds": true
+  },
+  "sample_counts": {
+    "observed": 5474,
+    "inferred": 54,
+    "missing_slots": 1472,
+    "rejected": 365
+  },
+  "calibration": {
+    "homography_present_frames": 250,
+    "total_frames": 250,
+    "frame_global_shift_candidates": [],
+    "status_is_availability_not_accuracy": true
+  },
+  "identity": {
+    "tracker_identity_count": 28,
+    "verified_physical_player_count": null,
+    "duplicate_identity_candidates": [
+      {
+        "entity_ids": [
+          "track:31",
+          "track:32"
+        ],
+        "overlap_frames": 82,
+        "example": {
+          "frame_id": 122,
+          "pitch_distance_m": 0.0,
+          "bbox_iou": 0.986
+        }
+      },
+      {
+        "entity_ids": [
+          "track:23",
+          "track:25"
+        ],
+        "overlap_frames": 11,
+        "example": {
+          "frame_id": 0,
+          "pitch_distance_m": 0.304,
+          "bbox_iou": 0.585
+        }
+      },
+      {
+        "entity_ids": [
+          "track:25",
+          "track:3"
+        ],
+        "overlap_frames": 7,
+        "example": {
+          "frame_id": 125,
+          "pitch_distance_m": 0.394,
+          "bbox_iou": 0.338
+        }
+      },
+      {
+        "entity_ids": [
+          "track:25",
+          "track:27"
+        ],
+        "overlap_frames": 6,
+        "example": {
+          "frame_id": 8,
+          "pitch_distance_m": 0.314,
+          "bbox_iou": 0.648
+        }
+      },
+      {
+        "entity_ids": [
+          "track:23",
+          "track:27"
+        ],
+        "overlap_frames": 3,
+        "example": {
+          "frame_id": 12,
+          "pitch_distance_m": 0.98,
+          "bbox_iou": 0.556
+        }
+      },
+      {
+        "entity_ids": [
+          "track:29",
+          "track:33"
+        ],
+        "overlap_frames": 2,
+        "example": {
+          "frame_id": 145,
+          "pitch_distance_m": 0.071,
+          "bbox_iou": 0.836
+        }
+      }
+    ],
+    "short_or_fragmented_track_candidates": [
+      {
+        "entity_id": "track:30",
+        "first_frame": 198,
+        "last_frame": 200,
+        "sample_count": 3,
+        "observed_count": 0,
+        "coverage_percent": 1.2
+      },
+      {
+        "entity_id": "track:27",
+        "first_frame": 8,
+        "last_frame": 14,
+        "sample_count": 7,
+        "observed_count": 4,
+        "coverage_percent": 2.8
+      },
+      {
+        "entity_id": "track:33",
+        "first_frame": 145,
+        "last_frame": 165,
+        "sample_count": 18,
+        "observed_count": 15,
+        "coverage_percent": 7.2
+      },
+      {
+        "entity_id": "track:24",
+        "first_frame": 0,
+        "last_frame": 18,
+        "sample_count": 19,
+        "observed_count": 16,
+        "coverage_percent": 7.6
+      },
+      {
+        "entity_id": "track:29",
+        "first_frame": 114,
+        "last_frame": 249,
+        "sample_count": 84,
+        "observed_count": 81,
+        "coverage_percent": 33.6
+      },
+      {
+        "entity_id": "track:31",
+        "first_frame": 119,
+        "last_frame": 244,
+        "sample_count": 85,
+        "observed_count": 61,
+        "coverage_percent": 34.0
+      },
+      {
+        "entity_id": "track:32",
+        "first_frame": 122,
+        "last_frame": 249,
+        "sample_count": 128,
+        "observed_count": 125,
+        "coverage_percent": 51.2
+      }
+    ],
+    "independent_identity_verification_available": false
+  },
+  "motion": {
+    "jump_threshold_mps": 12.0,
+    "jump_event_count": 85,
+    "largest_jump_events": [
+      {
+        "entity_id": "track:13",
+        "from_frame": 140,
+        "to_frame": 141,
+        "gap_ms": 40,
+        "distance_m": 2.707,
+        "implied_speed_mps": 67.68
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 139,
+        "to_frame": 140,
+        "gap_ms": 40,
+        "distance_m": 1.873,
+        "implied_speed_mps": 46.82
+      },
+      {
+        "entity_id": "track:14",
+        "from_frame": 147,
+        "to_frame": 148,
+        "gap_ms": 40,
+        "distance_m": 1.773,
+        "implied_speed_mps": 44.32
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 138,
+        "to_frame": 139,
+        "gap_ms": 40,
+        "distance_m": 1.527,
+        "implied_speed_mps": 38.19
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 92,
+        "to_frame": 93,
+        "gap_ms": 40,
+        "distance_m": 1.477,
+        "implied_speed_mps": 36.93
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 128,
+        "to_frame": 129,
+        "gap_ms": 40,
+        "distance_m": 1.319,
+        "implied_speed_mps": 32.98
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 104,
+        "to_frame": 105,
+        "gap_ms": 40,
+        "distance_m": 1.22,
+        "implied_speed_mps": 30.5
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 192,
+        "to_frame": 193,
+        "gap_ms": 40,
+        "distance_m": 1.209,
+        "implied_speed_mps": 30.23
+      },
+      {
+        "entity_id": "track:12",
+        "from_frame": 231,
+        "to_frame": 232,
+        "gap_ms": 40,
+        "distance_m": 1.203,
+        "implied_speed_mps": 30.08
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 98,
+        "to_frame": 99,
+        "gap_ms": 40,
+        "distance_m": 1.106,
+        "implied_speed_mps": 27.64
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 16,
+        "to_frame": 17,
+        "gap_ms": 40,
+        "distance_m": 1.094,
+        "implied_speed_mps": 27.36
+      },
+      {
+        "entity_id": "track:14",
+        "from_frame": 142,
+        "to_frame": 143,
+        "gap_ms": 40,
+        "distance_m": 1.038,
+        "implied_speed_mps": 25.95
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 199,
+        "to_frame": 200,
+        "gap_ms": 40,
+        "distance_m": 1.014,
+        "implied_speed_mps": 25.36
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 121,
+        "to_frame": 122,
+        "gap_ms": 40,
+        "distance_m": 0.977,
+        "implied_speed_mps": 24.44
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 125,
+        "to_frame": 126,
+        "gap_ms": 40,
+        "distance_m": 0.973,
+        "implied_speed_mps": 24.31
+      },
+      {
+        "entity_id": "track:12",
+        "from_frame": 229,
+        "to_frame": 230,
+        "gap_ms": 40,
+        "distance_m": 0.952,
+        "implied_speed_mps": 23.8
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 93,
+        "to_frame": 94,
+        "gap_ms": 40,
+        "distance_m": 0.942,
+        "implied_speed_mps": 23.55
+      },
+      {
+        "entity_id": "track:8",
+        "from_frame": 115,
+        "to_frame": 116,
+        "gap_ms": 40,
+        "distance_m": 0.921,
+        "implied_speed_mps": 23.02
+      },
+      {
+        "entity_id": "track:14",
+        "from_frame": 140,
+        "to_frame": 141,
+        "gap_ms": 40,
+        "distance_m": 0.919,
+        "implied_speed_mps": 22.98
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 186,
+        "to_frame": 187,
+        "gap_ms": 40,
+        "distance_m": 0.918,
+        "implied_speed_mps": 22.95
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 120,
+        "to_frame": 121,
+        "gap_ms": 40,
+        "distance_m": 0.894,
+        "implied_speed_mps": 22.36
+      },
+      {
+        "entity_id": "track:14",
+        "from_frame": 135,
+        "to_frame": 136,
+        "gap_ms": 40,
+        "distance_m": 0.888,
+        "implied_speed_mps": 22.19
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 197,
+        "to_frame": 198,
+        "gap_ms": 40,
+        "distance_m": 0.865,
+        "implied_speed_mps": 21.62
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 129,
+        "to_frame": 130,
+        "gap_ms": 40,
+        "distance_m": 0.851,
+        "implied_speed_mps": 21.29
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 213,
+        "to_frame": 214,
+        "gap_ms": 40,
+        "distance_m": 0.831,
+        "implied_speed_mps": 20.77
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 87,
+        "to_frame": 88,
+        "gap_ms": 40,
+        "distance_m": 0.806,
+        "implied_speed_mps": 20.16
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 124,
+        "to_frame": 125,
+        "gap_ms": 40,
+        "distance_m": 0.798,
+        "implied_speed_mps": 19.95
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 13,
+        "to_frame": 14,
+        "gap_ms": 40,
+        "distance_m": 0.792,
+        "implied_speed_mps": 19.8
+      },
+      {
+        "entity_id": "track:29",
+        "from_frame": 118,
+        "to_frame": 119,
+        "gap_ms": 40,
+        "distance_m": 0.786,
+        "implied_speed_mps": 19.66
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 86,
+        "to_frame": 87,
+        "gap_ms": 40,
+        "distance_m": 0.782,
+        "implied_speed_mps": 19.56
+      },
+      {
+        "entity_id": "track:29",
+        "from_frame": 128,
+        "to_frame": 129,
+        "gap_ms": 40,
+        "distance_m": 0.766,
+        "implied_speed_mps": 19.14
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 129,
+        "to_frame": 130,
+        "gap_ms": 40,
+        "distance_m": 0.733,
+        "implied_speed_mps": 18.34
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 194,
+        "to_frame": 195,
+        "gap_ms": 40,
+        "distance_m": 0.716,
+        "implied_speed_mps": 17.9
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 130,
+        "to_frame": 131,
+        "gap_ms": 40,
+        "distance_m": 0.716,
+        "implied_speed_mps": 17.9
+      },
+      {
+        "entity_id": "track:11",
+        "from_frame": 185,
+        "to_frame": 186,
+        "gap_ms": 40,
+        "distance_m": 0.715,
+        "implied_speed_mps": 17.87
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 108,
+        "to_frame": 109,
+        "gap_ms": 40,
+        "distance_m": 0.705,
+        "implied_speed_mps": 17.63
+      },
+      {
+        "entity_id": "track:5",
+        "from_frame": 107,
+        "to_frame": 108,
+        "gap_ms": 40,
+        "distance_m": 0.683,
+        "implied_speed_mps": 17.08
+      },
+      {
+        "entity_id": "track:5",
+        "from_frame": 117,
+        "to_frame": 118,
+        "gap_ms": 40,
+        "distance_m": 0.681,
+        "implied_speed_mps": 17.02
+      },
+      {
+        "entity_id": "track:11",
+        "from_frame": 137,
+        "to_frame": 138,
+        "gap_ms": 40,
+        "distance_m": 0.677,
+        "implied_speed_mps": 16.92
+      },
+      {
+        "entity_id": "track:6",
+        "from_frame": 156,
+        "to_frame": 157,
+        "gap_ms": 40,
+        "distance_m": 0.672,
+        "implied_speed_mps": 16.8
+      },
+      {
+        "entity_id": "track:12",
+        "from_frame": 169,
+        "to_frame": 170,
+        "gap_ms": 40,
+        "distance_m": 0.665,
+        "implied_speed_mps": 16.62
+      },
+      {
+        "entity_id": "track:29",
+        "from_frame": 114,
+        "to_frame": 115,
+        "gap_ms": 40,
+        "distance_m": 0.664,
+        "implied_speed_mps": 16.6
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 109,
+        "to_frame": 110,
+        "gap_ms": 40,
+        "distance_m": 0.658,
+        "implied_speed_mps": 16.45
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 180,
+        "to_frame": 181,
+        "gap_ms": 40,
+        "distance_m": 0.651,
+        "implied_speed_mps": 16.28
+      },
+      {
+        "entity_id": "track:29",
+        "from_frame": 130,
+        "to_frame": 131,
+        "gap_ms": 40,
+        "distance_m": 0.635,
+        "implied_speed_mps": 15.88
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 99,
+        "to_frame": 100,
+        "gap_ms": 40,
+        "distance_m": 0.631,
+        "implied_speed_mps": 15.78
+      },
+      {
+        "entity_id": "track:12",
+        "from_frame": 233,
+        "to_frame": 234,
+        "gap_ms": 40,
+        "distance_m": 0.63,
+        "implied_speed_mps": 15.76
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 12,
+        "to_frame": 13,
+        "gap_ms": 40,
+        "distance_m": 0.622,
+        "implied_speed_mps": 15.54
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 197,
+        "to_frame": 198,
+        "gap_ms": 40,
+        "distance_m": 0.59,
+        "implied_speed_mps": 14.76
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 115,
+        "to_frame": 116,
+        "gap_ms": 40,
+        "distance_m": 0.589,
+        "implied_speed_mps": 14.74
+      },
+      {
+        "entity_id": "track:3",
+        "from_frame": 12,
+        "to_frame": 13,
+        "gap_ms": 40,
+        "distance_m": 0.582,
+        "implied_speed_mps": 14.55
+      },
+      {
+        "entity_id": "track:14",
+        "from_frame": 145,
+        "to_frame": 146,
+        "gap_ms": 40,
+        "distance_m": 0.579,
+        "implied_speed_mps": 14.47
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 152,
+        "to_frame": 153,
+        "gap_ms": 40,
+        "distance_m": 0.575,
+        "implied_speed_mps": 14.37
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 183,
+        "to_frame": 184,
+        "gap_ms": 40,
+        "distance_m": 0.572,
+        "implied_speed_mps": 14.31
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 113,
+        "to_frame": 114,
+        "gap_ms": 40,
+        "distance_m": 0.566,
+        "implied_speed_mps": 14.16
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 18,
+        "to_frame": 19,
+        "gap_ms": 40,
+        "distance_m": 0.56,
+        "implied_speed_mps": 14.0
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 214,
+        "to_frame": 215,
+        "gap_ms": 40,
+        "distance_m": 0.551,
+        "implied_speed_mps": 13.77
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 17,
+        "to_frame": 18,
+        "gap_ms": 40,
+        "distance_m": 0.541,
+        "implied_speed_mps": 13.53
+      },
+      {
+        "entity_id": "track:11",
+        "from_frame": 176,
+        "to_frame": 177,
+        "gap_ms": 40,
+        "distance_m": 0.541,
+        "implied_speed_mps": 13.52
+      },
+      {
+        "entity_id": "track:16",
+        "from_frame": 148,
+        "to_frame": 149,
+        "gap_ms": 40,
+        "distance_m": 0.54,
+        "implied_speed_mps": 13.51
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 42,
+        "to_frame": 43,
+        "gap_ms": 40,
+        "distance_m": 0.54,
+        "implied_speed_mps": 13.5
+      },
+      {
+        "entity_id": "track:8",
+        "from_frame": 149,
+        "to_frame": 150,
+        "gap_ms": 40,
+        "distance_m": 0.536,
+        "implied_speed_mps": 13.4
+      },
+      {
+        "entity_id": "track:3",
+        "from_frame": 3,
+        "to_frame": 4,
+        "gap_ms": 40,
+        "distance_m": 0.534,
+        "implied_speed_mps": 13.34
+      },
+      {
+        "entity_id": "track:3",
+        "from_frame": 88,
+        "to_frame": 89,
+        "gap_ms": 40,
+        "distance_m": 0.53,
+        "implied_speed_mps": 13.26
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 185,
+        "to_frame": 186,
+        "gap_ms": 40,
+        "distance_m": 0.53,
+        "implied_speed_mps": 13.25
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 161,
+        "to_frame": 162,
+        "gap_ms": 40,
+        "distance_m": 0.528,
+        "implied_speed_mps": 13.19
+      },
+      {
+        "entity_id": "track:11",
+        "from_frame": 159,
+        "to_frame": 160,
+        "gap_ms": 40,
+        "distance_m": 0.526,
+        "implied_speed_mps": 13.16
+      },
+      {
+        "entity_id": "track:6",
+        "from_frame": 144,
+        "to_frame": 145,
+        "gap_ms": 40,
+        "distance_m": 0.525,
+        "implied_speed_mps": 13.12
+      },
+      {
+        "entity_id": "track:12",
+        "from_frame": 232,
+        "to_frame": 233,
+        "gap_ms": 40,
+        "distance_m": 0.522,
+        "implied_speed_mps": 13.06
+      },
+      {
+        "entity_id": "track:13",
+        "from_frame": 171,
+        "to_frame": 172,
+        "gap_ms": 40,
+        "distance_m": 0.517,
+        "implied_speed_mps": 12.92
+      },
+      {
+        "entity_id": "track:8",
+        "from_frame": 96,
+        "to_frame": 97,
+        "gap_ms": 40,
+        "distance_m": 0.517,
+        "implied_speed_mps": 12.92
+      },
+      {
+        "entity_id": "track:8",
+        "from_frame": 105,
+        "to_frame": 106,
+        "gap_ms": 40,
+        "distance_m": 0.511,
+        "implied_speed_mps": 12.77
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 199,
+        "to_frame": 200,
+        "gap_ms": 40,
+        "distance_m": 0.508,
+        "implied_speed_mps": 12.7
+      },
+      {
+        "entity_id": "track:14",
+        "from_frame": 139,
+        "to_frame": 140,
+        "gap_ms": 40,
+        "distance_m": 0.505,
+        "implied_speed_mps": 12.63
+      },
+      {
+        "entity_id": "track:6",
+        "from_frame": 124,
+        "to_frame": 125,
+        "gap_ms": 40,
+        "distance_m": 0.504,
+        "implied_speed_mps": 12.59
+      },
+      {
+        "entity_id": "track:12",
+        "from_frame": 172,
+        "to_frame": 173,
+        "gap_ms": 40,
+        "distance_m": 0.503,
+        "implied_speed_mps": 12.57
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 181,
+        "to_frame": 182,
+        "gap_ms": 40,
+        "distance_m": 0.498,
+        "implied_speed_mps": 12.44
+      },
+      {
+        "entity_id": "track:6",
+        "from_frame": 177,
+        "to_frame": 178,
+        "gap_ms": 40,
+        "distance_m": 0.497,
+        "implied_speed_mps": 12.43
+      },
+      {
+        "entity_id": "track:16",
+        "from_frame": 30,
+        "to_frame": 31,
+        "gap_ms": 40,
+        "distance_m": 0.491,
+        "implied_speed_mps": 12.27
+      },
+      {
+        "entity_id": "track:15",
+        "from_frame": 195,
+        "to_frame": 196,
+        "gap_ms": 40,
+        "distance_m": 0.49,
+        "implied_speed_mps": 12.25
+      },
+      {
+        "entity_id": "track:19",
+        "from_frame": 179,
+        "to_frame": 180,
+        "gap_ms": 40,
+        "distance_m": 0.49,
+        "implied_speed_mps": 12.25
+      },
+      {
+        "entity_id": "track:23",
+        "from_frame": 41,
+        "to_frame": 42,
+        "gap_ms": 40,
+        "distance_m": 0.488,
+        "implied_speed_mps": 12.2
+      },
+      {
+        "entity_id": "track:22",
+        "from_frame": 110,
+        "to_frame": 111,
+        "gap_ms": 40,
+        "distance_m": 0.485,
+        "implied_speed_mps": 12.12
+      },
+      {
+        "entity_id": "track:23",
+        "from_frame": 18,
+        "to_frame": 19,
+        "gap_ms": 40,
+        "distance_m": 0.484,
+        "implied_speed_mps": 12.1
+      },
+      {
+        "entity_id": "track:25",
+        "from_frame": 124,
+        "to_frame": 125,
+        "gap_ms": 40,
+        "distance_m": 0.483,
+        "implied_speed_mps": 12.08
+      }
+    ],
+    "internal_missing_run_count": 17,
+    "longest_internal_missing_runs": [
+      {
+        "entity_id": "track:31",
+        "start_frame": 161,
+        "end_frame": 189,
+        "length_frames": 29
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 146,
+        "end_frame": 163,
+        "length_frames": 18
+      },
+      {
+        "entity_id": "track:23",
+        "start_frame": 27,
+        "end_frame": 40,
+        "length_frames": 14
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 189,
+        "end_frame": 202,
+        "length_frames": 14
+      },
+      {
+        "entity_id": "track:25",
+        "start_frame": 131,
+        "end_frame": 137,
+        "length_frames": 7
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 165,
+        "end_frame": 171,
+        "length_frames": 7
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 237,
+        "end_frame": 243,
+        "length_frames": 7
+      },
+      {
+        "entity_id": "track:31",
+        "start_frame": 139,
+        "end_frame": 143,
+        "length_frames": 5
+      },
+      {
+        "entity_id": "track:31",
+        "start_frame": 226,
+        "end_frame": 230,
+        "length_frames": 5
+      },
+      {
+        "entity_id": "track:33",
+        "start_frame": 159,
+        "end_frame": 161,
+        "length_frames": 3
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 181,
+        "end_frame": 182,
+        "length_frames": 2
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 132,
+        "end_frame": 132,
+        "length_frames": 1
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 176,
+        "end_frame": 176,
+        "length_frames": 1
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 179,
+        "end_frame": 179,
+        "length_frames": 1
+      },
+      {
+        "entity_id": "track:29",
+        "start_frame": 187,
+        "end_frame": 187,
+        "length_frames": 1
+      },
+      {
+        "entity_id": "track:31",
+        "start_frame": 149,
+        "end_frame": 149,
+        "length_frames": 1
+      },
+      {
+        "entity_id": "track:31",
+        "start_frame": 155,
+        "end_frame": 155,
+        "length_frames": 1
+      }
+    ]
+  },
+  "continuity_by_entity": {
+    "track:10": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:11": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:12": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:13": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:14": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:15": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:16": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:18": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:19": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 249,
+      "coverage_percent": 100.0
+    },
+    "track:2": {
+      "first_frame": 41,
+      "last_frame": 249,
+      "sample_count": 209,
+      "observed_count": 209,
+      "coverage_percent": 83.6
+    },
+    "track:20": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:22": {
+      "first_frame": 0,
+      "last_frame": 245,
+      "sample_count": 246,
+      "observed_count": 243,
+      "coverage_percent": 98.4
+    },
+    "track:23": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 236,
+      "observed_count": 234,
+      "coverage_percent": 94.4
+    },
+    "track:24": {
+      "first_frame": 0,
+      "last_frame": 18,
+      "sample_count": 19,
+      "observed_count": 16,
+      "coverage_percent": 7.6
+    },
+    "track:25": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 243,
+      "observed_count": 237,
+      "coverage_percent": 97.2
+    },
+    "track:27": {
+      "first_frame": 8,
+      "last_frame": 14,
+      "sample_count": 7,
+      "observed_count": 4,
+      "coverage_percent": 2.8
+    },
+    "track:29": {
+      "first_frame": 114,
+      "last_frame": 249,
+      "sample_count": 84,
+      "observed_count": 81,
+      "coverage_percent": 33.6
+    },
+    "track:3": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:30": {
+      "first_frame": 198,
+      "last_frame": 200,
+      "sample_count": 3,
+      "observed_count": 0,
+      "coverage_percent": 1.2
+    },
+    "track:31": {
+      "first_frame": 119,
+      "last_frame": 244,
+      "sample_count": 85,
+      "observed_count": 61,
+      "coverage_percent": 34.0
+    },
+    "track:32": {
+      "first_frame": 122,
+      "last_frame": 249,
+      "sample_count": 128,
+      "observed_count": 125,
+      "coverage_percent": 51.2
+    },
+    "track:33": {
+      "first_frame": 145,
+      "last_frame": 165,
+      "sample_count": 18,
+      "observed_count": 15,
+      "coverage_percent": 7.2
+    },
+    "track:4": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:5": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:6": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:7": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:8": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    },
+    "track:9": {
+      "first_frame": 0,
+      "last_frame": 249,
+      "sample_count": 250,
+      "observed_count": 250,
+      "coverage_percent": 100.0
+    }
+  },
+  "claims_boundary": "Candidate duplicates, fragmentation, jumps, and calibration associations are diagnostics, not ground-truth accuracy measurements."
+}

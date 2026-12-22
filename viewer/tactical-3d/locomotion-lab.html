@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RE:PLAY — Rigged Locomotion Lab</title>
+  <link rel="stylesheet" href="/src/locomotionLab.css" />
+</head>
+<body>
+  <main>
+    <header><div><p>PHASE 3D 2.3 · QUALITY & PERFORMANCE GATE</p><h1>Rigged Locomotion Lab</h1></div><a href="/?rigged=1&avatar-quality=AUTO&camera=third&player=track%3A8&t=4.8">Open optimized match integration →</a></header>
+    <section class="workspace">
+      <div id="labViewport"><div id="loading">Loading CC0 character and authored clips…</div></div>
+      <aside>
+        <span class="badge">SYNTHETIC TEST PATH · NOT MATCH HISTORY</span>
+        <h2 id="stateTitle">IDLE</h2>
+        <p id="clipReadout">Asset inspection pending.</p>
+        <div id="stateButtons" class="states"></div>
+        <label>Ground speed <output id="speedReadout">0.0 m/s</output><input id="speed" type="range" min="0" max="9" value="0" step="0.1" /></label>
+        <label><input id="footStabilization" type="checkbox" checked /> Experimental visual foot-height stabilization</label>
+        <button id="resetFootMetrics">Reset foot metrics</button>
+        <dl>
+          <div><dt>Animation system</dt><dd>Three.js AnimationMixer</dd></div>
+          <div><dt>World root</dt><dd>External / unchanged</dd></div>
+          <div><dt>Asset license</dt><dd>CC0 1.0</dd></div>
+          <div><dt>Foot correction</dt><dd id="footCorrection">0.000 m</dd></div>
+          <div><dt>Contact diagnostics</dt><dd id="footMetrics">—</dd></div>
+          <div><dt>Renderer</dt><dd id="performance">—</dd></div>
+        </dl>
+        <section class="boundary"><strong>Evidence boundary</strong><p>These are licensed authored motions selected by speed. They are not reconstructed historical pose, gait, foot contact, or gaze. Turn, strafe, and backpedal use clearly labeled orientation-only or rotated-forward-gait fallbacks because no authored directional clips exist.</p></section>
+        <h3>Clip coverage</h3><div id="coverage" class="coverage"></div>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/src/locomotionLab.js"></script>
+</body>
+</html>

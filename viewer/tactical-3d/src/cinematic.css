@@ -1,0 +1,36 @@
+.cinematic-mode {
+  min-width: 0 !important;
+  overflow: hidden;
+}
+
+.cinematic-mode #viewport {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 10000;
+  background: #172234;
+  box-shadow: none;
+}
+
+.cinematic-mode #viewport > :not(canvas) {
+  display: none !important;
+}
+
+.cinematic-mode #viewport,
+.cinematic-mode #viewport canvas {
+  cursor: none;
+}
+
+.cinematic-mode #viewport::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: radial-gradient(ellipse at 50% 44%, transparent 40%, rgba(9,13,23,.32) 100%) !important;
+  box-shadow: none !important;
+}

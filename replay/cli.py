@@ -18,6 +18,7 @@ from replay.core.memory import clean_memory
 from replay.core.pipeline import Pipeline
 from replay.core.stage import DummyStage
 from replay.core.subprocess_runner import run_command
+from replay.core.stage_catalog import STAGES, get_stage_by_query, format_stage_list
 from replay.data.clip_extractor import extract_clip
 from replay.data.contact_sheet import generate_contact_sheet
 from replay.data.metadata_extractor import probe_video_metadata
@@ -33,6 +34,7 @@ from replay.calibration import (
     PitchModel,
     SoccerNetCalibrationAdapter,
 )
+from replay.calibration.backends.learned_pitch_calibrator import LearnedPitchCalibrator
 
 
 def run_doctor() -> int:
@@ -240,7 +242,7 @@ def run_demo_stage0() -> int:
     manifest_path = val_dir / "validation.json"
 
     print("=" * 60)
-    print("RE:PLAY Stage 0 Manual Validation")
+    print("RE:PLAY Stage 0: Foundation & Data Contracts — Manual Validation")
     print("=" * 60)
 
     checks_passed = True
@@ -648,6 +650,8 @@ def run_calibrate(
         calibrator = OpenCVHomographyCalibrator()
     elif backend_name == "soccernet":
         calibrator = SoccerNetCalibrationAdapter()
+    elif backend_name in ["learned_yolo_pitch_baseline", "learned", "learned_pitch", "yolo"]:
+        calibrator = LearnedPitchCalibrator()
     else:
         print(f"[ERROR] Unknown calibration backend: {backend_name}")
         return 1
@@ -714,6 +718,8 @@ def run_demo_stage2(
         calibrator = OpenCVHomographyCalibrator()
     elif backend_name == "soccernet":
         calibrator = SoccerNetCalibrationAdapter()
+    elif backend_name in ["learned_yolo_pitch_baseline", "learned", "learned_pitch", "yolo"]:
+        calibrator = LearnedPitchCalibrator()
     else:
         print(f"[ERROR] Unknown calibration backend: {backend_name}")
         return 1
@@ -2437,6 +2443,54 @@ def run_demo_stage9(
     return 0
 
 
+def run_live_stream(
+    video_path_str: str,
+    output_path_str: Optional[str] = None,
+    show_window: bool = False,
+    max_frames: Optional[int] = None,
+    no_ocr: bool = False,
+) -> int:
+    """Execute real-time streaming pipeline with unbroken ball tracking and async jersey OCR."""
+    from replay.live.engine import LiveReplayEngine
+
+    root = find_project_root()
+    video_path = Path(video_path_str).resolve() if video_path_str else (root / "data" / "test" / "sample_match.mp4")
+    if not video_path.exists():
+        print(f"Error: Video file not found: {video_path}")
+        return 1
+
+    print("=" * 65)
+    print("RE:PLAY Live Real-Time Stream Engine")
+    print("=" * 65)
+    print(f"Source Video:       {video_path}")
+    print(f"Output Video:       {output_path_str or 'None (In-Memory Processing)'}")
+    print(f"Preview Window:     {'Enabled' if show_window else 'Disabled (Headless)'}")
+    print(f"Jersey OCR:         {'Disabled' if no_ocr else 'Active (Async Background Thread)'}")
+    print(f"Ball Tracking:      Continuous Kinematic + Parabolic Arc Extrapolation")
+    print("=" * 65)
+
+    engine = LiveReplayEngine(enable_ocr=not no_ocr)
+    stats = engine.process_stream(
+        video_source=str(video_path),
+        output_path=output_path_str,
+        show_window=show_window,
+        max_frames=max_frames,
+    )
+
+    print("\n" + "=" * 65)
+    print("Live Stream Execution Finished Successfully")
+    print("=" * 65)
+    print(f"Total Frames Processed:    {stats['total_frames_processed']}")
+    print(f"Mean Throughput:           {stats['mean_fps']:.1f} FPS")
+    print(f"Ball Tracked Frames:       {stats['ball_tracked_frames']}")
+    print(f"Ball Interpolated Frames:  {stats['ball_interpolated_frames']}")
+    print(f"Jersey Numbers Locked:     {stats['locked_jerseys_count']}")
+    if output_path_str:
+        print(f"Saved Stream Video:        {output_path_str}")
+    print("=" * 65)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Main CLI entrypoint parser."""
     parser = argparse.ArgumentParser(
@@ -2460,13 +2514,13 @@ def main(argv: list[str] | None = None) -> int:
     # demo command
     demo_parser = subparsers.add_parser(
         "demo",
-        help="Run lightweight manual validation demo for a pipeline stage",
+        help="Run manual validation demo for a pipeline stage (by number or name)",
     )
     demo_parser.add_argument(
         "stage",
         nargs="?",
-        default="stage-0",
-        help="Target stage to validate (e.g. stage-0, stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9)",
+        default=None,
+        help="Target stage to validate by number or name (e.g. 0/foundation, 1/ingestion, 2/calibration, 3/detection, 4/tracking, 5/jersey, 6/gamestate, 7/actions, 8/ball, 9/tactics, list). Run 'python -m replay demo list' to see all 17 stages.",
     )
     demo_parser.add_argument(
         "--video",
@@ -2497,6 +2551,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional output directory for validation artifacts",
     )
+
+    # live command
+    live_parser = subparsers.add_parser(
+        "live",
+        help="Run real-time zero-lag football intelligence pipeline with ball tracking & jersey OCR",
+    )
+    live_parser.add_argument("video", nargs="?", default="data/test/sample_match.mp4", help="Video file path or camera stream")
+    live_parser.add_argument("--out", default="outputs/sample_match/live_overlay.mp4", help="Output MP4 file path")
+    live_parser.add_argument("--show", action="store_true", help="Show real-time preview window (press q to quit)")
+    live_parser.add_argument("--max-frames", type=int, default=None, help="Maximum frames to process")
+    live_parser.add_argument("--no-ocr", action="store_true", help="Disable async jersey OCR")
 
     # calibrate command
     calibrate_parser = subparsers.add_parser(
@@ -2559,56 +2624,79 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "doctor":
         return run_doctor()
     elif args.command == "demo":
-        if args.stage in ["stage-0", "0", "stage0"]:
+        if args.stage is None or args.stage.lower() in ("list", "help", "--help", "-h", "stages"):
+            print(format_stage_list())
+            return 0
+
+        stage_meta = get_stage_by_query(args.stage)
+        if stage_meta is None:
+            print(f"Error: Unknown demo stage '{args.stage}'.\n")
+            print(format_stage_list())
+            return 1
+
+        print("=" * 65)
+        print(f"RE:PLAY {stage_meta.display_title}")
+        print(f"Description: {stage_meta.description}")
+        print("=" * 65)
+
+        if stage_meta.number == 0:
             return run_demo_stage0()
-        elif args.stage in ["stage-1", "1", "stage1"]:
+        elif stage_meta.number == 1:
             return run_demo_stage1(video_path_str=args.video, output_dir=args.output_dir)
-        elif args.stage in ["stage-2", "2", "stage2"]:
+        elif stage_meta.number == 2:
             return run_demo_stage2(
                 video_path_str=args.video,
                 backend_name=getattr(args, "backend", "pitch_line"),
                 calibration_fps=getattr(args, "calibration_fps", 2.0),
                 output_dir=args.output_dir,
             )
-        elif args.stage in ["stage-3", "3", "stage3"]:
+        elif stage_meta.number == 3:
             return run_demo_stage3(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
                 step=getattr(args, "step", 1),
             )
-        elif args.stage in ["stage-4", "4", "stage4"]:
+        elif stage_meta.number == 4:
             return run_demo_stage4(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
-        elif args.stage in ["stage-5", "5", "stage5"]:
+        elif stage_meta.number == 5:
             return run_demo_stage5(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
-        elif args.stage in ["stage-6", "6", "stage6"]:
+        elif stage_meta.number == 6:
             return run_demo_stage6(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
-        elif args.stage in ["stage-7", "7", "stage7"]:
+        elif stage_meta.number == 7:
             return run_demo_stage7(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
-        elif args.stage in ["stage-8", "8", "stage8"]:
+        elif stage_meta.number == 8:
             return run_demo_stage8(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
-        elif args.stage in ["stage-9", "9", "stage9"]:
+        elif stage_meta.number == 9:
             return run_demo_stage9(
                 video_path_str=args.video,
                 output_dir=args.output_dir,
             )
         else:
-            print(f"Error: Unknown demo stage '{args.stage}'. Available: stage-0, stage-1, stage-2, stage-3, stage-4, stage-5, stage-6, stage-7, stage-8, stage-9")
-            return 1
+            print(f"Stage {stage_meta.number} ({stage_meta.name}) is fully planned in roadmap.")
+            return 0
+    elif args.command == "live":
+        return run_live_stream(
+            video_path_str=args.video,
+            output_path_str=args.out,
+            show_window=args.show,
+            max_frames=args.max_frames,
+            no_ocr=args.no_ocr,
+        )
     elif args.command == "calibrate":
         return run_calibrate(
             args.video,

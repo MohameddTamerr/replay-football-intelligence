@@ -1,0 +1,61 @@
+{
+  "schema_version": "replay.phase3d19-viewer-status.v1",
+  "longest_verified_seconds": 29.96,
+  "longest_source_seconds": 190.56,
+  "chunk_count": 3,
+  "chunk_seconds": 10.0,
+  "frame_count": 750,
+  "ball_states": {
+    "OBSERVED": 588,
+    "REJECTED": 32,
+    "INFERRED": 120,
+    "UNKNOWN": 10
+  },
+  "calibration_states": {
+    "DIRECT": 750
+  },
+  "identities": 43,
+  "attempts": [
+    {
+      "target_seconds": 60,
+      "produced": false,
+      "synthetic_or_concatenated_frames_used": false,
+      "reason": "no continuous matching calibrated game-state artifact reaches this duration"
+    },
+    {
+      "target_seconds": 120,
+      "produced": false,
+      "synthetic_or_concatenated_frames_used": false,
+      "reason": "no continuous matching calibrated game-state artifact reaches this duration"
+    },
+    {
+      "target_seconds": 300,
+      "produced": false,
+      "synthetic_or_concatenated_frames_used": false,
+      "reason": "no source video reaches this duration"
+    }
+  ],
+  "event_counts": {
+    "original_candidate_count": 245,
+    "consolidated_event_count": 207,
+    "redundant_candidate_count": 38,
+    "merged_event_count": 24,
+    "evidence_grades": {
+      "STRONG_GEOMETRIC_EVIDENCE": 73,
+      "MEDIUM_GEOMETRIC_EVIDENCE": 125,
+      "LIMITED_GEOMETRIC_EVIDENCE": 2,
+      "INSUFFICIENT_EVIDENCE": 7
+    }
+  },
+  "human_reviewed_events": 0,
+  "performance": {
+    "cold_materialization_fps": 1405.089,
+    "cold_wall_seconds": 1.316422,
+    "resume_wall_seconds": 1.602411,
+    "resumed_chunks": 3,
+    "peak_process_rss_mb": 69.867,
+    "storage_mb_per_minute": 60.032,
+    "scope": "incremental artifact materialization and diagnostics; excludes upstream CV inference"
+  },
+  "claim_boundary": "29.96 seconds is the longest verified scenario. 60/120/300-second outputs are unavailable because matching calibrated game state does not exist."
+}

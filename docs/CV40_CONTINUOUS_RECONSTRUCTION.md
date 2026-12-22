@@ -1,0 +1,9 @@
+# RE:PLAY CV 4.0 — Continuous Reconstruction
+
+`replay/continuous/runner.py` is a resumable downstream materializer: it preserves original frame/timestamp order, chunks/checkpoints output, withholds unsupported ball estimates, tracks shot boundaries, avoids raw homography interpolation across cuts, and does not automatically merge tracker IDs across boundaries. It does not itself run the complete detector/tracker/calibration pipeline.
+
+CV 4.0 now allows an optional broadcast segment JSONL input through `--broadcast-segments`. It preserves every source frame and timestamp but writes entities/ball from unsuitable or uncovered spans into explicit withheld fields, emits empty tactical frames for those intervals, resets ball reacquisition at the boundary, and records tracking suitability. The excluded interval is not removed and no trajectory is interpolated through it. The optional segment manifest content participates in the resume signature.
+
+Tests cover a trackable → replay → trackable sequence: global frame IDs and timestamps remain intact, replay data are withheld, return-to-live is an explicit tracking boundary, and ball state remains UNKNOWN until observed reacquisition.
+
+The existing full game-state export for `sample_match` is 30 seconds. The repository has full 85-second detections/tracks and calibration sampling metrics for `known_true_replay`, but no matching full-duration structured calibration/game-state export was found; the similarly named combined pipeline artifacts also contain only 750 rows (29.96 seconds). The new continuous diagnostic on the 30-second export found no usable per-frame `homography_image_to_pitch` values in those rows, despite coordinate-state labels. Therefore no complete 60-second upstream reconstruction is claimed yet. A valid 60-second attempt must first create compatible frame-indexed calibration matrices and game-state records from the same source hash.

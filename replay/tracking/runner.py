@@ -92,9 +92,24 @@ class TrackingSequenceRunner:
         # Tracklet accumulators: track_id -> dict of properties
         tracklet_records: Dict[int, Dict[str, Any]] = {}
 
+        frame_iter = None
+        if video_reader is not None:
+            try:
+                frame_iter = iter(video_reader.iter_frames(start_frame=0, end_frame=total_frames))
+            except Exception:
+                frame_iter = None
+
         for f_id in range(total_frames):
             ts_ms = int(round((f_id / max(1.0, fps)) * 1000.0))
             frame_dets = detections_by_frame.get(f_id, [])
+
+            curr_frame_img = None
+            if frame_iter is not None:
+                try:
+                    vf = next(frame_iter)
+                    curr_frame_img = vf.image
+                except (StopIteration, Exception):
+                    curr_frame_img = None
 
             # Split human and ball detections
             human_dets = [d for d in frame_dets if d.class_name != "ball"]
@@ -103,7 +118,7 @@ class TrackingSequenceRunner:
             # Update human tracker
             human_obs = self.human_tracker.update(
                 detections=human_dets,
-                frame=None,
+                frame=curr_frame_img,
                 frame_id=f_id,
                 timestamp_ms=ts_ms,
             )

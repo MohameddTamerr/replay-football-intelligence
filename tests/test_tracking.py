@@ -842,3 +842,71 @@ class TestBaselineCIdentityTracking:
         assert cand_obs[0].track_id != t4_id, f"Track {t4_id} must NOT merge with candidate of opposite kit color across 729px jump!"
 
 
+class TestEnhancedBallTracker:
+    """Automated unit tests for EnhancedBallTracker multi-stage kinematic filtering."""
+
+    def test_static_penalty_spot_rejection(self):
+        from replay.tracking.enhanced_ball_tracker import EnhancedBallTracker
+        tracker = EnhancedBallTracker(fps=25.0)
+
+        # Homography: identity mapping for simplicity
+        h_ident = np.eye(3, dtype=np.float64)
+        h_map = {f: h_ident for f in range(10)}
+
+        # Detections: isolated spot on left penalty spot (-41.5, 0.0)
+        dets_by_fid = {
+            f: [{"detection_id": f"f{f}_pen", "bbox": {"x1": -42.0, "y1": -0.5, "x2": -41.0, "y2": 0.5}, "confidence": 0.85}]
+            for f in range(10)
+        }
+        res = tracker.track_sequence(10, dets_by_fid, h_map)
+        # Static penalty spot must NOT be initialized into a ball track
+        assert len(res) == 0
+
+    def test_motion_blur_gap_interpolation(self):
+        from replay.tracking.enhanced_ball_tracker import EnhancedBallTracker
+        tracker = EnhancedBallTracker(fps=25.0, max_gap_frames=6)
+        h_ident = np.eye(3, dtype=np.float64)
+        h_map = {f: h_ident for f in range(10)}
+
+        # Ball moving from (10, 10) to (18, 10) with gap at frames 3, 4, 5
+        dets_by_fid = {
+            0: [{"detection_id": "d0", "bbox": {"x1": 5.0, "y1": 5.0, "x2": 15.0, "y2": 15.0}, "confidence": 0.9}],
+            1: [{"detection_id": "d1", "bbox": {"x1": 6.0, "y1": 5.0, "x2": 16.0, "y2": 15.0}, "confidence": 0.9}],
+            2: [{"detection_id": "d2", "bbox": {"x1": 7.0, "y1": 5.0, "x2": 17.0, "y2": 15.0}, "confidence": 0.9}],
+            # Gap at 3, 4, 5
+            6: [{"detection_id": "d6", "bbox": {"x1": 11.0, "y1": 5.0, "x2": 21.0, "y2": 15.0}, "confidence": 0.9}],
+            7: [{"detection_id": "d7", "bbox": {"x1": 12.0, "y1": 5.0, "x2": 22.0, "y2": 15.0}, "confidence": 0.9}],
+        }
+        res = tracker.track_sequence(8, dets_by_fid, h_map)
+        # Gaps at 3, 4, 5 must be interpolated smoothly
+        assert 3 in res
+        assert 4 in res
+        assert 5 in res
+        assert res[3]["is_predicted"] is True
+        assert res[4]["is_predicted"] is True
+        assert res[5]["is_predicted"] is True
+        # Coordinates must be intermediate
+        assert 11.0 < res[3]["image_center"][0] < res[5]["image_center"][0] < 17.0
+
+    def test_rebound_outlier_despiking(self):
+        from replay.tracking.enhanced_ball_tracker import EnhancedBallTracker
+        tracker = EnhancedBallTracker(fps=25.0)
+        h_ident = np.eye(3, dtype=np.float64)
+        h_map = {f: h_ident for f in range(6)}
+
+        # Ball moving along x=10..15, with a sudden single-frame 25px jump at frame 3
+        dets_by_fid = {
+            0: [{"detection_id": "d0", "bbox": {"x1": 5.0, "y1": 5.0, "x2": 15.0, "y2": 15.0}, "confidence": 0.9}],
+            1: [{"detection_id": "d1", "bbox": {"x1": 6.0, "y1": 5.0, "x2": 16.0, "y2": 15.0}, "confidence": 0.9}],
+            2: [{"detection_id": "d2", "bbox": {"x1": 7.0, "y1": 5.0, "x2": 17.0, "y2": 15.0}, "confidence": 0.9}],
+            3: [{"detection_id": "d3_spike", "bbox": {"x1": 30.0, "y1": 5.0, "x2": 40.0, "y2": 15.0}, "confidence": 0.9}],
+            4: [{"detection_id": "d4", "bbox": {"x1": 9.0, "y1": 5.0, "x2": 19.0, "y2": 15.0}, "confidence": 0.9}],
+            5: [{"detection_id": "d5", "bbox": {"x1": 10.0, "y1": 5.0, "x2": 20.0, "y2": 15.0}, "confidence": 0.9}],
+        }
+        res = tracker.track_sequence(6, dets_by_fid, h_map)
+        # Frame 3 spike should either be rejected or despiked to intermediate position
+        if 3 in res:
+            assert res[3]["image_center"][0] < 20.0, "Spike must be despiked"
+
+
+

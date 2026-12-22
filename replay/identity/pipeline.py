@@ -21,6 +21,7 @@ from replay.schemas.identity import (
     TrackAttributes,
 )
 from replay.identity.team_classifier import TeamClassifier, TorsoKitFeatureExtractor
+from replay.identity.manager import PlayerIdentityManager
 from replay.identity.jersey_recognizer import (
     JerseyCropQualityEvaluator,
     JerseyDigitNormalizer,
@@ -483,17 +484,30 @@ class IdentityPipeline:
             "tracks": []
         }
 
+        # Resolve persistent player identities across tracklets
+        id_manager = PlayerIdentityManager()
+        resolved_ids = id_manager.resolve_identities(
+            tracklets=list(tracklets_map.values()),
+            track_observations_by_id=tracks_by_id,
+            team_assignments=team_assignments,
+            jersey_assignments=jersey_assignments,
+        )
+        track_to_player = resolved_ids.get("track_to_player", {})
+
         for tid, tracklet in tracklets_map.items():
             cname = tracklet.get("class_name", "unknown")
             team_aff = team_assignments[tid]
             jersey_rec = jersey_assignments[tid]
+            pid = track_to_player.get(tid, f"P{tid:03d}")
 
             track_attr = TrackAttributes(
                 track_id=tid,
+                player_id=pid,
                 class_name=cname,
                 team=team_aff,
                 jersey=jersey_rec,
                 metadata={
+                    "player_id": pid,
                     "start_frame": tracklet.get("start_frame"),
                     "end_frame": tracklet.get("end_frame"),
                     "observation_count": tracklet.get("observation_count"),

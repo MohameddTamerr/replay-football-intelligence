@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-10-18T03:20:39.082994+00:00",
+  "scope": {
+    "scenario_frames": 250,
+    "full_source_frames": 750
+  },
+  "inputs": {
+    "scenario": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\phase3d12\\experimental_corrected_scenario.json",
+    "scenario_sha256": "46ea81e764c40cf9bfd07a5eda5db7fa5aaff180861e5bffc5bedc34cc8e0024",
+    "detections": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\sample_match\\detections\\detections.jsonl",
+    "detections_sha256": "deb53e031c98c64e7249c8e8de8440d70cf9d9886c314f9def92a77aa27d59d9",
+    "video": "C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+    "video_sha256": "077985a55b61fe2ca413221c082711655b7ba736a3bbd8ff97b4dfc0e5b03c57"
+  },
+  "original_ball_states": {
+    "OBSERVED": 204,
+    "MISSING": 32,
+    "INFERRED": 14
+  },
+  "experimental_ball_states": {
+    "OBSERVED": 235,
+    "INFERRED": 12,
+    "UNKNOWN": 3
+  },
+  "experimental_rejected_candidates": 7,
+  "independent_human_review": {
+    "status": "PENDING",
+    "queue_size": 40
+  },
+  "accuracy_metrics": {
+    "precision": null,
+    "recall": null,
+    "localization_error": null
+  },
+  "accuracy_metrics_reason": "No independent human reference labels have been supplied.",
+  "identity": {
+    "confirmed_duplicate_pairs": [
+      [
+        31,
+        32
+      ]
+    ],
+    "additional_confirmed_duplicates": 0,
+    "additional_confirmed_identity_switches": 0,
+    "claim_boundary": "No new physical identity relationship is asserted without independent evidence."
+  }
+}

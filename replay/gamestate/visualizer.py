@@ -42,8 +42,15 @@ COLOR_REF_FILL = (20, 225, 245)          # Yellow
 COLOR_REF_BORDER = (20, 20, 20)
 COLOR_UNKNOWN_FILL = (160, 160, 160)     # Gray
 COLOR_UNKNOWN_BORDER = (40, 40, 40)
-COLOR_BALL_OBSERVED = (255, 230, 50)     # Cyan/Bright Yellow
+COLOR_BALL_OBSERVED = (0, 235, 255)      # Luminous Golden Yellow (Floor default)
 COLOR_BALL_PREDICTED = (180, 140, 20)
+COLOR_BALL_FLOOR = (0, 235, 255)         # Brilliant Golden Yellow (Floor / Turf contact)
+COLOR_BALL_FLOOR_BORDER = (0, 0, 180)    # Deep amber outline
+COLOR_BALL_AIR = (255, 195, 30)          # Electric Sky Blue / Azure (Airborne / In Flight)
+COLOR_BALL_AIR_AURA = (255, 235, 140)    # Soft cyan altitude halo
+COLOR_BALL_AIR_SHADOW = (15, 45, 20)     # Ground turf contact shadow
+COLOR_BALL_UNCERTAIN = (0, 165, 255)     # Amber / Bright Orange (Uncertain vertical state)
+COLOR_BALL_UNCERTAIN_AURA = (0, 210, 255)# Soft orange aura
 
 
 class PitchTopDownRenderer:
@@ -202,19 +209,64 @@ class PitchTopDownRenderer:
             cv2.putText(canvas, label, (cx - 14, cy - 10), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (0, 0, 0), 2, cv2.LINE_AA)
             cv2.putText(canvas, label, (cx - 14, cy - 10), cv2.FONT_HERSHEY_SIMPLEX, font_scale, (255, 255, 255), 1, cv2.LINE_AA)
 
-        # 2. Draw ball
+        # 2. Draw ball with Floor vs Air dual-state styling
+        is_in_flight = False
         if frame_state.ball is not None and frame_state.ball.pitch_x is not None and frame_state.ball.pitch_y is not None:
             bx, by = self.pitch_to_canvas(frame_state.ball.pitch_x, frame_state.ball.pitch_y)
             if 0 <= bx < self.width and 0 <= by < self.height:
-                if frame_state.ball.is_predicted:
-                    cv2.circle(canvas, (bx, by), 6, COLOR_BALL_PREDICTED, 2, cv2.LINE_AA)
-                    cv2.circle(canvas, (bx, by), 2, (255, 255, 255), -1, cv2.LINE_AA)
-                else:
-                    cv2.circle(canvas, (bx, by), 6, (0, 0, 255), 2, cv2.LINE_AA)
-                    cv2.circle(canvas, (bx, by), 4, COLOR_BALL_OBSERVED, -1, cv2.LINE_AA)
+                raw_state = getattr(frame_state.ball, "motion_state", None) or (frame_state.ball.metadata.get("motion_state") if frame_state.ball.metadata else None)
+                is_air = bool(
+                    raw_state == "AIR"
+                    or getattr(frame_state.ball, "is_in_flight", False)
+                    or (getattr(frame_state.ball, "pitch_z", 0.0) or 0.0) > 0.35
+                    or (frame_state.ball.metadata.get("is_in_flight") if frame_state.ball.metadata else False)
+                )
+                is_uncertain = bool(raw_state == "UNCERTAIN" or (frame_state.ball.metadata.get("motion_state") == "UNCERTAIN" if frame_state.ball.metadata else False))
 
-                cv2.putText(canvas, "BALL", (bx - 12, by + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.32, (0, 0, 0), 2, cv2.LINE_AA)
-                cv2.putText(canvas, "BALL", (bx - 12, by + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.32, COLOR_BALL_OBSERVED, 1, cv2.LINE_AA)
+                if is_uncertain:
+                    # Uncertain vertical flight state: Amber / Bright Orange
+                    cv2.circle(canvas, (bx, by), 8, COLOR_BALL_UNCERTAIN_AURA, 1, cv2.LINE_AA)
+                    if frame_state.ball.is_predicted:
+                        cv2.circle(canvas, (bx, by), 5, COLOR_BALL_UNCERTAIN, 1, cv2.LINE_AA)
+                        cv2.circle(canvas, (bx, by), 2, (255, 255, 255), -1, cv2.LINE_AA)
+                    else:
+                        cv2.circle(canvas, (bx, by), 5, COLOR_BALL_UNCERTAIN, -1, cv2.LINE_AA)
+                    badge_text = "BALL [UNCERTAIN]"
+                    ball_color = COLOR_BALL_UNCERTAIN
+                elif is_air:
+                    # In the Air (Airborne): Electric Sky Blue + ground turf shadow + altitude aura
+                    # A) Ground planar shadow
+                    cv2.ellipse(canvas, (bx, by + 3), (6, 3), 0, 0, 360, COLOR_BALL_AIR_SHADOW, -1, cv2.LINE_AA)
+                    # B) Airborne altitude aura halo
+                    cv2.circle(canvas, (bx, by), 9, COLOR_BALL_AIR_AURA, 1, cv2.LINE_AA)
+                    # C) Core & Border
+                    if frame_state.ball.is_predicted:
+                        cv2.circle(canvas, (bx, by), 6, COLOR_BALL_AIR, 2, cv2.LINE_AA)
+                        cv2.circle(canvas, (bx, by), 2, (255, 255, 255), -1, cv2.LINE_AA)
+                    else:
+                        cv2.circle(canvas, (bx, by), 6, (255, 140, 0), 1, cv2.LINE_AA)
+                        cv2.circle(canvas, (bx, by), 5, COLOR_BALL_AIR, -1, cv2.LINE_AA)
+                        cv2.circle(canvas, (bx, by), 2, (255, 255, 255), -1, cv2.LINE_AA)
+
+                    badge_text = "BALL [AIR]"
+                    ball_color = COLOR_BALL_AIR
+                else:
+                    # On the Floor (Turf / Ground): Luminous Golden Yellow
+                    if frame_state.ball.is_predicted:
+                        cv2.circle(canvas, (bx, by), 6, COLOR_BALL_PREDICTED, 2, cv2.LINE_AA)
+                        cv2.circle(canvas, (bx, by), 2, (255, 255, 255), -1, cv2.LINE_AA)
+                    else:
+                        cv2.circle(canvas, (bx, by), 6, COLOR_BALL_FLOOR_BORDER, 1, cv2.LINE_AA)
+                        cv2.circle(canvas, (bx, by), 4, COLOR_BALL_FLOOR, -1, cv2.LINE_AA)
+
+                    badge_text = "BALL [FLOOR]"
+                    ball_color = COLOR_BALL_FLOOR
+
+                if frame_state.ball.is_predicted:
+                    badge_text += " (P)"
+
+                cv2.putText(canvas, badge_text, (bx - 18, by + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.32, (0, 0, 0), 2, cv2.LINE_AA)
+                cv2.putText(canvas, badge_text, (bx - 18, by + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.32, ball_color, 1, cv2.LINE_AA)
 
         # 3. Informational HUD Header
         hud_bg_h = 32
@@ -226,11 +278,16 @@ class PitchTopDownRenderer:
         cnt_a = sum(1 for e in entities_to_draw if e.team_label == "TEAM_A")
         cnt_b = sum(1 for e in entities_to_draw if e.team_label == "TEAM_B")
         cnt_ref = sum(1 for e in entities_to_draw if e.role_hint == "referee" or e.class_name == "referee")
+        ball_desc = "None"
+        if frame_state.ball:
+            b_pred = "Pred" if frame_state.ball.is_predicted else "Obs"
+            b_mode = "AIR" if is_in_flight else "FLOOR"
+            ball_desc = f"{b_pred}[{b_mode}]"
         hud_text = (
             f"{title_prefix}F{frame_state.frame_id:03d} | {frame_state.timestamp_ms:05d}ms | "
             f"Calib: {frame_state.calibration_mode.value} | "
             f"Entities: {len(entities_to_draw)} (A:{cnt_a}, B:{cnt_b}, Ref:{cnt_ref}) | "
-            f"Ball: {'Obs' if frame_state.ball and not frame_state.ball.is_predicted else ('Pred' if frame_state.ball else 'None')}"
+            f"Ball: {ball_desc}"
         )
         cv2.putText(canvas, hud_text, (15, 21), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (240, 240, 240), 1, cv2.LINE_AA)
 
@@ -248,8 +305,13 @@ class PitchTopDownRenderer:
         cv2.circle(canvas, (260, legend_y), 5, COLOR_REF_FILL, -1)
         cv2.putText(canvas, "REF", (270, legend_y + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (220, 220, 220), 1)
 
-        cv2.circle(canvas, (330, legend_y), 5, COLOR_BALL_OBSERVED, -1)
-        cv2.putText(canvas, "BALL (Ground Z=0)", (340, legend_y + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (220, 220, 220), 1)
+        # Distinct Floor vs Air Legend Indicators
+        cv2.circle(canvas, (320, legend_y), 5, COLOR_BALL_FLOOR, -1)
+        cv2.putText(canvas, "BALL (FLOOR)", (330, legend_y + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.34, (220, 220, 220), 1)
+
+        cv2.circle(canvas, (430, legend_y), 5, COLOR_BALL_AIR, -1)
+        cv2.circle(canvas, (430, legend_y), 8, COLOR_BALL_AIR_AURA, 1)
+        cv2.putText(canvas, "BALL (AIR)", (442, legend_y + 4), cv2.FONT_HERSHEY_SIMPLEX, 0.34, (220, 220, 220), 1)
 
         return canvas
 

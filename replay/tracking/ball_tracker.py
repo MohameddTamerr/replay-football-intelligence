@@ -190,11 +190,15 @@ class BallTracker:
             self.total_observations += 1
             self.predicted_observations += 1
 
+            x1_val = round(max(0.0, self.cx - self.radius_x), 2)
+            y1_val = round(max(0.0, self.cy - self.radius_y), 2)
+            x2_val = round(max(x1_val + 1.0, self.cx + self.radius_x), 2)
+            y2_val = round(max(y1_val + 1.0, self.cy + self.radius_y), 2)
             p_box = PixelBoundingBox(
-                x1=round(max(0.0, self.cx - self.radius_x), 2),
-                y1=round(max(0.0, self.cy - self.radius_y), 2),
-                x2=round(self.cx + self.radius_x, 2),
-                y2=round(self.cy + self.radius_y, 2),
+                x1=x1_val,
+                y1=y1_val,
+                x2=x2_val,
+                y2=y2_val,
                 confidence=0.5,
             )
             speed = round(math.hypot(self.vx, self.vy), 2)

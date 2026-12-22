@@ -231,8 +231,9 @@ class LearnedPitchCalibrator(BaseCalibrator):
                 "--device", self.device,
             ]
 
+            timeout_val = max(300.0, len(frame_indices) * 3.0 + 60.0)
             try:
-                run_command(cmd, timeout_seconds=180.0, check=True)
+                run_command(cmd, timeout_seconds=timeout_val, check=True)
             except Exception as e:
                 logger.warning(f"Batch learned calibrator worker failed: {e}")
                 return [
@@ -398,7 +399,11 @@ def compute_visible_line_metrics(
     white_mask = cv2.inRange(hsv, (0, 0, 165), (180, 70, 255))
     line_mask = cv2.bitwise_and(white_mask, dilated_turf)
     dilated_lines = cv2.dilate(line_mask, np.ones((5, 5), np.uint8))
-    dist_map = cv2.distanceTransform(cv2.bitwise_not(line_mask), cv2.DIST_L2, 3)
+    # OpenCV's distance transform of an entirely empty foreground can contain
+    # enormous sentinel values; handle "no independent paint evidence" explicitly.
+    has_line_evidence = bool(np.any(line_mask))
+    dist_map = (cv2.distanceTransform(cv2.bitwise_not(line_mask), cv2.DIST_L2, 3)
+                if has_line_evidence else None)
 
     proj_canvas = np.zeros((h, w), dtype=np.uint8)
     for name, poly in pitch_model.get_all_pitch_polylines().items():
@@ -417,7 +422,7 @@ def compute_visible_line_metrics(
     vis_canvas = cv2.bitwise_and(proj_canvas, dilated_turf)
     vis_px = int(np.sum(vis_canvas > 0))
 
-    if vis_px > 0:
+    if vis_px > 0 and has_line_evidence:
         overlap_mask = cv2.bitwise_and(vis_canvas, dilated_lines)
         ov_px = int(np.sum(overlap_mask > 0))
         overlap_ratio = round(ov_px / float(vis_px), 3)

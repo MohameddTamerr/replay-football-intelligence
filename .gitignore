@@ -86,3 +86,10 @@ outputs/validation/*/event_clips/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Temporary browser profiles
+headless-*/
+chrome-profile*/
+
+# Browser automation user data
+profile-*/
