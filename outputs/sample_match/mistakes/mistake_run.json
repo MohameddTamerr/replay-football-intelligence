@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "stage_name": "STAGE_11_TACTICAL_MISTAKE_DETECTION",
-  "execution_timestamp": "2026-10-11T11:19:16.064380+00:00",
+  "execution_timestamp": "2026-12-01T20:53:00.645123+00:00",
   "total_events_assessed": 7,
   "player_level_eligible_count": 1,
   "team_context_only_count": 4,
