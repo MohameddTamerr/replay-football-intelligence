@@ -16,6 +16,7 @@ body.dark{
   --line:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;padding:0}
 body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--navy);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -198,6 +199,8 @@ body.dark .mbody h1 em{color:var(--yellow)}
 .mhero span{display:block;margin-top:10px;font-size:9.5px;font-weight:900;letter-spacing:.12em;color:var(--navy);text-transform:uppercase}
 .mhero .spark{position:absolute;right:16px;bottom:16px;display:flex;align-items:flex-end;gap:3px;height:78px}
 .mhero .spark i{width:3px;background:var(--red);display:block;opacity:.85}
+.mhero .lbl{max-width:58%}
+.mhero .delta{display:block;margin-top:5px;font-style:normal;font-size:9px;font-weight:900;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
 .mtiles{display:flex;gap:8px;margin-top:12px}
 .mtile{flex:1;background:var(--card2);border:1px solid var(--line);height:64px;padding:12px 0 0 12px;position:relative}
 .mtile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yellow)}
@@ -413,7 +416,7 @@ body{min-height:100dvh;display:flex;flex-direction:column;--site-gutter:clamp(16
 
 body[data-layout='mobile'] .site-header{padding-inline:16px}
 body[data-layout='mobile'] .site-pages .stage{display:flex;flex-direction:column}
-body[data-layout='mobile'] .mbody{position:static;width:auto;height:auto;flex:1;overflow:visible;padding:20px 16px 16px}
+body[data-layout='mobile'] .mbody{position:static;width:auto;height:auto;flex:1;overflow:visible;padding:20px 16px 24px}
 body[data-layout='mobile'] .mtabs{position:sticky;left:0;top:auto;bottom:0;width:100%;flex:none;z-index:20}
 body[data-layout='mobile'] .workspace-page{margin-top:14px}
 .chart[data-has-selection] .day-bar[aria-pressed='false']::before,.minchart[data-has-selection] .bucket[aria-pressed='false'] i{opacity:.34}
@@ -422,15 +425,13 @@ body[data-layout='mobile'] .workspace-page{margin-top:14px}
 .chart .day-bar[aria-pressed='true']::before{background:var(--blue)}
 @media(prefers-reduced-motion:reduce){.chart .day-bar::before,.minchart .bucket i{transition:none}}
 
-@media(max-width:950px){.site-header.wnav nav a{font-size:11px}}
-/* the coach nav is six items wide: below this the row would run off the edge,
-   so the nav takes its own line and scrolls instead of colliding */
+/* below the artboard width the header keeps one row: the tabs tighten and the
+   demo chip steps aside instead of the nav dropping to a second line */
 @media(max-width:1180px){
-  .site-header.wnav{display:flex;flex-wrap:wrap;padding-block:6px}
-  .site-header.wnav nav{order:2;width:100%;height:38px;margin:2px 0 0;gap:2px;
-    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;justify-content:flex-start}
-  .site-header.wnav nav::-webkit-scrollbar{display:none}
-  .site-header.wnav nav a{width:auto;flex:0 0 auto;height:38px;font-size:11px;padding-inline:11px;white-space:nowrap}
+  .site-header.wnav nav{gap:2px}
+  .site-header.wnav nav a{width:auto;flex:0 0 auto;padding-inline:10px;font-size:11.5px;white-space:nowrap}
+  .site-header .live{display:none}
+  .site-header .role-select{max-width:150px}
 }
 @media(max-width:480px){
   /* phone header: logo, role select and the live/avatar cluster on one line, nothing off-screen */
@@ -519,7 +520,8 @@ body[data-layout='mobile'] .role-report-grid,
 body[data-layout='mobile'] .role-list-grid,
 body[data-layout='mobile'] .role-report .panels,
 body[data-layout='mobile'] .auth-stage{grid-template-columns:1fr}
-body[data-layout='mobile'] .auth-right{min-height:240px}
+/* a phone signs in on one column: the decorative pitch strip only cropped the card */
+body[data-layout='mobile'] .auth-right{display:none}
 body[data-layout='mobile'] .role-split,
 body[data-layout='mobile'] .role-report,
 body[data-layout='mobile'] .role-list-page{padding:16px}
@@ -702,9 +704,24 @@ body.dark .app-frame h1 em{color:var(--yellow)}
 .coach-note .lede{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .coach-note .coach-kpis{margin-top:16px;padding-top:14px}
 .app-cta.ghost{background:transparent;border:1px solid var(--line);color:var(--navy)}
-/* the coach workspace adds nav items, so the desktop nav tightens slightly */
-.site-header.wnav nav a{width:clamp(74px,9.2vw,136px)}
-.wnav nav a[href="#clips"]{display:none}
+/* between the phone shell and the 1441px artboard the row is fixed-width and
+   the admin nav carries seven items: let the items give way instead of pushing
+   the logo and the workspace picker off the edge. At 1441+ every item still
+   hits its 150px cap, so the approved desktop row is untouched. */
+@media (min-width:1181px){
+  .site-header.wnav nav{min-width:0;max-width:calc(100vw - 520px)}
+  .site-header.wnav nav a{flex:0 1 auto;min-width:0;overflow:hidden}
+}
+/* the role dashboards are a fixed 1441px artboard: scale the pitch to the
+   viewport so the numbers rail never falls off the right edge */
+#role-stage[data-fixed] .pitch{zoom:var(--fit,1)}
+/* below 1441 the artboard scales down and stops short of the fold: the field
+   continues behind it so the page never ends in a white band under the pitch */
+@media (max-width:1439px){
+  #role-stage[data-fixed]{
+    background-color:var(--pitch);
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 46px,rgba(0,0,0,0) 46px 92px)}
+}
 .mtabs a[href="#coach"],.mtabs a[href="#clips"]{display:none}
 @media(max-width:1100px){
   /* one column: every child drops its named area, or the ones left behind
