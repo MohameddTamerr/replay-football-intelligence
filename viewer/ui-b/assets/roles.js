@@ -8,6 +8,8 @@
         { id: 'teams', label: 'TEAMS' },
         { id: 'matches', label: 'MATCHES' },
         { id: 'analysis', label: 'ANALYSIS' },
+        { id: 'coach', label: 'COACH' },
+        { id: 'clips', label: 'APP' },
         { id: 'more', label: 'MORE' },
       ],
     },
