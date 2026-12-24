@@ -8,8 +8,10 @@
   /* nothing in the workspace opens without a session: a signed-out visitor
      lands on the sign-in screen whatever the URL asks for */
   const store = window.ReplayStore;
-  let sessionUser = store ? store.currentUser() : null;
-  if (!sessionUser) { role = 'login'; authScreen = 'login'; }
+  /* the session check is a network call, so the app opens locked: the sign-in
+     screen renders first and the workspace appears only once Supabase answers */
+  let sessionUser = null;
+  if (store) { role = 'login'; authScreen = 'login'; }
   const mobile = Boolean(document.querySelector('.mstage'));
   const prefix = mobile ? 'm-' : 'web-';
   const routes = ['home', 'teams', 'matches', 'analysis', 'coach', 'clips', 'more'];
@@ -325,8 +327,39 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 2400);
   }
 
+  /* the signed-in club's colours are painted over the skin as variables, so a
+     second club gets a second theme without a line of CSS changing */
+  function applyClubTheme(club) {
+    const body = document.body;
+    const old = document.getElementById('club-theme');
+    if (!club || !club.primary) {
+      delete body.dataset.club;
+      delete body.dataset.clubAr;
+      if (old) old.remove();
+      return;
+    }
+    body.dataset.club = club.slug || club.id;
+    if (club.nameAr) body.dataset.clubAr = '1'; else delete body.dataset.clubAr;
+    const el = old || document.createElement('style');
+    el.id = 'club-theme';
+    el.textContent = [
+      `body[data-club].light{--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'}}`,
+      `body[data-club].dark{--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'}}`,
+    ].join('\n');
+    if (!old) document.head.appendChild(el);
+  }
+
+  function syncClubTheme() {
+    const club = role === 'club' ? (window.replayClub || null) : null;
+    applyClubTheme(club);
+    if (rolesApi && rolesApi.ROLES.club) {
+      rolesApi.ROLES.club.badge = (club && club.crest) ? club.crest : 'CL';
+    }
+  }
+
   function renderNavForRole() {
     if (!rolesApi) return;
+    syncClubTheme();
     const isAuth = role === 'login';
     const navEl = document.querySelector('.wnav nav, .mtabs');
     if (navEl) navEl.hidden = isAuth;
@@ -368,6 +401,7 @@
       roleBox.innerHTML = `${Object.entries(rolesApi.ROLES).map(([id, r]) => `<button type="button" data-switch-role="${id}" aria-pressed="${role === id}">${r.label}</button>`).join('')}<button type="button" data-open-auth="login">Login & Onboarding</button>`;
     }
     if (ctBox) {
+      if (window.replayClub) { ctBox.innerHTML = ''; ctBox.hidden = true; return; }
       ctBox.innerHTML = Object.entries(rolesApi.CLUB_THEMES).map(([id, ct]) => `<button type="button" data-club-theme="${id}" aria-pressed="${clubTheme === id}">${ct.label}</button>`).join('');
     }
   }
@@ -392,7 +426,7 @@
     const wordmark = theme === 'dark' ? 'replay-wordmark-white.png' : 'replay-wordmark-navy.svg';
     document.querySelectorAll('.logo').forEach(logo => { logo.src = `img/${wordmark}`; });
     document.querySelectorAll('[data-theme]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === theme)));
-    if (rolesApi && !mobile) {
+    if (rolesApi && !mobile && !window.replayClub) {
       const ct = rolesApi.CLUB_THEMES[clubTheme] || rolesApi.CLUB_THEMES.default;
       const h1 = root('home').querySelector('.hero-title h1');
       if (h1) h1.innerHTML = `${ct.headline}<br/><em>${ct.em}</em>`;
@@ -405,6 +439,13 @@
   if (['login', 'apply', 'splash1', 'splash2', 'splash3'].includes(authInit)) authScreen = authInit;
 
   function go(route, update = 'push') {
+    /* the access queue is the one screen backed by live rows: refetch it when
+       it is opened, then re-render once so the list is never stale */
+    if (store && role === 'admin' && route === 'applications' && !store.isFresh()) {
+      store.refreshApplications().then(() => {
+        if (role === 'admin') go('applications', 'replace');
+      }).catch(() => {});
+    }
     if (rolesApi && role === 'login') {
       renderNavForRole();
       for (const screen of screens) screen.hidden = screen !== roleStage;
@@ -465,6 +506,49 @@
     if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
     if (activeRoute !== route) window.scrollTo(0, 0);
     activeRoute = route;
+    paintLanguage();
+  }
+
+  /* ---------- interface language ---------- */
+  function paintLanguage() {
+    const i18n = window.ReplayI18n;
+    if (!i18n) return;
+    i18n.apply(document.body);
+    syncLangButton();
+  }
+
+  function syncLangButton() {
+    const i18n = window.ReplayI18n;
+    const btn = document.getElementById('lang-toggle');
+    if (!btn || !i18n) return;
+    const arabic = i18n.lang === 'ar';
+    btn.textContent = arabic ? 'EN' : '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+    btn.setAttribute('lang', arabic ? 'en' : 'ar');
+    btn.setAttribute('data-no-i18n', '1');
+  }
+
+  function setLanguage(next) {
+    const i18n = window.ReplayI18n;
+    if (!i18n) return;
+    i18n.setLang(next);
+    if (store && store.setLanguage) store.setLanguage(next).catch(() => {});
+    syncLangButton();
+    go(activeRoute || 'home', 'replace');
+  }
+
+  function mountLangToggle() {
+    if (document.getElementById('lang-toggle')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'lang-toggle';
+    btn.className = 'lang-toggle';
+    btn.addEventListener('click', () => {
+      const i18n = window.ReplayI18n;
+      setLanguage(i18n && i18n.lang === 'ar' ? 'en' : 'ar');
+    });
+    const host = document.querySelector('.site-header .right') || document.querySelector('.mtop');
+    if (host) host.insertBefore(btn, host.firstChild);
+    syncLangButton();
   }
 
   function openReview(ms) {
@@ -517,35 +601,56 @@
     if (message) showToast(message);
   }
 
-  document.addEventListener('submit', event => {
+  document.addEventListener('submit', async event => {
     if (!store) return;
     if (event.target.matches('[data-auth-login]')) {
       event.preventDefault();
-      const data = new FormData(event.target);
-      const result = store.signIn(data.get('email'), data.get('password'));
-      if (!result.ok) { authError(AUTH_ERRORS[result.reason] || 'Could not sign in.'); return; }
-      enterWorkspace(result.user);
+      const form = event.target;
+      if (form.dataset.busy) return;
+      form.dataset.busy = '1';
+      authError('');
+      try {
+        const data = new FormData(form);
+        const result = await store.signIn(data.get('email'), data.get('password'));
+        if (!result.ok) { authError(AUTH_ERRORS[result.reason] || 'Could not sign in.'); return; }
+        await store.refreshApplications();
+        enterWorkspace(result.user);
+      } catch (err) {
+        authError('Could not reach the server. Try again.');
+      } finally {
+        delete form.dataset.busy;
+      }
       return;
     }
     if (event.target.matches('[data-auth-apply]')) {
       event.preventDefault();
-      const data = new FormData(event.target);
-      const result = store.submitApplication({
-        name: data.get('name'),
-        club: data.get('club'),
-        role: data.get('role'),
-        email: data.get('email'),
-        password: data.get('password'),
-        reason: data.get('reason'),
-      });
-      if (!result.ok) { authError(AUTH_ERRORS[result.reason] || 'Could not send the request.'); return; }
-      authScreen = 'apply-done';
-      go('login');
+      const form = event.target;
+      if (form.dataset.busy) return;
+      form.dataset.busy = '1';
+      authError('');
+      try {
+        const data = new FormData(form);
+        const result = await store.submitApplication({
+          name: data.get('name'),
+          club: data.get('club'),
+          role: data.get('role'),
+          email: data.get('email'),
+          password: data.get('password'),
+          reason: data.get('reason'),
+        });
+        if (!result.ok) { authError(AUTH_ERRORS[result.reason] || 'Could not send the request.'); return; }
+        authScreen = 'apply-done';
+        go('login');
+      } catch (err) {
+        authError('Could not reach the server. Try again.');
+      } finally {
+        delete form.dataset.busy;
+      }
       return;
     }
   });
 
-  document.addEventListener('click', event => {
+  document.addEventListener('click', async event => {
     const approveBtn = event.target.closest('[data-app-approve]');
     const rejectBtn = event.target.closest('[data-app-reject]');
     const signOutBtn = event.target.closest('[data-signout]');
@@ -568,16 +673,24 @@
     const toastBtn = event.target.closest('[data-role-toast]');
 
     if (approveBtn) {
-      const result = store.approveApplication(approveBtn.dataset.appApprove);
+      approveBtn.disabled = true;
+      let result;
+      try { result = await store.approveApplication(approveBtn.dataset.appApprove); }
+      catch (err) { result = { ok: false }; }
+      approveBtn.disabled = false;
       go('applications');
-      showToast(result.ok ? `Account created for ${result.user.name}` : 'That request was already decided');
+      showToast(result.ok ? `Account opened for ${result.user.name}` : 'That request was already decided');
     }
     else if (rejectBtn) {
-      const result = store.rejectApplication(rejectBtn.dataset.appReject);
+      rejectBtn.disabled = true;
+      let result;
+      try { result = await store.rejectApplication(rejectBtn.dataset.appReject); }
+      catch (err) { result = { ok: false }; }
+      rejectBtn.disabled = false;
       go('applications');
       showToast(result.ok ? 'Request rejected' : 'That request was already decided');
     }
-    else if (signOutBtn) { leaveWorkspace('Signed out'); }
+    else if (signOutBtn) { await store.signOut(); leaveWorkspace('Signed out'); }
     else if (page) { event.preventDefault(); go(page.dataset.page); }
     else if (themeButton) { theme = themeButton.dataset.theme; applyTheme(); go(location.hash.slice(1), 'replace'); }
     else if (switchRole) { role = switchRole.dataset.switchRole; renderNavForRole(); go('home'); }
@@ -619,14 +732,37 @@
     theme = theme === 'dark' ? 'light' : 'dark';
     applyTheme();
     go(location.hash.slice(1), 'replace');
+    paintLanguage();
   });
   window.addEventListener('hashchange', () => go(location.hash.slice(1), 'replace'));
   window.addEventListener('replay-teams-change', updateTeamTotals);
-  setupHome();
-  setupAnalysis();
-  updateTeamTotals();
-  document.querySelectorAll('.live').forEach(label => { label.textContent = 'DEMO'; });
-  document.querySelectorAll('.statusbar').forEach(bar => { bar.innerHTML = '<span class="match">RE:PLAY · DEMO WORKSPACE</span><span class="right">Local browser data</span>'; });
-  applyTheme();
-  go(location.hash.slice(1), 'replace');
+  function boot() {
+    const queryLang = new URLSearchParams(location.search).get('lang');
+    if (queryLang && window.ReplayI18n) window.ReplayI18n.setLang(queryLang);
+    mountLangToggle();
+    setupHome();
+    setupAnalysis();
+    updateTeamTotals();
+    document.querySelectorAll('.live').forEach(label => { label.textContent = 'DEMO'; });
+    document.querySelectorAll('.statusbar').forEach(bar => { bar.innerHTML = '<span class="match">RE:PLAY · DEMO WORKSPACE</span><span class="right">Supabase</span>'; });
+    applyTheme();
+    go(location.hash.slice(1), 'replace');
+  }
+
+  if (store && store.ready) {
+    store.ready.then(async () => {
+      const user = store.currentUser();
+      let clubErr = null;
+      if (user) {
+        sessionUser = user;
+        try { window.replayClub = await store.currentClub(); } catch (err) { clubErr = 'club:' + err.message; window.replayClub = null; }
+        try { if (window.ReplayI18n && store.language) window.ReplayI18n.setLang(store.language()); } catch (err) { clubErr = (clubErr || '') + ' lang:' + err.message; }
+        role = ROLE_FOR[user.role] || 'club';
+        if (role === 'admin') { try { await store.refreshApplications(); } catch (err) { /* queue stays empty */ } }
+      }
+      boot();
+    }).catch(() => boot());
+  } else {
+    boot();
+  }
 })();

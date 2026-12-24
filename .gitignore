@@ -87,9 +87,5 @@ outputs/validation/*/event_clips/
 Thumbs.db
 desktop.ini
 
-# Temporary browser profiles
-headless-*/
-chrome-profile*/
-
-# Browser automation user data
-profile-*/
+# local render harness (holds session tokens)
+viewer/ui-b/_render/
