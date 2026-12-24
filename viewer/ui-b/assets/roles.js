@@ -343,52 +343,87 @@
   function renderAuthScreen(screen) {
     const isLogin = screen === 'login';
     const slides = {
-      splash1: { step: 0, title: "THE GAME DOESN'T END", em: 'AT FULL TIME', copy: 'Turn every match mistake into a 3D mixed-reality replay your players actually remember.', next: 'splash2', btn: 'NEXT →' },
-      splash2: { step: 1, title: 'ONE PLATFORM.', em: 'ENDLESS MOVES.', copy: 'Switch between tactical bird-eye, third-person, and first-person player perspective.', next: 'splash3', btn: 'NEXT →' },
+      splash1: { step: 0, title: "THE GAME DOESN'T END", em: 'AT FULL TIME', copy: 'Turn every match mistake into a 3D mixed-reality replay your players actually remember.', next: 'splash2', btn: 'NEXT \u2192' },
+      splash2: { step: 1, title: 'ONE PLATFORM.', em: 'ENDLESS MOVES.', copy: 'Switch between tactical bird-eye, third-person, and first-person player perspective.', next: 'splash3', btn: 'NEXT \u2192' },
       splash3: { step: 2, title: 'TRAIN SMARTER.', em: 'DOMINATE.', copy: 'Track club activity, coach feedback, and player progress across every squad.', next: 'workspace', btn: 'GET STARTED' },
     };
     const slide = slides[screen];
+    const field = `
+      <div class="auth-field">
+        <div class="stripes"></div>
+        <div class="lines"><i class="half"></i><i class="circle"></i><i class="box-l"></i><i class="box-r"></i></div>
+        <div class="dots">
+          <i class="y" style="left:24%;top:34%">8</i>
+          <i class="y sel" style="left:47%;top:52%">10</i>
+          <i class="r" style="left:63%;top:29%">6</i>
+          <i class="r" style="left:38%;top:70%">3</i>
+          <i class="y" style="left:12%;top:63%">1</i>
+        </div>
+        <div class="auth-flag">
+          <div class="auth-flag-ribbon">AI FLAGGED A MISTAKE <span>32:36</span></div>
+          <div class="auth-flag-body">
+            <div class="c"><i class="bar red"></i><div><b>#10</b><span>pass chosen</span></div></div>
+            <div class="c"><i class="bar green"></i><div><b>21 \u2192 92</b><span>best option</span></div></div>
+            <div class="c"><i class="bar"></i><div><b>MR</b><span>ready to send</span></div></div>
+          </div>
+        </div>
+      </div>`;
+    const ticker = `
+      <div class="auth-ticker">
+        <span class="auth-live"><i></i>LIVE \u00b7 MATCH 15</span>
+        <span class="auth-fixture">NILE FC <b>2\u20131</b> PYRAMIDS</span>
+        <span class="auth-clock">32:40</span>
+      </div>`;
+    const demo = `
+      <div class="auth-demo">
+        <b>DEMO</b>
+        <span><em>Admin</em> admin@nilefc.com / replay123</span>
+        <span><em>Club</em> club@nilefc.com / replay123</span>
+      </div>`;
+    const form = `
+      <form class="auth-form" data-auth-login>
+        <label>Email<input type="email" name="email" value="admin@nilefc.com" autocomplete="username" required/></label>
+        <label>Password<input type="password" name="password" value="replay123" autocomplete="current-password" required/></label>
+        <p class="auth-error" data-auth-error hidden></p>
+        <div class="auth-row"><a href="#login" data-role-toast="Password reset link sent">Forgot Password?</a></div>
+        <button type="submit" class="app-cta auth-submit">LOG IN</button>
+        <p class="auth-switch">New to RE:PLAY? <button type="button" data-open-auth="splash1">CREATE AN ACCOUNT</button></p>
+      </form>`;
     return `
       <div class="auth-stage">
         <div class="auth-left">
-          <div class="eyebrow"><i class="sq"></i>RE:PLAY · ${isLogin ? 'SIGN IN' : 'ONBOARDING'}</div>
-          ${isLogin ? `
-            <h1>WELCOME <em>BACK</em></h1>
-            <p class="auth-copy">Sign in to your RE:PLAY control room or choose a role workspace.</p>
-            <form class="auth-form" data-auth-login>
-              <label>Email<input type="email" value="admin@nilefc.com" required/></label>
-              <label>Password<input type="password" value="••••••••••" required/></label>
-              <div class="auth-row"><a href="#login" data-role-toast="Password reset link sent">Forgot Password?</a></div>
-              <button type="submit" class="app-cta" style="width:100%;height:46px">LOG IN</button>
-              <p class="auth-switch">New to RE:PLAY? <button type="button" data-open-auth="splash1">CREATE AN ACCOUNT</button></p>
-            </form>
-          ` : `
-            <h1>${slide.title}<br/><em>${slide.em}</em></h1>
-            <p class="auth-copy">${slide.copy}</p>
-            <div class="auth-dots">${[0, 1, 2].map(i => `<button type="button" class="${i === slide.step ? 'on' : ''}" data-open-auth="splash${i + 1}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>
-            <div class="review-actions">
-              ${slide.next === 'workspace'
-                ? `<button type="button" class="app-cta" data-exit-auth>${slide.btn}</button>`
-                : `<button type="button" class="app-cta" data-open-auth="${slide.next}">${slide.btn}</button>`}
-              <button type="button" data-open-auth="login">Sign in</button>
-            </div>
-          `}
+          <div class="auth-card">
+            <span class="auth-slab"><i class="sq"></i>RE:PLAY \u00b7 ${isLogin ? 'SIGN IN' : 'ONBOARDING'}</span>
+            ${isLogin ? `
+              <h1>WELCOME <em>BACK</em></h1>
+              <p class="auth-copy">Your club's mistakes, cut and ready to review. Sign in to the control room.</p>
+              ${form}
+              ${demo}
+            ` : `
+              <h1>${slide.title}<br/><em>${slide.em}</em></h1>
+              <p class="auth-copy">${slide.copy}</p>
+              <div class="auth-dots">${[0, 1, 2].map(i => `<button type="button" class="${i === slide.step ? 'on' : ''}" data-open-auth="splash${i + 1}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>
+              <div class="review-actions">
+                ${slide.next === 'workspace'
+                  ? `<button type="button" class="app-cta" data-exit-auth>${slide.btn}</button>`
+                  : `<button type="button" class="app-cta" data-open-auth="${slide.next}">${slide.btn}</button>`}
+                <button type="button" data-open-auth="login">Sign in</button>
+              </div>
+            `}
+          </div>
         </div>
         <div class="auth-right">
-          <div class="auth-stripes"><i></i><i></i><i></i></div>
-          <div class="pitch auth-pitch">
-            <div class="stripes"></div>
-            <div class="lines"><i class="half"></i><i class="circle"></i></div>
-            <div class="dots"><i class="y" style="left:32%;top:42%">8</i><i class="y sel" style="left:50%;top:54%">10</i><i class="r" style="left:66%;top:36%">6</i></div>
-            <div class="actionbar cut" style="left:24px;bottom:24px;top:auto;width:auto">
-              <div class="c"><i class="bar"></i><div><b>#10</b><span>pass chosen</span></div></div>
-              <div class="c"><i class="bar green"></i><div><b>21 → 92</b><span>best option</span></div></div>
-              <div class="c"><i class="bar red"></i><div><b>MR</b><span>ready to send</span></div></div>
-            </div>
+          ${ticker}
+          ${field}
+          <div class="auth-stats">
+            <div><b>61</b><span>mistakes \u00b7 season</span></div>
+            <div><b>6</b><span>flagged \u00b7 match 15</span></div>
+            <div><b>3</b><span>clips ready to review</span></div>
           </div>
         </div>
       </div>`;
   }
+
 
   const ROLE_SCREENS = {
     club: (clubTheme) => {

@@ -324,6 +324,8 @@
     const navEl = document.querySelector('.wnav nav, .mtabs');
     if (navEl) navEl.hidden = isAuth;
     roleSelect.hidden = isAuth;
+    /* the demo chip and the workspace avatar belong to a signed-in session */
+    headerRight.hidden = isAuth;
     roleSelect.value = role;
     if (isAuth) return;
     const cfg = rolesApi.ROLES[role];
