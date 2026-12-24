@@ -1,0 +1,408 @@
+/* RE:PLAY - editorial skin.
+   Loaded after ui.css. Changes type, colour, rules and image treatment only.
+   No markup, no copy, no layout structure is touched. */
+
+:root{
+  --display:"Liberation Sans Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --serif:"C059","Century Schoolbook L","Bookman Old Style",Georgia,serif;
+  --body:"C059","Century Schoolbook L",Georgia,serif;
+}
+
+body.light{
+  --page:#F2E9D8; --panel:#EDE3D0; --panel2:#FAF4E7; --card:#EFE5D2; --card2:#FBF7EC;
+  --navy:#17120E; --ink:#17120E; --muted:#6E6353; --dim:#988C79;
+  --shadow:none; --line:rgba(23,18,14,.22);
+  --red:#B0152B; --yellow:#B4861F; --green:#1D6A48; --blue:#2C4B79;
+  --pitch:#F2E9D8; --pitch2:#EFE5D2;
+  --paper:#F2E9D8; --hair:rgba(23,18,14,.22); --accent:#B0152B;
+}
+body.dark{
+  --page:#14100C; --panel:#1A1511; --panel2:#1C1712; --card:#221B15; --card2:#1E1813;
+  --navy:#F4EAD8; --ink:#F4EAD8; --muted:#A99B85; --dim:#7C7160;
+  --shadow:none; --line:rgba(244,234,216,.20);
+  --red:#E2455A; --yellow:#D8A94A; --green:#4FA47A; --blue:#7C9CD0;
+  --pitch:#14100C; --pitch2:#171310;
+  --paper:#14100C; --hair:rgba(244,234,216,.20); --accent:#E2455A;
+}
+
+/* ---------- ground ---------- */
+body{
+  background:var(--page); color:var(--ink);
+  font-family:var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:9998; pointer-events:none;
+  opacity:.42; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.30'/></svg>");
+}
+body.dark::after{opacity:.10; mix-blend-mode:soft-light}
+
+.stage{background:var(--page)}
+.screen{background:var(--page)}
+
+/* no notches, no rounded corners, no soft shadows anywhere */
+.cut,.cut-l,.finding,.club.on,.tag,.ribbon,.live,.mtag,.pill,.mhero,.mrow,.hero-title,.statcard,.actionbar,
+.mtile,.detail,.topfind,.panel,.workspace-card,.mobile-team-panel,.auth-card,.auth-flag-body,.auth-flag-ribbon{
+  clip-path:none !important; border-radius:0 !important; box-shadow:none !important;
+}
+*{box-shadow:none}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4,h5,.eyebrow,.tag,.sub,.sec,.pagehead h1,.detail h2,.hero-title h1,.mbody h1,.auth-card h1,
+.wnav nav a,.mtabs a,.mlabel span,.mtile span,.mtag,.club p,.statusbar,.statcard .r span,.rail .sec,
+.finding h4,.workspace-card h2,.replay-panel h2,.comparison-toolbar button,.review-actions a,.review-actions button,
+.app-cta,.auth-form label,.auth-demo b,.auth-demo em,.auth-switch,.detail .hours span,.teamrow span,.axis,.minchart span{
+  font-family:var(--display); font-weight:700;
+}
+h1,.pagehead h1,.hero-title h1,.mbody h1,.auth-card h1,.detail h2,.topfind h3,.mhero b,.detail .hours b,
+.rail .big b,.finding b,.finding .n,.club b,.club h3,.mtile b,.mhero b,.statcard .r b,.actionbar .c b,
+.feed .row .t,.mrow .t,.mtile b,.auth-flag-body .c b{
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+}
+p,.note,.detail .note,.workspace-card p,.auth-copy,.auth-card .auth-copy,.topfind p,.finding p,
+.club h3+p,.mbody p,.replay-panel header span,.comparison-footer p,.feed .row .s,.mrow .s,.auth-switch,
+.detail .lede,.mhero span,.auth-error{
+  font-family:var(--body);
+}
+.hero-title h1,.pagehead h1,.mbody h1,.auth-card h1,.detail h2{
+  font-weight:700; letter-spacing:.005em; line-height:.88;
+}
+.pagehead h1 em,.hero-title h1 em,.mbody h1 em,.auth-card h1 em,.detail .lede{color:var(--red); font-style:normal}
+body.dark .pagehead h1 em,body.dark .hero-title h1 em,body.dark .mbody h1 em,body.dark .auth-card h1 em{color:var(--red)}
+
+/* ---------- header ---------- */
+.wnav{background:var(--page); border-bottom:2px solid var(--ink); height:60px}
+.wnav nav a{color:var(--ink); font-size:12.5px; letter-spacing:.14em; width:132px}
+.wnav nav a.on{color:var(--red)}
+.wnav nav a.on::before{display:none}
+.wnav nav a.on::after{content:""; position:absolute; left:10px; right:10px; bottom:0; height:3px; background:var(--red)}
+.wnav .logo,.mtop .logo{filter:brightness(0) saturate(100%)}
+body.dark .wnav .logo,body.dark .mtop .logo{filter:brightness(0) invert(.93)}
+.wnav .right{border-left:1px solid var(--line); padding-left:22px}
+.yline{display:none}
+.live{background:none; border:1px solid var(--red); color:var(--red); padding:6px 10px; font-size:10px; letter-spacing:.16em}
+.live i{background:var(--red)}
+.avatar{border:1px solid var(--ink); color:var(--ink); background:none; font-family:var(--display)}
+
+/* ---------- home: the pitch becomes paper ---------- */
+.pitch{background:var(--pitch); border-top:1px solid var(--line); border-bottom:1px solid var(--ink)}
+.pitch .stripes{display:none}
+.pitch .lines i{background:none; border:0}
+.pitch .lines .half{left:50%; width:1px; background:var(--red); opacity:.55}
+.pitch .lines .circle{border:1px solid var(--red); opacity:.55; border-radius:50%}
+.pitch .lines .box-l,.pitch .lines .box-r{border:1px solid var(--red); opacity:.55}
+.dots svg line{stroke:var(--red) !important; opacity:.6}
+.dots i{font-family:var(--display); font-size:13px; font-weight:700; border-radius:50%}
+.dots i.y{background:var(--page); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--red)}
+.dots i.r{background:var(--red); color:var(--page)}
+.dots .sel{background:var(--ink) !important; color:var(--page) !important; box-shadow:0 0 0 5px rgba(176,21,43,.16) !important}
+
+.hero-title{background:none; border-left:3px solid var(--red); padding:0 0 0 22px}
+.hero-title::before{display:none}
+.statcard{background:none; border-top:2px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 0}
+.bar{width:2px; background:var(--red)}
+.bar.red{background:var(--red)} .bar.green{background:var(--green)} .bar.blue{background:var(--blue)}
+.ribbon{background:var(--red); color:var(--page); font-size:10.5px; letter-spacing:.16em}
+.actionbar{background:none; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:0}
+.actionbar .c b{font-size:24px}
+.rail{background:none; border-left:1px solid var(--line); border-right:0; border-top:0; border-bottom:0}
+.rail .hr{background:var(--line)}
+.feed .row{background:none; border:0; border-bottom:1px solid var(--line); padding:9px 0}
+.feed .row:last-child{border-bottom:0}
+.statusbar{background:var(--page); border-top:1px solid var(--ink); color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase}
+.statusbar .liveblock{background:var(--red); color:var(--page)}
+
+/* ---------- shared marks ---------- */
+.tag{background:var(--red); color:var(--page); font-size:10px; letter-spacing:.18em; padding:5px 11px}
+.tag.red{background:var(--red)}
+.eyebrow{color:var(--red); font-size:10.5px; letter-spacing:.2em}
+.eyebrow .sq{background:var(--red); width:7px; height:7px}
+.sub{color:var(--muted); font-size:10px; letter-spacing:.2em}
+
+/* ---------- teams ---------- */
+.clubs{gap:0}
+.club{background:none; border:0; border-bottom:1px solid var(--line); padding-left:20px}
+.club::before{width:2px}
+.club.on{background:var(--ink); color:var(--page)}
+.club.on h3,.club.on b{color:var(--page)}
+.club.on p{color:rgba(242,233,216,.7)}
+.club.on::before{background:var(--red)}
+body.dark .club.on{background:var(--card); color:var(--ink)}
+body.dark .club.on h3,body.dark .club.on b{color:var(--ink)}
+body.dark .club.on p{color:var(--muted)}
+.detail{background:none; border:1px solid var(--line)}
+.detail .hours b{color:var(--red)}
+.detail .open{background:var(--red); color:var(--page)}
+.chart{border-bottom:1px solid var(--line)}
+.chart i{background:#DCCFB6}
+body.dark .chart i{background:#3A3027}
+.chart i.y{background:var(--yellow)} .chart i.r{background:var(--red)}
+.teamrow .track{background:rgba(23,18,14,.09); height:12px}
+body.dark .teamrow .track{background:rgba(244,234,216,.10)}
+.teamrow .track i{background:var(--red)} .teamrow .track i.y{background:var(--yellow)}
+
+/* ---------- analysis ---------- */
+.topfind{background:none; border:1px solid var(--line)}
+.topfind .big{font-family:var(--display); color:var(--red); font-weight:700}
+.findings{gap:0}
+.finding{background:none; border:0; border-bottom:1px solid var(--line)}
+.finding .n{font-family:var(--display); color:var(--red)}
+.finding .n.g,.finding .n.b{color:var(--red)}
+.finding b{font-family:var(--display); color:var(--red)}
+.finding b.g{color:var(--green)} .finding b.b{color:var(--blue)}
+.minchart i{background:#DCCFB6}
+body.dark .minchart i{background:#3A3027}
+.minchart .hot i,.minchart .hot2 i{background:var(--red)}
+.panels .panel{background:none; border:1px solid var(--line)}
+.panel h4{font-family:var(--display)}
+
+/* ---------- workspace pages (matches / more) ---------- */
+.workspace-card,.mobile-team-panel{background:none; border:1px solid var(--line)}
+.workspace-card h2{font-size:20px; letter-spacing:.04em; text-transform:uppercase}
+.replay-panel header h2{text-transform:uppercase; letter-spacing:.06em}
+.replay-figure{background:#0B1226; border:1px solid var(--line)}
+.app-cta{background:var(--red); color:var(--page); border-radius:0; font-family:var(--display); letter-spacing:.14em; text-transform:uppercase}
+.app-cta.ghost{background:none; border:1px solid var(--ink); color:var(--ink)}
+.review-actions a,.review-actions button,.comparison-toolbar button{
+  border:1px solid var(--ink); background:none; color:var(--ink); border-radius:0;
+  font-family:var(--display); letter-spacing:.12em; text-transform:uppercase; font-size:11px; padding:8px 12px;
+}
+.camera-buttons button[aria-pressed="true"]{background:var(--ink); color:var(--page)}
+
+/* ---------- mobile ---------- */
+.mtop{background:var(--page); border-bottom:1px solid var(--ink); height:60px}
+.mbody{background:var(--page)}
+.mhero{background:none; border:1px solid var(--line)}
+.mhero::before{background:var(--red); width:18px; height:5px}
+.mhero .pill{background:none; border:1px solid var(--red); color:var(--red)}
+.mhero b{font-family:var(--display); color:var(--red)}
+.mhero span{font-family:var(--display); letter-spacing:.16em}
+.mhero .spark i{background:var(--red); width:2px}
+.mtiles{gap:0}
+.mtile{background:none; border:1px solid var(--line); border-left:0}
+.mtile:first-child{border-left:1px solid var(--line)}
+.mtile::before{width:2px}
+.mtile b{font-family:var(--display)}
+.mlabel{margin-top:22px; border-bottom:1px solid var(--line); padding-bottom:7px}
+.mlabel .slashes i{background:var(--red); transform:none; width:1px; height:10px}
+.mrow{background:none; border:0; border-bottom:1px solid var(--line); margin:0; height:72px}
+.mrow::before{width:2px}
+.mrow .t{font-family:var(--display); font-size:18px}
+.mrow .s{font-family:var(--body)}
+.mtag{background:var(--red); color:var(--page); font-size:8.5px; letter-spacing:.14em}
+.mtag.y{background:none; border:1px solid var(--yellow); color:var(--yellow)}
+.mtag.b{background:none; border:1px solid var(--blue); color:var(--blue)}
+.mtag.g{background:none; border:1px solid var(--green); color:var(--green)}
+.mtabs{background:var(--page); border-top:1px solid var(--ink); height:48px}
+.mtabs a{color:var(--muted); font-size:8.5px; letter-spacing:.12em}
+.mtabs a.on{color:var(--red)}
+.mtabs a.on span::before{display:none}
+.mtabs a.on::after{content:""; position:absolute; left:14%; right:14%; top:0; height:2px; background:var(--red)}
+
+/* ---------- login ---------- */
+.auth-card{background:var(--panel2); border:1px solid var(--line); padding:clamp(22px,2.6vw,34px)}
+.auth-card h1{color:var(--ink)}
+.auth-copy{color:var(--muted)}
+.auth-form label{color:var(--muted); font-size:10.5px; letter-spacing:.16em}
+.auth-form input,.auth-card .auth-form input{
+  background:none; border:0; border-bottom:1px solid var(--ink); border-radius:0; height:42px;
+  font-family:var(--body); font-size:15px; color:var(--ink);
+}
+.auth-form input:focus,.auth-card .auth-form input:focus{border-color:var(--red); box-shadow:none}
+.auth-switch,.auth-card .auth-switch{font-family:var(--body)}
+.auth-switch button,.auth-card .auth-switch button{color:var(--red); font-family:var(--display); letter-spacing:.06em}
+.auth-demo{border-top:1px solid var(--line)}
+.auth-demo b{color:var(--red); letter-spacing:.18em}
+.auth-demo em{color:var(--ink)}
+.auth-error{color:var(--red)}
+.auth-dots button{background:var(--line); border-radius:0}
+.auth-dots button.on{background:var(--red)}
+.auth-flag-ribbon{background:var(--red); color:var(--page); font-family:var(--display); letter-spacing:.14em}
+.auth-flag-body{background:var(--panel2); border:1px solid var(--line)}
+.auth-clock{color:var(--red); font-family:var(--display)}
+
+/* ================= pass 2 ================= */
+
+/* a touch deeper field so paper panels sit above it */
+body.light{--pitch:#E7DCC5}
+body.dark{--pitch:#171310}
+
+/* grain, a little more present */
+body::after{opacity:.55}
+
+/* masthead: thick + thin rule, newspaper style */
+.wnav{border-bottom:0}
+.wnav::after{content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--ink)}
+.mtop{border-bottom:0}
+.mtop::after{content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--ink)}
+
+/* ---------- home: paper panels over the field ---------- */
+.hero-title,.statcard,.actionbar{
+  background:var(--card2); border:1px solid var(--line);
+}
+.hero-title{border-left:3px solid var(--red); padding:16px 22px 0}
+.statcard{padding:16px 18px 0; border-top:2px solid var(--ink)}
+.actionbar{padding:0 24px; border-top:1px solid var(--ink)}
+.rail{background:var(--card2); border:1px solid var(--line); padding:20px 20px 0}
+
+/* ---------- teams: the chosen club is an ink band ---------- */
+.club.on{background:var(--ink) !important; border-color:var(--ink) !important}
+.club.on h3,.club.on b,.club.on p,.club.on span,.club.on strong,.club.on small{color:var(--page) !important}
+.club.on::before{background:var(--red) !important}
+body.dark .club.on{background:var(--card) !important; border-color:var(--card) !important}
+body.dark .club.on h3,body.dark .club.on b,body.dark .club.on p,body.dark .club.on span{color:var(--ink) !important}
+.addclub{background:var(--red); color:var(--page); clip-path:none !important; letter-spacing:.16em}
+
+/* ---------- sign in ---------- */
+.auth-stage,.auth-left,.auth-right,.auth-field{
+  background-color:var(--page) !important; background-image:none !important;
+}
+.auth-field{border-left:1px solid var(--line)}
+.auth-field .stripes{display:none}
+.auth-field .lines{position:absolute; inset:0; display:block}
+.auth-field .lines i{position:absolute; background:none; border:0}
+.auth-field .lines .half{left:50%; top:0; width:1px; height:100%; background:var(--red); opacity:.4}
+.auth-field .lines .circle{left:50%; top:50%; transform:translate(-50%,-50%); width:min(46%,300px); aspect-ratio:1; border:1px solid var(--red); border-radius:50%; opacity:.4}
+.auth-field .lines .box-l{left:0; top:28%; width:16%; height:44%; border:1px solid var(--red); opacity:.4}
+.auth-field .lines .box-r{right:0; top:28%; width:16%; height:44%; border:1px solid var(--red); opacity:.4}
+.auth-ticker{background:var(--ink); color:var(--page)}
+.auth-fixture{color:rgba(242,233,216,.7)}
+.auth-fixture b{color:var(--page)}
+.auth-clock{color:var(--page)}
+.auth-stats{background:var(--ink); color:var(--page)}
+.auth-stats span{color:rgba(242,233,216,.62)}
+.auth-stats div{border-right:1px solid rgba(242,233,216,.18)}
+.auth-slab{background:var(--red); color:var(--page)}
+.auth-slab .sq{background:var(--page)}
+.auth-card{background:var(--card2); border:1px solid var(--line)}
+.auth-flag-ribbon{background:var(--red); color:var(--page)}
+.auth-flag-body{background:var(--card2)}
+.auth-submit{width:100%}
+
+/* ---------- mobile bottom bar ---------- */
+.mtabs a.on::after{left:8%; right:8%}
+.mtop select,.mtop .role-select{border:0; border-bottom:1px solid var(--ink); background:none; color:var(--ink); border-radius:0}
+
+/* ================= pass 3 ================= */
+
+/* nothing is notched: editorial is ruled, not cut */
+*{clip-path:none !important}
+
+/* the coach instruction band */
+.coach-band{background:var(--red) !important; color:var(--page) !important; border:0 !important}
+.coach-band .k{opacity:.8; font-family:var(--display); letter-spacing:.2em}
+.coach-band h3{color:var(--page) !important; font-family:var(--display); letter-spacing:.01em}
+.coach-band .btn{background:var(--page) !important; color:var(--red) !important; border:0 !important; font-family:var(--display); letter-spacing:.14em; text-transform:uppercase}
+body.dark .auth-flag-body{background:var(--card2) !important}
+body.dark .coach-band{background:var(--card) !important; color:var(--ink) !important}
+body.dark .coach-band h3{color:var(--ink) !important}
+body.dark .coach-band .btn{background:var(--red) !important; color:var(--page) !important}
+
+/* segmented controls read as ruled tabs, not filled chips */
+.camera-buttons button[aria-pressed='true']{background:var(--ink) !important; color:var(--page) !important; border-color:var(--ink) !important}
+.chipf[aria-pressed='true']{background:var(--ink) !important; border-color:var(--ink) !important; color:var(--page) !important}
+.crow[aria-pressed='true'],.mrow2[aria-pressed='true']{background:var(--card2) !important; box-shadow:inset 2px 0 0 var(--red) !important}
+.tbar[data-bar-type]:focus-visible{outline-color:var(--red)}
+
+/* any leftover navy surface becomes ink or paper */
+.btn{font-family:var(--display)}
+.coach-tabs a.on{background:var(--ink) !important; border-color:var(--ink) !important; color:var(--page) !important}
+body.dark .coach-tabs a.on{background:var(--card) !important; border-color:var(--card) !important; color:var(--ink) !important}
+.coach-tabs a{font-family:var(--display); letter-spacing:.1em}
+
+/* ---------- Arabic club name (Aref Ruqaa, matching the crest script) ---------- */
+@font-face{
+  font-family:'Aref Ruqaa';
+  src:url('fonts/ArefRuqaa-Bold.woff2') format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+body[data-club-ar]:has(.role-select option[value="club"]:checked) #role-stage .hero-title::after,
+body[data-club-ar]:has([data-switch-role="club"][aria-pressed="true"]) #role-stage .mbody > h1::before{
+  content:var(--club-ar, "");
+  font-family:'Aref Ruqaa',Georgia,serif; font-weight:700;
+  color:var(--ink); direction:rtl; text-transform:none; letter-spacing:0;
+}
+body[data-club-ar]:has(.role-select option[value="club"]:checked) #role-stage .hero-title::after{
+  position:absolute; right:26px; top:46px; font-size:62px; line-height:1;
+}
+body[data-club-ar]:has([data-switch-role="club"][aria-pressed="true"]) #role-stage .mbody > h1::before{
+  display:block; font-size:42px; line-height:1.25; margin:0 0 -2px;
+}
+
+/* ---------- club motif: the club's own emblem, faint, behind the page ---------- */
+body[data-club] .stage .pitch{
+  background-image:var(--club-motif, none);
+  background-repeat:no-repeat;
+  background-size:min(46%, 560px) auto;
+  background-position:left 5% bottom 4%;
+}
+html[dir="rtl"] body[data-club] .stage .pitch{
+  background-position:right 5% bottom 4%;
+}
+body[data-club] .mbody{
+  background-image:var(--club-motif, none);
+  background-repeat:no-repeat;
+  background-size:min(62%, 260px) auto;
+  background-position:center 58%;
+}
+
+/* ---------- language switch ---------- */
+.lang-toggle{
+  font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.12em;
+  background:transparent; color:var(--ink); border:1px solid var(--line);
+  padding:6px 12px; margin:0 12px 0 0; cursor:pointer; text-transform:none;
+}
+.lang-toggle:hover{border-color:var(--ink)}
+html[dir="rtl"] .lang-toggle{margin:0 0 0 12px}
+html[dir="rtl"] body{font-family:'Cairo','Segoe UI',system-ui,sans-serif}
+html[dir="rtl"] .hero-title h1,html[dir="rtl"] .pagehead h1,html[dir="rtl"] .wnav nav a,
+html[dir="rtl"] .mbody h1{letter-spacing:0}
+
+/* the fixed-width artboard status bar is absolutely positioned off the right
+   edge in LTR; mirrored to the left it would poke into view on a phone, so it
+   keeps its original anchoring inside the mobile stage */
+html[dir="rtl"] .mbody > .statusbar,
+html[dir="rtl"] .mstage > .statusbar{
+  right:auto; left:0;
+}
+
+/* Arabic labels are longer than the English ones; flex tiles must be allowed
+   to shrink or the third tile runs off the phone's right edge */
+.mtiles .mtile{min-width:0}
+.mtiles .mtile span{overflow-wrap:anywhere}
+
+/* the calligraphic club name is a companion to the Latin headline: in the
+   Arabic view the headline already says the name, so it would read twice */
+/* in Arabic the calligraphic name IS the headline's name: the Latin line is
+   dropped there, so the panel still shows one club name, not two */
+html[dir="rtl"] body[data-club-ar] #role-stage .hero-title::after{
+  font-size:70px; top:38px;
+}
+/* Arabic small labels must not carry the Latin tracking: at 10-11px the
+   spacing breaks the letter joins and the madda on آ collapses */
+html[dir="rtl"] .rail .sec,
+html[dir="rtl"] .statusbar,
+html[dir="rtl"] .mtag,
+html[dir="rtl"] .mlabel span,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .tag,
+html[dir="rtl"] .wnav nav a{
+  letter-spacing:0;
+}
+/* the display face is Latin-only: Arabic inside it fell back glyph by glyph,
+   which dropped the madda on آ and thinned the joins */
+html[dir="rtl"] .rail .sec,
+html[dir="rtl"] .rail .sec span,
+html[dir="rtl"] .statusbar,
+html[dir="rtl"] .mtag,
+html[dir="rtl"] .mlabel span,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .tag,
+html[dir="rtl"] .wnav nav a,
+html[dir="rtl"] .statcard .r span,
+html[dir="rtl"] .actionbar .c span,
+html[dir="rtl"] .mtile span,
+html[dir="rtl"] .mnav a{
+  font-family:'Cairo','Segoe UI',system-ui,sans-serif;
+}
