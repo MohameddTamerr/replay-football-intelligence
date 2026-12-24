@@ -80,7 +80,36 @@
     return values.map(v => `<i class="${cls}" style="height:${v}%"></i>`).join('');
   }
 
+  /* the same dashboard numbers, laid out for a phone instead of a cropped artboard */
+  function renderMobileHome(cfg) {
+    const tileClass = color => color === 'blue' ? ' b' : color === 'green' ? ' g' : '';
+    const rowClass = color => color === 'green' ? ' g' : color === 'blue' ? ' b' : color === 'yellow' ? ' y' : '';
+    const tagClass = color => color === 'yellow' ? ' y' : color === 'blue' ? ' b' : color === 'green' ? ' g' : '';
+    const bars = [42, 58, 36, 64, 48, 72, 54, 66, 44, 60, 38, 56, 70, 50, 62, 46, 68, 52, 58, 40, 64, 48];
+    return `<div class="mbody">
+      <div class="eyebrow"><i class="sq"></i>${cfg.eyebrow}</div>
+      <h1>${cfg.title} <em>${cfg.em}</em></h1>
+      <div class="mhero">
+        <span class="pill">LIVE</span>
+        <b>${cfg.trendValue}</b>
+        <span class="lbl">${cfg.trendLabel}</span>
+        <em class="delta">${cfg.trendDelta}</em>
+        <div class="spark">${bars.map(h => `<i style="height:${h}%"></i>`).join('')}</div>
+      </div>
+      <div class="mtiles">
+        ${cfg.stats.slice(0, 3).map(s => `<div class="mtile${tileClass(s.color)}"><b>${s.value}</b><span>${s.label}</span></div>`).join('')}
+      </div>
+      <div class="mlabel"><span>${cfg.ribbon}</span><div class="slashes"><i></i><i></i><i></i></div></div>
+      ${cfg.actions.map(a => `<div class="mrow${rowClass(a.color)}"><div class="t">${a.value}</div><div class="s">${a.label}</div></div>`).join('')}
+      <div class="mlabel"><span>TODAY</span><div class="slashes"><i></i><i></i><i></i></div></div>
+      ${cfg.today.map(t => `<div class="mrow${rowClass(t.color)}"><div class="t">${t.value}</div><div class="s">${t.label}</div></div>`).join('')}
+      <div class="mlabel"><span>LIVE FEED</span><div class="slashes"><i></i><i></i><i></i></div></div>
+      ${cfg.feed.map(f => `<div class="mrow${rowClass(f.color)}"><div class="t">${f.title}</div><div class="s">${f.sub}</div><span class="mtag${tagClass(f.tc === 'yellow' ? 'yellow' : f.tc)}">${f.tag}</span></div>`).join('')}
+    </div>`;
+  }
+
   function renderPitchHome(cfg) {
+    if (document.body.dataset.layout === 'mobile') return renderMobileHome(cfg);
     const pitchClass = cfg.maintCanvas ? 'pitch maint-canvas' : 'pitch';
     const pitchBg = cfg.maintCanvas
       ? `<svg class="maint-wave" viewBox="0 0 1441 803" preserveAspectRatio="none" aria-hidden="true">
