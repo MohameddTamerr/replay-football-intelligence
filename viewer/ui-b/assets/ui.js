@@ -7,7 +7,8 @@
   let authScreen = 'login';
   const mobile = Boolean(document.querySelector('.mstage'));
   const prefix = mobile ? 'm-' : 'web-';
-  const routes = ['home', 'teams', 'matches', 'analysis', 'more'];
+  const routes = ['home', 'teams', 'matches', 'analysis', 'coach', 'clips', 'more'];
+  const subRoutes = { 'coach-analysis': 'coach', 'coach-player': 'coach' };
   const match = window.replaySampleMatch;
   const teams = window.replayTeams;
   const root = route => document.getElementById(prefix + route);
@@ -377,11 +378,11 @@
     const activeCfg = rolesApi ? rolesApi.ROLES[role] : null;
     const validRoutes = activeCfg ? activeCfg.nav.map(n => n.id) : routes;
     const isAdminExtra = role === 'admin' && rolesApi && Boolean(rolesApi.ADMIN_EXTRA[route]);
-    if (!isAdminExtra && !validRoutes.includes(route)) route = validRoutes[0];
+    if (!isAdminExtra && !validRoutes.includes(route) && !subRoutes[route]) route = validRoutes[0];
 
     renderNavForRole();
-    for (const link of document.querySelectorAll('nav [data-page], .mtabs [data-page]')) {
-      const targetPage = isAdminExtra ? 'more' : route;
+    for (const link of document.querySelectorAll('.wnav nav [data-page], .mtabs [data-page]')) {
+      const targetPage = isAdminExtra ? 'more' : (subRoutes[route] || route);
       const active = link.dataset.page === targetPage;
       link.classList.toggle('on', active);
       if (active) link.setAttribute('aria-current', 'page');
