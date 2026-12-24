@@ -4,6 +4,14 @@
 <title>RE:PLAY web</title>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg"/>
 <link rel="stylesheet" href="assets/ui.css"/>
+<script>
+/* a phone gets the mobile layout, not a squashed desktop one: same section, same theme */
+(function () {
+  if (window.innerWidth < 900 && !/mobile\.html$/.test(location.pathname)) {
+    location.replace('mobile.html' + location.search + location.hash);
+  }
+})();
+</script>
 </head>
 <body class="light">
 <header class="wnav site-header">
