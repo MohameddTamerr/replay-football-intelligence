@@ -822,3 +822,8 @@ body[data-layout='mobile'] .auth-card h1{font-size:clamp(27px,8.4vw,34px)}
   .auth-left{align-items:flex-start;padding:18px 16px 26px}
   .auth-card{max-width:none}
 }
+
+/* nothing that belongs to a signed-in session shows on the sign-in screen */
+body[data-auth='1'] .site-header .live,
+body[data-auth='1'] .site-header .avatar,
+body[data-auth='1'] .site-header .right{display:none!important}
