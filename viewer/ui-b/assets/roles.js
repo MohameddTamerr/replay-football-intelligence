@@ -10,6 +10,7 @@
         { id: 'analysis', label: 'ANALYSIS' },
         { id: 'coach', label: 'COACH' },
         { id: 'clips', label: 'APP' },
+        { id: 'applications', label: 'REQUESTS' },
         { id: 'more', label: 'MORE' },
       ],
     },
@@ -320,6 +321,7 @@
           <div class="review-actions" style="margin:0">
             <button type="button" data-theme="light" aria-pressed="${currentTheme === 'light'}">Light</button>
             <button type="button" data-theme="dark" aria-pressed="${currentTheme === 'dark'}">Dark</button>
+            <button type="button" data-signout>Sign out</button>
           </div>
         </div>
         <div class="role-tiles-grid">
@@ -340,14 +342,28 @@
       </div>`;
   }
 
+  const APPLY_ROLES = [
+    { id: 'club', label: 'Club manager' },
+    { id: 'coach', label: 'Coach' },
+    { id: 'analyst', label: 'Analyst' },
+  ];
+
+  const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+
+  function lastApplyEmail() {
+    const store = window.ReplayStore;
+    const last = store && typeof store.lastRequest === 'function' ? store.lastRequest() : null;
+    return last ? last.email : 'your email';
+  }
+
+  /* Sign in, or ask for an account. There is no open sign-up: a request waits
+     in the admin queue until someone approves it, and only then is there a
+     login that works. */
   function renderAuthScreen(screen) {
-    const isLogin = screen === 'login';
-    const slides = {
-      splash1: { step: 0, title: "THE GAME DOESN'T END", em: 'AT FULL TIME', copy: 'Turn every match mistake into a 3D mixed-reality replay your players actually remember.', next: 'splash2', btn: 'NEXT \u2192' },
-      splash2: { step: 1, title: 'ONE PLATFORM.', em: 'ENDLESS MOVES.', copy: 'Switch between tactical bird-eye, third-person, and first-person player perspective.', next: 'splash3', btn: 'NEXT \u2192' },
-      splash3: { step: 2, title: 'TRAIN SMARTER.', em: 'DOMINATE.', copy: 'Track club activity, coach feedback, and player progress across every squad.', next: 'workspace', btn: 'GET STARTED' },
-    };
-    const slide = slides[screen];
+    const isApply = screen === 'apply';
+    const isDone = screen === 'apply-done';
     const field = `
       <div class="auth-field">
         <div class="stripes"></div>
@@ -380,36 +396,61 @@
         <span><em>Admin</em> admin@nilefc.com / replay123</span>
         <span><em>Club</em> club@nilefc.com / replay123</span>
       </div>`;
-    const form = `
+
+    const loginForm = `
       <form class="auth-form" data-auth-login>
-        <label>Email<input type="email" name="email" value="admin@nilefc.com" autocomplete="username" required/></label>
-        <label>Password<input type="password" name="password" value="replay123" autocomplete="current-password" required/></label>
+        <label>Email<input type="email" name="email" autocomplete="username" required/></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required/></label>
         <p class="auth-error" data-auth-error hidden></p>
         <div class="auth-row"><a href="#login" data-role-toast="Password reset link sent">Forgot Password?</a></div>
         <button type="submit" class="app-cta auth-submit">LOG IN</button>
-        <p class="auth-switch">New to RE:PLAY? <button type="button" data-open-auth="splash1">CREATE AN ACCOUNT</button></p>
+        <p class="auth-switch">New to RE:PLAY? <button type="button" data-open-auth="apply">REQUEST AN ACCOUNT</button></p>
       </form>`;
+
+    const applyForm = `
+      <form class="auth-form auth-apply" data-auth-apply>
+        <div class="auth-apply-grid">
+          <label>Full name<input name="name" autocomplete="name" required/></label>
+          <label>Club<input name="club" required/></label>
+          <label>Your role<select name="role">${APPLY_ROLES.map(r => `<option value="${r.id}">${r.label}</option>`).join('')}</select></label>
+          <label>Work email<input type="email" name="email" autocomplete="email" required/></label>
+          <label>Password<input type="password" name="password" autocomplete="new-password" minlength="6" required/></label>
+          <label class="auth-apply-wide">Why do you need access?<textarea name="reason" rows="3" required></textarea></label>
+        </div>
+        <p class="auth-error" data-auth-error hidden></p>
+        <button type="submit" class="app-cta auth-submit">SEND REQUEST</button>
+        <p class="auth-switch">Already have an account? <button type="button" data-open-auth="login">SIGN IN</button></p>
+      </form>`;
+
+    const sent = `
+      <div class="auth-done">
+        <h1>REQUEST <em>SENT</em></h1>
+        <p class="auth-copy">Your request is with the RE:PLAY admin. You can sign in as soon as it is approved.</p>
+        <p class="auth-note">Saved for <b>${esc(lastApplyEmail())}</b>. No account exists yet.</p>
+        <button type="button" class="app-cta" data-open-auth="login">BACK TO SIGN IN</button>
+      </div>`;
+
+    const slab = isApply ? 'RE:PLAY \u00b7 ACCESS REQUEST'
+      : isDone ? 'RE:PLAY \u00b7 REQUEST SENT'
+      : 'RE:PLAY \u00b7 SIGN IN';
+
+    const body = isApply
+      ? `<h1>REQUEST <em>ACCESS</em></h1>
+         <p class="auth-copy">RE:PLAY is invite only. Tell us who you are and an admin approves the account.</p>
+         ${applyForm}`
+      : isDone
+      ? sent
+      : `<h1>WELCOME <em>BACK</em></h1>
+         <p class="auth-copy">Your club's mistakes, cut and ready to review. Sign in to the control room.</p>
+         ${loginForm}
+         ${demo}`;
+
     return `
-      <div class="auth-stage">
+      <div class="auth-stage${isApply ? ' auth-stage-apply' : ''}">
         <div class="auth-left">
           <div class="auth-card">
-            <span class="auth-slab"><i class="sq"></i>RE:PLAY \u00b7 ${isLogin ? 'SIGN IN' : 'ONBOARDING'}</span>
-            ${isLogin ? `
-              <h1>WELCOME <em>BACK</em></h1>
-              <p class="auth-copy">Your club's mistakes, cut and ready to review. Sign in to the control room.</p>
-              ${form}
-              ${demo}
-            ` : `
-              <h1>${slide.title}<br/><em>${slide.em}</em></h1>
-              <p class="auth-copy">${slide.copy}</p>
-              <div class="auth-dots">${[0, 1, 2].map(i => `<button type="button" class="${i === slide.step ? 'on' : ''}" data-open-auth="splash${i + 1}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>
-              <div class="review-actions">
-                ${slide.next === 'workspace'
-                  ? `<button type="button" class="app-cta" data-exit-auth>${slide.btn}</button>`
-                  : `<button type="button" class="app-cta" data-open-auth="${slide.next}">${slide.btn}</button>`}
-                <button type="button" data-open-auth="login">Sign in</button>
-              </div>
-            `}
+            <span class="auth-slab"><i class="sq"></i>${slab}</span>
+            ${body}
           </div>
         </div>
         <div class="auth-right">
@@ -423,7 +464,6 @@
         </div>
       </div>`;
   }
-
 
   const ROLE_SCREENS = {
     club: (clubTheme) => {
@@ -952,7 +992,61 @@
     }),
   };
 
+  /* the admin queue: a request becomes an account only when it is approved */
+  function renderApplications() {
+    const store = window.ReplayStore;
+    const pending = store ? store.listApplications('pending') : [];
+    const decided = store ? store.listApplications('all').filter(app => app.status !== 'pending') : [];
+    const when = iso => {
+      const date = new Date(iso);
+      return `${date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase()} \u00b7 ${date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+    };
+    const row = app => `
+      <div class="app-row">
+        <div class="app-main">
+          <h4>${esc(app.name)}</h4>
+          <p>${esc(app.club)} \u00b7 ${esc(app.role)} \u00b7 ${esc(app.email)}</p>
+          ${app.reason ? `<p class="app-reason">${esc(app.reason)}</p>` : ''}
+          <span class="app-when">ASKED ${when(app.createdAt)}</span>
+        </div>
+        <div class="app-actions">
+          <button type="button" class="app-approve" data-app-approve="${esc(app.id)}">APPROVE</button>
+          <button type="button" class="app-reject" data-app-reject="${esc(app.id)}">REJECT</button>
+        </div>
+      </div>`;
+    const decidedRow = app => `
+      <div class="app-row app-row-decided">
+        <div class="app-main">
+          <h4>${esc(app.name)}</h4>
+          <p>${esc(app.club)} \u00b7 ${esc(app.email)}</p>
+        </div>
+        <span class="app-status ${app.status}">${app.status === 'approved' ? 'APPROVED' : 'REJECTED'}</span>
+      </div>`;
+    return `
+      <div class="role-list-page">
+        <div class="pagehead">
+          <div class="eyebrow"><i class="sq"></i>ADMIN \u00b7 ACCESS REQUESTS</div>
+          <h1>WHO GETS <em>IN</em></h1>
+        </div>
+        <div class="apps-grid">
+          <div class="apps-hero cut">
+            <span class="tag red">QUEUE</span>
+            <h2>${pending.length}</h2>
+            <p>waiting for a decision</p>
+            <p class="apps-note">Approving a request creates the account with the password the person chose. Rejecting keeps them out.</p>
+          </div>
+          <div class="apps-col">
+            <div class="sec">PENDING \u00b7 ${pending.length}</div>
+            ${pending.length ? pending.map(row).join('') : '<p class="apps-empty">No requests waiting. A new one appears here the moment a club asks for access.</p>'}
+            ${decided.length ? `<div class="sec" style="margin-top:22px">DECIDED</div>${decided.map(decidedRow).join('')}` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="statusbar"><span class="match">RE:PLAY \u00b7 ACCESS REQUESTS</span><span class="right">Local browser data</span></div>`;
+  }
+
   const ADMIN_EXTRA = {
+    applications: () => renderApplications(),
     help: () => renderSplitDetail({
       id: 'admin-help',
       eyebrow: 'ADMIN · HELP',

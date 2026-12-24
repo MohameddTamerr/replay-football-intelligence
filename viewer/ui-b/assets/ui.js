@@ -5,6 +5,11 @@
   let role = rolesApi?.ROLES[query.get('role')] ? query.get('role') : (query.get('role') === 'login' ? 'login' : 'admin');
   let clubTheme = rolesApi?.CLUB_THEMES[query.get('clubTheme')] ? query.get('clubTheme') : 'default';
   let authScreen = 'login';
+  /* nothing in the workspace opens without a session: a signed-out visitor
+     lands on the sign-in screen whatever the URL asks for */
+  const store = window.ReplayStore;
+  let sessionUser = store ? store.currentUser() : null;
+  if (!sessionUser) { role = 'login'; authScreen = 'login'; }
   const mobile = Boolean(document.querySelector('.mstage'));
   const prefix = mobile ? 'm-' : 'web-';
   const routes = ['home', 'teams', 'matches', 'analysis', 'coach', 'clips', 'more'];
@@ -78,7 +83,9 @@
     <div class="workspace-card"><h2>Views and data</h2><p>Club activity is demo data. Added clubs and activity stay in this browser. Match review uses the bundled reconstruction.</p>
     <div class="review-actions"><a href="${mobile ? 'web.html' : 'mobile.html'}" data-other-layout>${mobile ? 'Desktop layout' : 'Mobile layout'}</a><a href="design-frames.html">Design gallery</a></div></div>
     <div class="workspace-card"><h2>Admin extra</h2><p>Open the additional Admin screens from the Figma file.</p>
-    <div class="review-actions"><button type="button" data-admin-extra="help">Help</button><button type="button" data-admin-extra="profile">Profile</button><button type="button" data-admin-extra="alerts">Alerts</button><button type="button" data-admin-extra="admin-matches">All Matches</button></div></div>
+    <div class="review-actions"><button type="button" data-admin-extra="applications">Requests</button><button type="button" data-admin-extra="help">Help</button><button type="button" data-admin-extra="profile">Profile</button><button type="button" data-admin-extra="alerts">Alerts</button><button type="button" data-admin-extra="admin-matches">All Matches</button></div></div>
+    <div class="workspace-card"><h2>Session</h2><p data-session-line>Signed out</p>
+    <div class="review-actions"><button type="button" data-signout>Sign out</button></div></div>
     <div class="workspace-card"><h2>Roles & Club Themes</h2><p>Switch between all Figma role workspaces, club branding, and Login & Onboarding.</p>
     <div class="review-actions" data-role-buttons></div><div class="review-actions" data-club-theme-buttons></div></div>`);
 
@@ -340,6 +347,16 @@
           ? `<a href="#${item.id}" data-page="${item.id}"><span>${item.label}</span></a>`
           : `<a href="#${item.id}" data-page="${item.id}">${item.label}</a>`
       ).join('');
+      if (role === 'admin' && store) {
+        const requests = navEl.querySelector('[data-page="applications"]');
+        if (requests) requests.insertAdjacentHTML('beforeend', `<i class="nav-badge">${store.pendingCount()}</i>`);
+      }
+    }
+    const sessionLine = root('more') && root('more').querySelector('[data-session-line]');
+    if (sessionLine) {
+      sessionLine.textContent = sessionUser
+        ? `Signed in as ${sessionUser.name} · ${sessionUser.email} · ${sessionUser.role}`
+        : 'Signed out';
     }
   }
 
@@ -385,7 +402,7 @@
   }
 
   let authInit = location.hash.slice(1);
-  if (['login', 'splash1', 'splash2', 'splash3'].includes(authInit)) authScreen = authInit;
+  if (['login', 'apply', 'splash1', 'splash2', 'splash3'].includes(authInit)) authScreen = authInit;
 
   function go(route, update = 'push') {
     if (rolesApi && role === 'login') {
@@ -411,7 +428,7 @@
 
     renderNavForRole();
     for (const link of document.querySelectorAll('.wnav nav [data-page], .mtabs [data-page]')) {
-      const targetPage = isAdminExtra ? 'more' : (subRoutes[route] || route);
+      const targetPage = isAdminExtra ? (route === 'applications' ? 'applications' : 'more') : (subRoutes[route] || route);
       const active = link.dataset.page === targetPage;
       link.classList.toggle('on', active);
       if (active) link.setAttribute('aria-current', 'page');
@@ -463,24 +480,84 @@
     go(role === 'login' ? 'login' : 'home');
   });
 
+  const ROLE_FOR = { admin: 'admin', club: 'club', coach: 'coach', analyst: 'coach' };
+  const AUTH_ERRORS = {
+    bad_credentials: 'Email or password is wrong.',
+    pending: 'Your request is still under review.',
+    rejected: 'This request was not approved.',
+    missing_fields: 'Fill in every field.',
+    bad_email: 'That email does not look right.',
+    short_password: 'Use at least 6 characters.',
+    email_taken: 'That email already has an account. Sign in instead.',
+    already_pending: 'That email already has a request waiting.',
+  };
+
+  function authError(message) {
+    const box = document.querySelector('.auth-stage [data-auth-error]');
+    if (!box) return;
+    box.textContent = message || '';
+    box.hidden = !message;
+  }
+
+  function enterWorkspace(user) {
+    sessionUser = user;
+    role = ROLE_FOR[user.role] || 'club';
+    authScreen = 'login';
+    renderNavForRole();
+    go('home');
+    showToast(`Signed in as ${user.name}`);
+  }
+
+  function leaveWorkspace(message) {
+    sessionUser = null;
+    role = 'login';
+    authScreen = 'login';
+    renderNavForRole();
+    go('login');
+    if (message) showToast(message);
+  }
+
   document.addEventListener('submit', event => {
+    if (!store) return;
     if (event.target.matches('[data-auth-login]')) {
       event.preventDefault();
-      role = 'admin';
-      renderNavForRole();
-      go('home');
-      showToast('Signed in to RE:PLAY');
+      const data = new FormData(event.target);
+      const result = store.signIn(data.get('email'), data.get('password'));
+      if (!result.ok) { authError(AUTH_ERRORS[result.reason] || 'Could not sign in.'); return; }
+      enterWorkspace(result.user);
+      return;
+    }
+    if (event.target.matches('[data-auth-apply]')) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const result = store.submitApplication({
+        name: data.get('name'),
+        club: data.get('club'),
+        role: data.get('role'),
+        email: data.get('email'),
+        password: data.get('password'),
+        reason: data.get('reason'),
+      });
+      if (!result.ok) { authError(AUTH_ERRORS[result.reason] || 'Could not send the request.'); return; }
+      authScreen = 'apply-done';
+      go('login');
+      return;
     }
   });
 
   document.addEventListener('click', event => {
+    const approveBtn = event.target.closest('[data-app-approve]');
+    const rejectBtn = event.target.closest('[data-app-reject]');
+    const signOutBtn = event.target.closest('[data-signout]');
     const page = event.target.closest('[data-page]');
     const themeButton = event.target.closest('[data-theme]');
     const review = event.target.closest('[data-review-time]');
     const bucket = event.target.closest('[data-bucket]');
     const club = event.target.closest('[data-show-club]');
     const switchRole = event.target.closest('[data-switch-role]');
-    const ctBtn = event.target.closest('[data-club-theme]');
+    /* the body carries data-club-theme, so an unscoped selector matched every
+       click in the app and swallowed it before the real handler ran */
+    const ctBtn = event.target.closest('button[data-club-theme]');
     const adminExtraBtn = event.target.closest('[data-admin-extra]');
     const roleRouteBtn = event.target.closest('[data-role-route]');
     const openAuthBtn = event.target.closest('[data-open-auth]');
@@ -490,7 +567,18 @@
     const toggleRead = event.target.closest('[data-toggle-read]');
     const toastBtn = event.target.closest('[data-role-toast]');
 
-    if (page) { event.preventDefault(); go(page.dataset.page); }
+    if (approveBtn) {
+      const result = store.approveApplication(approveBtn.dataset.appApprove);
+      go('applications');
+      showToast(result.ok ? `Account created for ${result.user.name}` : 'That request was already decided');
+    }
+    else if (rejectBtn) {
+      const result = store.rejectApplication(rejectBtn.dataset.appReject);
+      go('applications');
+      showToast(result.ok ? 'Request rejected' : 'That request was already decided');
+    }
+    else if (signOutBtn) { leaveWorkspace('Signed out'); }
+    else if (page) { event.preventDefault(); go(page.dataset.page); }
     else if (themeButton) { theme = themeButton.dataset.theme; applyTheme(); go(location.hash.slice(1), 'replace'); }
     else if (switchRole) { role = switchRole.dataset.switchRole; renderNavForRole(); go('home'); }
     else if (ctBtn) { clubTheme = ctBtn.dataset.clubTheme; applyTheme(); go(location.hash.slice(1), 'replace'); }

@@ -827,3 +827,62 @@ body[data-layout='mobile'] .auth-card h1{font-size:clamp(27px,8.4vw,34px)}
 body[data-auth='1'] .site-header .live,
 body[data-auth='1'] .site-header .avatar,
 body[data-auth='1'] .site-header .right{display:none!important}
+
+/* ---------- the gate: sign in, request access, approve ---------- */
+.auth-stage-apply .auth-card{max-width:560px}
+.auth-apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 14px}
+.auth-apply-wide{grid-column:1 / -1}
+.auth-apply select,.auth-apply textarea{padding:11px 12px;border:1px solid var(--line);background:var(--card2);
+  color:var(--navy);font:inherit;border-radius:0;width:100%}
+.auth-apply textarea{resize:vertical;min-height:76px;line-height:1.45}
+.auth-apply select:focus,.auth-apply textarea:focus{outline:none;border-color:var(--yellow);box-shadow:inset 0 0 0 1px var(--yellow)}
+.auth-note{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.auth-note b{color:var(--navy);font-weight:900}
+.auth-done .app-cta{width:100%;justify-content:center}
+
+/* the admin queue */
+.apps-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+.apps-hero{background:var(--card2);border:1px solid var(--line);padding:20px 22px 22px}
+.apps-hero h2{margin:12px 0 0;font-size:64px;line-height:.9;font-weight:900;letter-spacing:-.04em;color:var(--navy)}
+.apps-hero p{margin:8px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.apps-hero .apps-note{margin-top:14px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;
+  line-height:1.5;color:var(--muted)}
+.apps-col .sec{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--muted);margin-bottom:10px}
+.app-row{display:flex;align-items:flex-start;gap:18px;justify-content:space-between;background:var(--card2);
+  border:1px solid var(--line);border-left:3px solid var(--yellow);padding:16px 18px;margin-bottom:10px}
+.app-main h4{margin:0;font-size:15px;font-weight:900;letter-spacing:-.01em;color:var(--navy)}
+.app-main p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.app-main .app-reason{margin-top:9px;font-size:12.5px;line-height:1.5;color:var(--ink);max-width:56ch}
+.app-when{display:block;margin-top:9px;font-size:9.5px;font-weight:900;letter-spacing:.14em;color:var(--muted)}
+.app-actions{display:flex;gap:8px;flex:0 0 auto}
+.app-approve,.app-reject{font:inherit;font-size:10.5px;font-weight:900;letter-spacing:.12em;padding:11px 16px;
+  border:1px solid var(--navy);cursor:pointer;background:var(--navy);color:#fff}
+.app-approve{background:var(--green);border-color:var(--green);color:#04170D}
+.app-reject{background:transparent;color:var(--navy)}
+.app-approve:hover{filter:brightness(.94)}
+.app-reject:hover{background:var(--panel)}
+.app-row-decided{border-left-color:var(--line)}
+.app-status{font-size:9.5px;font-weight:900;letter-spacing:.14em;padding:6px 10px;border:1px solid var(--line)}
+.app-status.approved{color:var(--green);border-color:var(--green)}
+.app-status.rejected{color:var(--red);border-color:var(--red)}
+.apps-empty{margin:0;padding:18px;border:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+
+/* the requests count rides on the tab */
+.wnav nav a .nav-badge{position:static;margin-left:7px;min-width:17px;height:17px;padding:0 4px;
+  display:inline-grid;place-items:center;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;
+  letter-spacing:0;font-style:normal;z-index:2}
+/* eight admin tabs do not fit the seven-tab width: let them size to their label */
+@media(min-width:1181px){
+  .site-header.wnav nav[data-count="8"] a{width:auto;padding-inline:13px;font-size:12.5px;letter-spacing:.08em}
+}
+@media(min-width:1181px) and (max-width:1330px){
+  .site-header.wnav nav[data-count="8"] a{font-size:11.5px;padding-inline:9px}
+}
+.wnav nav a.on .nav-badge{background:var(--navy)}
+
+body[data-layout='mobile'] .apps-grid{grid-template-columns:1fr;gap:16px}
+body[data-layout='mobile'] .app-row{flex-direction:column;gap:12px}
+body[data-layout='mobile'] .app-actions{width:100%}
+body[data-layout='mobile'] .app-approve,body[data-layout='mobile'] .app-reject{flex:1}
+body[data-layout='mobile'] .auth-apply-grid{grid-template-columns:1fr}
+@media(max-width:1100px){.mtabs a[href="#applications"]{display:none}}
