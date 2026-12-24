@@ -4,6 +4,14 @@
 <title>RE:PLAY mobile</title>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg"/>
 <link rel="stylesheet" href="assets/ui.css"/>
+<script>
+/* this page is the phone layout: above a phone it hands over to the desktop shell */
+(function () {
+  if (window.innerWidth >= 900 && !/web\.html$/.test(location.pathname)) {
+    location.replace('web.html' + location.search + location.hash);
+  }
+})();
+</script>
 </head>
 <body class="light" data-layout="mobile">
 <header class="mtop site-header"><img class="logo" src="img/replay-wordmark-navy.svg" alt="RE:PLAY"/><div class="right"><span class="live"><i></i>LIVE</span><span class="avatar"></span></div></header>
