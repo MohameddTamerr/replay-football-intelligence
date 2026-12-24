@@ -1,0 +1,330 @@
+/* RE:PLAY interface languages.
+   One dictionary, applied to the rendered DOM: every text node and every
+   placeholder / title / aria-label is looked up, so a screen added later is
+   translated the moment its words exist here. Arabic view also flips the
+   document to RTL (assets/rtl.css mirrors the layout) and swaps the club name
+   for its Arabic form. */
+(function () {
+  const AR = {
+    /* nav + shell */
+    'HOME': 'الرئيسية', 'TEAMS': 'الفرق', 'MATCHES': 'المباريات', 'ANALYSIS': 'التحليل',
+    'COACH': 'المدرب', 'APP': 'التطبيق', 'REQUESTS': 'الطلبات', 'MORE': 'المزيد',
+    'CLIPS': 'المقاطع', 'PLAYERS': 'اللاعبون', 'TRAIN': 'التدريب', 'PROGRESS': 'التقدم',
+    'ME': 'حسابي', 'CHAT': 'المحادثة', 'REPORTS': 'التقارير', 'INBOX': 'الوارد',
+    'JOBS': 'المهام', 'DEVICES': 'الأجهزة', 'PULSE': 'النبض',
+    'DEMO': 'تجريبي', 'LIVE': 'مباشر',
+    'WORKSPACE': 'مساحة العمل', 'DEMO WORKSPACE': 'مساحة عمل تجريبية',
+
+    /* sign in */
+    'RE:PLAY · SIGN IN': 'ري:بلاي · تسجيل الدخول',
+    'WELCOME': 'أهلاً بعودتك', 'BACK': 'بعودتك',
+    'Your club\u2019s mistakes, cut and ready to review. Sign in to the control room.':
+      'أخطاء ناديك، مقطعة وجاهزة للمراجعة. سجّل الدخول إلى غرفة التحكم.',
+    "Your club's mistakes, cut and ready to review. Sign in to the control room.":
+      'أخطاء ناديك، مقطعة وجاهزة للمراجعة. سجّل الدخول إلى غرفة التحكم.',
+    'Email': 'البريد الإلكتروني', 'Password': 'كلمة المرور', 'LOG IN': 'تسجيل الدخول',
+    'SIGN IN': 'تسجيل الدخول', 'Forgot Password?': 'نسيت كلمة المرور؟',
+    'New to RE:PLAY?': 'جديد على ري:بلاي؟', 'REQUEST AN ACCOUNT': 'اطلب حساباً',
+    'Already have an account?': 'لديك حساب بالفعل؟',
+    'DEMO ACCOUNTS': 'حسابات تجريبية', 'ADMIN': 'أدمن', 'CLUB': 'نادي',
+
+    /* application */
+    'RE:PLAY · ACCESS REQUEST': 'ري:بلاي · طلب وصول',
+    'REQUEST': 'طلب', 'ACCESS': 'الوصول',
+    'RE:PLAY is invite only. Tell us who you are and an admin approves the account.':
+      'ري:بلاي بالدعوة فقط. عرّفنا بنفسك، والأدمن يوافق على الحساب.',
+    'Full name': 'الاسم بالكامل', 'Work email': 'بريد العمل', 'Your role': 'دورك',
+    'Why do you need access?': 'لماذا تحتاج الوصول؟', 'SEND REQUEST': 'أرسل الطلب',
+    'Club manager': 'مدير النادي', 'Analyst': 'محلل', 'Coach': 'مدرب',
+    'Player': 'لاعب', 'Support': 'دعم', 'Maint': 'صيانة', 'Admin': 'أدمن', 'Club': 'نادي',
+    'Choose a role': 'اختر دوراً',
+
+    /* club dashboard */
+    'CLUB · DASHBOARD': 'النادي · اللوحة', 'ADMIN · CONTROL ROOM': 'الأدمن · غرفة التحكم',
+    'ADMIN · TEAMS': 'الأدمن · الفرق', 'ADMIN · MATCHES': 'الأدمن · المباريات',
+    'ADMIN · ANALYSIS': 'الأدمن · التحليل', 'ADMIN · MORE': 'الأدمن · المزيد',
+    'ADMIN · ACCESS REQUESTS': 'الأدمن · طلبات الوصول',
+    'CLUB · MATCHES': 'النادي · المباريات', 'CLUB · SETTINGS': 'النادي · الإعدادات',
+    'CLUB · SQUADS': 'النادي · الفرق', 'CLUB · REPORTS': 'النادي · التقارير',
+    'IMPROVING': 'يتحسّن', 'IS': 'في تحسّن',
+    'TODAY': 'اليوم', 'Renewals due': 'تجديدات مستحقة', 'Idle teams': 'فرق متوقفة',
+    'Processed': 'تمت معالجته', 'MISTAKES FOUND': 'أخطاء مرصودة',
+    '+18% vs last week': '+18% عن الأسبوع الماضي',
+    'LIVE FEED': 'آخر الأحداث', 'Wrong pass chosen': 'تمريرة خاطئة',
+    'Late press': 'ضغط متأخر', 'Lost his mark': 'فقد رقابته',
+    'Shape broke': 'انهيار الشكل', 'Wrong pass': 'تمريرة خاطئة',
+    'AI FLAGGED A MISTAKE': 'الذكاء الاصطناعي رصد خطأ',
+    'pass chosen': 'التمريرة المختارة', 'best option': 'الخيار الأفضل',
+    'ready to send': 'جاهز للإرسال',
+    'MATCHES': 'المباريات', 'MISTAKES': 'الأخطاء', 'VR SESSIONS': 'جلسات الواقع الافتراضي',
+    'TEAMS': 'الفرق', 'MATCH': 'مباراة', 'SAMPLE': 'عينة',
+    'REVIEW FLAGGED CARRY': 'راجع الخطأ المرصود',
+    'FLAGGED TRACK': 'اللاعب المرصود', 'REFERENCE PASSING OPTION': 'خيار التمرير المرجعي',
+
+    /* teams */
+    'YOUR TEAMS': 'فرقك', 'ALL MY': 'كل', 'TEAM ACTIVITY · DEMO': 'نشاط الفرق · تجريبي',
+    'DAILY ACTIVITY · LAST 30 DAYS': 'النشاط اليومي · آخر 30 يوماً',
+    'HOURS BY TEAM': 'الساعات حسب الفريق',
+    'HIGHEST ACTIVITY IN THE CLUB': 'أعلى نشاط في النادي',
+    'Select a bar to see the minutes logged that day.': 'اختر عموداً لعرض دقائق ذلك اليوم.',
+    'First team': 'الفريق الأول', 'Senior · Active today': 'الكبار · نشط اليوم',
+    'Youth · Active 3 days ago': 'الشباب · نشط قبل 3 أيام',
+    'Youth · Active yesterday': 'الشباب · نشط أمس',
+    'Youth · Idle 6 days ago': 'الشباب · متوقف منذ 6 أيام',
+    '+ ADD TEAM': '+ أضف فريقاً', '+ ADD CLUB': '+ أضف نادياً',
+
+    /* matches */
+    'ALL': 'الكل', 'ALL MATCHES': 'كل المباريات', 'NEXT MATCH': 'المباراة القادمة',
+    'PREP SESSION': 'جلسة تحضير', 'MATCH REVIEW': 'مراجعة المباراة',
+    'League': 'الدوري', 'Cup': 'الكأس',
+
+    /* analysis */
+    'BALL OBSERVATIONS BY CLIP TIME': 'مشاهدات الكرة حسب زمن المقطع',
+    'BALL OBSERVED': 'كرة مرصودة', 'OBSERVED': 'مرصود', 'INFERRED': 'مستنتج',
+    'MISSING': 'مفقود', 'RECONSTRUCTED FRAMES': 'إطارات معاد بناؤها',
+    'Reconstruction coverage': 'تغطية إعادة البناء',
+    'MISTAKES BY MINUTE': 'الأخطاء حسب الدقيقة',
+    'TOP MISTAKE TYPES': 'أكثر أنواع الأخطاء', 'TOP FINDING': 'أهم نتيجة',
+    'Across all teams. Most happen after minute 60.': 'في كل الفرق. معظمها بعد الدقيقة 60.',
+    'MISTAKES TO FIX · 30 CLIPS': 'أخطاء للإصلاح · 30 مقطعاً',
+    'MISTAKES WITH A CLIP · 15 MATCHES': 'أخطاء لها مقطع · 15 مباراة',
+    'What to fix': 'ما يجب إصلاحه', 'Fix these': 'أصلح هذه',
+    'SEASON': 'الموسم', 'SEASON xG': 'xG الموسم', 'xG LOST': 'xG مفقود',
+    'ON TRACK': 'على المسار', 'KEY': 'المفتاح', 'FINDINGS': 'النتائج',
+    'PASS': 'تمرير', 'MARK': 'رقابة', 'PRESS': 'ضغط', 'SHAPE': 'شكل',
+
+    /* coach / clips / more */
+    'REVIEW': 'مراجعة', 'OPEN': 'افتح', 'OPEN U13': 'افتح U13', 'OPTIONS': 'خيارات',
+    'SETTINGS': 'الإعدادات', 'BILLING': 'الفواتير', 'HELP': 'المساعدة', 'PRIVACY': 'الخصوصية',
+    'Club preferences & branding': 'تفضيلات النادي وهويته',
+    '4 teams · 86 active players': '4 فرق · 86 لاعباً نشطاً',
+    '24/7 support desk': 'دعم على مدار الساعة',
+    'Data & video permissions': 'صلاحيات البيانات والفيديو',
+    'Club workspace · Pro plan': 'مساحة النادي · خطة برو',
+    'Sign out': 'تسجيل الخروج', 'Signed out': 'تم تسجيل الخروج',
+    'Profile': 'الملف الشخصي', 'Appearance': 'المظهر', 'Light': 'فاتح', 'Dark': 'غامق',
+    'Roles & Club Themes': 'الأدوار وثيمات الأندية',
+    'Switch Role & Club Theme': 'تغيير الدور وثيم النادي',
+    'Switch between all Figma role workspaces, club branding, and Login & Onboarding.':
+      'التنقل بين مساحات الأدوار وهوية النادي وشاشة الدخول.',
+    'Choose a theme for the current workspace.': 'اختر ثيماً لمساحة العمل الحالية.',
+    'Login & Onboarding': 'الدخول والتسجيل', 'Desktop layout': 'نسخة سطح المكتب',
+    'RE:PLAY mobile': 'ري:بلاي للجوال', 'Player app': 'تطبيق اللاعب',
+
+    /* admin queue */
+    'WHO GETS': 'من يدخل', 'IN': 'إلى ري:بلاي',
+    'QUEUE': 'قائمة الانتظار', 'WAITING FOR A DECISION': 'بانتظار قرار',
+    'waiting for a decision': 'بانتظار قرار',
+    'PENDING': 'قيد الانتظار', 'DECIDED': 'تم البت',
+    'APPROVE': 'موافقة', 'REJECT': 'رفض', 'APPROVED': 'مقبول', 'REJECTED': 'مرفوض',
+    'Approving a request lets the account in with the role it asked for. Rejecting keeps them out.':
+      'الموافقة تُدخل الحساب بالدور المطلوب. الرفض يمنعه من الدخول.',
+    'No requests waiting. A new one appears here the moment a club asks for access.':
+      'لا طلبات في الانتظار. يظهر الطلب هنا لحظة تقديمه.',
+
+    /* video + review */
+    'Original broadcast': 'البث الأصلي', 'Tactical reconstruction': 'إعادة البناء التكتيكي',
+    'Full screen': 'ملء الشاشة', 'Play both': 'شغّل الاثنين', 'Close': 'إغلاق',
+    'Tactical': 'تكتيكي', 'Third person': 'من الخارج', 'First person': 'من الداخل',
+    'Match timeline': 'الخط الزمني للمباراة', 'Review interval': 'فترة المراجعة',
+    'Play the return ball': 'مرّر الكرة المرتدة', 'Switch to the far side': 'بدّل للجهة البعيدة',
+    'Open the source clip': 'افتح المقطع الأصلي', 'Jump to flagged carry': 'اذهب للخطأ المرصود',
+    'RIGHT CHOICE': 'القرار الصحيح', 'better': 'أفضل', 'next': 'التالي', 'six': 'ستة',
+    'waiting': 'انتظار', 'REPLAYED': 'أُعيد', 'REPEAT': 'تكرار', 'REPLAY': 'إعادة',
+    'RECONSTRUCTED': 'معاد بناؤه', 'FIXED': 'أُصلح', 'FIRST': 'الأول',
+    'TRACKS': 'مسارات', 'SESSIONS': 'جلسات', 'NOW': 'الآن', 'NEW': 'جديد',
+    '30 DAYS AGO': 'قبل 30 يوماً', 'LAST 30 DAYS': 'آخر 30 يوماً',
+    'REPLAY QUEUE': 'قائمة الإعادة', 'Replay queue': 'قائمة الإعادة',
+    'Open the additional Admin screens from the Figma file.': 'افتح شاشات الأدمن الإضافية من ملف فيجما.',
+    'Preview any Figma role workspace, club branding, or Login & Onboarding screen.':
+      'استعرض أي مساحة دور أو هوية نادٍ أو شاشة دخول من فيجما.',
+    'Design gallery': 'معرض التصميم', 'Admin extra': 'الأدمن الإضافي',
+    'Alerts': 'التنبيهات', 'Three clips': 'ثلاثة مقاطع',
+    'The 3 clips in his app': 'المقاطع الثلاثة في تطبيقه',
+    'Views and data': 'المشاهدات والبيانات', 'Your season': 'موسمك',
+    'Players who replay their mistake repeat it less.': 'اللاعبون الذين يعيدون أخطاءهم يكررونها أقل.',
+    '3 players repeat the same mistake': '3 لاعبين يكررون الخطأ نفسه',
+    'LATE PRESSING IS THE TOP MISTAKE': 'الضغط المتأخر هو الخطأ الأكثر تكراراً',
+    '3 clips ready to review': '3 مقاطع جاهزة للمراجعة',
+    'clips ready to review': 'مقاطع جاهزة للمراجعة',
+    'flagged · match 15': 'مرصودة · المباراة 15',
+    'mistakes · season': 'خطأ · الموسم',
+    'CLIPS FROM HAZEM SALEM · 1 QUESTION EACH': 'مقاطع من حازم سالم · سؤال لكل مقطع',
+    'Wrong passes per match': 'التمريرات الخاطئة في المباراة',
+    'Ball watching': 'مشاهدة الكرة', 'Slow recovery': 'عودة بطيئة',
+    'Fixed in MR is going up': 'الإصلاح في المراجعة يتقدم',
+    '24h': '24 ساعة', '48h': '48 ساعة', '31h': '31 ساعة', '9h': '9 ساعات',
+    'Recorded camera views': 'زوايا الكاميرا المسجلة',
+    'Recorded tactical reconstruction': 'إعادة البناء التكتيكي المسجلة',
+    'Sample match broadcast': 'بث مباراة تجريبي',
+    'Compare the broadcast and 3D recordings': 'قارن البث بإعادة البناء ثلاثية الأبعاد',
+    'Explore ball samples by interval': 'استعرض مشاهدات الكرة حسب الفترة',
+    'Ball observations by clip interval': 'مشاهدات الكرة حسب فترة المقطع',
+    'Main navigation': 'التنقل الرئيسي', 'Workspace role': 'دور مساحة العمل',
+    'Source frame timing · 30 s': 'توقيت الإطارات المصدرية · 30 ثانية',
+    'This recording is unavailable. Check this site\u2019s media folder or choose another camera.':
+      'هذا التسجيل غير متاح. تحقق من مجلد الوسائط أو اختر كاميرا أخرى.',
+    "This recording is unavailable. Check this site's media folder or choose another camera.":
+      'هذا التسجيل غير متاح. تحقق من مجلد الوسائط أو اختر كاميرا أخرى.',
+    'Source video unavailable. Add sample_match_source.mp4 to this site\u2019s media folder.':
+      'الفيديو الأصلي غير متاح. أضف sample_match_source.mp4 إلى مجلد الوسائط.',
+    'Club activity is demo data. Added clubs and activity stay in this browser. Match review uses the bundled reconstruction.':
+      'نشاط النادي بيانات تجريبية. الأندية والنشاط المضافان يبقيان في هذا المتصفح. مراجعة المباراة تستخدم إعادة البناء المرفقة.',
+
+    'last 7 days': 'آخر 7 أيام', 'Sample data': 'بيانات تجريبية',
+    'MR SESSIONS': 'جلسات المراجعة', 'VR SESSIONS': 'جلسات المراجعة', 'EVERY MISTAKE': 'كل خطأ', 'IS A LESSON': 'درس',
+    'This month': 'هذا الشهر', 'SAMPLE DATA': 'بيانات تجريبية',
+    'Control room': 'غرفة التحكم', 'Season': 'الموسم', 'Team': 'الفريق',
+    'Session': 'جلسة', 'Clip': 'مقطع', 'Clips': 'مقاطع', 'View': 'عرض',
+    'Open': 'افتح', 'Back': 'رجوع', 'Next': 'التالي', 'Previous': 'السابق',
+    'Search': 'بحث', 'Filter': 'تصفية', 'All': 'الكل', 'None': 'لا شيء',
+    'Yes': 'نعم', 'No': 'لا', 'Cancel': 'إلغاء', 'Save': 'حفظ', 'Send': 'إرسال',
+    'Loading': 'جارٍ التحميل', 'No data': 'لا توجد بيانات',
+
+    /* data that carries words */
+    'Mariam Saad': 'مريم سعد', 'Hazem Adel': 'حازم عادل', 'Nour Hassan': 'نور حسن',
+    'Ahmed Selim': 'أحمد سليم', 'Hassan Kamal': 'حسن كمال', 'Karim Fouad': 'كريم فؤاد',
+    'Omar Tarek': 'عمر طارق', 'Youssef Hany': 'يوسف هاني',
+    'U13': 'تحت 13', 'U15': 'تحت 15', 'U18': 'تحت 18',
+    'PYRAMIDS': 'بيراميدز', 'Delta Academy': 'أكاديمية دلتا', 'El Shams': 'الشمس',
+    'El Entag': 'الإنتاج', 'Maadi': 'المعادي', 'Nasr': 'النصر', 'Ismaily': 'الإسماعيلي',
+    'Heliopolis': 'هليوبوليس', 'Zamalek': 'الزمالك',
+    'Video analysis for the U18 side': 'تحليل فيديو لفريق تحت 18',
+    'WHAT YOU SHOULD KNOW': 'ما يجب أن تعرفه', 'What you should know': 'ما يجب أن تعرفه',
+    'WHAT YOU': 'ما يجب أن', 'SHOULD KNOW': 'تعرفه', 'What you': 'ما يجب أن', 'Should know': 'تعرفه',
+    'U13 barely used the app': 'فريق U13 بالكاد استخدم التطبيق',
+    '#4, #6 and #8 across two teams, 4+ times each.': '#4 و#6 و#8 في فريقين، 4+ مرات لكل منهم.',
+    'MR': 'مراجعة',
+    'RE:PLAY Default': 'افتراضي RE:PLAY', 'RE:PLAY DEFAULT': 'افتراضي RE:PLAY',
+    'Nile FC (Emerald)': 'الأهلي (زمردي)', 'NILE FC (EMERALD)': 'الأهلي (زمردي)',
+    'El Zohour (Crimson)': 'الزهور (قرمزي)', 'EL ZOHOUR (CRIMSON)': 'الزهور (قرمزي)',
+    'El Shams': 'الشمس', 'EL SHAMS': 'الشمس', 'Delta Academy': 'أكاديمية دلتا',
+    'Pyramids': 'بيراميدز', 'PYRAMIDS': 'بيراميدز', 'ENPPI': 'إنبي', 'Smouha': 'سموحة',
+    'SENIOR · Active today': 'الكبار · نشط اليوم', 'SENIOR · ACTIVE TODAY': 'الكبار · نشط اليوم',
+    'YOUTH · ACTIVE YESTERDAY': 'شباب · نشط أمس', 'YOUTH · Active yesterday': 'شباب · نشط أمس',
+    'YOUTH · ACTIVE 3 DAYS AGO': 'شباب · نشط منذ 3 أيام', 'YOUTH · Active 3 days ago': 'شباب · نشط منذ 3 أيام',
+    'YOUTH · IDLE 6 DAYS': 'شباب · متوقف 6 أيام', 'YOUTH · Idle 6 days': 'شباب · متوقف 6 أيام',
+    'YOUTH · ACTIVE TODAY': 'شباب · نشط اليوم',
+  };
+
+  /* the club names are not translated, they are two names for one club */
+  const AR_NAMES = {
+    'Al Ahly SC': 'الأهلي', 'AL AHLY SC': 'الأهلي',
+    'El Zohour SC': 'الزهور', 'EL ZOHOUR SC': 'الزهور',
+    'Club': 'النادي', 'CLUB': 'النادي',
+  };
+
+  const PATTERNS = [
+    [/^ASKED (\d{1,2}) (\w{3}) · (\d{1,2}:\d{2})$/, (m) => `طُلب ${m[1]} ${AR_MONTH[m[2]] || m[2]} · ${m[3]}`],
+    [/^(\d+) to (\d+) seconds: (\d+) observed frames$/, (m) => `من ${m[1]} إلى ${m[2]} ثانية: ${m[3]} إطاراً مرصوداً`],
+    [/^(\d+) s–(\d+) s · (\d+) observed · (\d+) inferred · (\d+) missing$/, (m) => `${m[1]}–${m[2]} ث · ${m[3]} مرصود · ${m[4]} مستنتج · ${m[5]} مفقود`],
+    [/^(\d+) days to kick off\. Prep session and 3D match review ready\.$/, (m) => `باقي ${m[1]} أيام على المباراة. جلسة التحضير ومراجعة ثلاثية الأبعاد جاهزة.`],
+    [/^(\d+)% observed$/, (m) => `${m[1]}% مرصود`],
+    [/^(\d+) players · Idle (\d+) days ago · Demo team$/, (m) => `${m[1]} لاعباً · متوقف منذ ${m[2]} أيام · فريق تجريبي`],
+    [/^(\d+) teams · (\d+) active players$/, (m) => `${m[1]} فرق · ${m[2]} لاعباً نشطاً`],
+    [/^(\d+) teams · (\d+) players · (\d+)h worked this month$/, (m) => `${m[1]} فرق · ${m[2]} لاعباً · ${m[3]} ساعة هذا الشهر`],
+    [/^Signed in as (.+)$/, (m) => `مسجّل الدخول باسم ${m[1]}`],
+    [/^AI FLAGGED A MISTAKE · (.+)$/, (m) => `الذكاء الاصطناعي رصد خطأ · ${m[1]}`],
+    [/^(\d+)h logged across (\d+) players\.$/, (m) => `${m[1]} ساعة مسجّلة عبر ${m[2]} لاعباً`],
+    [/^(\d+)h this month vs (\d+)h for (U\d+)\.$/, (m) => `${m[1]} ساعة هذا الشهر مقابل ${m[2]} ساعة لـ ${m[3]}`],
+    [/^(\d+) DAYS$/, (m) => `${m[1]} أيام`],
+    [/^(.+?) vs (.+)$/, (m) => {
+      const a = AR_NAMES[m[1]] || AR[m[1]] || m[1];
+      const b = AR_NAMES[m[2]] || AR[m[2]] || m[2];
+      if (a === m[1] && b === m[2]) return null;
+      return `${a} ضد ${b}`;
+    }],
+    [/^(.{1,60}?) · (.+)$/, (m) => {
+      const a = AR[m[1]] || AR_NAMES[m[1]] || m[1];
+      const b = AR[m[2]] || AR_NAMES[m[2]] || m[2];
+      if (a === m[1] && b === m[2]) return null;
+      return `${a} · ${b}`;
+    }],
+
+  ];
+  const AR_MONTH = { JAN: 'يناير', FEB: 'فبراير', MAR: 'مارس', APR: 'أبريل', MAY: 'مايو', JUN: 'يونيو',
+    JUL: 'يوليو', AUG: 'أغسطس', SEP: 'سبتمبر', OCT: 'أكتوبر', NOV: 'نوفمبر', DEC: 'ديسمبر',
+    Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو',
+    Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' };
+
+  let lang = 'en';
+
+  const SHELL_NAMES = ['NILE FC', 'Nile FC'];
+
+  /* numbers, ranges, scores, times and percentages read left to right even
+     inside an Arabic line: isolate them so "21 → 92" never mirrors to "92 → 21" */
+  const BIDI = /(\d+(?:[.,]\d+)?\s*(?:→|←|↔|—|–|-|to)\s*\d+(?:[.,]\d+)?)|(\d{1,3}:\d{2})|([+-]\d+(?:[.,]\d+)?\s*%)|(\d+(?:[.,]\d+)?\s*%)/g;
+  const isolate = (s) => s.replace(BIDI, (m) => `\u2066${m}\u2069`);
+
+  function translate(raw) {
+    if (lang !== 'ar') return raw;
+    return isolate(translateWords(raw));
+  }
+
+  function translateWords(raw) {
+    if (lang !== 'ar') return raw;
+    const s = raw.trim();
+    if (!s) return raw;
+    const club = window.replayClub;
+    if (club && club.nameAr && SHELL_NAMES.includes(s)) return raw.replace(s, club.nameAr);
+    if (club && club.nameAr && s === club.name) return raw.replace(s, club.nameAr);
+    if (AR[s]) return raw.replace(s, AR[s]);
+    if (AR_NAMES[s]) return raw.replace(s, AR_NAMES[s]);
+    if (AR[s.toUpperCase()]) return raw.replace(s, AR[s.toUpperCase()]);
+    if (AR_NAMES[s.toUpperCase()]) return raw.replace(s, AR_NAMES[s.toUpperCase()]);
+    for (const [re, fn] of PATTERNS) {
+      const m = s.match(re);
+      if (!m) continue;
+      const out = fn(m);
+      if (out == null) continue;
+      return raw.replace(s, out);
+    }
+    return raw;
+  }
+
+  const ATTRS = ['placeholder', 'title', 'aria-label'];
+  const ATTR_EN = new WeakMap();
+
+  function apply(root) {
+    const host = root || document.body;
+    if (!host) return;
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        if (!n.nodeValue || !/[A-Za-z0-9]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p || p.closest('script,style,svg,[data-no-i18n]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      if (n.__en === undefined) n.__en = n.nodeValue;
+      n.nodeValue = lang === 'ar' ? translate(n.__en) : n.__en;
+    }
+    host.querySelectorAll('[placeholder],[title],[aria-label]').forEach((el) => {
+      ATTRS.forEach((a) => {
+        const v = el.getAttribute(a);
+        if (!v || !/[A-Za-z]/.test(v)) return;
+        let store = ATTR_EN.get(el);
+        if (!store) { store = {}; ATTR_EN.set(el, store); }
+        if (store[a] === undefined) store[a] = v;
+        el.setAttribute(a, lang === 'ar' ? translate(store[a]) : store[a]);
+      });
+    });
+  }
+
+  function setLang(next) {
+    lang = next === 'ar' ? 'ar' : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.dataset.lang = lang;
+    try { apply(document.body); } catch (err) { if (window.console) console.warn('i18n apply', err); }
+  }
+
+  window.ReplayI18n = {
+    get lang() { return lang; },
+    setLang, apply, translate,
+    name: (latin, arabic) => (lang === 'ar' ? (arabic || latin) : latin),
+  };
+})();

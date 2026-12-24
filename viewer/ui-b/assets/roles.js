@@ -16,7 +16,7 @@
     },
     club: {
       label: 'Club',
-      badge: 'NF',
+      badge: 'AS',
       nav: [
         { id: 'home', label: 'HOME' },
         { id: 'teams', label: 'TEAMS' },
@@ -73,9 +73,26 @@
 
   const CLUB_THEMES = {
     default: { label: 'RE:PLAY Default', headline: 'EVERY MISTAKE', em: 'IS A LESSON' },
-    nile: { label: 'Nile FC (Emerald)', headline: 'NILE FC IS', em: 'IMPROVING' },
+    nile: { label: 'Nile FC (Emerald)', headline: 'AL AHLY SC IS', em: 'IMPROVING' },
     zohour: { label: 'El Zohour (Crimson)', headline: 'EL ZOHOUR IS', em: 'IMPROVING' },
   };
+
+  /* the signed-in club is a database row, not code: name, Arabic name and crest
+     all come from window.replayClub, which the shell fills from Supabase */
+  function CLUB() {
+    const c = window.replayClub;
+    return (c && c.name)
+      ? c
+      : { name: 'Club', nameAr: '', crest: 'CL', slug: 'default' };
+  }
+  const clubProper = () => {
+    const c = CLUB();
+    const i18n = window.ReplayI18n;
+    return (i18n && i18n.lang === 'ar' && c.nameAr) ? c.nameAr : c.name;
+  };
+  const clubName = () => clubProper().toUpperCase();
+  const isArabic = () => Boolean(window.ReplayI18n && window.ReplayI18n.lang === 'ar');
+  const pick = (en, ar) => (isArabic() ? ar : en);
 
   function sparkBars(values, cls = '') {
     return values.map(v => `<i class="${cls}" style="height:${v}%"></i>`).join('');
@@ -114,16 +131,16 @@
     const pitchClass = cfg.maintCanvas ? 'pitch maint-canvas' : 'pitch';
     const pitchBg = cfg.maintCanvas
       ? `<svg class="maint-wave" viewBox="0 0 1441 803" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8112D" stop-opacity=".38"/><stop offset="1" stop-color="#E8112D" stop-opacity=".02"/></linearGradient></defs>
+          <defs><linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--red)" stop-opacity=".38"/><stop offset="1" style="stop-color:var(--red)" stop-opacity=".02"/></linearGradient></defs>
           <path d="M0 520 L160 470 L320 510 L480 390 L640 430 L800 310 L960 350 L1120 260 L1280 290 L1441 220 L1441 803 L0 803 Z" fill="url(#mw)"/>
-          <path d="M0 520 L160 470 L320 510 L480 390 L640 430 L800 310 L960 350 L1120 260 L1280 290 L1441 220" stroke="#E8112D" stroke-width="3" fill="none"/>
+          <path d="M0 520 L160 470 L320 510 L480 390 L640 430 L800 310 L960 350 L1120 260 L1280 290 L1441 220" style="stroke:var(--red)" stroke-width="3" fill="none"/>
         </svg>`
       : `<div class="stripes"></div>
         <div class="lines"><i class="half"></i><i class="circle"></i><i class="box-l"></i><i class="box-r"></i></div>
         <div class="dots">
           <svg width="1441" height="803" viewBox="0 0 1441 803" fill="none">
-            <line x1="332" y1="327" x2="556" y2="449" stroke="#FFD200" stroke-width="4"/>
-            <line x1="556" y1="449" x2="821" y2="260" stroke="#00C46A" stroke-width="3" stroke-dasharray="7 6"/>
+            <line x1="332" y1="327" x2="556" y2="449" style="stroke:var(--yellow)" stroke-width="4"/>
+            <line x1="556" y1="449" x2="821" y2="260" style="stroke:var(--green)" stroke-width="3" stroke-dasharray="7 6"/>
           </svg>
           <i class="y" style="left:16%;top:57%">1</i><i class="y" style="left:28%;top:68%">5</i>
           <i class="y" style="left:22%;top:39%">8</i><i class="r" style="left:34%;top:42%">6</i>
@@ -136,7 +153,7 @@
         ${pitchBg}
         <div class="hero-title cut">
           <span class="tag${cfg.tagClass ? ' ' + cfg.tagClass : ''}">${cfg.eyebrow}</span>
-          <h1>${cfg.title}<br/><em>${cfg.em}</em></h1>
+          <h1>${cfg.title ? `${cfg.title}<br/>` : ''}<em>${cfg.em}</em></h1>
         </div>
         <div class="statcard cut">
           ${cfg.stats.map(s => `<div class="r"><i class="bar ${s.color || ''}"></i><b>${s.value}</b><span>${s.label}</span></div>`).join('')}
@@ -155,9 +172,9 @@
           <div class="big" style="margin-top:10px"><b>${cfg.trendValue}</b><em>${cfg.trendDelta}</em></div>
           <div class="spark">
             <svg width="322" height="72" viewBox="0 0 322 86" fill="none">
-              <defs><linearGradient id="g-${cfg.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8112D" stop-opacity=".28"/><stop offset="1" stop-color="#E8112D" stop-opacity="0"/></linearGradient></defs>
+              <defs><linearGradient id="g-${cfg.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--red)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--red)" stop-opacity="0"/></linearGradient></defs>
               <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12 L322 86 L0 86 Z" fill="url(#g-${cfg.id})"/>
-              <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12" stroke="#E8112D" stroke-width="2.5" fill="none"/>
+              <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12" style="stroke:var(--red)" stroke-width="2.5" fill="none"/>
             </svg>
           </div>
           <div class="hr" style="margin:14px 0 0"></div>
@@ -167,7 +184,7 @@
           </div>
         </aside>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.statusLeft || 'DEMO WORKSPACE'}</span><span class="right">Local browser data</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.statusLeft || 'DEMO WORKSPACE'}</span><span class="right">Supabase</span></div>`;
   }
 
   function renderSplitDetail(cfg) {
@@ -210,7 +227,7 @@
           </div>
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
   }
 
   function renderReport(cfg) {
@@ -251,7 +268,7 @@
           </div>
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
   }
 
   function renderListScreen(cfg) {
@@ -279,7 +296,7 @@
           </div>
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
   }
 
   function renderProfileCards(cfg) {
@@ -303,7 +320,7 @@
           ${cfg.cards.map(c => `<div class="workspace-card cut"><span class="eyebrow">${c.num} · ${c.label}</span><h2 style="margin-top:8px">${c.value}</h2><p style="margin:4px 0 0">${c.sub}</p></div>`).join('')}
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Local browser data</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
   }
 
   function renderMoreMenu(cfg, currentRole, currentClubTheme, currentTheme) {
@@ -472,8 +489,8 @@
         home: renderPitchHome({
           id: 'club-home',
           eyebrow: 'CLUB · DASHBOARD',
-          title: clubTheme === 'default' ? 'NILE FC IS' : ct.headline,
-          em: clubTheme === 'default' ? 'IMPROVING' : ct.em,
+          title: pick(`${clubName()} IS`, ''),
+          em: pick('IMPROVING', 'في تحسّن'),
           stats: [
             { value: '128', label: 'MATCHES' },
             { value: '342', label: 'MISTAKES', color: 'red' },
@@ -546,22 +563,22 @@
           em: 'MATCHES',
           heroTag: 'NEXT MATCH',
           heroValue: '5 DAYS',
-          heroTitle: 'NILE FC vs EL SHAMS',
+          heroTitle: `${clubName()} vs EL SHAMS`,
           heroNote: '5 days to kick off. Prep session and 3D match review ready.',
           ctaLabel: 'PREP SESSION',
           ctaReview: 32600,
           items: [
-            { left: 'W', color: 'g', title: 'Nile FC vs El Shams', sub: 'League · 2 – 1', right: '2-1' },
-            { left: 'D', color: '', title: 'Nile FC vs Nasr', sub: 'League · 1 – 1', right: '1-1' },
-            { left: 'W', color: 'g', title: 'Nile FC vs Maadi', sub: 'Cup · 3 – 0', right: '3-0' },
-            { left: 'L', color: 'b', title: 'Heliopolis vs Nile FC', sub: 'League · 1 – 0', right: '0-1' },
-            { left: 'W', color: 'g', title: 'Nile FC vs El Entag', sub: 'League · 2 – 0', right: '2-0' },
+            { left: 'W', color: 'g', title: `${clubProper()} vs El Shams`, sub: 'League · 2 – 1', right: '2-1' },
+            { left: 'D', color: '', title: `${clubProper()} vs Nasr`, sub: 'League · 1 – 1', right: '1-1' },
+            { left: 'W', color: 'g', title: `${clubProper()} vs Maadi`, sub: 'Cup · 3 – 0', right: '3-0' },
+            { left: 'L', color: 'b', title: `Heliopolis vs ${clubProper()}`, sub: 'League · 1 – 0', right: '0-1' },
+            { left: 'W', color: 'g', title: `${clubProper()} vs El Entag`, sub: 'League · 2 – 0', right: '2-0' },
           ],
         }),
         more: (theme) => renderMoreMenu({
           eyebrow: 'CLUB · SETTINGS',
-          avatar: 'NF',
-          name: 'NILE FC',
+          avatar: `${CLUB().crest}`,
+          name: `${clubName()}`,
           sub: 'Club workspace · Pro plan',
           tiles: [
             { tag: '01', label: 'SETTINGS', sub: 'Club preferences & branding' },
@@ -1033,7 +1050,7 @@
             <span class="tag red">QUEUE</span>
             <h2>${pending.length}</h2>
             <p>waiting for a decision</p>
-            <p class="apps-note">Approving a request creates the account with the password the person chose. Rejecting keeps them out.</p>
+            <p class="apps-note">Approving a request lets the account in with the role it asked for. Rejecting keeps them out.</p>
           </div>
           <div class="apps-col">
             <div class="sec">PENDING \u00b7 ${pending.length}</div>
@@ -1042,7 +1059,7 @@
           </div>
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY \u00b7 ACCESS REQUESTS</span><span class="right">Local browser data</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY \u00b7 ACCESS REQUESTS</span><span class="right">Supabase</span></div>`;
   }
 
   const ADMIN_EXTRA = {

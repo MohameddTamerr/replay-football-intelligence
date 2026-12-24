@@ -86,3 +86,6 @@ outputs/validation/*/event_clips/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local render harness (holds session tokens)
+viewer/ui-b/_render/
