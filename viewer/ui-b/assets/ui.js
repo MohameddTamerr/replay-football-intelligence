@@ -288,6 +288,21 @@
     headerRight.prepend(roleSelect);
   }
 
+  /* the role dashboards are a fixed 1441px artboard: fit them to the viewport
+     so the rail carrying the numbers stays on screen at every width */
+  function fitRoleStage() {
+    const pitch = roleStage.querySelector(':scope > .pitch');
+    if (!pitch) {
+      roleStage.removeAttribute('data-fixed');
+      roleStage.style.removeProperty('--fit');
+      return;
+    }
+    roleStage.setAttribute('data-fixed', '');
+    const available = document.documentElement.clientWidth || window.innerWidth;
+    roleStage.style.setProperty('--fit', String(Math.min(1, available / 1441)));
+  }
+  window.addEventListener('resize', fitRoleStage);
+
   let toastTimer;
   function showToast(msg) {
     let el = document.querySelector('.ui-toast');
@@ -308,12 +323,14 @@
     const isAuth = role === 'login';
     const navEl = document.querySelector('.wnav nav, .mtabs');
     if (navEl) navEl.hidden = isAuth;
+    roleSelect.hidden = isAuth;
     roleSelect.value = role;
     if (isAuth) return;
     const cfg = rolesApi.ROLES[role];
     const avatarEl = document.querySelector('.site-header .avatar');
     if (avatarEl) avatarEl.textContent = cfg.badge;
     if (navEl) {
+      navEl.dataset.count = String(cfg.nav.length);
       navEl.innerHTML = cfg.nav.map(item =>
         mobile
           ? `<a href="#${item.id}" data-page="${item.id}"><span>${item.label}</span></a>`
@@ -368,6 +385,7 @@
 
   function go(route, update = 'push') {
     if (rolesApi && role === 'login') {
+      renderNavForRole();
       for (const screen of screens) screen.hidden = screen !== roleStage;
       roleStage.innerHTML = rolesApi.renderAuthScreen(authScreen);
       const wanted = `${buildQuery()}#${authScreen}`;
@@ -378,7 +396,14 @@
     const activeCfg = rolesApi ? rolesApi.ROLES[role] : null;
     const validRoutes = activeCfg ? activeCfg.nav.map(n => n.id) : routes;
     const isAdminExtra = role === 'admin' && rolesApi && Boolean(rolesApi.ADMIN_EXTRA[route]);
+    const asked = route;
     if (!isAdminExtra && !validRoutes.includes(route) && !subRoutes[route]) route = validRoutes[0];
+    /* an unknown or foreign deep link shows home and the address bar is
+       rewritten to match, so a copied URL never lies about the screen */
+    if (asked !== route) {
+      const wanted = `${buildQuery()}#${route}`;
+      if (location.search + location.hash !== wanted) history.replaceState(null, '', wanted);
+    }
 
     renderNavForRole();
     for (const link of document.querySelectorAll('.wnav nav [data-page], .mtabs [data-page]')) {
@@ -392,10 +417,12 @@
     if (isAdminExtra) {
       for (const screen of screens) screen.hidden = screen !== roleStage;
       roleStage.innerHTML = rolesApi.ADMIN_EXTRA[route]();
+      fitRoleStage();
     } else if (role !== 'admin' && rolesApi) {
       for (const screen of screens) screen.hidden = screen !== roleStage;
       const rendered = rolesApi.ROLE_SCREENS[role](clubTheme)[route];
       roleStage.innerHTML = typeof rendered === 'function' ? rendered(theme) : rendered;
+      fitRoleStage();
     } else {
       for (const screen of screens) screen.hidden = screen !== root(route);
     }
