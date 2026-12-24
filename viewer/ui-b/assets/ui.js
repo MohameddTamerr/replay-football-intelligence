@@ -324,7 +324,9 @@
     const navEl = document.querySelector('.wnav nav, .mtabs');
     if (navEl) navEl.hidden = isAuth;
     roleSelect.hidden = isAuth;
-    /* the demo chip and the workspace avatar belong to a signed-in session */
+    /* the demo chip and the workspace avatar belong to a signed-in session:
+       the chip is a header child, not part of .right, so hide by body flag */
+    document.body.dataset.auth = isAuth ? '1' : '';
     headerRight.hidden = isAuth;
     roleSelect.value = role;
     if (isAuth) return;
