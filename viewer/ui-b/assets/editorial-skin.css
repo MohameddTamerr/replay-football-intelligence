@@ -518,3 +518,22 @@ body[data-club] .stage .pitch::after{
 
 /* the phone carries the same club pattern, behind the same content */
 body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
+
+/* ---------- one shell, one column ---------- */
+/* above the artboard width the whole shell - header, stage and status bar -
+   centres with equal gutters, so the page never ends in a band on one side. */
+@media (min-width:1441px){
+  .site-header.wnav{max-width:1441px;margin-inline:auto;border-inline:1px solid var(--line)}
+  .site-pages{max-width:1441px;margin-inline:auto;width:100%}
+  #role-stage[data-fixed]{margin-inline:auto}
+  .site-pages .statusbar{max-width:1441px;margin-inline:auto}
+}
+
+/* below the artboard width the header has less room: shrink the mark and the
+   nav so the wordmark and the first link never sit on top of each other */
+@media (max-width:1439px){
+  .site-header.wnav{column-gap:10px}
+  .site-header.wnav .logo{width:128px}
+  .site-header.wnav nav{gap:4px;min-width:0;overflow:hidden}
+  .site-header.wnav nav a{width:clamp(70px,8.6vw,118px);font-size:clamp(10.5px,1.1vw,12.5px)}
+}
