@@ -669,6 +669,9 @@ const login = {
         <button type="button" class="btn ghost" data-local>Continue without an account</button></section>
       <div class="login-art" aria-hidden="true"><canvas></canvas></div></div>`;
     $('[data-local]', page).addEventListener('click', () => app.enter('local'));
+    /* the sign-in service loads while the person types, not when they press the
+       button: the round trip then happens in parallel with the form, not after it */
+    app.loadAccounts().catch(() => {});
     $('form', page).addEventListener('submit', async event => {
       event.preventDefault();
       const fields = new FormData(event.target);
