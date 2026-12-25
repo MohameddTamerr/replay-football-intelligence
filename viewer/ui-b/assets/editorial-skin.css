@@ -907,3 +907,14 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   .fx-set-opts { width: 100%; }
   .fx-set-opts button { flex: 1 1 auto; text-align: center; }
 }
+
+/* breathing room between the rows of a settings section */
+.fx-set-row + .fx-set-row { margin-top: 18px; }
+.fx-set-group h2 { margin-bottom: 16px; }
+
+/* on a phone the header is already tight: the size step must not push its
+   labels into each other, so the nav keeps its own size there */
+@media (max-width: 900px) {
+  html[data-uitext="large"] .site-header.wnav nav a { font-size: 11px; }
+  html[data-uitext="small"] .site-header.wnav nav a { font-size: 10px; }
+}
