@@ -583,8 +583,12 @@
     box.hidden = !message;
   }
 
-  function enterWorkspace(user) {
+  async function enterWorkspace(user) {
     sessionUser = user;
+    /* signing in on the page must load the club row too, exactly like a
+       restored session does, or the shell falls back to the neutral theme */
+    try { window.replayClub = await store.currentClub(); } catch (err) { window.replayClub = null; }
+    try { if (window.ReplayI18n && store.language) window.ReplayI18n.setLang(store.language()); } catch (err) {}
     role = ROLE_FOR[user.role] || 'club';
     authScreen = 'login';
     renderNavForRole();
@@ -594,6 +598,7 @@
 
   function leaveWorkspace(message) {
     sessionUser = null;
+    window.replayClub = null;
     role = 'login';
     authScreen = 'login';
     renderNavForRole();
