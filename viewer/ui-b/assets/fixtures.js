@@ -298,6 +298,22 @@
   }
 
   /* ---------- match detail ---------- */
+  /* the widget answers in the same snake_case shape as the rest of the API, so
+     it is folded into the same fields the strip uses before anything renders */
+  function slimWidget(m) {
+    return {
+      id: matchId(m),
+      home: m.home, away: m.away,
+      homeSlug: m.home_slug, awaySlug: m.away_slug,
+      homeLogo: m.home_logo, awayLogo: m.away_logo,
+      homeScore: m.home_score, awayScore: m.away_score,
+      status: m.status, statusText: m.status_text,
+      time: m.time, competition: m.competition, competitionSlug: m.competition_slug,
+      round: m.round, referee: m.referee,
+      incidents: m.incidents || [], stats: m.stats || [],
+    };
+  }
+
   const detailCache = {};
 
   function detailHTML(m) {
@@ -364,8 +380,9 @@
     if (detailCache[id]) { paintDetail(detailCache[id]); return; }
     getJSON('https://sportscore.com/api/widget/match/?sport=football&id=' + encodeURIComponent(id))
       .then((res) => {
-        const m = (res && res.match) || null;
-        if (!m) throw new Error('no match');
+        const raw = (res && res.match) || null;
+        if (!raw) throw new Error('no match');
+        const m = slimWidget(raw);
         detailCache[id] = m;
         paintDetail(m);
       })
