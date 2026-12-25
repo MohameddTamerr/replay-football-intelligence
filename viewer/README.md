@@ -78,3 +78,19 @@ python -m pytest tests/test_server.py
 python -m pip install playwright && python -m playwright install chromium
 python -m pytest tests/test_ui_browser.py
 ```
+
+## The server only listens on this computer
+
+`python -m replay serve` binds **127.0.0.1** and nothing else. It refuses to start on any
+other address, and it rejects a request whose `Host` header is not `localhost`, `127.0.0.1`
+or `::1`, so another machine cannot reach it by IP either. It has no login of its own: it is
+a single-person tool, not a service. Do not put it on a network, and do not expose it through
+a tunnel or a proxy.
+
+The published copy of the interfaces does not need it. With no server answering, both
+interfaces read the bundled match and keep teams, preferences, review sessions, notes and
+coach verdicts in the browser's own storage (`viewer/shared/local-api.js`). Uploading a
+match, running tracking and sending to a headset need the pipeline, so those actions say so
+instead of failing. A server elsewhere can be named without touching code:
+`?api=https://host.example` or `<meta name="replay-api" content="https://host.example">`
+(read in `viewer/shared/config.js`).

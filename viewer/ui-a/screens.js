@@ -81,14 +81,19 @@ const home = {
         <section class="card trend"><h2>Positioning candidates <small>by 5 s of the clip</small></h2>
           ${timeline.length ? `${area(timeline.map(item => item.count), { labels: timeline.map(item => `${item.start_ms / 1000}s`), tone: 'red', name: 'Positioning candidates per five seconds' })}<p class="fine">Off-ball positions the model scored as clear mistakes. Not yet validated by a person.</p>` : empty('No positioning run', 'Stage 11 has not been run.')}
         </section>
-      </div>`;
-    if (!event) return null;
+      </div>
+      <div class="split" data-fixtures aria-live="polite"></div>`;
+    const offFixtures = window.ReplayUiAFixtures
+      ? window.ReplayUiAFixtures.paint(app, $('[data-fixtures]', page), 'home').catch(() => () => {})
+      : Promise.resolve(() => {});
+    if (!event) { await offFixtures; return null; }
     const [{ players }, { frames }] = await Promise.all([
       app.api.get(`/matches/${SAMPLE}/players`), app.api.get(`/matches/${SAMPLE}/frames?start_ms=${decision.timestamp_ms}&end_ms=${decision.timestamp_ms}`)]);
     const pitch = new window.ReplayPitch.PitchView($('canvas', page), { players });
     pitch.set(frames[0], { selected: best.target_track_id, decision });
     $('[data-open]', page).addEventListener('click', () => openMoment(app, SAMPLE, event).catch(error => app.toast(error.message, true)));
-    return null;
+    const off = await offFixtures;
+    return { destroy: () => off() };
   },
 };
 
@@ -298,6 +303,7 @@ const matches = {
           <div class="row"><button class="btn" data-send disabled>Upload</button><button class="btn ghost" type="button" data-stop hidden>Cancel upload</button></div>
           <p class="fine">${app.api.mode === 'browser' ? 'Uploading needs the RE:PLAY server on a machine with the pipeline. This published copy can review the bundled match.' : 'Upload only video you have the right to use. It stays on this computer.'}</p>
         </form>
+        <div data-fixtures aria-live="polite"></div>
         <section class="card"><h2>Recent <a href="#all-matches">All matches</a></h2><div data-list></div></section>
       </div>`;
     const input = $('#video', page);
@@ -350,9 +356,13 @@ const matches = {
     $('[data-stop]', page).addEventListener('click', () => upload?.cancel());
     page.addEventListener('click', event => { const button = event.target.closest('[data-act]'); if (button) matchAction(app, button, paint); });
     paint();
+    /* the club's own schedule, from the same SportScore source UI B reads */
+    const offFixtures = window.ReplayUiAFixtures
+      ? window.ReplayUiAFixtures.paint(app, $('[data-fixtures]', page), 'matches').catch(() => () => {})
+      : Promise.resolve(() => {});
     const guard = event => { if (upload) event.preventDefault(); };
     addEventListener('beforeunload', guard);
-    return { update: paint, destroy: () => removeEventListener('beforeunload', guard) };
+    return { update: paint, destroy: async () => { removeEventListener('beforeunload', guard); (await offFixtures)(); } };
   },
 };
 
