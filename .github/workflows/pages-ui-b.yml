@@ -1,4 +1,4 @@
-name: Deploy UI B to GitHub Pages
+name: Deploy the RE:PLAY site to GitHub Pages
 
 on:
   push:
@@ -30,10 +30,22 @@ jobs:
         with:
           enablement: true
 
-      - name: Upload UI B artifact
+      # The site used to publish viewer/ui-b alone, so its pages sat at the root.
+      # The merged build has a picker at the root and both interfaces under
+      # viewer/, which is the same shape the interfaces' own relative paths
+      # expect (ui-a references ../shared and ../ui-b/assets).
+      - name: Assemble the site
+        run: |
+          mkdir -p site/viewer
+          cp -r viewer/ui-a viewer/ui-b viewer/shared site/viewer/
+          cp index.html site/index.html
+          cp web.html mobile.html site/
+          ls -R site | head -40
+
+      - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: viewer/ui-b
+          path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
