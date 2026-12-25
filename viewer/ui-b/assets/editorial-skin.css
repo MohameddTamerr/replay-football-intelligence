@@ -498,10 +498,10 @@ body[data-club] .stage .pitch::before{
 }
 body[data-club] .stage .pitch::after{
   content:var(--club-crest, "");
-  position:absolute; right:3%; bottom:-2%;
+  position:absolute; right:4%; bottom:4%;
   font-family:var(--display); font-weight:700;
-  font-size:min(26vw, 340px); line-height:.78; letter-spacing:-.03em;
-  color:var(--red); opacity:.07; pointer-events:none; z-index:0;
+  font-size:min(15vw, 200px); line-height:.8; letter-spacing:-.03em;
+  color:var(--red); opacity:.055; pointer-events:none; z-index:0;
 }
 
 /* ---------- a chart bar answers a finger ---------- */

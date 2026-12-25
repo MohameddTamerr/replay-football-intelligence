@@ -343,9 +343,9 @@
     /* the club's own pattern, drawn from the kit: a club should read as itself
        before a single number is read. Kept as gradients so it costs no request. */
     const CLUB_PATTERNS = {
-      tottenham: 'repeating-linear-gradient(135deg, rgba(19,34,87,.10) 0 26px, rgba(0,0,0,0) 26px 88px)',
-      'real-madrid': 'repeating-linear-gradient(90deg, rgba(168,135,76,.16) 0 1px, rgba(0,0,0,0) 1px 26px)',
-      barcelona: 'repeating-linear-gradient(90deg, rgba(165,0,68,.09) 0 32px, rgba(0,77,152,.09) 32px 64px)',
+      tottenham: 'repeating-linear-gradient(135deg, rgba(19,34,87,.055) 0 22px, rgba(0,0,0,0) 22px 96px)',
+      'real-madrid': 'repeating-linear-gradient(90deg, rgba(168,135,76,.10) 0 1px, rgba(0,0,0,0) 1px 30px)',
+      barcelona: 'repeating-linear-gradient(90deg, rgba(165,0,68,.045) 0 26px, rgba(0,77,152,.045) 26px 52px)',
     };
     const pattern = CLUB_PATTERNS[club.slug] || 'none';
     const el = old || document.createElement('style');

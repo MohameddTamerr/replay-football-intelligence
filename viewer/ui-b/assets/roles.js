@@ -531,7 +531,7 @@
             { value: '11', label: 'Processed', color: 'green' },
           ],
           trendLabel: 'MISTAKES FOUND',
-          trendValue: noMatchData ? '—' : '342',
+          trendValue: noMatchData ? '' : '342',
           trendDelta: noMatchData ? emptyPanels.delta : '+18% vs last week',
           trendSub: noMatchData ? '' : undefined,
           feed: noMatchData ? [emptyPanels.feed] : [
