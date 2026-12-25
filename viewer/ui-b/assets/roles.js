@@ -125,7 +125,9 @@
       <div class="mlabel"><span>TODAY</span><div class="slashes"><i></i><i></i><i></i></div></div>
       ${cfg.today.map(t => `<div class="mrow${rowClass(t.color)}"><div class="t">${t.value}</div><div class="s">${t.label}</div></div>`).join('')}
       <div class="mlabel"><span>LIVE FEED</span><div class="slashes"><i></i><i></i><i></i></div></div>
-      ${cfg.feed.map(f => `<div class="mrow${rowClass(f.color)}"><div class="t">${f.title}</div><div class="s">${f.sub}</div><span class="mtag${tagClass(f.tc === 'yellow' ? 'yellow' : f.tc)}">${f.tag}</span></div>`).join('')}
+      ${cfg.feed.map(f => `<div class="mrow${rowClass(f.color)}"><div class="t">${f.title}</div><div class="s">${f.sub}</div>${(f.tag === 'SEND' || f.tag === 'SENT')
+          ? `<button type="button" class="mtag${tagClass(f.tc === 'yellow' ? 'yellow' : f.tc)}" data-toggle-sent>${f.tag}</button>`
+          : `<span class="mtag${tagClass(f.tc === 'yellow' ? 'yellow' : f.tc)}">${f.tag}</span>`}</div>`).join('')}
     </div>`;
   }
 

@@ -205,7 +205,20 @@
     'YOUTH · ACTIVE 3 DAYS AGO': 'شباب · نشط منذ 3 أيام', 'YOUTH · Active 3 days ago': 'شباب · نشط منذ 3 أيام',
     'YOUTH · IDLE 6 DAYS': 'شباب · متوقف 6 أيام', 'YOUTH · Idle 6 days': 'شباب · متوقف 6 أيام',
     'YOUTH · ACTIVE TODAY': 'شباب · نشط اليوم',
+
   };
+  /* admin screens and the club pages: the words that were still English */
+  Object.assign(AR, {
+    'MY': 'كل', 'MY TEAMS': 'كل الفرق', 'MY PLAYERS': 'كل اللاعبين',
+    'SOURCE COVERAGE': 'تغطية المصدر',
+    'COACH WORKSPACE': 'مساحة المدرب',
+    'Coach Home, Analysis and Player, plus the player app home. Same sample data as the rest of the workspace.':
+      'شاشة المدرب، التحليل، واللاعب، بالإضافة إلى تطبيق اللاعب. نفس البيانات التجريبية كباقي المساحة.',
+    '4 teams · 86 players · 112h logged in 30 days · Demo workspace':
+      '4 فرق · 86 لاعباً · 112 ساعة خلال 30 يوماً · مساحة تجريبية',
+    'Observed across 750 source frames': 'مرصودة عبر 750 إطار من المصدر',
+  });
+
 
   /* the club names are not translated, they are two names for one club */
   const AR_NAMES = {

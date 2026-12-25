@@ -918,3 +918,32 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
   html[data-uitext="large"] .site-header.wnav nav a { font-size: 11px; }
   html[data-uitext="small"] .site-header.wnav nav a { font-size: 10px; }
 }
+
+/* ---------- phone header ----------
+   below the tablet width the header stops being one row: the wordmark and the
+   session controls keep the first line, the destinations become a strip of
+   their own underneath, so nothing collides and every screen stays reachable */
+@media (max-width: 760px) {
+  .site-header.wnav {
+    display: flex; flex-wrap: wrap; align-items: center; height: auto;
+    column-gap: 10px; row-gap: 0; padding: 6px 10px 0;
+  }
+  .site-header.wnav .logo { width: 112px; height: auto; }
+  .site-header.wnav nav {
+    order: 3; flex: 1 0 100%; display: flex; gap: 0; min-width: 0;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--line); margin-top: 6px; padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .site-header.wnav nav::-webkit-scrollbar { display: none; }
+  .site-header.wnav nav a {
+    width: auto; flex: 0 0 auto; padding: 9px 10px; font-size: 10.5px;
+    letter-spacing: .1em; white-space: nowrap;
+  }
+  .site-header.wnav nav a.on::after { left: 6px; right: 6px; }
+  .site-header.wnav .right {
+    margin-inline-start: auto; border-left: 0; padding-left: 0;
+    gap: 8px; display: flex; align-items: center;
+  }
+  .site-header.wnav .role-select { max-width: 92px; }
+}

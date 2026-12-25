@@ -18,7 +18,11 @@
   /* the session check is a network call, so the app opens locked: the sign-in
      screen renders first and the workspace appears only once Supabase answers */
   let sessionUser = null;
-  if (store) { role = 'login'; authScreen = 'login'; }
+  const bootHash = location.hash.slice(1);
+  if (store) {
+    role = 'login';
+    authScreen = ['apply', 'login', 'splash1', 'splash2', 'splash3'].includes(bootHash) ? bootHash : 'login';
+  }
   const mobile = Boolean(document.querySelector('.mstage'));
   const prefix = mobile ? 'm-' : 'web-';
   const routes = ['home', 'teams', 'matches', 'analysis', 'coach', 'clips', 'more'];
@@ -246,7 +250,8 @@
       analysis.querySelector('.mlabel span').textContent = 'TEAM ACTIVITY · DEMO';
       analysis.querySelector('.mbody').insertAdjacentHTML('beforeend', '<div class="panel mobile-hours"><div data-team-hours></div></div>');
     } else {
-      analysis.querySelector('.topfind').innerHTML = `<span class="tag red">SOURCE COVERAGE</span><div class="big">${coverage}%</div><p>${observed} of ${match.frameCount} frames have an observed ball position.</p>${chart}`;
+      const arCov = (window.ReplayI18n && window.ReplayI18n.lang) === 'ar';
+      analysis.querySelector('.topfind').innerHTML = `<span class="tag red">${arCov ? 'تغطية المصدر' : 'SOURCE COVERAGE'}</span><div class="big">${coverage}%</div><p>${arCov ? `${observed} من ${match.frameCount} إطار فيها موضع كرة مرصود.` : `${observed} of ${match.frameCount} frames have an observed ball position.`}</p>${chart}`;
       analysis.querySelector('.findings').innerHTML = `<div class="finding"><span class="n g">01</span><div><h4>Observed ball positions</h4><p>Linked to the source frame.</p></div><b class="g">${observed}</b></div><div class="finding"><span class="n b">02</span><div><h4>Inferred ball positions</h4><p>Estimated by reconstruction.</p></div><b class="b">${inferred}</b></div><div class="finding"><span class="n">03</span><div><h4>Missing ball positions</h4><p>No ball position in the reconstruction.</p></div><b>${missing}</b></div>`;
       analysis.querySelector('.panels').innerHTML = `<div class="panel cut"><h4>TEAM ACTIVITY · DEMO WORKSPACE</h4><div data-team-hours></div></div><div class="panel cut"><h4>FLAGGED EVENT</h4><p class="coverage-detail">Review the carry at ${time(moment.time)} and open the same moment in 3D.</p><button type="button" class="app-cta" data-review-time="${moment.time}">Review carry</button></div>`;
     }
@@ -619,8 +624,11 @@
     const tzNote = box.querySelector('[data-tz-note]');
     if (tzNote) {
       const zone = (window.ReplayFixtures && window.ReplayFixtures.zoneLabel) ? window.ReplayFixtures.zoneLabel() : '';
+      const arTz = langIsAr();
       tzNote.textContent = zone
-        ? (langIsAr() ? `المباريات معروضة بتوقيت ${zone}` : `Fixtures are shown in ${zone}`)
+        ? (tzPref === 'club'
+          ? (arTz ? `المباريات معروضة بتوقيت ${zone}، وهو توقيت النادي` : `Fixtures are shown in ${zone}, the club's own time zone`)
+          : (arTz ? `المباريات معروضة بتوقيت ${zone}` : `Fixtures are shown in ${zone}`))
         : '';
     }
     const updated = box.querySelector('[data-data-updated]');
