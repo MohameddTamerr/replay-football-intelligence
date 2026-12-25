@@ -391,7 +391,7 @@
       sumBox.hidden = false;
     }
     const resultsBox = document.querySelector('[data-fx-results]');
-    if (resultsBox) paintResults(resultsBox, past, team);
+    if (resultsBox) paintResults(resultsBox, results.slice(-10).reverse(), team);
     body.innerHTML = `
       ${head.length ? dayGroups(head, team, cardUpcoming) : ''}
       ${(!resultsBox && past.length) ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
