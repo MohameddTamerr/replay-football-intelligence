@@ -515,3 +515,6 @@ body[data-club] .stage .pitch::after{
   transition:opacity .12s ease;
 }
 .chart-tip.on{opacity:1}
+
+/* the phone carries the same club pattern, behind the same content */
+body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
