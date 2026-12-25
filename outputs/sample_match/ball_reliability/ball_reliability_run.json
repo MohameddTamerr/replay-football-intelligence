@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "patch_name": "PRE_STAGE_10_BALL_TRACK_RELIABILITY_PATCH",
-  "execution_timestamp": "2026-12-01T20:51:29.319574+00:00",
+  "execution_timestamp": "2026-12-25T17:01:10.463825+00:00",
   "total_frames": 750,
   "raw_candidate_count": 655,
   "validated_observed_count": 620,

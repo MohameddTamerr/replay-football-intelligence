@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "stage_name": "STAGE_11_TACTICAL_MISTAKE_DETECTION",
-  "execution_timestamp": "2026-12-01T20:53:00.645123+00:00",
+  "execution_timestamp": "2026-12-25T17:01:31.424635+00:00",
   "total_events_assessed": 7,
   "player_level_eligible_count": 1,
   "team_context_only_count": 4,
@@ -52,12 +52,12 @@
   "outcome_independence_test_status": "PASS",
   "deterministic_validation": true,
   "input_file_hashes": {
-    "stage10_decision_opportunities": "3211de1db5d85e5cfe99957027ec65d09386b9049250aee43878c66dfd8bcd48",
-    "stage10_positioning_opportunities": "cb1aa02d62375dc1a9582ef3069bc7e342dfa1607b2b522c510893bc83cd71e1",
-    "stage10_decision_run": "833cf9e503af9262e29057c08f6c6a0809c3126bcf465a30fc72fa1f15182167",
-    "stage9_tactical_frames": "c1ab71b40f52ff8d785220e222d134a862925fb1d985df2556afb08e49e66e32",
-    "stage8_possession": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
-    "ball_reliability_track": "735f7437cf7872275ee27f51383837f1e3d0b9e845a9cd8dcded30054e23be48",
-    "stage7_operational_actions": "ed299d7467673e18fd63dfef1b14429e5ae37795a2d2762598f8fd38aaad6e00"
+    "stage10_decision_opportunities": "8937d358961dd7a403c3985e06dd21ae69ce8471a16982587203341cbb52bc9f",
+    "stage10_positioning_opportunities": "0d1144a1f96ca4b575d7b03419a7147979a978ba55f4a864ea1b66918b6377a5",
+    "stage10_decision_run": "8b4d0493a46112a0d10ae27da37b120f11d48a7da78eceb218267901d64c5412",
+    "stage9_tactical_frames": "4314f9cb30de3017388e2dbcf4ebc53ea89c004fa80994cb548973cb1b41a8f9",
+    "stage8_possession": "d1ac93a4b0b8ada3614adba195339a3ed9d2f38f3d56bdd7c7067adb19865b84",
+    "ball_reliability_track": "3fc8d724b8770117bc7b0c35f56046a6dcbb026676c9fd8e17e7b5499d6e535c",
+    "stage7_operational_actions": "d2497a9aa75caa6cde58683a8d7f53523287fceedadacf5877103a81e2a7c8be"
   }
 }
