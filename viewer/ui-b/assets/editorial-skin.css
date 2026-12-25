@@ -955,3 +955,7 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
    they replace, no button chrome */
 .feed .row button.tc, .mrow button.mtag { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .feed .row button.tc:hover, .mrow button.mtag:hover { text-decoration: underline; }
+
+/* the results column while the source is still answering: a quiet line in the
+   page's own type, not a sentence in body copy */
+.fx-results-pending { font: 600 10px/1.4 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 16px 0; }
