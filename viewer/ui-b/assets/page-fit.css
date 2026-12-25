@@ -58,3 +58,15 @@
   :root body #role-stage > .pitch .rail { width: 100%; }
   :root body #role-stage > .pitch .actionbar { margin-top: 0; }
 }
+
+/* Nothing paints until the shell has decided which screen wins: no green control
+   room flashing before the club's own home, no skin swapping under the reader. */
+html[data-booting] body .site-pages > .screen { visibility: hidden; }
+html[data-booting] body .site-pages > .screen:first-child { visibility: hidden; }
+html[data-booting] body .site-pages::before {
+  content: ""; display: block; height: 62vh; margin: 18px var(--site-gutter);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--line) 55%, transparent) 30%, color-mix(in srgb, var(--line) 20%, transparent) 50%, color-mix(in srgb, var(--line) 55%, transparent) 70%);
+  background-size: 240% 100%; border-radius: 6px; animation: rp-boot 1.1s linear infinite;
+}
+@keyframes rp-boot { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+@media (prefers-reduced-motion: reduce) { html[data-booting] body .site-pages::before { animation: none; } }

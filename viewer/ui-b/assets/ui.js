@@ -868,6 +868,19 @@
     showToast(`Signed in as ${user.name}`);
   }
 
+  /* five minutes with no interaction, then the sign-in screen */
+  function startIdle() {
+    if (!window.ReplayIdle) return;
+    window.ReplayIdle.start(() => {
+      const signOut = async () => {
+        try { if (store && sessionUser) await store.signOut(); } catch { /* still leave */ }
+        try { localStorage.removeItem('replay.entry'); } catch { /* nothing stored */ }
+        leaveWorkspace();
+      };
+      signOut();
+    });
+  }
+
   function leaveWorkspace(message) {
     if (window.ReplayFixtures && window.ReplayFixtures.closeMatchView) window.ReplayFixtures.closeMatchView({ silent: true });
     sessionUser = null;
@@ -1074,6 +1087,7 @@
     if (window.ReplayFixtures && window.ReplayFixtures.hasMatchParam && window.ReplayFixtures.hasMatchParam() && role !== 'login' && role !== 'admin' && location.hash.slice(1) !== 'matches') {
       go('matches');
     }
+    startIdle();
   }
 
   /* what assets/backend.js and assets/skin.js need when the local server runs */
