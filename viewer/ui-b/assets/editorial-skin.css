@@ -806,29 +806,29 @@ body.fx-mv-open{overflow:hidden}
 }
 
 /* ---------- quiet placeholders while a request is in flight ---------- */
-.fx-skel{display:grid;gap:0;animation:fx-skel-breath 1.8s ease-in-out infinite}
+.fx-skel{animation:fx-skel-breath 1.8s ease-in-out infinite}
 .fx-skel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fx-skel-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(9,38,83,.08)}
 .fx-skel-block{width:36px;height:22px;border-radius:2px;background:rgba(9,38,83,.09)}
 .fx-skel-lines{display:grid;gap:7px}
 .fx-skel-line{display:block;height:9px;border-radius:2px;background:rgba(9,38,83,.11)}
 .fx-skel-line.is-dim{background:rgba(9,38,83,.06)}
-.fx-skel.is-table{gap:0;padding-top:2px}
-.fx-skel-row{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(6,minmax(0,1fr));gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid rgba(9,38,83,.07)}
-.fx-skel-row.is-head{padding-top:4px}
-.fx-skel-cell{display:block;height:9px;border-radius:2px;background:rgba(9,38,83,.09)}
-.fx-skel-cell.is-wide{background:rgba(9,38,83,.13)}
-.fx-skel.is-pitch{gap:0;border:1px solid rgba(9,38,83,.10);background:rgba(0,183,101,.06);padding:10px 6px}
-.fx-skel-half{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 6px;justify-items:center;padding:14px 4px}
-.fx-skel-half.is-home{border-top:1px solid rgba(9,38,83,.10)}
-.fx-skel-dot{width:26px;height:26px;border-radius:50%;background:rgba(9,38,83,.10)}
-.fx-skel.is-h2h{gap:0}
-.fx-skel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 0 16px;border-bottom:1px solid rgba(9,38,83,.10)}
-.fx-skel-stat{display:block;height:26px;border-radius:2px;background:rgba(9,38,83,.09)}
-@keyframes fx-skel-breath{0%,100%{opacity:.6}50%{opacity:1}}
+.fx-skel-line.is-name{width:82%}
+.fx-skel-line.is-num{width:16px;margin-inline-start:auto}
+.fx-skel-line.is-stat{display:inline-block;width:34px;height:22px}
+.fx-skel-line.is-cap{display:inline-block;width:58px;height:8px;background:rgba(9,38,83,.07)}
+.fx-skel-line.is-comp{display:block;width:64px;margin-inline-start:auto}
+.fx-skel-crest{width:18px;height:18px;border-radius:50%;background:rgba(9,38,83,.10);flex:none}
+.fx-skel.is-table .fx-table td .fx-skel-line{margin-inline-start:auto}
+.fx-skel.is-table .fx-table td.c-pos .fx-skel-line{width:14px;margin-inline-start:0}
+.fx-skel.is-table .fx-table td.c-team .fx-skel-line{margin-inline-start:0}
+.fx-skel.is-pitch .fx-pitch{background:rgba(0,183,101,.06)}
+.fx-pl-photo.is-skel{background:rgba(9,38,83,.10);border-color:rgba(9,38,83,.08)}
+.fx-pl-name.is-skel{display:block;width:34px;height:8px;border-radius:2px;background:rgba(9,38,83,.10)}
+.fx-skel.is-h2h .fx-h2h-sum b .fx-skel-line,.fx-skel.is-h2h .fx-h2h-sum span .fx-skel-line{background:rgba(9,38,83,.11)}
+.fx-skel.is-h2h .fx-h2h-sum div>span{display:block}
+@keyframes fx-skel-breath{0%,100%{opacity:.62}50%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.fx-skel{animation:none;opacity:.85}}
 @media (max-width:899px){
-  .fx-skel-row{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr))}
-  .fx-skel-row .fx-skel-cell:nth-child(n+6){display:none}
-  .fx-skel-dot{width:22px;height:22px}
+  .fx-pl-name.is-skel{width:26px;height:7px}
 }

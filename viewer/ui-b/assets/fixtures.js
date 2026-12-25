@@ -321,21 +321,36 @@
     }
     return `<div class="fx-skel" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>${items}</div>`;
   }
-  function skelTable(n, label) {
-    let rows = `<div class="fx-skel-row is-head">${'<span class="fx-skel-cell"></span>'.repeat(7)}</div>`;
-    for (let i = 0; i < n; i++) {
-      rows += `<div class="fx-skel-row"><span class="fx-skel-cell is-wide"></span>${'<span class="fx-skel-cell"></span>'.repeat(6)}</div>`;
-    }
-    return `<div class="fx-skel is-table" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>${rows}</div>`;
-  }
+  /* the pitch placeholder is the pitch: same panel, same halfway line, same
+     formation lines and the same chip geometry, so nothing moves when the
+     real line-up paints over it */
   function skelPitch(label) {
-    const half = (side) => `<div class="fx-skel-half is-${side}">${'<span class="fx-skel-dot"></span>'.repeat(6)}</div>`;
-    return `<div class="fx-skel is-pitch" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>${half('away')}${half('home')}</div>`;
+    const chip = '<div class="fx-pl is-skel"><span class="fx-pl-photo is-skel"></span><span class="fx-pl-name is-skel"></span></div>';
+    const lines = [1, 4, 2, 3, 1];
+    const half = (side) => `<div class="fx-pitch-half is-${side}">
+        <div class="fx-pitch-rows">${lines.map((n) => `<div class="fx-pitch-row">${chip.repeat(n)}</div>`).join('')}</div>
+      </div>`;
+    return `<div class="fx-skel is-pitch" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>
+      <div class="fx-pitch">${half('away')}${half('home')}</div></div>`;
+  }
+  /* the table placeholder keeps the real columns: position, crest and name, then
+     the six number columns */
+  function skelTable(label) {
+    const row = (head) => `<tr>${head
+      ? '<th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th>'
+      : '<td class="c-pos"><span class="fx-skel-line"></span></td><td class="c-team"><span class="fx-skel-crest"></span><span class="fx-skel-line is-name"></span></td>'
+        + '<td><span class="fx-skel-line is-num"></span></td>'.repeat(6)}</tr>`;
+    let body = '';
+    for (let k = 0; k < 9; k++) body += row(false);
+    return `<div class="fx-skel is-table" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>
+      <div class="fx-tablewrap"><table class="fx-table"><thead>${row(true)}</thead><tbody>${body}</tbody></table></div></div>`;
   }
   function skelH2h(label) {
+    const stat = '<div><b><span class="fx-skel-line is-stat"></span></b><span><span class="fx-skel-line is-cap"></span></span></div>';
+    const row = '<li><span class="fx-h2h-date"><span class="fx-skel-line"></span></span><span class="fx-h2h-teams"><span class="fx-skel-line is-name"></span></span><span class="fx-h2h-comp"><span class="fx-skel-line is-comp"></span></span></li>';
     return `<div class="fx-skel is-h2h" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>
-      <div class="fx-skel-stats">${'<span class="fx-skel-stat"></span>'.repeat(4)}</div>
-      ${skelList(4, '')}</div>`;
+      <div class="fx-h2h-sum">${stat.repeat(4)}</div>
+      <ul class="fx-h2h-list">${row.repeat(5)}</ul></div>`;
   }
 
   function paint(strip, data, club) {
