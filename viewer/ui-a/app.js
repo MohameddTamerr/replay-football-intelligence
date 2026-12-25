@@ -207,7 +207,24 @@ async function route() {
     $('button', page).addEventListener('click', () => { start(); });
   }
   paintStatus();
+  if (window.ReplayI18n) {
+    window.ReplayI18n.watch();
+    window.ReplayI18n.apply(document.body);
+    const toggle = $('[data-lang-toggle]');
+    if (toggle) toggle.textContent = window.ReplayI18n.lang === 'ar' ? 'EN' : 'ع';
+  }
   if (moved && document.activeElement === document.body) main.focus({ preventScroll: true });
+}
+
+if (window.ReplayI18n) {
+  document.addEventListener('click', event => {
+    const toggle = event.target.closest('[data-lang-toggle]');
+    if (toggle) window.ReplayI18n.toggle();
+  });
+  window.addEventListener('replay-lang', () => {
+    const toggle = $('[data-lang-toggle]');
+    if (toggle) toggle.textContent = window.ReplayI18n.lang === 'ar' ? 'EN' : 'ع';
+  });
 }
 
 /* live job progress without a page reload */
