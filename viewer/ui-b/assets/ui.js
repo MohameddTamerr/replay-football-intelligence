@@ -559,6 +559,12 @@
       for (const screen of screens) screen.hidden = screen !== roleStage;
       const rendered = rolesApi.ROLE_SCREENS[role](clubTheme)[route];
       roleStage.innerHTML = typeof rendered === 'function' ? rendered(theme) : rendered;
+      /* the analysis screen is the lab: it reads the generated run data and
+         paints from it, so it is mounted rather than printed */
+      if (route === 'analysis' && window.ReplayAnalysisLab) {
+        roleStage.innerHTML = window.ReplayAnalysisLab.render();
+        window.ReplayAnalysisLab.paint(roleStage);
+      }
       fitRoleStage();
       /* the fixture strip fills itself in the background; the screen is already usable */
       if (window.ReplayFixtures) window.ReplayFixtures.hydrate(roleStage);
