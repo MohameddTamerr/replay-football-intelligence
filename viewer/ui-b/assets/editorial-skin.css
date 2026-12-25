@@ -662,3 +662,34 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
   .fx-row.is-done .fx-result{grid-column:2;grid-row:1}
   .fx-row.is-done .fx-comp{grid-column:2;grid-row:2;text-align:left}
 }
+
+/* ---------- fixture cards ----------
+   one compact card per match, in the same family as the NEXT MATCH card but
+   never competing with it: rules and type only, no fills, no shadows */
+.fx-cards{display:grid;grid-template-columns:1fr;gap:8px;list-style:none;margin:10px 0 0;padding:0}
+.fx-mcard{display:grid;grid-template-columns:84px auto minmax(0,1fr) auto;grid-template-areas:'top crests name comp';align-items:center;column-gap:16px;row-gap:2px;padding:11px 14px;border:1px solid var(--hair);background:var(--card2);cursor:pointer;text-align:start;min-width:0}
+.fx-mcard:hover,.fx-mcard:focus-visible{border-color:var(--accent);background:var(--card);outline:none}
+.fx-mcard.is-open{border-color:var(--accent);background:var(--card)}
+.fx-mc-top{grid-area:top;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.fx-mc-top b{font-family:var(--display,Oswald),sans-serif;font-size:16px;letter-spacing:.02em;color:var(--ink)}
+.fx-mc-top i{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.fx-mc-crests{grid-area:crests;display:flex;align-items:center;gap:8px}
+.fx-crest.is-card{width:24px;height:24px}
+.fx-mc-vs{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-mc-score{font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--accent);white-space:nowrap}
+.fx-mc-name{grid-area:name;font-weight:700;font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-mc-name i{font-style:normal;font-family:var(--display,Oswald),sans-serif;color:var(--accent);font-size:13px}
+.fx-mc-comp{grid-area:comp;text-align:right;font:600 9.5px/1.3 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-detail{grid-column:1/-1;list-style:none;border:1px solid var(--accent);border-top:0;margin-top:-9px;background:var(--card2)}
+.fx-detail-in{padding:12px 12px 14px;max-width:720px}
+@media (max-width:899px){
+  .fx-cards{gap:8px}
+  .fx-mcard{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'top crests' 'name name' 'comp comp';
+    row-gap:6px;column-gap:10px;padding:10px 12px}
+  .fx-mc-top{flex-direction:row;align-items:baseline;gap:8px}
+  .fx-mc-name{font-size:13px}
+  .fx-mc-comp{text-align:left}
+}
+@media (max-width:420px){
+  .fx-cards{grid-template-columns:1fr}
+}

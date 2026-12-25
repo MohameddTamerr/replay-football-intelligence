@@ -195,36 +195,36 @@
     ? (isArabic() ? 'على أرضه' : 'HOME')
     : (isArabic() ? 'خارج الأرض' : 'AWAY'));
 
-  function upcomingRow(m, team) {
+  /* one compact card per match, in the same family as the NEXT MATCH card
+     above but never as big: time and ground, both crests, the fixture, the
+     competition. A played match puts the result where the kick-off goes and
+     carries its outcome as a chip. */
+  function cardUpcoming(m, team) {
     const home = isTeam(m.home, m.homeSlug, team);
-    const opponent = home ? m.away : m.home;
-    const logo = home ? m.awayLogo : m.homeLogo;
-    const join = isArabic() ? 'ضد' : (home ? 'vs' : 'at');
-    return `<li class="fx-row" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
-      <span class="fx-time">${timeLabel(m.time)}</span>
-      <span class="fx-opp">${crest(logo)}<span class="fx-opp-name">${join} ${opponent}</span></span>
-      <span class="fx-comp">${m.competition || ''} · ${groundWord(home)}</span>
+    return `<li class="fx-mcard" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
+      <span class="fx-mc-top"><b>${timeLabel(m.time)}</b><i>${groundWord(home)}</i></span>
+      <span class="fx-mc-crests">${crest(m.homeLogo, 'is-card')}<span class="fx-mc-vs">${isArabic() ? '\u0636\u062f' : 'vs'}</span>${crest(m.awayLogo, 'is-card')}</span>
+      <span class="fx-mc-name">${isArabic() ? '\u0636\u062f' : (home ? 'vs' : 'at')} ${home ? m.away : m.home}</span>
+      <span class="fx-mc-comp">${m.competition || ''}</span>
     </li>`;
   }
 
-  /* a played match carries its outcome as a chip in the club's own colour, and
-     prints both sides with the score between them so the order cannot be misread */
-  function resultRow(m, team) {
+  function cardResult(m, team) {
     const home = isTeam(m.home, m.homeSlug, team);
     const ours = home ? m.homeScore : m.awayScore;
     const theirs = home ? m.awayScore : m.homeScore;
     const outcome = ours > theirs ? 'W' : ours < theirs ? 'L' : 'D';
-    const mark = isArabic() ? ({ W: 'ف', D: 'ت', L: 'خ' })[outcome] : outcome;
-    return `<li class="fx-row is-done" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
-      <span class="fx-chip is-${outcome.toLowerCase()}">${mark}</span>
-      <span class="fx-result">${crest(m.homeLogo)}<b>${m.home}</b><i>${m.homeScore}\u2013${m.awayScore}</i><b>${m.away}</b>${crest(m.awayLogo)}</span>
-      <span class="fx-comp">${m.competition || ''}</span>
+    const mark = isArabic() ? ({ W: '\u0641', D: '\u062a', L: '\u062e' })[outcome] : outcome;
+    return `<li class="fx-mcard is-done" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
+      <span class="fx-mc-top"><b>${isArabic() ? '\u0627\u0646\u062a\u0647\u062a' : 'FT'}</b><span class="fx-chip is-${outcome.toLowerCase()}">${mark}</span></span>
+      <span class="fx-mc-crests">${crest(m.homeLogo, 'is-card')}<span class="fx-mc-score">${m.homeScore}\u2013${m.awayScore}</span>${crest(m.awayLogo, 'is-card')}</span>
+      <span class="fx-mc-name">${m.home} <i>\u00b7</i> ${m.away}</span>
+      <span class="fx-mc-comp">${m.competition || ''} \u00b7 ${groundWord(home)}</span>
     </li>`;
   }
 
-  /* the fixtures read as a fixture list: one day header, then that day's matches,
-     instead of the date repeated down every row */
-  function dayGroups(list, team, renderRow) {
+  /* the fixtures read as a fixture list: one day header, then that day's cards */
+  function dayGroups(list, team, renderCard) {
     const groups = [];
     list.forEach((m) => {
       const k = dateKey(m.time);
@@ -234,7 +234,7 @@
     });
     return groups.map((g) => `<div class="fx-daygroup">
       <div class="fx-dayhead"><span>${dayLabel(g.time)}</span><i></i></div>
-      <ul class="fx-list">${g.items.map((m) => renderRow(m, team)).join('')}</ul>
+      <ul class="fx-cards">${g.items.map((m) => renderCard(m, team)).join('')}</ul>
     </div>`).join('');
   }
 
@@ -319,9 +319,9 @@
     const head = upcoming.slice(0, UPCOMING_MAX);
     const past = results.slice(-RESULTS_MAX).reverse();
     body.innerHTML = `
-      ${head.length ? dayGroups(head, team, upcomingRow) : ''}
+      ${head.length ? dayGroups(head, team, cardUpcoming) : ''}
       ${past.length ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
-        ${dayGroups(past, team, resultRow)}` : ''}`;
+        ${dayGroups(past, team, cardResult)}` : ''}`;
     if (note) {
       const shown = head.length;
       const when = upcoming.length
