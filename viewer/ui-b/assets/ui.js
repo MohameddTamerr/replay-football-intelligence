@@ -34,9 +34,18 @@
   const match = window.replaySampleMatch;
   const teams = window.replayTeams;
   const root = route => document.getElementById(prefix + route);
-  const observed = match.segments.reduce((sum, section) => sum + section.observed, 0);
-  const inferred = match.segments.reduce((sum, section) => sum + section.inferred, 0);
-  const missing = match.frameCount - observed - inferred;
+  /* the coverage numbers come from the generated run data when it is present,
+     so Home, Analysis and the lab all print the same figure */
+  const genMatch = (window.replayAnalysis && window.replayAnalysis.match) || null;
+  /* the per-window bars come from the run's own ball track when it is present */
+  const genSegments = (window.replayAnalysis && window.replayAnalysis.ballSegments) || null;
+  const segments = genSegments
+    ? genSegments.map(b => ({ start: b.from, end: b.to, frames: b.observed + b.predicted + b.missing, observed: b.observed, inferred: b.predicted }))
+    : match.segments;
+  const observed = genMatch ? genMatch.ballObserved : match.segments.reduce((sum, section) => sum + section.observed, 0);
+  const inferred = genMatch ? genMatch.ballPredicted : match.segments.reduce((sum, section) => sum + section.inferred, 0);
+  const frameTotal = genMatch ? genMatch.frames : match.frameCount;
+  const missing = frameTotal - observed - inferred;
   const moment = match.moments[0];
   const recordings = {
     tactical: { title: 'Tactical', file: 'match-tactical.mp4' },
@@ -219,7 +228,7 @@
   function setupHome() {
     const home = root('home');
     if (mobile) {
-      home.querySelector('.mhero').innerHTML = `<span class="pill">SAMPLE</span><b>${match.frameCount}</b><span>RECONSTRUCTED FRAMES</span>`;
+      home.querySelector('.mhero').innerHTML = `<span class="pill">SAMPLE</span><b>${frameTotal}</b><span>RECONSTRUCTED FRAMES</span>`;
       home.querySelector('.mtiles').innerHTML = `<div class="mtile"><b>${match.tracks}</b><span>TRACKS</span></div><div class="mtile b"><b>${observed}</b><span>BALL OBSERVED</span></div><div class="mtile g"><b data-club-count></b><span>DEMO CLUBS</span></div>`;
       home.querySelector('.mlabel span').textContent = 'MATCH REVIEW';
       home.querySelectorAll('.mrow').forEach(row => row.remove());
@@ -240,13 +249,13 @@
       return marker;
     }));
     const rail = home.querySelector('.rail');
-    rail.innerHTML = `<div class="sec">SAMPLE MATCH</div><div class="big home-action"><b>${time(match.duration)}</b></div><div class="hr"></div><div class="sec">BALL OBSERVATIONS</div><div class="big home-action"><b>${observed}</b></div><p class="coverage-detail">Observed across ${match.frameCount} source frames</p><button class="app-cta home-action" type="button" data-page="analysis">Inspect coverage</button><div class="hr"></div><div class="sec">REVIEW QUEUE</div><div class="feed"><button type="button" class="row" data-review-time="${moment.time}"><i class="bar red"></i><div><div class="m">Flagged carry</div><div class="s">Stage 11 decision analysis</div></div><span class="tc red">${time(moment.time)}</span></button></div>`;
+    rail.innerHTML = `<div class="sec">SAMPLE MATCH</div><div class="big home-action"><b>${time(match.duration)}</b></div><div class="hr"></div><div class="sec">BALL OBSERVATIONS</div><div class="big home-action"><b>${observed}</b></div><p class="coverage-detail">${genMatch ? `${observed} observed and ${inferred} predicted across ${frameTotal} source frames` : `Observed across ${frameTotal} source frames`}</p><button class="app-cta home-action" type="button" data-page="analysis">Inspect coverage</button><div class="hr"></div><div class="sec">REVIEW QUEUE</div><div class="feed"><button type="button" class="row" data-review-time="${moment.time}"><i class="bar red"></i><div><div class="m">Flagged carry</div><div class="s">Stage 11 decision analysis</div></div><span class="tc red">${time(moment.time)}</span></button></div>`;
   }
 
   function setupAnalysis() {
     const analysis = root('analysis');
-    const chart = `<h3>BALL OBSERVATIONS BY CLIP TIME</h3><div class="minchart" role="group" aria-label="Ball observations by clip interval"></div><p class="coverage-detail" aria-live="polite"></p><button type="button" class="app-cta review-bucket">Review interval</button>`;
-    const coverage = Math.round(observed / match.frameCount * 100);
+    const chart = `<h3>${genSegments ? 'BALL TRACK BY CLIP TIME · TRACKER FLAGS' : 'BALL OBSERVATIONS BY CLIP TIME'}</h3><div class="minchart" role="group" aria-label="Ball observations by clip interval"></div><p class="coverage-detail" aria-live="polite"></p><button type="button" class="app-cta review-bucket">Review interval</button>`;
+    const coverage = genMatch ? genMatch.coverage : Math.round(observed / frameTotal * 100);
     if (mobile) {
       analysis.querySelector('.mhero').outerHTML = `<div class="workspace-card home-action"><h2>${coverage}% observed</h2>${chart}</div>`;
       analysis.querySelector('.mtiles').innerHTML = `<div class="mtile g"><b>${observed}</b><span>OBSERVED</span></div><div class="mtile b"><b>${inferred}</b><span>INFERRED</span></div><div class="mtile"><b>${missing}</b><span>MISSING</span></div>`;
@@ -255,12 +264,12 @@
       analysis.querySelector('.mbody').insertAdjacentHTML('beforeend', '<div class="panel mobile-hours"><div data-team-hours></div></div>');
     } else {
       const arCov = (window.ReplayI18n && window.ReplayI18n.lang) === 'ar';
-      analysis.querySelector('.topfind').innerHTML = `<span class="tag red">${arCov ? 'تغطية المصدر' : 'SOURCE COVERAGE'}</span><div class="big">${coverage}%</div><p>${arCov ? `${observed} من ${match.frameCount} إطار فيها موضع كرة مرصود.` : `${observed} of ${match.frameCount} frames have an observed ball position.`}</p>${chart}`;
+      analysis.querySelector('.topfind').innerHTML = `<span class="tag red">${arCov ? 'تغطية المصدر' : 'SOURCE COVERAGE'}</span><div class="big">${coverage}%</div><p>${arCov ? `${observed} من ${frameTotal} إطار فيها موضع كرة مرصود، و${inferred} متوقعة.` : `${observed} of ${frameTotal} frames have an observed ball position, ${inferred} more predicted.`}</p>${chart}`;
       analysis.querySelector('.findings').innerHTML = `<div class="finding"><span class="n g">01</span><div><h4>Observed ball positions</h4><p>Linked to the source frame.</p></div><b class="g">${observed}</b></div><div class="finding"><span class="n b">02</span><div><h4>Inferred ball positions</h4><p>Estimated by reconstruction.</p></div><b class="b">${inferred}</b></div><div class="finding"><span class="n">03</span><div><h4>Missing ball positions</h4><p>No ball position in the reconstruction.</p></div><b>${missing}</b></div>`;
       analysis.querySelector('.panels').innerHTML = `<div class="panel cut"><h4>TEAM ACTIVITY · DEMO WORKSPACE</h4><div data-team-hours></div></div><div class="panel cut"><h4>FLAGGED EVENT</h4><p class="coverage-detail">Review the carry at ${time(moment.time)} and open the same moment in 3D.</p><button type="button" class="app-cta" data-review-time="${moment.time}">Review carry</button></div>`;
     }
     const graph = analysis.querySelector('.minchart');
-    graph.replaceChildren(...match.segments.map((section, index) => {
+    graph.replaceChildren(...segments.map((section, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'bucket';
@@ -275,10 +284,12 @@
 
   function selectBucket(index) {
     selectedBucket = index;
-    const section = match.segments[index];
+    const section = segments[index];
     root('analysis').querySelector('.minchart').setAttribute('data-has-selection', '');
     root('analysis').querySelectorAll('[data-bucket]').forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
-    root('analysis').querySelector('.coverage-detail').textContent = `${time(section.start)}–${time(section.end)} · ${section.observed} observed · ${section.inferred} inferred · ${section.frames - section.observed - section.inferred} missing`;
+    root('analysis').querySelector('.coverage-detail').textContent = genSegments
+      ? `${time(section.start)}–${time(section.end)} · ${section.observed} tracker-flagged · ${section.inferred} predicted · ${section.frames - section.observed - section.inferred} missing`
+      : `${time(section.start)}–${time(section.end)} · ${section.observed} observed · ${section.inferred} inferred · ${section.frames - section.observed - section.inferred} missing`;
   }
 
   function updateTeamTotals() {

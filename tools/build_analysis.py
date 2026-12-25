@@ -48,11 +48,39 @@ def main():
     observed = int(rel.get('validated_observed_count') or 0)
     predicted = int(rel.get('predicted_count') or 0)
 
+    # ball presence per five-second window, straight from the frame tracks
+    seg_ms = 5000
+    ball_segments = []
+
     players = {}
     interval_points = defaultdict(list)          # (track, interval index) -> [(x,y)]
     per_interval_frames = [0] * len(INTERVALS)
     on_pitch = 0
     off_pitch = 0
+
+    # ball track per frame: observed, predicted, or absent
+    tracks_path = os.path.join(SAMPLE, 'tracking', 'tracks.jsonl')
+    with open(tracks_path, encoding='utf-8') as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            fr = json.loads(line)
+            ms = fr.get('timestamp_ms') or 0
+            while len(ball_segments) <= ms // seg_ms:
+                i = len(ball_segments)
+                ball_segments.append({'from': i * seg_ms, 'to': (i + 1) * seg_ms, 'observed': 0, 'predicted': 0, 'missing': 0})
+            bucket = ms // seg_ms
+            ball = None
+            for t in fr.get('tracks', []):
+                if t.get('class_name') == 'ball':
+                    ball = t
+                    break
+            if ball is None:
+                ball_segments[bucket]['missing'] += 1
+            elif ball.get('is_predicted'):
+                ball_segments[bucket]['predicted'] += 1
+            else:
+                ball_segments[bucket]['observed'] += 1
 
     path = os.path.join(SAMPLE, 'gamestate', 'game_state.jsonl')
     with open(path, encoding='utf-8') as fh:
@@ -132,6 +160,7 @@ def main():
         },
         'grid': {'x': GRID_X, 'y': GRID_Y},
         'intervals': [{'label': lbl, 'from': a, 'to': b} for a, b, lbl in INTERVALS],
+        'ballSegments': ball_segments,
         'mistakes': {
             'assessed': mis.get('total_events_assessed'),
             'playerLevel': mis.get('player_level_eligible_count'),
@@ -151,6 +180,7 @@ def main():
         fh.write(body)
         fh.write(';\n')
 
+    print('ball segments', [(b['observed'], b['predicted'], b['missing']) for b in ball_segments][:3])
     print('players', len(out_players), 'coverage', coverage, 'on-pitch', on_pitch, 'off-pitch', off_pitch,
           'bytes', os.path.getsize(OUT))
 
