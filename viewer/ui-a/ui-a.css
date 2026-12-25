@@ -132,8 +132,13 @@ a.stat:hover { background: var(--raised); }
      wrapping inside their own cell. This is the one form that measured exactly
      the viewport width: a scroller around a wide table still let the page grow. */
   .scroll > .table { table-layout: fixed; width: 100%; }
-  .table th, .table td { white-space: normal; overflow-wrap: break-word; padding: 9px 7px 9px 0; vertical-align: top; font-size: 13px; }
+  .scroll > .table th, .scroll > .table td { white-space: normal !important; overflow-wrap: anywhere; padding: 9px 6px 9px 0; vertical-align: top; font-size: 13px; }
   .table th { font-size: 11px; }
+  /* four columns fit a phone; team, time and duration stay in the row's own
+     review screen rather than being squeezed into a strip nobody can read */
+  .scroll > .table th:nth-child(2), .scroll > .table td:nth-child(2),
+  .scroll > .table th:nth-child(4), .scroll > .table td:nth-child(4),
+  .scroll > .table th:nth-child(5), .scroll > .table td:nth-child(5) { display: none; }
   .table th:last-child, .table td:last-child { padding-inline-end: 0; }
 }
 .page, #main { min-width: 0; max-width: 100%; }
