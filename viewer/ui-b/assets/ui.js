@@ -24,6 +24,10 @@
     authScreen = ['apply', 'login', 'splash1', 'splash2', 'splash3'].includes(bootHash) ? bootHash : 'login';
   }
   const mobile = Boolean(document.querySelector('.mstage'));
+  /* the web shell is drawn on a 1441px artboard. On a phone it takes the same
+     mobile layout the mobile shell uses instead of a squeezed artboard, so the
+     content reflows rather than scaling. */
+  if (!mobile && window.innerWidth <= 760) document.body.dataset.layout = 'mobile';
   const prefix = mobile ? 'm-' : 'web-';
   const routes = ['home', 'teams', 'matches', 'analysis', 'coach', 'clips', 'more'];
   const subRoutes = { 'coach-analysis': 'coach', 'coach-player': 'coach' };
