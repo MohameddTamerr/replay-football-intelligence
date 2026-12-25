@@ -891,3 +891,5 @@ body[data-layout='mobile'] .auth-apply-grid{grid-template-columns:1fr}
    of the matches page is not half blank beside a long results list */
 .fx-summary { margin-top: 18px; }
 .fx-summary .fx-sum-line { margin-top: 6px; color: var(--ink-soft, #5b5b5b); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+/* the left column of a list screen stacks: the next-match card, then the source card */
+.role-list-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }

@@ -282,6 +282,7 @@
           <h1>${cfg.title} <em>${cfg.em}</em></h1>
         </div>
         <div class="role-list-grid">
+          <div class="role-list-left">
           <div class="workspace-card cut">
             <span class="tag ${cfg.heroTagClass || ''}" data-fx-hero-tag>${cfg.heroTag}</span>
             <div class="fx-hero-crests" data-fx-hero-crests hidden></div>
@@ -291,6 +292,7 @@
             <button type="button" class="app-cta" ${cfg.ctaReview ? `data-review-time="${cfg.ctaReview}"` : `data-role-toast="${cfg.ctaLabel} opened"`}>${cfg.ctaLabel}</button>
           </div>
           ${cfg.fixtures ? '<div class="workspace-card cut fx-summary" data-fx-summary hidden></div>' : ''}
+          </div>
           <div class="findings" style="position:static;width:auto"${cfg.results ? ' data-fx-results' : ''}>
             ${cfg.results
               ? `<div class="fx-results-pending">${pick('Loading results\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c\u2026')}</div>`
