@@ -282,10 +282,10 @@
         </div>
         <div class="role-list-grid">
           <div class="workspace-card cut">
-            <span class="tag ${cfg.heroTagClass || ''}">${cfg.heroTag}</span>
-            <h2 style="margin-top:14px;font-size:44px;line-height:1">${cfg.heroValue}</h2>
-            <p style="font-weight:800;color:var(--navy);margin-top:10px">${cfg.heroTitle}</p>
-            <p>${cfg.heroNote}</p>
+            <span class="tag ${cfg.heroTagClass || ''}" data-fx-hero-tag>${cfg.heroTag}</span>
+            <h2 style="margin-top:14px;font-size:44px;line-height:1" data-fx-hero-value>${cfg.heroValue}</h2>
+            <p style="font-weight:800;color:var(--navy);margin-top:10px" data-fx-hero-title>${cfg.heroTitle}</p>
+            <p data-fx-hero-note>${cfg.heroNote}</p>
             <button type="button" class="app-cta" ${cfg.ctaReview ? `data-review-time="${cfg.ctaReview}"` : `data-role-toast="${cfg.ctaLabel} opened"`}>${cfg.ctaLabel}</button>
           </div>
           <div class="findings" style="position:static;width:auto">

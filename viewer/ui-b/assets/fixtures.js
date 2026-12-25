@@ -174,11 +174,72 @@
     </li>`;
   }
 
+  /* the NEXT MATCH card above the strip is the same fixture data, so the two
+     can never disagree. No upcoming fixture means the card makes no claim:
+     the countdown and the opponent line go, and it is a prep-session card. */
+  function paintHero(strip, data) {
+    const scope = strip.closest('.role-list-page') || document;
+    const tag = scope.querySelector('[data-fx-hero-tag]');
+    const value = scope.querySelector('[data-fx-hero-value]');
+    const title = scope.querySelector('[data-fx-hero-title]');
+    const note = scope.querySelector('[data-fx-hero-note]');
+    if (!value || !title) return;
+
+    const team = { name: (data.team && data.team.name) || '', slug: (data.team && data.team.slug) || '' };
+    const next = (data.matches || [])
+      .filter((m) => !played(m))
+      .sort((a, b) => new Date(a.time) - new Date(b.time))[0];
+
+    if (!next) {
+      if (tag) tag.textContent = isArabic() ? '\u062a\u062d\u0636\u064a\u0631 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629' : 'MATCH PREP';
+      value.hidden = true;
+      title.hidden = true;
+      if (note) {
+        note.textContent = isArabic()
+          ? '\u0644\u0627 \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0642\u0627\u062f\u0645\u0629 \u062e\u0644\u0627\u0644 \u0627\u0644\u0623\u064a\u0627\u0645 \u0627\u0644\u0661\u0664 \u0627\u0644\u0642\u0627\u062f\u0645\u0629. \u062c\u0644\u0633\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631 \u0648\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0628\u0627\u0644\u0663D \u062c\u0627\u0647\u0632\u0629.'
+          : 'No fixture in the next 14 days. Prep session and 3D match review ready.';
+      }
+      return;
+    }
+
+    const kick = new Date(next.time);
+    const now = new Date();
+    const dayMs = 24 * 60 * 60 * 1000;
+    const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const days = Math.max(0, Math.round((startOf(kick) - startOf(now)) / dayMs));
+    const home = isTeam(next.home, next.homeSlug, team);
+    const opponent = home ? next.away : next.home;
+
+    if (tag) tag.textContent = isArabic() ? '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u0642\u0627\u062f\u0645\u0629' : 'NEXT MATCH';
+    value.hidden = false;
+    title.hidden = false;
+    value.textContent = days === 0
+      ? (isArabic() ? '\u0627\u0644\u064a\u0648\u0645' : 'TODAY')
+      : days === 1
+        ? (isArabic() ? '\u063a\u062f\u064b\u0627' : 'TOMORROW')
+        : (isArabic() ? `\u0628\u0639\u062f ${days} \u064a\u0648\u0645` : `${days} DAYS`);
+    title.textContent = `${clubNameSafe(data)} vs ${opponent}`.toUpperCase();
+    if (note) {
+      const when = days === 0
+        ? (isArabic() ? '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u064a\u0648\u0645' : 'Kicks off today')
+        : (isArabic() ? `\u0628\u0627\u0642\u064a ${days} \u064a\u0648\u0645 \u0639\u0644\u0649 \u0627\u0644\u0628\u062f\u0627\u064a\u0629` : `${days} day${days === 1 ? '' : 's'} to kick off`);
+      const comp = next.competition ? ` \u00b7 ${next.competition}` : '';
+      const where = home ? (isArabic() ? '\u0639\u0644\u0649 \u0623\u0631\u0636\u0647' : 'HOME') : (isArabic() ? '\u062e\u0627\u0631\u062c \u0627\u0644\u0623\u0631\u0636' : 'AWAY');
+      note.textContent = `${when} \u00b7 ${dayLabel(next.time)} ${timeLabel(next.time)}${comp} \u00b7 ${where}. Prep session and 3D match review ready.`;
+    }
+  }
+
+  function clubNameSafe(data) {
+    const c = window.replayClub;
+    return (c && c.name) || (data && data.team && data.team.name) || 'Club';
+  }
+
   function paint(strip, data, club) {
     const body = strip.querySelector('[data-fx-body]');
     const note = strip.querySelector('[data-fx-note]');
     if (!body) return;
     const team = { name: (data.team && data.team.name) || club.name, slug: (data.team && data.team.slug) || '' };
+    paintHero(strip, data);
     const list = (data.matches || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
     const upcoming = list.filter((m) => !played(m));
     const results = list.filter(played);
