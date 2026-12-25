@@ -103,6 +103,8 @@
       ctx.textBaseline = 'middle';
       const drawOne = ([id, x, y, observed]) => {
         const player = this.players.get(id);
+        /* referees are tracked but not positioned, so the map never draws one */
+        if (player && (player.team === 'REFEREE' || player.role === 'referee')) return;
         const [fill, ink] = TEAM[player?.team] || OTHER;
         const px = X(x);
         const py = Y(y);

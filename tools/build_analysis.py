@@ -7,7 +7,7 @@ Inputs (the real run in outputs/sample_match):
   tracking/tracking_run.json      track totals and frame count
   mistakes/mistake_run.json       what the mistake stage assessed and decided
 
-Output: viewer/ui-b/assets/analysis-data.js  (window.replayAnalysis)
+Output: viewer/shared/analysis-data.js  (window.replayAnalysis)
 
 Nothing here is invented: every number is counted from those files, and a field
 the run does not carry is emitted as null so the screen can say so.
@@ -18,7 +18,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLE = os.path.join(ROOT, 'outputs', 'sample_match')
-OUT = os.path.join(ROOT, 'viewer', 'ui-b', 'assets', 'analysis-data.js')
+OUT = os.path.join(ROOT, 'viewer', 'shared', 'analysis-data.js')
 
 GRID_X, GRID_Y = 12, 8
 PITCH_X, PITCH_Y = 52.5, 34.0
