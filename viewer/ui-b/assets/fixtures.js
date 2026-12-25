@@ -177,6 +177,13 @@
     return d.toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit', hour12: false });
   }
 
+  /* a meeting from an earlier season needs its year */
+  function dayLabelFull(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString(LOCALE(), { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+  }
+
   function played(m) {
     return m.status !== 'upcoming' && m.homeScore !== null && m.homeScore !== undefined
       && m.awayScore !== null && m.awayScore !== undefined;
@@ -306,6 +313,8 @@
     const all = (data.matches || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
     const upcoming = all.filter((m) => !played(m));
     const results = all.filter(played);
+    CLUB_TEAM = team;
+    all.forEach((m) => { const id = matchId(m); if (id) MATCHES[id] = m; });
 
     if (!upcoming.length && !results.length) {
       body.innerHTML = `<p class="fx-empty">${isArabic()
@@ -332,11 +341,9 @@
       note.textContent = `${when} · SportScore`;
     }
     strip.hidden = false;
+    openFromQuery();
   }
 
-  /* ---------- match detail ---------- */
-  /* the widget answers in the same snake_case shape as the rest of the API, so
-     it is folded into the same fields the strip uses before anything renders */
   function slimWidget(m) {
     return {
       id: matchId(m),
@@ -370,99 +377,420 @@
     return '';
   }
 
-  const detailCache = {};
+  /* ---------- full match view ---------- */
+  /* a card opens the whole match rather than a panel under it: a header, then
+     four tabs. Each payload is fetched once and kept, one request at a time
+     with the same spacing the strip uses, and every screen that renders their
+     data carries their credit. */
+  const MV = { cache: {}, table: {}, h2h: {}, id: null, data: null, tab: 'incidents', pane: '', tableDone: false, h2hDone: false };
+  const MATCHES = {};
+  let CLUB_TEAM = null;
+  let lastCallAt = 0;
 
-  function detailHTML(m) {
-    const kick = new Date(m.time);
-    const done = played(m);
-    const score = done ? `${m.homeScore} \u2013 ${m.awayScore}` : (isArabic() ? 'ضد' : 'vs');
-    const meta = [
-      m.competition || '',
-      m.round || '',
-      `${dayLabel(m.time)} ${timeLabel(m.time)}`,
-      m.referee ? (isArabic() ? `الحكم ${m.referee}` : `Referee ${m.referee}`) : '',
-    ].filter(Boolean).join(' · ');
+  const T = (en, ar) => (isArabic() ? ar : en);
+  /* a score inside an Arabic paragraph would be reordered by bidi, so every
+     score is wrapped in an isolate and always reads home then away */
+  const LRI = '\u2066';
+  const PDI = '\u2069';
+  const scoreText = (a, b) => `${LRI}${a} \u2013 ${b}${PDI}`;
 
-    const events = (m.incidents || []).map((ev) => {
+  async function spacedJSON(url) {
+    const gap = GAP_MS - (Date.now() - lastCallAt);
+    if (gap > 0) await wait(gap);
+    lastCallAt = Date.now();
+    return getJSON(url);
+  }
+
+  function matchData(id) {
+    if (MV.cache[id]) return Promise.resolve(MV.cache[id]);
+    return spacedJSON(API + '/match/?sport=football&id=' + encodeURIComponent(id)).then((res) => {
+      const raw = (res && res.match) || null;
+      if (!raw) throw new Error('no match');
+      const m = slimWidget(raw);
+      m.venue = raw.venue || '';
+      m.venueCity = raw.venue_city || '';
+      m.htScore = (raw.home_ht_score !== null && raw.home_ht_score !== undefined
+        && raw.away_ht_score !== null && raw.away_ht_score !== undefined)
+        ? scoreText(raw.home_ht_score, raw.away_ht_score) : '';
+      m.lineups = raw.lineups || null;
+      MV.cache[id] = m;
+      return m;
+    });
+  }
+
+  function tableData(slug) {
+    if (!slug) return Promise.resolve(null);
+    if (MV.table[slug]) return Promise.resolve(MV.table[slug]);
+    return spacedJSON(API + '/standings/?sport=football&slug=' + encodeURIComponent(slug)).then((res) => {
+      MV.table[slug] = res || null;
+      return MV.table[slug];
+    });
+  }
+
+  function h2hData(a, b) {
+    if (!a || !b) return Promise.resolve(null);
+    const k = a + '|' + b;
+    if (MV.h2h[k]) return Promise.resolve(MV.h2h[k]);
+    return spacedJSON(API + '/h2h/?sport=football&team1=' + encodeURIComponent(a) + '&team2=' + encodeURIComponent(b))
+      .then((res) => { MV.h2h[k] = res || null; return MV.h2h[k]; });
+  }
+
+  /* the timeline: minute, icon and word, the player, and the running score on
+     a goal. A substitution reads the two players the payload carries. */
+  function eventRows(m) {
+    return (m.incidents || []).map((ev) => {
       const side = ev.side === 'home' ? m.home : m.away;
       const minute = ev.time !== null && ev.time !== undefined ? `${ev.time}'` : '';
-      /* substitutions carry player_in / player_out and an empty player field */
       const who = ev.is_sub
-        ? [ev.player_in, ev.player_out].filter(Boolean).join(isArabic() ? ' \u0628\u062f\u0644 ' : ' for ')
+        ? [ev.player_in, ev.player_out].filter(Boolean).join(T(' for ', ' \u0628\u062f\u0644 '))
         : (ev.player || '');
-      const score = ev.is_goal && ev.home_score !== null && ev.home_score !== undefined ? ` <b>${ev.home_score}\u2013${ev.away_score}</b>` : '';
-      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${evIcon(ev.type)}${ev.type || ''}</span><span class="fx-ev-who">${who}<i>${side}</i></span>${score}</li>`;
+      const score = ev.is_goal && ev.home_score !== null && ev.home_score !== undefined
+        ? ` <b>${scoreText(ev.home_score, ev.away_score)}</b>` : '';
+      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${evIcon(ev.type)}${ev.type || ''}</span><span class="fx-ev-who">${who} <i>${side}</i></span>${score}</li>`;
     }).join('');
+  }
 
-    const stats = (m.stats || []).map((s) => {
-      const label = s.name || s.label || s.type || '';
-      const home = s.home !== undefined ? s.home : (s.home_value !== undefined ? s.home_value : '');
-      const away = s.away !== undefined ? s.away : (s.away_value !== undefined ? s.away_value : '');
-      return `<li class="fx-stat"><b>${home}</b><span>${label}</span><b>${away}</b></li>`;
-    }).join('');
+  function incidentsTab(m) {
+    const rows = eventRows(m);
+    if (rows) return `<ul class="fx-events">${rows}</ul>`;
+    return `<p class="fx-d-empty">${played(m)
+      ? T('No events were recorded for this match.', '\u0644\u0627 \u062a\u0648\u062c\u062f \u0623\u062d\u062f\u0627\u062b \u0645\u0633\u062c\u0644\u0629 \u0644\u0647\u0630\u0647 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629.')
+      : T('Events and line-ups appear here once it kicks off.', '\u0627\u0644\u0623\u062d\u062f\u0627\u062b \u0648\u0627\u0644\u062a\u0634\u0643\u064a\u0644 \u062a\u0638\u0647\u0631 \u0628\u0639\u062f \u0635\u0627\u0641\u0631\u0629 \u0627\u0644\u0628\u062f\u0627\u064a\u0629.')}</p>`;
+  }
 
-    const empty = !done
-      ? `<p class="fx-d-empty">${isArabic() ? 'الأحداث والتشكيل تظهر بعد صافرة البداية.' : 'Events and line-ups appear here once it kicks off.'}</p>`
-      : `<p class="fx-d-empty">${isArabic() ? 'لا توجد أحداث مسجلة لهذه المباراة.' : 'No events were recorded for this match.'}</p>`;
+  /* ---- line-up ---- */
+  function formationRows(str) {
+    const nums = String(str || '').split(/[^0-9]+/).filter(Boolean).map(Number).filter((n) => n > 0);
+    return nums.length && nums.reduce((a, b) => a + b, 0) >= 9 ? nums : [];
+  }
 
-    return `<div class="fx-detail-in">
-      <div class="fx-d-head">
-        <div class="fx-d-side">${crest(m.homeLogo)}<b>${m.home}</b></div>
-        <div class="fx-d-score">${score}</div>
-        <div class="fx-d-side is-away"><b>${m.away}</b>${crest(m.awayLogo)}</div>
-      </div>
-      <p class="fx-d-meta">${meta}</p>
-      ${done && events ? `<ul class="fx-events">${events}</ul>` : empty}
-      ${stats ? `<ul class="fx-stats">${stats}</ul>` : ''}
-      <p class="fx-d-credit"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p>
+  /* the payload's XI is not ordered by line, so the keeper is taken by the
+     position they publish and the outfield players are sorted back to front
+     (defenders, then midfielders, then forwards) before the formation string
+     cuts them into lines */
+  const POS_ORDER = { G: 0, D: 1, M: 2, F: 3 };
+  const posRank = (p) => {
+    const k = String((p && p.position) || '').toUpperCase().charAt(0);
+    return POS_ORDER[k] === undefined ? 2 : POS_ORDER[k];
+  };
+
+  function linesFrom(list, formation) {
+    const xi = list.slice();
+    if (!xi.length) return [];
+    const keeper = xi.filter((p) => posRank(p) === 0)[0] || xi[0];
+    const outfield = xi.filter((p) => p !== keeper)
+      .sort((a, b) => (posRank(a) - posRank(b)) || ((a.number || 99) - (b.number || 99)));
+    const out = [[keeper]];
+    const rows = formationRows(formation);
+    if (rows.length) {
+      let i = 0;
+      rows.forEach((n) => { out.push(outfield.slice(i, i + n)); i += n; });
+      if (i < outfield.length) out[out.length - 1] = out[out.length - 1].concat(outfield.slice(i));
+    } else {
+      [1, 2, 3].forEach((rank) => {
+        const line = outfield.filter((p) => posRank(p) === rank);
+        if (line.length) out.push(line);
+      });
+      const rest = outfield.filter((p) => posRank(p) > 3);
+      if (rest.length) out.push(rest);
+    }
+    return out.filter((row) => row.length);
+  }
+
+  function cardMarks(m) {
+    const marks = {};
+    (m.incidents || []).forEach((ev) => {
+      const type = String(ev.type || '').toLowerCase();
+      if (!ev.player || (type.indexOf('yellow') < 0 && type.indexOf('red') < 0)) return;
+      const k = norm(ev.player);
+      if (!marks[k]) marks[k] = [];
+      marks[k].push(type.indexOf('red') >= 0 ? 'r' : 'y');
+    });
+    return marks;
+  }
+
+  function playerChip(p, marks) {
+    const full = String(p.name || '').trim();
+    const parts = full.split(/\s+/).filter(Boolean);
+    const short = parts.length > 1 ? parts[parts.length - 1] : full;
+    const photo = p.logo ? `<img src="${p.logo}" alt="" loading="lazy">` : '';
+    const num = (p.number !== null && p.number !== undefined) ? `<b>${p.number}</b>` : '';
+    const cards = (marks[norm(full)] || []).map((c) => `<i class="fx-mk is-${c}"></i>`).join('');
+    return `<div class="fx-pl" title="${full}">
+      <span class="fx-pl-photo">${num}${photo}</span>
+      <span class="fx-pl-name">${short}${p.captain ? '<i class="fx-pl-cap">C</i>' : ''}</span>
+      ${cards ? `<span class="fx-pl-cards">${cards}</span>` : ''}
     </div>`;
   }
 
-  function closeDetail(rowEl) {
-    const next = rowEl.nextElementSibling;
-    if (next && next.classList.contains('fx-detail')) next.remove();
-    rowEl.classList.remove('is-open');
-    rowEl.setAttribute('aria-expanded', 'false');
+  function pitchHalf(name, list, formation, side, marks) {
+    const lines = linesFrom(list, formation);
+    const ordered = side === 'home' ? lines.slice().reverse() : lines;
+    return `<div class="fx-pitch-half is-${side}">
+      <div class="fx-pitch-rows">${ordered.map((row) => `<div class="fx-pitch-row">${row.map((p) => playerChip(p, marks)).join('')}</div>`).join('')}</div>
+      <span class="fx-pitch-tag">${name}${formation ? ` \u00b7 ${formation}` : ''}</span>
+    </div>`;
   }
 
-  function openDetail(rowEl) {
-    if (rowEl.classList.contains('is-open')) { closeDetail(rowEl); return; }
-    const id = rowEl.getAttribute('data-fx-match');
-    if (!id) return;
-    rowEl.classList.add('is-open');
-    rowEl.setAttribute('aria-expanded', 'true');
-    const holder = document.createElement('li');
-    holder.className = 'fx-detail';
-    holder.innerHTML = `<div class="fx-detail-in"><p class="fx-d-empty">${isArabic() ? 'جارٍ تحميل تفاصيل المباراة…' : 'Loading the match…'}</p></div>`;
-    rowEl.after(holder);
+  function subRows(m, side) {
+    return (m.incidents || [])
+      .filter((ev) => ev.is_sub && ev.side === side)
+      .map((ev) => `<li><span class="fx-sub-min">${ev.time !== null && ev.time !== undefined ? ev.time + "'" : ''}</span><span class="fx-sub-in">${ev.player_in || ''}</span><span class="fx-sub-out">${ev.player_out || ''}</span></li>`)
+      .join('');
+  }
 
-    const paintDetail = (m) => { holder.innerHTML = detailHTML(m); };
-    if (detailCache[id]) { paintDetail(detailCache[id]); return; }
-    getJSON('https://sportscore.com/api/widget/match/?sport=football&id=' + encodeURIComponent(id))
-      .then((res) => {
-        const raw = (res && res.match) || null;
-        if (!raw) throw new Error('no match');
-        const m = slimWidget(raw);
-        detailCache[id] = m;
-        paintDetail(m);
-      })
-      .catch(() => {
-        holder.innerHTML = `<div class="fx-detail-in"><p class="fx-d-empty">${isArabic() ? 'تعذّر تحميل تفاصيل المباراة الآن.' : 'The match detail could not be loaded right now.'}</p><p class="fx-d-credit"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p></div>`;
-      });
+  function lineupTab(m) {
+    const L = m.lineups || null;
+    const homeXI = (L && L.home_xi) || [];
+    const awayXI = (L && L.away_xi) || [];
+    if (!homeXI.length || !awayXI.length) {
+      return `<p class="fx-d-empty">${T('Line-ups are not published for this match yet.', '\u0627\u0644\u062a\u0634\u0643\u064a\u0644 \u0645\u0634 \u0645\u0646\u0634\u0648\u0631 \u0644\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u062f\u064a \u0644\u0633\u0647.')}</p>`;
+    }
+    const marks = cardMarks(m);
+    const homeSubs = subRows(m, 'home');
+    const awaySubs = subRows(m, 'away');
+    return `<div class="fx-pitch">
+        ${pitchHalf(m.away, awayXI, L.away_formation, 'away', marks)}
+        ${pitchHalf(m.home, homeXI, L.home_formation, 'home', marks)}
+      </div>
+      <div class="fx-lineup-subs">
+        <div class="fx-subs-col"><h4>${m.home}</h4><ul class="fx-subs"><li class="fx-subs-head"><span></span><span>${T('In', 'داخل')}</span><span>${T('Out', 'خارج')}</span></li>${homeSubs || `<li class="fx-sub-none">${T('No substitutions', '\u0644\u0627 \u062a\u0628\u062f\u064a\u0644\u0627\u062a')}</li>`}</ul></div>
+        <div class="fx-subs-col"><h4>${m.away}</h4><ul class="fx-subs"><li class="fx-subs-head"><span></span><span>${T('In', 'داخل')}</span><span>${T('Out', 'خارج')}</span></li>${awaySubs || `<li class="fx-sub-none">${T('No substitutions', '\u0644\u0627 \u062a\u0628\u062f\u064a\u0644\u0627\u062a')}</li>`}</ul></div>
+      </div>`;
+  }
+
+  /* ---- table ---- */
+  function tableTab(res, m) {
+    const rows = (((res || {}).tables || [])[0] || {}).rows || [];
+    if (!rows.length) return `<p class="fx-d-empty">${T('No table for this competition.', '\u0644\u0627 \u064a\u0648\u062c\u062f \u062c\u062f\u0648\u0644 \u0644\u0644\u0645\u0633\u0627\u0628\u0642\u0629 \u062f\u064a.')}</p>`;
+    const club = CLUB_TEAM || {};
+    const ours = (r) => (club.slug && r.team_slug === club.slug) || (club.name && norm(r.team) === norm(club.name));
+    return `<div class="fx-tablewrap"><table class="fx-table">
+        <thead><tr><th>#</th><th>${T('Team', '\u0627\u0644\u0641\u0631\u064a\u0642')}</th><th>P</th><th class="c-wdl">W</th><th class="c-wdl">D</th><th class="c-wdl">L</th><th>GD</th><th>Pts</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr class="${ours(r) ? 'is-club' : ''}">
+          <td class="c-pos">${r.pos}</td>
+          <td class="c-team">${crest(r.team_logo, 'is-row')}<span>${r.team}</span></td>
+          <td>${r.p}</td><td class="c-wdl">${r.w}</td><td class="c-wdl">${r.d}</td><td class="c-wdl">${r.l}</td>
+          <td>${r.gd}</td><td class="c-pts">${r.pts}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <p class="fx-table-note">${(res && res.competition) || m.competition || ''}</p>`;
+  }
+
+  /* ---- head to head ---- */
+  function h2hTab(res, m) {
+    if (!res || !res.summary) return `<p class="fx-d-empty">${T('No head-to-head record for these two clubs.', '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u062c\u0644 \u0645\u0648\u0627\u062c\u0647\u0627\u062a \u0644\u0644\u0641\u0631\u064a\u0642\u064a\u0646.')}</p>`;
+    const s = res.summary || {};
+    const list = (res.matches || []).slice(0, 8);
+    return `<div class="fx-h2h-sum">
+        <div><b>${s.team1_wins || 0}</b><span>${m.home} ${T('wins', '\u0641\u0648\u0632')}</span></div>
+        <div><b>${s.draws || 0}</b><span>${T('Draws', '\u062a\u0639\u0627\u062f\u0644')}</span></div>
+        <div><b>${s.team2_wins || 0}</b><span>${m.away} ${T('wins', '\u0641\u0648\u0632')}</span></div>
+        <div><b>${s.meetings || 0}</b><span>${T('Meetings', '\u0645\u0648\u0627\u062c\u0647\u0629')}</span></div>
+      </div>
+      <ul class="fx-h2h-list">${list.map((x) => `<li>
+        <span class="fx-h2h-date">${dayLabelFull(x.time)}</span>
+        <span class="fx-h2h-teams">${x.home} <b>${scoreText(x.home_score, x.away_score)}</b> ${x.away}</span>
+        <span class="fx-h2h-comp">${x.competition || ''}</span></li>`).join('')}</ul>`;
+  }
+
+  /* ---- the view ---- */
+  const MV_TABS = [
+    ['incidents', '\u0627\u0644\u0623\u062d\u062f\u0627\u062b', 'Incidents'],
+    ['lineup', '\u0627\u0644\u062a\u0634\u0643\u064a\u0644', 'Line-up'],
+    ['table', '\u0627\u0644\u062c\u062f\u0648\u0644', 'Table'],
+    ['h2h', '\u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a', 'Head-to-head'],
+  ];
+
+  function mvMeta(m) {
+    const bits = [
+      m.competition || '',
+      m.round || '',
+      `${dayLabel(m.time)} ${timeLabel(m.time)}`,
+      m.venue ? `${m.venue}${m.venueCity ? ', ' + m.venueCity : ''}` : '',
+      m.referee ? T(`Referee ${m.referee}`, `\u0627\u0644\u062d\u0643\u0645 ${m.referee}`) : '',
+      m.htScore ? T(`HT ${m.htScore}`, `\u0627\u0644\u0634\u0648\u0637 \u0627\u0644\u0623\u0648\u0644 ${m.htScore}`) : '',
+    ].filter(Boolean);
+    return bits.join(' \u00b7 ');
+  }
+
+  function mvShell(meta) {
+    const done = played(meta);
+    const score = done ? scoreText(meta.homeScore, meta.awayScore) : T('vs', '\u0636\u062f');
+    return `<div class="fx-mv-bar">
+        <button type="button" class="fx-mv-back" data-fx-mv-close>${isArabic() ? '\u2192' : '\u2190'} ${T('Matches', '\u0627\u0644\u0645\u0628\u0627\u0631\u064a\u0627\u062a')}</button>
+        <span class="fx-mv-crumb">${meta.competition || ''}</span>
+        <a class="fx-mv-credit" href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a>
+      </div>
+      <div class="fx-mv-in">
+        <header class="fx-mv-head">
+          <div class="fx-mv-side">${crest(meta.homeLogo, 'is-lg')}<b>${meta.home || ''}</b></div>
+          <div class="fx-mv-mid"><span class="fx-mv-score">${score}</span></div>
+          <div class="fx-mv-side is-away"><b>${meta.away || ''}</b>${crest(meta.awayLogo, 'is-lg')}</div>
+        </header>
+        <p class="fx-mv-meta" dir="ltr" data-fx-mv-meta>${mvMeta(meta)}</p>
+        <nav class="fx-mv-tabs" role="tablist">
+          ${MV_TABS.map(([k, ar, en]) => `<button type="button" role="tab" class="fx-mv-tab" data-fx-mv-tab="${k}" aria-selected="false">${isArabic() ? ar : en}</button>`).join('')}
+        </nav>
+        <div class="fx-mv-body" data-fx-mv-body></div>
+        <p class="fx-mv-foot"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p>
+      </div>`;
+  }
+
+  function mvBody(el) {
+    const box = el.querySelector('[data-fx-mv-body]');
+    if (!box) return;
+    const m = MV.data;
+    if (!m) {
+      box.innerHTML = `<p class="fx-loading">${T('Loading the match\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629\u2026')}</p>`;
+      return;
+    }
+    if (MV.tab === 'lineup') { box.innerHTML = lineupTab(m); return; }
+    if (MV.tab === 'table' || MV.tab === 'h2h') { box.innerHTML = MV.pane; return; }
+    box.innerHTML = incidentsTab(m);
+  }
+
+  function setTab(k) {
+    const el = document.querySelector('[data-fx-mv]');
+    if (!el) return;
+    MV.tab = k;
+    el.querySelectorAll('[data-fx-mv-tab]').forEach((b) => {
+      const on = b.getAttribute('data-fx-mv-tab') === k;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (k === 'table' && !MV.tableDone) { loadTable(el); return; }
+    if (k === 'h2h' && !MV.h2hDone) { loadH2h(el); return; }
+    mvBody(el);
+  }
+
+  function loadTable(el) {
+    const m = MV.data;
+    if (!m) { MV.pane = `<p class="fx-loading">${T('Loading the table\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644\u2026')}</p>`; mvBody(el); return; }
+    if (!m.competitionSlug) {
+      MV.tableDone = true;
+      MV.pane = `<p class="fx-d-empty">${T('No table for this competition.', '\u0644\u0627 \u064a\u0648\u062c\u062f \u062c\u062f\u0648\u0644 \u0644\u0644\u0645\u0633\u0627\u0628\u0642\u0629 \u062f\u064a.')}</p>`;
+      mvBody(el);
+      return;
+    }
+    MV.pane = `<p class="fx-loading">${T('Loading the table\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644\u2026')}</p>`;
+    mvBody(el);
+    tableData(m.competitionSlug).then((res) => {
+      MV.pane = tableTab(res, m);
+      MV.tableDone = true;
+      if (MV.tab === 'table') mvBody(el);
+    }).catch(() => {
+      MV.pane = `<p class="fx-d-empty">${T('The table could not be loaded right now.', '\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644 \u0627\u0644\u0622\u0646.')}</p>`;
+      MV.tableDone = true;
+      if (MV.tab === 'table') mvBody(el);
+    });
+  }
+
+  function loadH2h(el) {
+    const m = MV.data;
+    if (!m) { MV.pane = `<p class="fx-loading">${T('Loading the head-to-head\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a\u2026')}</p>`; mvBody(el); return; }
+    if (!m.homeSlug || !m.awaySlug) {
+      MV.h2hDone = true;
+      MV.pane = `<p class="fx-d-empty">${T('No head-to-head record for these two clubs.', '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u062c\u0644 \u0645\u0648\u0627\u062c\u0647\u0627\u062a \u0644\u0644\u0641\u0631\u064a\u0642\u064a\u0646.')}</p>`;
+      mvBody(el);
+      return;
+    }
+    MV.pane = `<p class="fx-loading">${T('Loading the head-to-head\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a\u2026')}</p>`;
+    mvBody(el);
+    h2hData(m.homeSlug, m.awaySlug).then((res) => {
+      MV.pane = h2hTab(res, m);
+      MV.h2hDone = true;
+      if (MV.tab === 'h2h') mvBody(el);
+    }).catch(() => {
+      MV.pane = `<p class="fx-d-empty">${T('The head-to-head could not be loaded right now.', '\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a \u0627\u0644\u0622\u0646.')}</p>`;
+      MV.h2hDone = true;
+      if (MV.tab === 'h2h') mvBody(el);
+    });
+  }
+
+  function closeMatchView() {
+    const el = document.querySelector('[data-fx-mv]');
+    if (el) el.remove();
+    document.body.classList.remove('fx-mv-open');
+  }
+
+  function openMatchView(id) {
+    if (!id) return;
+    closeMatchView();
+    MV.id = id;
+    MV.data = MV.cache[id] || null;
+    MV.tab = 'incidents';
+    MV.pane = '';
+    MV.tableDone = false;
+    MV.h2hDone = false;
+
+    const meta = MATCHES[id] || {};
+    const el = document.createElement('div');
+    el.className = 'fx-mv';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('data-fx-mv', '');
+    el.innerHTML = mvShell(meta);
+    document.body.appendChild(el);
+    document.body.classList.add('fx-mv-open');
+    el.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-fx-mv-close]')) { closeMatchView(); return; }
+      const tab = ev.target.closest('[data-fx-mv-tab]');
+      if (tab) setTab(tab.getAttribute('data-fx-mv-tab'));
+    });
+    const back = el.querySelector('[data-fx-mv-close]');
+    if (back) back.focus();
+
+    mvBody(el);
+    if (MV.data) { paintMatchHead(el, MV.data); setTab(MV.tab); return; }
+
+    matchData(id).then((m) => {
+      MV.data = m;
+      paintMatchHead(el, m);
+      setTab(MV.tab);
+    }).catch(() => {
+      const box = el.querySelector('[data-fx-mv-body]');
+      if (box) {
+        box.innerHTML = `<p class="fx-d-empty">${T('The match detail could not be loaded right now.', '\u062a\u0639\u0630\u0651\u0631 \u062a\u062d\u0645\u064a\u0644 \u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u0622\u0646.')}</p>`;
+      }
+    });
+  }
+
+  function paintMatchHead(el, m) {
+    const head = el.querySelector('.fx-mv-head');
+    if (head) {
+      head.innerHTML = `
+        <div class="fx-mv-side">${crest(m.homeLogo, 'is-lg')}<b>${m.home || ''}</b></div>
+        <div class="fx-mv-mid"><span class="fx-mv-score">${played(m) ? scoreText(m.homeScore, m.awayScore) : T('vs', '\u0636\u062f')}</span></div>
+        <div class="fx-mv-side is-away"><b>${m.away || ''}</b>${crest(m.awayLogo, 'is-lg')}</div>`;
+    }
+    const metaEl = el.querySelector('[data-fx-mv-meta]');
+    if (metaEl) metaEl.textContent = mvMeta(m);
+    const crumb = el.querySelector('.fx-mv-crumb');
+    if (crumb && m.competition) crumb.textContent = m.competition;
+  }
+
+  /* a shared link can name the match: the shell's router does not know a match
+     route, so the query carries the id instead of the hash */
+  function openFromQuery() {
+    try {
+      const id = new URLSearchParams(window.location.search).get('match');
+      if (id) openMatchView(id);
+    } catch (err) { /* no URL support, no deep link */ }
   }
 
   document.addEventListener('click', (event) => {
     const rowEl = event.target.closest ? event.target.closest('[data-fx-match]') : null;
     if (!rowEl) return;
     event.preventDefault();
-    openDetail(rowEl);
+    openMatchView(rowEl.getAttribute('data-fx-match'));
   });
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { closeMatchView(); return; }
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const rowEl = event.target.closest ? event.target.closest('[data-fx-match]') : null;
     if (!rowEl) return;
     event.preventDefault();
-    openDetail(rowEl);
+    openMatchView(rowEl.getAttribute('data-fx-match'));
   });
 
   const inFlight = new WeakMap();
