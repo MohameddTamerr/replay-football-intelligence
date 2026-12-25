@@ -283,13 +283,13 @@
         <div class="role-list-grid">
           <div class="workspace-card cut">
             <span class="tag ${cfg.heroTagClass || ''}" data-fx-hero-tag>${cfg.heroTag}</span>
-            <h2 style="margin-top:14px;font-size:44px;line-height:1" data-fx-hero-value>${cfg.heroValue}</h2>
-            <p style="font-weight:800;color:var(--navy);margin-top:10px" data-fx-hero-title>${cfg.heroTitle}</p>
+            <h2 style="margin-top:14px;font-size:44px;line-height:1" data-fx-hero-value${cfg.heroPending ? ' hidden' : ''}>${cfg.heroValue}</h2>
+            <p style="font-weight:800;color:var(--navy);margin-top:10px" data-fx-hero-title${cfg.heroPending ? ' hidden' : ''}>${cfg.heroTitle}</p>
             <p data-fx-hero-note>${cfg.heroNote}</p>
             <button type="button" class="app-cta" ${cfg.ctaReview ? `data-review-time="${cfg.ctaReview}"` : `data-role-toast="${cfg.ctaLabel} opened"`}>${cfg.ctaLabel}</button>
           </div>
           <div class="findings" style="position:static;width:auto">
-            ${cfg.items.map(it => `
+            ${cfg.emptyList ? `<div class="finding-empty"><h4>${cfg.emptyList.title}</h4><p>${cfg.emptyList.sub}</p></div>` : cfg.items.map(it => `
               <div class="finding">
                 <span class="n ${it.color || ''}">${it.left}</span>
                 <div><h4>${it.title}</h4><p>${it.sub}</p></div>
@@ -600,14 +600,22 @@
           eyebrow: 'CLUB · MATCHES',
           title: 'ALL',
           em: 'MATCHES',
-          heroTag: 'NEXT MATCH',
-          heroValue: '5 DAYS',
-          heroTitle: `${clubName()} vs EL SHAMS`,
-          heroNote: '5 days to kick off. Prep session and 3D match review ready.',
+          heroTag: noMatchData ? pick('MATCH PREP', '\u062a\u062d\u0636\u064a\u0631 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629') : 'NEXT MATCH',
+          heroValue: noMatchData ? '' : '5 DAYS',
+          heroTitle: noMatchData ? '' : `${clubName()} vs EL SHAMS`,
+          heroNote: noMatchData
+            ? pick('No fixture in the next 14 days. Prep session and 3D match review ready.',
+                   '\u0644\u0627 \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0642\u0627\u062f\u0645\u0629 \u062e\u0644\u0627\u0644 \u0627\u0644\u0623\u064a\u0627\u0645 \u0627\u0644\u0640\u0661\u0664 \u0627\u0644\u0642\u0627\u062f\u0645\u0629. \u062c\u0644\u0633\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631 \u0648\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0628\u0627\u0644\u0640\u0663D \u062c\u0627\u0647\u0632\u0629.')
+            : '5 days to kick off. Prep session and 3D match review ready.',
+          heroPending: noMatchData,
+          emptyList: noMatchData ? {
+            title: pick('No matches imported yet', '\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0645\u0633\u062a\u0648\u0631\u062f\u0629 \u0628\u0639\u062f'),
+            sub: pick('Results appear here after the first imported match', '\u0627\u0644\u0646\u062a\u0627\u0626\u062c \u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0628\u0639\u062f \u0627\u0633\u062a\u064a\u0631\u0627\u062f \u0623\u0648\u0644 \u0645\u0628\u0627\u0631\u0627\u0629'),
+          } : null,
           ctaLabel: 'PREP SESSION',
           ctaReview: 32600,
           fixtures: true,
-          items: [
+          items: noMatchData ? [] : [
             { left: 'W', color: 'g', title: `${clubProper()} vs El Shams`, sub: 'League · 2 – 1', right: '2-1' },
             { left: 'D', color: '', title: `${clubProper()} vs Nasr`, sub: 'League · 1 – 1', right: '1-1' },
             { left: 'W', color: 'g', title: `${clubProper()} vs Maadi`, sub: 'Cup · 3 – 0', right: '3-0' },

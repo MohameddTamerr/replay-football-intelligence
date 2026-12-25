@@ -19,6 +19,13 @@
   /* reserve sides, youth sides and other sports share a club's name but are not
      the club: "Tottenham Hotspur U21", "F.C.Barcelona Futsal", "Barcelona BA" */
   const NOT_THE_CLUB = /(^| )(u ?\d{2}|women|womens|futsal|beach|reserves?|youth|academy|primavera|atletico|atl|ba|ii|iii|b|legends?)( |$)/;
+  const CLUB_SUFFIX = /\s+(sc|fc|cf|afc|ac|club|calcio|sporting)$/i;
+  function searchTerms(name) {
+    const base = String(name || '').trim();
+    const bare = base.replace(CLUB_SUFFIX, '').trim();
+    return bare && bare !== base ? [base, bare] : [base];
+  }
+
   const words = (name) => String(name || '').trim().split(/\s+/).filter(Boolean).length;
 
   function key(club) { return STORE_PREFIX + (club.slug || slugify(club.name)); }
@@ -100,8 +107,14 @@
     const cached = read(club);
     if (cached) return cached;
 
-    const search = await getJSON(API + '/search/?q=' + encodeURIComponent(club.name || ''));
-    const options = candidates(search && search.teams, club.name);
+    /* the club row may carry its suffix ("Al Ahly SC") while SportScore files
+       the team without it ("Al Ahly FC"), so a bare search is tried too */
+    let options = [];
+    for (const term of searchTerms(club.name)) {
+      const found = await getJSON(API + '/search/?q=' + encodeURIComponent(term));
+      options = candidates(found && found.teams, term);
+      if (options.length) break;
+    }
     if (!options.length) {
       const none = { at: Date.now(), team: null, matches: [], reason: 'no_team' };
       write(club, none);

@@ -571,3 +571,9 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
   .fx-comp{grid-column:1/-1;grid-row:3;max-width:none;white-space:normal}
   .fixture-strip .fx-foot{justify-content:flex-start}
 }
+
+/* a club with no imported matches says so where the results would be, instead
+   of printing another club's sample results */
+.finding-empty{padding:20px 0;border-bottom:1px solid var(--line)}
+.finding-empty h4{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.finding-empty p{margin:6px 0 0;font-size:13px;color:var(--muted)}
