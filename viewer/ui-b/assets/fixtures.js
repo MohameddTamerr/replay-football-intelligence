@@ -182,7 +182,7 @@
     return `<li class="fx-row${done ? ' is-done' : ''}">
       <span class="fx-day">${dayLabel(m.time)}</span>
       <span class="fx-time">${done ? (isArabic() ? '\u0627\u0646\u062a\u0647\u062a' : 'FT') : timeLabel(m.time)}</span>
-      <span class="fx-opp">${isArabic() ? '\u0636\u062f' : 'vs'} ${opponent}${score ? ` <b>${score}</b>` : ''}</span>
+      <span class="fx-opp">${isArabic() ? '\u0636\u062f' : (home ? 'vs' : 'at')} ${opponent}${score ? ` <b>${score}</b>` : ''}</span>
       <span class="fx-comp">${m.competition || ''} \u00b7 ${where}</span>
     </li>`;
   }
@@ -231,7 +231,7 @@
       : days === 1
         ? (isArabic() ? '\u063a\u062f\u064b\u0627' : 'TOMORROW')
         : (isArabic() ? `\u0628\u0639\u062f ${days} \u064a\u0648\u0645` : `${days} DAYS`);
-    title.textContent = `${clubNameSafe(data)} vs ${opponent}`.toUpperCase();
+    title.textContent = `${clubNameSafe(data)} ${home ? 'vs' : 'at'} ${opponent}`.toUpperCase();
     if (note) {
       const when = days === 0
         ? (isArabic() ? '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u064a\u0648\u0645' : 'Kicks off today')
