@@ -1,0 +1,48 @@
+# RE:PLAY v2 - Default Global Configuration
+project:
+  name: "RE:PLAY"
+  version: "2.0.0.dev0"
+
+paths:
+  outputs_dir: "outputs"
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "outputs/logs"
+
+video:
+  target_fps: 25.0
+  max_clip_duration_s: 30.0
+
+pitch:
+  length_m: 105.0
+  width_m: 68.0
+  origin: "center"  # Center spot is (0, 0)
+  max_ball_height_m: 15.0
+
+device:
+  preferred: "cuda"
+  allow_cpu_fallback: true
+  max_vram_gb: 4.0
+  empty_cache_on_cleanup: true
+
+pipeline:
+  resume: true
+  hash_validation: true
+  stop_on_failure: true
+
+artifacts:
+  root: "outputs"
+  manifest_filename: "manifest.json"
+  overwrite: false
+
+logging:
+  level: "INFO"
+  console: true
+  file: true
+  filename: "replay.log"
+
+subprocess:
+  timeout_seconds: 600
+  conda_base_env: "base"
+  legacy_sn_env: "replay-sn-py39"
+  action_spotting_env: "replay-action"

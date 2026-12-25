@@ -1,0 +1,48 @@
+{
+  "manifest_name": "Broadcast Segment Filter Canonical Freeze Manifest",
+  "freeze_type": "FINAL_CANONICAL_BROADCAST_SEGMENT_FILTER_FREEZE",
+  "timestamp": "2026-10-08T19:15:00+03:00",
+  "approved_components": [
+    {
+      "name": "Broadcast Transition Patch",
+      "status": "PASS / USER APPROVED"
+    },
+    {
+      "name": "Broadcast Transition Continuity Patch",
+      "status": "PASS / USER APPROVED"
+    },
+    {
+      "name": "Cross-View Replay Verification Patch",
+      "status": "PASS / USER APPROVED"
+    },
+    {
+      "name": "Broadcast Segment Filter",
+      "status": "PASS / USER APPROVED"
+    }
+  ],
+  "unfrozen_components": {
+    "Stage 11": "USER_VALIDATION_PENDING",
+    "Stage 12": "NOT STARTED"
+  },
+  "canonical_file_provenance_hashes": {
+    "replay/broadcast/shot_detector.py": "e4c39fb5cfd4bd94307bdb7fdf7cf18a1f4e65e1fbfaab58b5bc39b0bfe7a4b9",
+    "replay/broadcast/config.py": "19494ae2230f6004fc7a3ae686f284aecd7d8875dd1c95a194d6565e4a2f2389",
+    "replay/broadcast/schemas.py": "97faf8f2f927911d8755a9d5e6827c771b44b977b8c28fce6975018b9f67a381",
+    "replay/broadcast/segment_features.py": "a6141112993cfb8173fc6103ea5879d345bb3905df9961818340f8ed726f4f85",
+    "replay/broadcast/segment_classifier.py": "5acf06a89ad0eb277bda9ecc795a0343aa57f81e7b3ad1f192806182e95dcee5",
+    "replay/broadcast/temporal_matcher.py": "89ff92bf9a540fe9dd76a94e174df4a9fb3776fcc29ac86f7075b86b30f3e4a8",
+    "replay/broadcast/local_verifier.py": "c01a77ea88663a3b083071ba58fb0aa3566ef04f321543bc42734cbf166fd158",
+    "replay/broadcast/cross_view_verifier.py": "6550c1891f8161be134bc11d5a6523fa68d73668a0b9c179459a759748b12fc8",
+    "replay/broadcast/replay_matcher.py": "ff7a6c95f0337db9e6b903bfbba9be6f95d9af9101374da19a405eeee52f2456",
+    "replay/broadcast/state_machine.py": "b813007971fc53f50a2f58dea55b0b267bfdd17ba4efadd85c9afda3939100ea",
+    "replay/broadcast/ai_bridge.py": "df5f89e77ff42973008cd5a2b26720d83130510b601618e81b482676406c83a3",
+    "replay/broadcast/dinov2_worker.py": "478c9f3aed627eeade1986b712870e4798f95fd9e4e0863b38393d1172a93d4a",
+    "replay/broadcast/runner.py": "ea18661958b9a31acec05f4b3f2cf1dcaad5d76fa04a8b5e8b95c2e81ad2b5d9",
+    "tests/test_broadcast_transitions.py": "0f18539c1ffbafa0da5811111f9ad2d0f6c20107b31b5301294ad164b73ced29",
+    "tests/test_broadcast_cut_detection.py": "c752bfea10f72c5dc2acf286fd094130fab4735fb8839efaf1a6de84d91cf7d7",
+    "tests/test_broadcast_segment_filter.py": "b53b879b5a9123da2626155d5daebe3fc4cbd676d3abd92635a207e2d608b752",
+    "tests/test_cross_view_replay.py": "9ef7df7a4def1eacf8558f1223e3456742b739ed719fa5824f6bbab84e99e975",
+    "tests/test_replay_matcher.py": "927ab366d1e17849c9daeb554c9911c97763759dc274dfe044d3ae6a1e03b09f"
+  },
+  "test_baseline": "558 passed, 0 failed, 0 skipped"
+}

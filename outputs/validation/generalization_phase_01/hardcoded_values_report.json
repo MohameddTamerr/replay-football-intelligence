@@ -1,0 +1,33 @@
+{
+  "phase": "generalization_phase_01",
+  "scope": "Temporal and sample-clip literals reviewed in runtime Python code; geometric football constants are excluded unless used as timing or frame bounds.",
+  "fixed": [
+    {"path": "replay/decision/runner.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Stage 7 ACCEPT events, frame count, timestamps, and 5 Hz sampling are now data/metadata-driven."},
+    {"path": "replay/decision/timing.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Decision windows and ball-motion duration use fps and clip bounds."},
+    {"path": "replay/decision/actual_action.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Post-action search uses semantic seconds and dynamic final frame."},
+    {"path": "replay/mistakes/runner.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Episode duration uses resolved video fps; Stage 11 retains all Stage 10 opportunities."},
+    {"path": "replay/ball_reliability/runner.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Frame iteration, sensitivity bounds, attribution frames, and summary are dynamic."},
+    {"path": "replay/{decision,mistakes,ball_reliability}/visualizer.py", "classification": "FIXED_VISUALIZER_ASSUMPTION", "detail": "Video length, fps, dimensions, windows, and fallback frames are source-derived."},
+    {"path": "replay/actions/spotter.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "No-gamestate final-frame fallback no longer fabricates frame 749."},
+    {"path": "replay/tactics/extractor.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Event snapshot offsets infer fps from canonical tactical timestamps."},
+    {"path": "replay/cli.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Stage 6 / demo CLI now dynamically derives total_frames and fps from resolve_video_timing / VideoReader."},
+    {"path": "replay/gamestate/{reconstructor,visualizer}.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "GameState reconstructor dynamically derives bounds and ms_per_frame; visualizer derives vr_fps and dynamic fallback frame indices."},
+    {"path": "replay/possession/{runner,audit,visualizer}.py", "classification": "FIXED_OPERATIONAL_HARDCODE", "detail": "Possession runner dynamically derives fps and duration; visualizer uses dynamic fps, total_frames, and dynamic control duration."},
+    {"path": "replay/identity/visualizer.py", "classification": "FIXED_VISUALIZER_ASSUMPTION", "detail": "HUD text and frame bounds derive total_frames dynamically from video capture / tracks rather than 750 fallback."},
+    {"path": "replay/tactics/visualizer.py", "classification": "FIXED_VISUALIZER_ASSUMPTION", "detail": "Broadcast overlay and topdown tactical video writers dynamically derive fps from capture or tactical timestamps."}
+  ],
+  "retained_sample_fixtures": [
+    {"path": "replay/ball_reliability/runner.py", "classification": "SAFE_SAMPLE_REGRESSION_FIXTURE", "detail": "F737/F741/F742 forensic audit is gated by availability and labelled SAMPLE_REGRESSION_FIXTURE."},
+    {"path": "replay/ball_reliability/visualizer.py", "classification": "SAFE_SAMPLE_REGRESSION_FIXTURE", "detail": "Named forensic panels retain sample explanations only; normal video rendering is dynamic."},
+    {"path": "replay/actions/visualizer.py", "classification": "SAFE_SAMPLE_AUDIT_FIXTURE", "detail": "Baseline A/B forensic zoom audits (create_ball_action_zoom_audit, create_ball_action_zoom_slowmo, create_baseline_a_near_threshold_zoom_audit) are preserved strictly for historical sample match forensic validation and are not called by generic runtime rendering."}
+  ],
+  "remaining": [],
+  "summary": {
+    "operational_issues_before": 3,
+    "operational_issues_after": 0,
+    "visualizer_assumptions_before": 3,
+    "visualizer_assumptions_after": 0,
+    "safe_sample_audit_fixtures": 3,
+    "unknown": 0
+  }
+}

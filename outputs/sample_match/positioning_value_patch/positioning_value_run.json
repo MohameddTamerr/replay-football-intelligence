@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "patch_name": "PRE_STAGE_11_POSITIONING_VALUE_COMPARABILITY_PATCH",
+  "timestamp_utc": "2026-10-07T16:18:16.096982+00:00",
+  "status": "COMPLETED",
+  "valuation_only": true,
+  "classification_attempted": false,
+  "provenance": {
+    "root_cause": "STAY/current-position option was hard-coded to 0.5000 for all 3402 opportunities while alternatives used differential formulas.",
+    "repair_applied": "Unified absolute position state evaluator for both STAY and alternatives, with identical features, normalization, weights, and zero-displacement invariant.",
+    "frozen_stage10_preserved": true,
+    "on_ball_f022_preserved": true
+  },
+  "same_evaluator_verified": true,
+  "stay_hardcoded": false,
+  "total_opportunities_revalued": 3402,
+  "current_position_value_distribution": {
+    "min": 0.151,
+    "P10": 0.35,
+    "P25": 0.4519,
+    "median": 0.5896,
+    "P75": 0.6955,
+    "P90": 0.7564,
+    "max": 0.9994,
+    "count_exactly_0_5000": 0
+  },
+  "context_distribution": {
+    "ATTACKING_SPACE_OCCUPATION": {
+      "opportunity_count": 2042,
+      "current_value": {
+        "min": 0.2296,
+        "median": 0.5889,
+        "max": 0.8773
+      },
+      "best_alternative_value": {
+        "min": 0.4399,
+        "median": 0.597,
+        "max": 0.8773
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.2123,
+        "P90": 0.1241,
+        "P95": 0.1423
+      }
+    },
+    "ATTACKING_SUPPORT": {
+      "opportunity_count": 790,
+      "current_value": {
+        "min": 0.2203,
+        "median": 0.6645,
+        "max": 0.9994
+      },
+      "best_alternative_value": {
+        "min": 0.5025,
+        "median": 0.7341,
+        "max": 0.9994
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0511,
+        "max": 0.2915,
+        "P90": 0.1933,
+        "P95": 0.2428
+      }
+    },
+    "DEFENSIVE_COMPACTNESS": {
+      "opportunity_count": 64,
+      "current_value": {
+        "min": 0.307,
+        "median": 0.4375,
+        "max": 0.9782
+      },
+      "best_alternative_value": {
+        "min": 0.307,
+        "median": 0.4375,
+        "max": 0.9782
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0143,
+        "P90": 0.0066,
+        "P95": 0.0116
+      }
+    },
+    "DEFENSIVE_COVER": {
+      "opportunity_count": 149,
+      "current_value": {
+        "min": 0.2225,
+        "median": 0.35,
+        "max": 0.7
+      },
+      "best_alternative_value": {
+        "min": 0.2964,
+        "median": 0.35,
+        "max": 0.7
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0747,
+        "P90": 0.062,
+        "P95": 0.0679
+      }
+    },
+    "LANE_OBSTRUCTION": {
+      "opportunity_count": 219,
+      "current_value": {
+        "min": 0.175,
+        "median": 0.2905,
+        "max": 0.7433
+      },
+      "best_alternative_value": {
+        "min": 0.25,
+        "median": 0.2975,
+        "max": 0.7433
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0103,
+        "max": 0.182,
+        "P90": 0.075,
+        "P95": 0.0946
+      }
+    },
+    "PRESSURE_ACCESS": {
+      "opportunity_count": 138,
+      "current_value": {
+        "min": 0.151,
+        "median": 0.2188,
+        "max": 0.7353
+      },
+      "best_alternative_value": {
+        "min": 0.25,
+        "median": 0.2692,
+        "max": 0.7549
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0619,
+        "max": 0.2598,
+        "P90": 0.1451,
+        "P95": 0.1855
+      }
+    }
+  },
+  "movement_feasibility_horizon_s": 1.0,
+  "movement_feasibility_max_speed_mps": 6.0,
+  "input_hashes": {
+    "stage10_opportunities": "cb1aa02d62375dc1a9582ef3069bc7e342dfa1607b2b522c510893bc83cd71e1",
+    "validated_ball_track": "735f7437cf7872275ee27f51383837f1e3d0b9e845a9cd8dcded30054e23be48"
+  },
+  "output_hashes": {
+    "positioning_value_assessments": "8729eacaf7339a3b508ada61a0ec622e4f77016c4772cd9f5e81fc07d47e3f25",
+    "positioning_value_episodes_input": "424df3597ee8f66eb5124c554dffb2e48c0beff807c5d1590acba90644cec2b5"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "projected_center_displacement_px": {
+      "median": 0.0,
+      "p95": 23.106,
+      "max": 132.157
+    },
+    "median_anchor_displacement_px": {
+      "median": 0.0,
+      "p95": 26.337,
+      "max": 149.861
+    },
+    "reprojection_error_px": {
+      "median": 2.57,
+      "p95": 3.88
+    }
+  },
+  "candidate": {
+    "projected_center_displacement_px": {
+      "median": 0.554,
+      "p95": 5.7,
+      "max": 103.824
+    },
+    "median_anchor_displacement_px": {
+      "median": 2.718,
+      "p95": 38.656,
+      "max": 176.188
+    },
+    "reprojection_error_px": {
+      "median": 2.57,
+      "p95": 3.878
+    }
+  },
+  "status": "USER_VALIDATION_PENDING"
+}

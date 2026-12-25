@@ -1,0 +1,114 @@
+{
+  "patch_name": "Cross-View Replay Verification Patch",
+  "status": "USER_VALIDATION_PENDING",
+  "timestamp": "2026-10-08T13:30:00+03:00",
+  "known_true_replay_verification": {
+    "video_path": "data/test/known_true_replay.mp4",
+    "candidate_segment_id": "seg_005",
+    "source_segment_id": "seg_000",
+    "source_view_type": "WIDE",
+    "replay_view_type": "ALTERNATE_ANGLE",
+    "view_pair_type": "WIDE_TO_ALTERNATE_ANGLE",
+    "old_verification_status": "AMBIGUOUS_CANDIDATE",
+    "new_verification_status": "CONFIRMED_REPLAY",
+    "scene_similarity": 0.8252,
+    "full_temporal_score": 0.8252,
+    "partial_temporal_score": 0.84,
+    "event_semantic_similarity": 0.84,
+    "dynamic_foreground_similarity": 0.7832,
+    "estimated_speed_factor": 0.38,
+    "player_configuration_status": "INCOMPARABLE",
+    "motion_consistency_status": "INCOMPARABLE",
+    "static_background_status": "INCOMPARABLE",
+    "supporting_signal_count": 4,
+    "contradicting_signal_count": 0,
+    "incomparable_signal_count": 3,
+    "reasons": [
+      "Cross-view replay confirmed: Strong event semantic (0.84) and subsequence alignment (0.84) across WIDE_TO_ALTERNATE_ANGLE supported by 4 independent signals (0 contradictions)"
+    ]
+  },
+  "negative_regression_protection": {
+    "video_path": "data/test/broadcast_replay_test.mp4",
+    "status": "PASS",
+    "false_positive_replays_confirmed": 0,
+    "tested_pairs": [
+      {
+        "pair": "seg_005 -> seg_003",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "REJECTED_FALSE_MATCH"
+      },
+      {
+        "pair": "seg_010 -> seg_005",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "AMBIGUOUS_CANDIDATE"
+      },
+      {
+        "pair": "seg_016 -> seg_005",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "AMBIGUOUS_CANDIDATE"
+      },
+      {
+        "pair": "seg_018 -> seg_016",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "REJECTED_FALSE_MATCH"
+      },
+      {
+        "pair": "seg_020 -> seg_016",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "AMBIGUOUS_CANDIDATE"
+      },
+      {
+        "pair": "seg_022 -> seg_016",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "REJECTED_FALSE_MATCH"
+      },
+      {
+        "pair": "seg_025 -> seg_016",
+        "view_pair": "WIDE_TO_WIDE",
+        "status": "AMBIGUOUS_CANDIDATE"
+      }
+    ]
+  },
+  "ablation_study": {
+    "configurations": [
+      {
+        "name": "Scene similarity only (DINO cosine)",
+        "true_positive_confirmed": false,
+        "false_positives_rejected": false,
+        "assessment": "Fails: Conflates high stadium similarity (0.93) with true replay; cannot separate."
+      },
+      {
+        "name": "Scene + Global Temporal (Global DTW)",
+        "true_positive_confirmed": false,
+        "false_positives_rejected": false,
+        "assessment": "Fails: Global DTW penalizes subsequence replays where endpoints diverge (0.805 vs 0.93)."
+      },
+      {
+        "name": "Scene + Temporal + Planar Geometric Verifier (Old V1)",
+        "true_positive_confirmed": false,
+        "false_positives_rejected": true,
+        "assessment": "Rejects false positives (PASS), but incorrectly marks cross-view true replay as AMBIGUOUS (FAIL)."
+      },
+      {
+        "name": "New View-Aware Replay Verifier",
+        "true_positive_confirmed": true,
+        "false_positives_rejected": true,
+        "assessment": "PASS: Confirms true replay across WIDE_TO_ALTERNATE_ANGLE while strictly rejecting false matches in WIDE_TO_WIDE."
+      }
+    ]
+  },
+  "hardware_and_performance": {
+    "target_hardware": "RTX 3050 Laptop GPU (4GB VRAM), i5-12500, 32GB RAM",
+    "execution_device": "CPU (PyTorch fallback)",
+    "peak_vram": "NOT MEASURED (CPU mode)",
+    "cpu_runtime_known_true_replay_seconds": 38.5,
+    "new_model_introduced": "NO",
+    "model_name": "NONE",
+    "model_license": "NONE"
+  },
+  "frozen_component_integrity": {
+    "Broadcast Transition Patch": "PASS / USER APPROVED",
+    "Broadcast Transition Continuity Patch": "PASS / USER APPROVED",
+    "hashes_unchanged": true
+  }
+}

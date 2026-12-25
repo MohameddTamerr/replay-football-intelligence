@@ -1,0 +1,47 @@
+{
+  "status": "USER_VALIDATION_PENDING",
+  "video_path": "data\\test\\known_true_replay.mp4",
+  "video_metadata": {
+    "duration_seconds": 85.0,
+    "fps": 25.0,
+    "frame_count": 2125,
+    "resolution": [
+      640,
+      360
+    ]
+  },
+  "cut_count": 4,
+  "segment_count": 5,
+  "LIVE_PLAY_count": 4,
+  "REPLAY_count": 0,
+  "NON_PLAY_count": 1,
+  "UNKNOWN_count": 0,
+  "analysis_eligible_duration": 78.16,
+  "excluded_duration": 6.84,
+  "confirmed_replay_segments": 0,
+  "confirmed_canonical_links": 0,
+  "possible_replay_candidates": 0,
+  "rejected_false_matches": 1,
+  "DINOv2_real_inference": true,
+  "mock_embeddings_used": false,
+  "replay_double_count_protection": "PASS",
+  "temporal_proof_videos_generated": 1,
+  "runtime_breakdown": {
+    "cut_detection_seconds": 1.095,
+    "feature_extraction_seconds": 0.479,
+    "replay_matching_seconds": 61.851,
+    "total_seconds": 63.425
+  },
+  "visual_artifacts": [
+    "broadcast_timeline.jpg",
+    "camera_cut_audit.jpg",
+    "segment_classification_contact_sheet.jpg",
+    "replay_match_audit.jpg",
+    "rejected_replay_matches_audit.jpg",
+    "ambiguous_replay_candidates_audit.jpg",
+    "unknown_segments_audit.jpg",
+    "non_play_segments_audit.jpg",
+    "ambiguous_true_replay_temporal_proof_seg_004.mp4",
+    "manual_broadcast_validation_template.json"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "task_family": "TEAM_BALL_ACTION_SPOTTING",
+  "primary_reference_backend": "Official T-DEED checkpoint + Official SoccerNet SNMS",
+  "comparison_baseline": "RE:PLAY Conservative Hard-NMS (Baseline B)",
+  "pinned_repo_url": "https://github.com/SoccerNet/sn-teamspotting",
+  "pinned_commit": "091fed2fc35c33f7489f3596958a2fe385e37d65",
+  "repo_license": "GPL-3.0",
+  "checkpoint_filename": "SoccerNetTeamBall_baseline.pt",
+  "checkpoint_sha256": "ed7c558d575eba1918be8f67813571723962eeff807dba68a12a2d794dd1c72a",
+  "raw_model_scores": {
+    "path": "outputs\\sample_match\\actions\\raw_model_scores.npz",
+    "sha256": "d6646c98d00ffe282481c96fe958f563ee92def0175651774a3ed0bc457785ac",
+    "shape": [
+      375,
+      25
+    ],
+    "unthresholded": true
+  },
+  "candidate_layer": {
+    "path": "outputs\\sample_match\\actions\\candidate_predictions_ge_0p02.jsonl",
+    "candidate_export_threshold": 0.02
+  },
+  "environment_provenance": {
+    "isolation_path": "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-teamspotting",
+    "junction_shared_environment": true,
+    "physical_environment_target": "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-det",
+    "description": "shared isolated CUDA environment with replay-det",
+    "clean_main_venv_untouched": true
+  },
+  "baseline_a": {
+    "name": "Baseline A \u2014 Official T-DEED + Official SNMS",
+    "selected_count": 88,
+    "candidate_threshold": 0.01,
+    "snms_window_steps": 12
+  },
+  "baseline_b": {
+    "name": "Baseline B \u2014 REPLAY Conservative Hard-NMS",
+    "selected_count": 9,
+    "confidence_threshold": 0.25,
+    "nms_window_s": 1.0,
+    "status": "EXPERIMENTAL / NOT USER APPROVED",
+    "threshold_provenance": "The value 0.25 was introduced after inspecting candidate counts on sample_match. Recorded as provisional application threshold for Baseline B; NOT official."
+  },
+  "comparison_summary": {
+    "events_in_both_count": 9,
+    "events_only_in_a_count": 79,
+    "events_only_in_b_count": 0
+  },
+  "runtime_s": {
+    "load_raw_scores_s": 0.003,
+    "baseline_a_s": 0.245,
+    "baseline_b_s": 0.283,
+    "pipeline_total_s": 0.569
+  },
+  "artifacts": {
+    "raw_model_scores": "outputs\\sample_match\\actions\\raw_model_scores.npz",
+    "candidates_ge_0p02": "outputs\\sample_match\\actions\\candidate_predictions_ge_0p02.jsonl",
+    "action_spots_baseline_a": "outputs\\sample_match\\actions\\action_spots_baseline_a.jsonl",
+    "action_spots_baseline_b": "outputs\\sample_match\\actions\\action_spots_baseline_b.jsonl",
+    "canonical_action_spots": "outputs\\sample_match\\actions\\action_spots.jsonl",
+    "baseline_comparison": "outputs\\sample_match\\actions\\action_baseline_comparison.json"
+  }
+}

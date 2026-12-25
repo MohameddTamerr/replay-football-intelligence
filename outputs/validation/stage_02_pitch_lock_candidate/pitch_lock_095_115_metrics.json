@@ -1,0 +1,191 @@
+[
+  {
+    "frame_id": 95,
+    "observed_line_pixel_count": 43490,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 96,
+    "observed_line_pixel_count": 41611,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 97,
+    "observed_line_pixel_count": 42422,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 98,
+    "observed_line_pixel_count": 40560,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 99,
+    "observed_line_pixel_count": 40716,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 100,
+    "observed_line_pixel_count": 41364,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 101,
+    "observed_line_pixel_count": 40256,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 102,
+    "observed_line_pixel_count": 40777,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 103,
+    "observed_line_pixel_count": 40528,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 104,
+    "observed_line_pixel_count": 40487,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 105,
+    "observed_line_pixel_count": 41647,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 106,
+    "observed_line_pixel_count": 41231,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 107,
+    "observed_line_pixel_count": 41880,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 108,
+    "observed_line_pixel_count": 41484,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 109,
+    "observed_line_pixel_count": 43067,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 110,
+    "observed_line_pixel_count": 42622,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 111,
+    "observed_line_pixel_count": 42809,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 112,
+    "observed_line_pixel_count": 45209,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 113,
+    "observed_line_pixel_count": 43550,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 114,
+    "observed_line_pixel_count": 45879,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  },
+  {
+    "frame_id": 115,
+    "observed_line_pixel_count": 46068,
+    "refinement_attempted": true,
+    "refinement_accepted": true,
+    "predicted_vs_refined_anchor_displacement_px": 0.0,
+    "pre_refinement_line_error_px": 8.0,
+    "post_refinement_line_error_px": 8.0
+  }
+]

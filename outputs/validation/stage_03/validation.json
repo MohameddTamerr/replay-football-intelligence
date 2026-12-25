@@ -1,0 +1,77 @@
+{
+  "stage": "stage_03",
+  "stage_name": "Player / Referee / Goalkeeper / Ball Detection",
+  "status": "PASS",
+  "user_approved": true,
+  "approval_notes": "User visually verified full 30s detection_overlay.mp4, contact sheet, ball montage, and crowded scenes. Raw detections approved as input to Stage 4 tracking.",
+  "timestamp": "2026-10-05 15:42:47",
+  "backend": "FootballYOLODetector",
+  "model_architecture": "Ultralytics YOLO11m",
+  "weights_file": "yolo_football_player_detection.pt",
+  "weights_sha256": "69c652bfa9814ef882c439617f04b8fd5749b6b8455aaa3c36110bc2e802aadd",
+  "model_license": "AGPL-3.0",
+  "environment": {
+    "name": "replay-det",
+    "path": "external/replay-det",
+    "python": "3.11",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "peak_vram_mb": 292.7
+  },
+  "video_integrity": {
+    "output_path": "C:\\Users\\user\\Downloads\\REPLAY\\outputs\\validation\\stage_03\\detection_overlay.mp4",
+    "frame_count": 750,
+    "fps": 25.0,
+    "duration_seconds": 30.0,
+    "source_duration_seconds": 30.0,
+    "duration_matches": true
+  },
+  "descriptive_metrics": {
+    "total_frames": 750,
+    "frames_with_person_detection": 750,
+    "frames_with_ball_detection": 629,
+    "person_detection_frame_coverage": 1.0,
+    "ball_detection_frame_coverage": 0.8387,
+    "median_person_count_per_frame": 24.0,
+    "p05_person_count": 22.0,
+    "p95_person_count": 25.0,
+    "median_ball_count_per_frame": 1.0,
+    "frames_with_multiple_ball_detections": 26,
+    "total_detections_by_class": {
+      "player": 15233,
+      "referee": 2140,
+      "goalkeeper": 406,
+      "ball": 655
+    },
+    "mean_confidence_by_class": {
+      "player": 0.876,
+      "referee": 0.855,
+      "goalkeeper": 0.787,
+      "ball": 0.622
+    },
+    "median_confidence_by_class": {
+      "player": 0.889,
+      "referee": 0.875,
+      "goalkeeper": 0.845,
+      "ball": 0.683
+    },
+    "total_runtime_seconds": 49.34,
+    "average_runtime_per_frame_ms": 65.79,
+    "inference_fps": 15.2,
+    "metric_semantics_notes": "These are descriptive volume and sanity metrics across the video sequence, NOT ground-truth precision/recall/mAP. True accuracy requires human annotation."
+  },
+  "artifacts": {
+    "detection_overlay_video": "outputs/validation/stage_03/detection_overlay.mp4",
+    "detection_contact_sheet": "outputs/validation/stage_03/detection_contact_sheet.jpg",
+    "ball_detection_montage": "outputs/validation/stage_03/ball_detection_montage.jpg",
+    "ball_low_confidence_montage": "outputs/validation/stage_03/ball_low_confidence_montage.jpg",
+    "crowded_scene_montage": "outputs/validation/stage_03/crowded_scene_montage.jpg",
+    "manual_gold_template": "outputs/validation/stage_03/manual_gold_template.json",
+    "detection_metrics": "outputs/validation/stage_03/detection_metrics.json"
+  },
+  "automated_tests": {
+    "status": "PASS",
+    "passed": 128,
+    "failed": 0
+  }
+}

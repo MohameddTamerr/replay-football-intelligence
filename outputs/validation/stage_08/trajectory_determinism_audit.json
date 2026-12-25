@@ -1,0 +1,9 @@
+{
+  "total_frames": 750,
+  "recomputed_frames": 750,
+  "identical_frame_count": 750,
+  "different_frame_count": 0,
+  "maximum_coordinate_difference": 0.0,
+  "maximum_speed_difference": 0.0,
+  "first_20_differing_frames": []
+}

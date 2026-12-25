@@ -1,0 +1,201 @@
+{
+  "patch_name": "BROADCAST TRANSITION DETECTION HARDENING PATCH",
+  "detector_engine": "Multi-Detector Fusion (OpenCV Native)",
+  "detectors_integrated": [
+    "ContentDetector (normalized HSV frame-to-frame delta)",
+    "AdaptiveDetector (local rolling window median comparison)",
+    "ThresholdDetector (luminance drop / fade-to-black and recovery)",
+    "DissolveDetector (multi-frame windowed 3D histogram distance & variance)",
+    "GraphicTransitionDetector (pitch green dip-and-recover replay stingers)"
+  ],
+  "false_cut_guards": [
+    "fast_pan_guard (coherent translation + sustained pitch green + low 3D color shift)",
+    "zoom_guard (continuous scale + pitch element continuity)",
+    "player_motion_guard (localized motion on pitch background)",
+    "lighting_exposure_guard (normalized cross-correlation > 0.75 structural continuity)"
+  ],
+  "videos": {
+    "known_true_replay.mp4": {
+      "path": "data/test/known_true_replay.mp4",
+      "fps": 25.0,
+      "total_frames": 2125,
+      "duration_seconds": 85.0,
+      "old_v1_cuts_count": 4,
+      "new_hardened_cuts_count": 9,
+      "recovered_cuts_inside_previous_seg_003": 6,
+      "old_v1_cuts": [
+        {
+          "cut_id": "old_cut_001",
+          "frame_id": 688,
+          "timestamp_seconds": 27.52,
+          "type": "HARD_CUT"
+        },
+        {
+          "cut_id": "old_cut_002",
+          "frame_id": 859,
+          "timestamp_seconds": 34.36,
+          "type": "HARD_CUT"
+        },
+        {
+          "cut_id": "old_cut_003",
+          "frame_id": 947,
+          "timestamp_seconds": 37.88,
+          "type": "HARD_CUT"
+        },
+        {
+          "cut_id": "old_cut_004",
+          "frame_id": 2101,
+          "timestamp_seconds": 84.04,
+          "type": "HARD_CUT"
+        }
+      ],
+      "new_hardened_cuts": [
+        {
+          "cut_id": "cut_0001",
+          "frame_id": 688,
+          "timestamp_seconds": 27.52,
+          "cut_type": "HARD_CUT",
+          "confidence": 1.0,
+          "detectors": [
+            "content_detector",
+            "adaptive_detector"
+          ],
+          "content_score": 33.35,
+          "adaptive_score": 6.29,
+          "histogram_evidence": 0.803
+        },
+        {
+          "cut_id": "cut_0002",
+          "frame_id": 859,
+          "timestamp_seconds": 34.36,
+          "cut_type": "HARD_CUT",
+          "confidence": 1.0,
+          "detectors": [
+            "content_detector",
+            "adaptive_detector"
+          ],
+          "content_score": 30.36,
+          "adaptive_score": 7.68,
+          "histogram_evidence": 0.83
+        },
+        {
+          "cut_id": "cut_0003",
+          "frame_id": 947,
+          "timestamp_seconds": 37.88,
+          "cut_type": "HARD_CUT",
+          "confidence": 0.96,
+          "detectors": [
+            "content_detector",
+            "adaptive_detector"
+          ],
+          "content_score": 28.75,
+          "adaptive_score": 10.45,
+          "histogram_evidence": 0.805
+        },
+        {
+          "cut_id": "cut_0004",
+          "frame_id": 1052,
+          "timestamp_seconds": 42.08,
+          "cut_type": "FADE",
+          "confidence": 1.0,
+          "detectors": [
+            "adaptive_detector",
+            "threshold_fade_detector",
+            "dissolve_detector"
+          ],
+          "content_score": 29.63,
+          "adaptive_score": 16.16,
+          "histogram_evidence": 0.688
+        },
+        {
+          "cut_id": "cut_0005",
+          "frame_id": 1071,
+          "timestamp_seconds": 42.84,
+          "cut_type": "FADE",
+          "confidence": 1.0,
+          "detectors": [
+            "adaptive_detector",
+            "threshold_fade_detector",
+            "dissolve_detector"
+          ],
+          "content_score": 44.56,
+          "adaptive_score": 11.28,
+          "histogram_evidence": 0.888
+        },
+        {
+          "cut_id": "cut_0006",
+          "frame_id": 1370,
+          "timestamp_seconds": 54.8,
+          "cut_type": "DISSOLVE",
+          "confidence": 0.82,
+          "detectors": [
+            "dissolve_detector"
+          ],
+          "content_score": 12.06,
+          "adaptive_score": null,
+          "histogram_evidence": 0.45
+        },
+        {
+          "cut_id": "cut_0007",
+          "frame_id": 1603,
+          "timestamp_seconds": 64.12,
+          "cut_type": "DISSOLVE",
+          "confidence": 1.0,
+          "detectors": [
+            "dissolve_detector"
+          ],
+          "content_score": 21.63,
+          "adaptive_score": null,
+          "histogram_evidence": 0.694
+        },
+        {
+          "cut_id": "cut_0008",
+          "frame_id": 1870,
+          "timestamp_seconds": 74.8,
+          "cut_type": "DISSOLVE",
+          "confidence": 1.0,
+          "detectors": [
+            "dissolve_detector"
+          ],
+          "content_score": 24.14,
+          "adaptive_score": null,
+          "histogram_evidence": 0.584
+        },
+        {
+          "cut_id": "cut_0009",
+          "frame_id": 2087,
+          "timestamp_seconds": 83.48,
+          "cut_type": "FADE",
+          "confidence": 1.0,
+          "detectors": [
+            "adaptive_detector",
+            "threshold_fade_detector",
+            "dissolve_detector"
+          ],
+          "content_score": 38.35,
+          "adaptive_score": 2.86,
+          "histogram_evidence": 0.768
+        }
+      ]
+    },
+    "sample_match.mp4": {
+      "path": "data/test/sample_match.mp4",
+      "fps": 25.0,
+      "total_frames": 750,
+      "duration_seconds": 30.0,
+      "old_v1_cuts_count": 0,
+      "new_hardened_cuts_count": 0,
+      "semantic_status": "PASS: Continuous 30-second live play shot preserved as 1 segment"
+    },
+    "broadcast_replay_test.mp4": {
+      "path": "data/test/broadcast_replay_test.mp4",
+      "fps": 25.0,
+      "total_frames": 4764,
+      "duration_seconds": 190.56,
+      "old_v1_cuts_count": 26,
+      "new_hardened_cuts_count": 47,
+      "delta_cut_count": 21,
+      "semantic_status": "PASS: Correctly resolved additional broadcast soft transitions / dissolves"
+    }
+  }
+}

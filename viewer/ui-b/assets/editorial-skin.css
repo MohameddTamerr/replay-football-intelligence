@@ -1,0 +1,1008 @@
+/* RE:PLAY - editorial skin.
+   Loaded after ui.css. Changes type, colour, rules and image treatment only.
+   No markup, no copy, no layout structure is touched. */
+
+:root{
+  --display:"Liberation Sans Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --serif:"C059","Century Schoolbook L","Bookman Old Style",Georgia,serif;
+  --body:"C059","Century Schoolbook L",Georgia,serif;
+}
+
+body.light{
+  --page:#F2E9D8; --panel:#EDE3D0; --panel2:#FAF4E7; --card:#EFE5D2; --card2:#FBF7EC;
+  --navy:#17120E; --ink:#17120E; --muted:#6E6353; --dim:#988C79;
+  --shadow:none; --line:rgba(23,18,14,.22);
+  --red:#B0152B; --yellow:#B4861F; --green:#1D6A48; --blue:#2C4B79;
+  --pitch:#F2E9D8; --pitch2:#EFE5D2;
+  --paper:#F2E9D8; --hair:rgba(23,18,14,.22); --accent:#B0152B;
+}
+body.dark{
+  --page:#14100C; --panel:#1A1511; --panel2:#1C1712; --card:#221B15; --card2:#1E1813;
+  --navy:#F4EAD8; --ink:#F4EAD8; --muted:#A99B85; --dim:#7C7160;
+  --shadow:none; --line:rgba(244,234,216,.20);
+  --red:#E2455A; --yellow:#D8A94A; --green:#4FA47A; --blue:#7C9CD0;
+  --pitch:#14100C; --pitch2:#171310;
+  --paper:#14100C; --hair:rgba(244,234,216,.20); --accent:#E2455A;
+}
+
+/* ---------- ground ---------- */
+body{
+  background:var(--page); color:var(--ink);
+  font-family:var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:9998; pointer-events:none;
+  opacity:.42; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.30'/></svg>");
+}
+body.dark::after{opacity:.10; mix-blend-mode:soft-light}
+
+.stage{background:var(--page)}
+.screen{background:var(--page)}
+
+/* no notches, no rounded corners, no soft shadows anywhere */
+.cut,.cut-l,.finding,.club.on,.tag,.ribbon,.live,.mtag,.pill,.mhero,.mrow,.hero-title,.statcard,.actionbar,
+.mtile,.detail,.topfind,.panel,.workspace-card,.mobile-team-panel,.auth-card,.auth-flag-body,.auth-flag-ribbon{
+  clip-path:none !important; border-radius:0 !important; box-shadow:none !important;
+}
+*{box-shadow:none}
+
+/* ---------- type ---------- */
+h1,h2,h3,h4,h5,.eyebrow,.tag,.sub,.sec,.pagehead h1,.detail h2,.hero-title h1,.mbody h1,.auth-card h1,
+.wnav nav a,.mtabs a,.mlabel span,.mtile span,.mtag,.club p,.statusbar,.statcard .r span,.rail .sec,
+.finding h4,.workspace-card h2,.replay-panel h2,.comparison-toolbar button,.review-actions a,.review-actions button,
+.app-cta,.auth-form label,.auth-demo b,.auth-demo em,.auth-switch,.detail .hours span,.teamrow span,.axis,.minchart span{
+  font-family:var(--display); font-weight:700;
+}
+h1,.pagehead h1,.hero-title h1,.mbody h1,.auth-card h1,.detail h2,.topfind h3,.mhero b,.detail .hours b,
+.rail .big b,.finding b,.finding .n,.club b,.club h3,.mtile b,.mhero b,.statcard .r b,.actionbar .c b,
+.feed .row .t,.mrow .t,.mtile b,.auth-flag-body .c b{
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+}
+p,.note,.detail .note,.workspace-card p,.auth-copy,.auth-card .auth-copy,.topfind p,.finding p,
+.club h3+p,.mbody p,.replay-panel header span,.comparison-footer p,.feed .row .s,.mrow .s,.auth-switch,
+.detail .lede,.mhero span,.auth-error{
+  font-family:var(--body);
+}
+.hero-title h1,.pagehead h1,.mbody h1,.auth-card h1,.detail h2{
+  font-weight:700; letter-spacing:.005em; line-height:.88;
+}
+.pagehead h1 em,.hero-title h1 em,.mbody h1 em,.auth-card h1 em,.detail .lede{color:var(--red); font-style:normal}
+body.dark .pagehead h1 em,body.dark .hero-title h1 em,body.dark .mbody h1 em,body.dark .auth-card h1 em{color:var(--red)}
+
+/* ---------- header ---------- */
+.wnav{background:var(--page); border-bottom:2px solid var(--ink); height:60px}
+.wnav nav a{color:var(--ink); font-size:12.5px; letter-spacing:.14em; width:132px}
+.wnav nav a.on{color:var(--red)}
+.wnav nav a.on::before{display:none}
+.wnav nav a.on::after{content:""; position:absolute; left:10px; right:10px; bottom:0; height:3px; background:var(--red)}
+.wnav .logo,.mtop .logo{filter:brightness(0) saturate(100%)}
+body.dark .wnav .logo,body.dark .mtop .logo{filter:brightness(0) invert(.93)}
+.wnav .right{border-left:1px solid var(--line); padding-left:22px}
+.yline{display:none}
+.live{background:none; border:1px solid var(--red); color:var(--red); padding:6px 10px; font-size:10px; letter-spacing:.16em}
+.live i{background:var(--red)}
+.avatar{border:1px solid var(--ink); color:var(--ink); background:none; font-family:var(--display)}
+
+/* ---------- home: the pitch becomes paper ---------- */
+.pitch{background:var(--pitch); border-top:1px solid var(--line); border-bottom:1px solid var(--ink)}
+.pitch .stripes{display:none}
+.pitch .lines i{background:none; border:0}
+.pitch .lines .half{left:50%; width:1px; background:var(--red); opacity:.55}
+.pitch .lines .circle{border:1px solid var(--red); opacity:.55; border-radius:50%}
+.pitch .lines .box-l,.pitch .lines .box-r{border:1px solid var(--red); opacity:.55}
+.dots svg line{stroke:var(--red) !important; opacity:.6}
+.dots i{font-family:var(--display); font-size:13px; font-weight:700; border-radius:50%}
+.dots i.y{background:var(--page); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--red)}
+.dots i.r{background:var(--red); color:var(--page)}
+.dots .sel{background:var(--ink) !important; color:var(--page) !important; box-shadow:0 0 0 5px rgba(176,21,43,.16) !important}
+
+.hero-title{background:none; border-left:3px solid var(--red); padding:0 0 0 22px}
+.hero-title::before{display:none}
+.statcard{background:none; border-top:2px solid var(--ink); border-bottom:1px solid var(--line); padding:14px 0 0}
+.bar{width:2px; background:var(--red)}
+.bar.red{background:var(--red)} .bar.green{background:var(--green)} .bar.blue{background:var(--blue)}
+.ribbon{background:var(--red); color:var(--page); font-size:10.5px; letter-spacing:.16em}
+.actionbar{background:none; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); padding:0}
+.actionbar .c b{font-size:24px}
+.rail{background:none; border-left:1px solid var(--line); border-right:0; border-top:0; border-bottom:0}
+.rail .hr{background:var(--line)}
+.feed .row{background:none; border:0; border-bottom:1px solid var(--line); padding:9px 0}
+.feed .row:last-child{border-bottom:0}
+.statusbar{background:var(--page); border-top:1px solid var(--ink); color:var(--muted); font-size:10px; letter-spacing:.14em; text-transform:uppercase}
+.statusbar .liveblock{background:var(--red); color:var(--page)}
+
+/* ---------- shared marks ---------- */
+.tag{background:var(--red); color:var(--page); font-size:10px; letter-spacing:.18em; padding:5px 11px}
+.tag.red{background:var(--red)}
+.eyebrow{color:var(--red); font-size:10.5px; letter-spacing:.2em}
+.eyebrow .sq{background:var(--red); width:7px; height:7px}
+.sub{color:var(--muted); font-size:10px; letter-spacing:.2em}
+
+/* ---------- teams ---------- */
+.clubs{gap:0}
+.club{background:none; border:0; border-bottom:1px solid var(--line); padding-left:20px}
+.club::before{width:2px}
+.club.on{background:var(--ink); color:var(--page)}
+.club.on h3,.club.on b{color:var(--page)}
+.club.on p{color:rgba(242,233,216,.7)}
+.club.on::before{background:var(--red)}
+body.dark .club.on{background:var(--card); color:var(--ink)}
+body.dark .club.on h3,body.dark .club.on b{color:var(--ink)}
+body.dark .club.on p{color:var(--muted)}
+.detail{background:none; border:1px solid var(--line)}
+.detail .hours b{color:var(--red)}
+.detail .open{background:var(--red); color:var(--page)}
+.chart{border-bottom:1px solid var(--line)}
+.chart i{background:#DCCFB6}
+body.dark .chart i{background:#3A3027}
+.chart i.y{background:var(--yellow)} .chart i.r{background:var(--red)}
+.teamrow .track{background:rgba(23,18,14,.09); height:12px}
+body.dark .teamrow .track{background:rgba(244,234,216,.10)}
+.teamrow .track i{background:var(--red)} .teamrow .track i.y{background:var(--yellow)}
+
+/* ---------- analysis ---------- */
+.topfind{background:none; border:1px solid var(--line)}
+.topfind .big{font-family:var(--display); color:var(--red); font-weight:700}
+.findings{gap:0}
+.finding{background:none; border:0; border-bottom:1px solid var(--line)}
+.finding .n{font-family:var(--display); color:var(--red)}
+.finding .n.g,.finding .n.b{color:var(--red)}
+.finding b{font-family:var(--display); color:var(--red)}
+.finding b.g{color:var(--green)} .finding b.b{color:var(--blue)}
+.minchart i{background:#DCCFB6}
+body.dark .minchart i{background:#3A3027}
+.minchart .hot i,.minchart .hot2 i{background:var(--red)}
+.panels .panel{background:none; border:1px solid var(--line)}
+.panel h4{font-family:var(--display)}
+
+/* ---------- workspace pages (matches / more) ---------- */
+.workspace-card,.mobile-team-panel{background:none; border:1px solid var(--line)}
+.workspace-card h2{font-size:20px; letter-spacing:.04em; text-transform:uppercase}
+.replay-panel header h2{text-transform:uppercase; letter-spacing:.06em}
+.replay-figure{background:#0B1226; border:1px solid var(--line)}
+.app-cta{background:var(--red); color:var(--page); border-radius:0; font-family:var(--display); letter-spacing:.14em; text-transform:uppercase}
+.app-cta.ghost{background:none; border:1px solid var(--ink); color:var(--ink)}
+.review-actions a,.review-actions button,.comparison-toolbar button{
+  border:1px solid var(--ink); background:none; color:var(--ink); border-radius:0;
+  font-family:var(--display); letter-spacing:.12em; text-transform:uppercase; font-size:11px; padding:8px 12px;
+}
+.camera-buttons button[aria-pressed="true"]{background:var(--ink); color:var(--page)}
+
+/* ---------- mobile ---------- */
+.mtop{background:var(--page); border-bottom:1px solid var(--ink); height:60px}
+.mbody{background:var(--page)}
+.mhero{background:none; border:1px solid var(--line)}
+.mhero::before{background:var(--red); width:18px; height:5px}
+.mhero .pill{background:none; border:1px solid var(--red); color:var(--red)}
+.mhero b{font-family:var(--display); color:var(--red)}
+.mhero span{font-family:var(--display); letter-spacing:.16em}
+.mhero .spark i{background:var(--red); width:2px}
+.mtiles{gap:0}
+.mtile{background:none; border:1px solid var(--line); border-left:0}
+.mtile:first-child{border-left:1px solid var(--line)}
+.mtile::before{width:2px}
+.mtile b{font-family:var(--display)}
+.mlabel{margin-top:22px; border-bottom:1px solid var(--line); padding-bottom:7px}
+.mlabel .slashes i{background:var(--red); transform:none; width:1px; height:10px}
+.mrow{background:none; border:0; border-bottom:1px solid var(--line); margin:0; height:72px}
+.mrow::before{width:2px}
+.mrow .t{font-family:var(--display); font-size:18px}
+.mrow .s{font-family:var(--body)}
+.mtag{background:var(--red); color:var(--page); font-size:8.5px; letter-spacing:.14em}
+.mtag.y{background:none; border:1px solid var(--yellow); color:var(--yellow)}
+.mtag.b{background:none; border:1px solid var(--blue); color:var(--blue)}
+.mtag.g{background:none; border:1px solid var(--green); color:var(--green)}
+.mtabs{background:var(--page); border-top:1px solid var(--ink); height:48px}
+.mtabs a{color:var(--muted); font-size:8.5px; letter-spacing:.12em}
+.mtabs a.on{color:var(--red)}
+.mtabs a.on span::before{display:none}
+.mtabs a.on::after{content:""; position:absolute; left:14%; right:14%; top:0; height:2px; background:var(--red)}
+
+/* ---------- login ---------- */
+.auth-card{background:var(--panel2); border:1px solid var(--line); padding:clamp(22px,2.6vw,34px)}
+.auth-card h1{color:var(--ink)}
+.auth-copy{color:var(--muted)}
+.auth-form label{color:var(--muted); font-size:10.5px; letter-spacing:.16em}
+.auth-form input,.auth-card .auth-form input{
+  background:none; border:0; border-bottom:1px solid var(--ink); border-radius:0; height:42px;
+  font-family:var(--body); font-size:15px; color:var(--ink);
+}
+.auth-form input:focus,.auth-card .auth-form input:focus{border-color:var(--red); box-shadow:none}
+.auth-switch,.auth-card .auth-switch{font-family:var(--body)}
+.auth-switch button,.auth-card .auth-switch button{color:var(--red); font-family:var(--display); letter-spacing:.06em}
+.auth-demo{border-top:1px solid var(--line)}
+.auth-demo b{color:var(--red); letter-spacing:.18em}
+.auth-demo em{color:var(--ink)}
+.auth-error{color:var(--red)}
+.auth-dots button{background:var(--line); border-radius:0}
+.auth-dots button.on{background:var(--red)}
+.auth-flag-ribbon{background:var(--red); color:var(--page); font-family:var(--display); letter-spacing:.14em}
+.auth-flag-body{background:var(--panel2); border:1px solid var(--line)}
+.auth-clock{color:var(--red); font-family:var(--display)}
+
+/* ================= pass 2 ================= */
+
+/* a touch deeper field so paper panels sit above it */
+body.light{--pitch:#E7DCC5}
+body.dark{--pitch:#171310}
+
+/* grain, a little more present */
+body::after{opacity:.55}
+
+/* masthead: thick + thin rule, newspaper style */
+.wnav{border-bottom:0}
+.wnav::after{content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--ink)}
+.mtop{border-bottom:0}
+.mtop::after{content:""; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--ink)}
+
+/* ---------- home: paper panels over the field ---------- */
+.hero-title,.statcard,.actionbar{
+  background:var(--card2); border:1px solid var(--line);
+}
+.hero-title{border-left:3px solid var(--red); padding:16px 22px 0}
+.statcard{padding:16px 18px 0; border-top:2px solid var(--ink)}
+.actionbar{padding:0 24px; border-top:1px solid var(--ink)}
+.rail{background:var(--card2); border:1px solid var(--line); padding:20px 20px 0}
+
+/* ---------- teams: the chosen club is an ink band ---------- */
+.club.on{background:var(--ink) !important; border-color:var(--ink) !important}
+.club.on h3,.club.on b,.club.on p,.club.on span,.club.on strong,.club.on small{color:var(--page) !important}
+.club.on::before{background:var(--red) !important}
+body.dark .club.on{background:var(--card) !important; border-color:var(--card) !important}
+body.dark .club.on h3,body.dark .club.on b,body.dark .club.on p,body.dark .club.on span{color:var(--ink) !important}
+.addclub{background:var(--red); color:var(--page); clip-path:none !important; letter-spacing:.16em}
+
+/* ---------- sign in ---------- */
+.auth-stage,.auth-left,.auth-right,.auth-field{
+  background-color:var(--page) !important; background-image:none !important;
+}
+.auth-field{border-left:1px solid var(--line)}
+.auth-field .stripes{display:none}
+.auth-field .lines{position:absolute; inset:0; display:block}
+.auth-field .lines i{position:absolute; background:none; border:0}
+.auth-field .lines .half{left:50%; top:0; width:1px; height:100%; background:var(--red); opacity:.4}
+.auth-field .lines .circle{left:50%; top:50%; transform:translate(-50%,-50%); width:min(46%,300px); aspect-ratio:1; border:1px solid var(--red); border-radius:50%; opacity:.4}
+.auth-field .lines .box-l{left:0; top:28%; width:16%; height:44%; border:1px solid var(--red); opacity:.4}
+.auth-field .lines .box-r{right:0; top:28%; width:16%; height:44%; border:1px solid var(--red); opacity:.4}
+.auth-ticker{background:var(--ink); color:var(--page)}
+.auth-fixture{color:rgba(242,233,216,.7)}
+.auth-fixture b{color:var(--page)}
+.auth-clock{color:var(--page)}
+.auth-stats{background:var(--ink); color:var(--page)}
+.auth-stats span{color:rgba(242,233,216,.62)}
+.auth-stats div{border-right:1px solid rgba(242,233,216,.18)}
+.auth-slab{background:var(--red); color:var(--page)}
+.auth-slab .sq{background:var(--page)}
+.auth-card{background:var(--card2); border:1px solid var(--line)}
+.auth-flag-ribbon{background:var(--red); color:var(--page)}
+.auth-flag-body{background:var(--card2)}
+.auth-submit{width:100%}
+
+/* ---------- mobile bottom bar ---------- */
+.mtabs a.on::after{left:8%; right:8%}
+.mtop select,.mtop .role-select{border:0; border-bottom:1px solid var(--ink); background:none; color:var(--ink); border-radius:0}
+
+/* ================= pass 3 ================= */
+
+/* nothing is notched: editorial is ruled, not cut */
+*{clip-path:none !important}
+
+/* the coach instruction band */
+.coach-band{background:var(--red) !important; color:var(--page) !important; border:0 !important}
+.coach-band .k{opacity:.8; font-family:var(--display); letter-spacing:.2em}
+.coach-band h3{color:var(--page) !important; font-family:var(--display); letter-spacing:.01em}
+.coach-band .btn{background:var(--page) !important; color:var(--red) !important; border:0 !important; font-family:var(--display); letter-spacing:.14em; text-transform:uppercase}
+body.dark .auth-flag-body{background:var(--card2) !important}
+body.dark .coach-band{background:var(--card) !important; color:var(--ink) !important}
+body.dark .coach-band h3{color:var(--ink) !important}
+body.dark .coach-band .btn{background:var(--red) !important; color:var(--page) !important}
+
+/* segmented controls read as ruled tabs, not filled chips */
+.camera-buttons button[aria-pressed='true']{background:var(--ink) !important; color:var(--page) !important; border-color:var(--ink) !important}
+.chipf[aria-pressed='true']{background:var(--ink) !important; border-color:var(--ink) !important; color:var(--page) !important}
+.crow[aria-pressed='true'],.mrow2[aria-pressed='true']{background:var(--card2) !important; box-shadow:inset 2px 0 0 var(--red) !important}
+.tbar[data-bar-type]:focus-visible{outline-color:var(--red)}
+
+/* any leftover navy surface becomes ink or paper */
+.btn{font-family:var(--display)}
+.coach-tabs a.on{background:var(--ink) !important; border-color:var(--ink) !important; color:var(--page) !important}
+body.dark .coach-tabs a.on{background:var(--card) !important; border-color:var(--card) !important; color:var(--ink) !important}
+.coach-tabs a{font-family:var(--display); letter-spacing:.1em}
+
+/* ---------- Arabic club name (Aref Ruqaa, matching the crest script) ---------- */
+@font-face{
+  font-family:'Aref Ruqaa';
+  src:url('fonts/ArefRuqaa-Bold.woff2') format('woff2');
+  font-weight:700; font-style:normal; font-display:swap;
+}
+body[data-club-ar]:has(.role-select option[value="club"]:checked) #role-stage .hero-title::after,
+body[data-club-ar]:has([data-switch-role="club"][aria-pressed="true"]) #role-stage .mbody > h1::before{
+  content:var(--club-ar, "");
+  font-family:'Aref Ruqaa',Georgia,serif; font-weight:700;
+  color:var(--ink); direction:rtl; text-transform:none; letter-spacing:0;
+}
+body[data-club-ar]:has(.role-select option[value="club"]:checked) #role-stage .hero-title::after{
+  position:absolute; right:26px; top:46px; font-size:62px; line-height:1;
+}
+body[data-club-ar]:has([data-switch-role="club"][aria-pressed="true"]) #role-stage .mbody > h1::before{
+  display:block; font-size:42px; line-height:1.25; margin:0 0 -2px;
+}
+
+/* ---------- club motif: the club's own emblem, faint, behind the page ---------- */
+body[data-club] .stage .pitch{
+  background-image:var(--club-motif, none);
+  background-repeat:no-repeat;
+  background-size:min(46%, 560px) auto;
+  background-position:left 5% bottom 4%;
+}
+html[dir="rtl"] body[data-club] .stage .pitch{
+  background-position:right 5% bottom 4%;
+}
+body[data-club] .mbody{
+  background-image:var(--club-motif, none);
+  background-repeat:no-repeat;
+  background-size:min(62%, 260px) auto;
+  background-position:center 58%;
+}
+
+/* ---------- language switch ---------- */
+.lang-toggle{
+  font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.12em;
+  background:transparent; color:var(--ink); border:1px solid var(--line);
+  padding:6px 12px; margin:0 12px 0 0; cursor:pointer; text-transform:none;
+}
+.lang-toggle:hover{border-color:var(--ink)}
+html[dir="rtl"] .lang-toggle{margin:0 0 0 12px}
+html[dir="rtl"] body{font-family:'Cairo','Segoe UI',system-ui,sans-serif}
+html[dir="rtl"] .hero-title h1,html[dir="rtl"] .pagehead h1,html[dir="rtl"] .wnav nav a,
+html[dir="rtl"] .mbody h1{letter-spacing:0}
+
+/* the fixed-width artboard status bar is absolutely positioned off the right
+   edge in LTR; mirrored to the left it would poke into view on a phone, so it
+   keeps its original anchoring inside the mobile stage */
+html[dir="rtl"] .mbody > .statusbar,
+html[dir="rtl"] .mstage > .statusbar{
+  right:auto; left:0;
+}
+
+/* Arabic labels are longer than the English ones; flex tiles must be allowed
+   to shrink or the third tile runs off the phone's right edge */
+.mtiles .mtile{min-width:0}
+.mtiles .mtile span{overflow-wrap:anywhere}
+
+/* the calligraphic club name is a companion to the Latin headline: in the
+   Arabic view the headline already says the name, so it would read twice */
+/* in Arabic the calligraphic name IS the headline's name: the Latin line is
+   dropped there, so the panel still shows one club name, not two */
+html[dir="rtl"] body[data-club-ar] #role-stage .hero-title::after{
+  font-size:70px; top:38px;
+}
+/* Arabic small labels must not carry the Latin tracking: at 10-11px the
+   spacing breaks the letter joins and the madda on آ collapses */
+html[dir="rtl"] .rail .sec,
+html[dir="rtl"] .statusbar,
+html[dir="rtl"] .mtag,
+html[dir="rtl"] .mlabel span,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .tag,
+html[dir="rtl"] .wnav nav a{
+  letter-spacing:0;
+}
+/* the display face is Latin-only: Arabic inside it fell back glyph by glyph,
+   which dropped the madda on آ and thinned the joins */
+html[dir="rtl"] .rail .sec,
+html[dir="rtl"] .rail .sec span,
+html[dir="rtl"] .statusbar,
+html[dir="rtl"] .mtag,
+html[dir="rtl"] .mlabel span,
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .tag,
+html[dir="rtl"] .wnav nav a,
+html[dir="rtl"] .statcard .r span,
+html[dir="rtl"] .actionbar .c span,
+html[dir="rtl"] .mtile span,
+html[dir="rtl"] .mnav a{
+  font-family:'Cairo','Segoe UI',system-ui,sans-serif;
+}
+
+/* ================= the front door ================= */
+/* The editorial skin starts after sign-in. The sign-in and application screens
+   keep the RE:PLAY brand treatment they had before the restyle: pitch ground,
+   white clipped card, yellow slab, navy ink, brand red/yellow/green.
+   Same fields, same wording, same behaviour - only the skin of those screens. */
+
+body[data-auth='1']{
+  --page:#FFFFFF; --panel:#F4F6FB; --panel2:#F9FAFD; --card:#E9F2ED; --card2:#FFFFFF;
+  --navy:#0B1226; --ink:#1A2340; --muted:#6B7690; --dim:#9AA3B8;
+  --line:rgba(11,18,38,.10);
+  --red:#E8112D; --yellow:#FFD200; --green:#00C46A; --blue:#4C9BFF;
+  --pitch:#0D7743; --pitch2:#0A5734;
+  --paper:#FFFFFF; --hair:rgba(11,18,38,.10); --accent:#E8112D;
+  --display:Inter,"Segoe UI",system-ui,sans-serif;
+  --body:Inter,"Segoe UI",system-ui,sans-serif;
+  --serif:Inter,"Segoe UI",system-ui,sans-serif;
+}
+
+body[data-auth='1'] .auth-stage{
+  background-color:#0D7743 !important;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 46px,rgba(0,0,0,0) 46px 92px) !important;
+}
+body[data-auth='1'] .auth-left,
+body[data-auth='1'] .auth-right,
+body[data-auth='1'] .auth-field{background-color:transparent !important; background-image:none !important}
+body[data-auth='1'] .auth-field{border-left:0}
+body[data-auth='1'] .auth-field .stripes{display:flex}
+body[data-auth='1'] .auth-field .lines{display:none}
+
+body[data-auth='1'] .auth-card{
+  background:#FFFFFF; border:0; box-shadow:0 26px 64px rgba(3,18,10,.30);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%) !important;
+}
+body[data-auth='1'] .auth-card h1{
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-weight:900;
+  letter-spacing:-.02em; line-height:.94; color:#0B1226;
+}
+body[data-auth='1'] .auth-card h1 em{color:#D8A800; font-weight:900}
+body[data-auth='1'] .auth-copy,
+body[data-auth='1'] .auth-card .auth-copy{color:#6B7690; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-slab{background:#FFD200; color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-slab .sq{background:#0B1226}
+body[data-auth='1'] .auth-form label{
+  color:#6B7690; font-size:12px; font-weight:800; letter-spacing:.08em;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif;
+}
+body[data-auth='1'] .auth-form input,
+body[data-auth='1'] .auth-card .auth-form input{
+  background:#FFFFFF; border:1px solid rgba(11,18,38,.10); border-radius:0; height:44px;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-size:inherit; color:#0B1226;
+}
+body[data-auth='1'] .auth-form input:focus,
+body[data-auth='1'] .auth-card .auth-form input:focus{border-color:#FFD200; box-shadow:inset 0 0 0 1px #FFD200}
+body[data-auth='1'] .auth-switch,
+body[data-auth='1'] .auth-card .auth-switch{color:#6B7690; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-switch button,
+body[data-auth='1'] .auth-card .auth-switch button{color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif; letter-spacing:0}
+body[data-auth='1'] .auth-demo{border-top:1px solid rgba(11,18,38,.10); color:#6B7690}
+body[data-auth='1'] .auth-demo b{color:#E8112D; letter-spacing:.16em}
+body[data-auth='1'] .auth-demo em{color:#0B1226}
+body[data-auth='1'] .auth-error{color:#E8112D; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-dots button{background:rgba(11,18,38,.10)}
+body[data-auth='1'] .auth-dots button.on{background:#FFD200}
+
+body[data-auth='1'] .auth-ticker{background:rgba(4,26,16,.62); color:#FFFFFF; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-live{background:#E8112D}
+body[data-auth='1'] .auth-fixture{color:rgba(255,255,255,.72)}
+body[data-auth='1'] .auth-fixture b{color:#FFFFFF}
+body[data-auth='1'] .auth-clock{color:#FFD200; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-stats{background:rgba(4,26,16,.62); color:#FFFFFF}
+body[data-auth='1'] .auth-stats span{color:rgba(255,255,255,.62)}
+body[data-auth='1'] .auth-stats div{border-right:1px solid rgba(255,255,255,.12)}
+body[data-auth='1'] .auth-flag-ribbon{
+  background:#FFD200; color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif; letter-spacing:.14em;
+}
+body[data-auth='1'] .auth-flag-body{background:#FFFFFF; border:0}
+body[data-auth='1'] .auth-flag-body .c b{color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-flag-body .c span{color:#6B7690}
+body[data-auth='1'] .auth-submit{width:100%; background:#E8112D; color:#FFFFFF}
+
+/* ---------- the club's own identity on the pitch ---------- */
+/* the kit pattern sits behind the page; the monogram stands in for a club that
+   has no vector emblem yet. Both come from the club row, so a new club needs
+   no code to look like itself. */
+body[data-club] .stage .pitch::before{
+  content:""; position:absolute; inset:0;
+  background-image:var(--club-pattern, none);
+  pointer-events:none; z-index:0;
+}
+body[data-club] .stage .pitch::after{
+  content:var(--club-crest, "");
+  position:absolute; right:4%; bottom:4%;
+  font-family:var(--display); font-weight:700;
+  font-size:min(15vw, 200px); line-height:.8; letter-spacing:-.03em;
+  color:var(--red); opacity:.055; pointer-events:none; z-index:0;
+}
+
+/* ---------- a chart bar answers a finger ---------- */
+.chart i[data-value], .spark i[data-value]{cursor:pointer}
+.chart i[data-value]:focus-visible, .spark i[data-value]:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+.chart-tip{
+  position:fixed; z-index:140; transform:translateX(-50%);
+  background:var(--ink); color:var(--page);
+  font-family:var(--display); font-size:11px; letter-spacing:.12em;
+  padding:5px 9px; white-space:nowrap; opacity:0; pointer-events:none;
+  transition:opacity .12s ease;
+}
+.chart-tip.on{opacity:1}
+
+/* the phone carries the same club pattern, behind the same content */
+body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
+
+/* ---------- one shell, one column ---------- */
+/* above the artboard width the whole shell - header, stage and status bar -
+   centres with equal gutters, so the page never ends in a band on one side. */
+@media (min-width:1441px){
+  .site-header.wnav{max-width:1441px;margin-inline:auto;border-inline:1px solid var(--line)}
+  .site-pages{max-width:1441px;margin-inline:auto;width:100%}
+  #role-stage[data-fixed]{margin-inline:auto}
+  .site-pages .statusbar{max-width:1441px;margin-inline:auto}
+}
+
+/* below the artboard width the header has less room: shrink the mark and the
+   nav so the wordmark and the first link never sit on top of each other */
+@media (max-width:1439px){
+  .site-header.wnav{column-gap:10px}
+  .site-header.wnav .logo{width:128px}
+  .site-header.wnav nav{gap:4px;min-width:0;overflow:hidden}
+  .site-header.wnav nav a{width:clamp(70px,8.6vw,118px);font-size:clamp(10.5px,1.1vw,12.5px)}
+}
+
+/* ---------- upcoming fixtures ----------
+   the played matches keep the top of the Matches screen; SportScore's next
+   fourteen days sit under them as a quiet strip, ruled like the rest of the
+   editorial page rather than boxed like a card */
+.fixture-strip{grid-column:1/-1;margin-top:12px;border-top:2px solid var(--ink);padding-top:14px;min-width:0}
+.fixture-strip[hidden]{display:none}
+.fixture-strip .fx-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:6px}
+.fixture-strip .fx-note{font:600 10.5px/1.3 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-list{list-style:none;margin:0;padding:0}
+.fx-row{display:grid;grid-template-columns:78px 56px minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.fx-row:last-child{border-bottom:0}
+.fx-day{font:600 10.5px/1.3 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.fx-time{font-family:var(--display,Oswald),sans-serif;font-size:15px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.fx-opp{font-weight:700;color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-opp b{color:var(--accent);margin-inline-start:8px}
+.fx-comp{font:600 10px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
+.fx-row.is-done .fx-opp{font-weight:600;color:var(--muted)}
+.fx-sub{margin:16px 0 4px;font:700 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fx-empty{margin:6px 0 2px;font-size:13.5px;color:var(--muted)}
+.fx-loading{display:inline-block;padding:4px 0;font:600 11px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.fixture-strip .fx-foot{margin-top:10px;display:flex;justify-content:flex-end}
+.fixture-strip .fx-foot a{font:600 10px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px}
+.fixture-strip .fx-foot a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+@media (max-width:899px){
+  .fixture-strip{margin-top:8px;grid-column:1/-1}
+  .fx-row{grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0}
+  .fx-day{grid-column:1;grid-row:1}
+  .fx-time{grid-column:2;grid-row:1;text-align:right;font-size:14px}
+  .fx-opp{grid-column:1;grid-row:2;font-size:14.5px}
+  .fx-comp{grid-column:1/-1;grid-row:3;max-width:none;white-space:normal}
+  .fixture-strip .fx-foot{justify-content:flex-start}
+}
+
+/* a club with no imported matches says so where the results would be, instead
+   of printing another club's sample results */
+.finding-empty{padding:20px 0;border-bottom:1px solid var(--line)}
+.finding-empty h4{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.finding-empty p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+/* the crest on each fixture row, and the detail that opens under it */
+.fx-opp{display:flex;align-items:center;gap:9px;min-width:0}
+.fx-crest{width:18px;height:18px;object-fit:contain;flex:none;filter:grayscale(.15)}
+.fx-crest.is-empty{display:inline-block;width:18px;height:18px}
+.fx-opp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-row{cursor:pointer}
+.fx-row.is-open{background:rgba(23,18,14,.03)}
+.fx-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-detail{list-style:none;border-bottom:1px solid var(--line);padding:2px 0 14px}
+.fx-detail-in{padding:12px 0 0;max-width:720px}
+.fx-d-head{display:flex;align-items:center;gap:14px;justify-content:flex-start}
+.fx-d-side{display:flex;align-items:center;gap:8px;min-width:0}
+.fx-d-side b{font-size:14px;color:var(--ink)}
+.fx-d-side .fx-crest{width:26px;height:26px}
+.fx-d-score{font-family:var(--display,Oswald),sans-serif;font-size:20px;color:var(--ink);padding:0 4px;white-space:nowrap}
+.fx-d-meta{margin:10px 0 0;font:600 10.5px/1.5 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fx-events{list-style:none;margin:12px 0 0;padding:0}
+.fx-ev{display:grid;grid-template-columns:42px 118px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(23,18,14,.07);font-size:13px;color:var(--ink)}
+.fx-ev-min{font:600 11px/1 Inter,sans-serif;color:var(--muted)}
+.fx-ev-type{font:600 10px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.fx-ev-type svg{width:12px;height:12px;margin-inline-end:5px;vertical-align:-2px}
+.fx-ev-who i{font-style:normal;color:var(--muted);font-size:11px}
+.fx-ev.is-goal .fx-ev-type{color:var(--accent)}
+.fx-ev b{font-size:12px;color:var(--accent)}
+.fx-stats{list-style:none;margin:12px 0 0;padding:0}
+.fx-stat{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:baseline;padding:4px 0;font-size:12px;color:var(--ink)}
+.fx-stat span{text-align:center;font:600 10px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fx-stat b:last-child{text-align:right}
+.fx-d-empty{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.fx-d-credit{margin:12px 0 0}
+.fx-d-credit a{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;border-bottom:1px solid var(--hair)}
+@media (max-width:899px){
+  .fx-d-head{gap:8px;flex-wrap:wrap}
+  .fx-d-side b{font-size:13px}
+  .fx-ev{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:'min who score' 'type type score';column-gap:10px;row-gap:3px}
+  .fx-ev-min{grid-area:min}
+  .fx-ev-who{grid-area:who}
+  .fx-ev-type{grid-area:type;white-space:normal}
+  .fx-ev b{grid-area:score;align-self:start}
+}
+
+/* ---------- the Matches screen, designed ----------
+   the next fixture is a card, the list is grouped by day, results carry the
+   outcome in the club's own accent, and nothing here is neutral grey */
+.fx-hero-crests{display:flex;align-items:center;gap:10px;margin-top:16px}
+.fx-hero-crests[hidden]{display:none}
+.fx-crest.is-lg{width:52px;height:52px}
+.fx-vs{font:600 10px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fx-hero-title{font-size:clamp(22px,2.1vw,30px);line-height:1.06;letter-spacing:-.01em;font-family:var(--display,Oswald),sans-serif;text-transform:uppercase;color:var(--ink)}
+
+.fx-daygroup{margin-top:14px}
+.fx-daygroup:first-child{margin-top:6px}
+.fx-dayhead{display:flex;align-items:center;gap:12px;padding:6px 0 4px}
+.fx-dayhead span{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.fx-dayhead i{flex:1;height:1px;background:var(--hair)}
+.fx-row{grid-template-columns:56px minmax(0,1fr) minmax(0,.9fr);border-bottom:1px solid rgba(23,18,14,.07);padding:8px 0}
+.fx-row:last-child{border-bottom:0}
+.fx-time{font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--ink)}
+.fx-opp-name{font-weight:700;font-size:14.5px}
+.fx-row.is-done{background:none}
+.fx-chip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:2px;font:700 11px/1 Inter,sans-serif;letter-spacing:.02em}
+/* the outcome reads by colour in both palettes: win green, draw yellow, loss red */
+.fx-chip.is-w{background:#00B765;color:#092653}
+.fx-chip.is-d{background:#FFB21E;color:#092653;box-shadow:none}
+.fx-chip.is-l{background:#E90436;color:#FFFFFF}
+.fx-result{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;color:var(--ink)}
+.fx-result b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-result i{font-style:normal;font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--accent);white-space:nowrap}
+.fx-sub{margin:22px 0 2px;color:var(--accent);border-bottom:1px solid var(--hair);padding-bottom:6px}
+.fx-detail{border-bottom:1px solid var(--hair);background:rgba(23,18,14,.02)}
+.fx-detail-in{padding:14px 0 16px;max-width:720px}
+.fx-d-score{color:var(--accent)}
+.fx-d-meta{color:var(--muted)}
+.fx-d-credit a{color:var(--accent);border-bottom-color:var(--accent)}
+.fx-ev.is-goal .fx-ev-type{color:var(--accent)}
+
+@media (max-width:899px){
+  .fx-crest.is-lg{width:36px;height:36px}
+  .fx-row{grid-template-columns:44px minmax(0,1fr);row-gap:3px}
+  .fx-opp{grid-column:1/-1;grid-row:1}
+  .fx-time{grid-column:1;grid-row:2;font-size:13px}
+  .fx-comp{grid-column:2;grid-row:2;text-align:right;max-width:none;white-space:normal}
+  .fx-result{flex-wrap:wrap;gap:6px}
+  .fx-result b{max-width:45%}
+  .fx-row.is-done{grid-template-columns:28px minmax(0,1fr);row-gap:4px}
+  .fx-row.is-done .fx-chip{grid-column:1;grid-row:1;align-self:center}
+  .fx-row.is-done .fx-result{grid-column:2;grid-row:1}
+  .fx-row.is-done .fx-comp{grid-column:2;grid-row:2;text-align:left}
+}
+
+/* ---------- fixture cards ----------
+   one compact card per match, in the same family as the NEXT MATCH card but
+   never competing with it: rules and type only, no fills, no shadows */
+.fx-cards{display:grid;grid-template-columns:1fr;gap:8px;list-style:none;margin:10px 0 0;padding:0}
+.fx-mcard{display:grid;grid-template-columns:84px auto minmax(0,1fr) auto;grid-template-areas:'top crests name comp';align-items:center;column-gap:16px;row-gap:2px;padding:11px 14px;border:1px solid var(--hair);background:var(--card2);cursor:pointer;text-align:start;min-width:0}
+.fx-mcard:hover,.fx-mcard:focus-visible{border-color:var(--accent);background:var(--card);outline:none}
+.fx-mcard.is-open{border-color:var(--accent);background:var(--card)}
+.fx-mc-top{grid-area:top;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.fx-mc-top b{font-family:var(--display,Oswald),sans-serif;font-size:16px;letter-spacing:.02em;color:var(--ink)}
+.fx-mc-top i{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-style:normal}
+.fx-mc-crests{grid-area:crests;display:flex;align-items:center;gap:8px}
+.fx-crest.is-card{width:24px;height:24px}
+.fx-mc-vs{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-mc-score{font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--accent);white-space:nowrap}
+.fx-mc-name{grid-area:name;font-weight:700;font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-mc-name i{font-style:normal;font-family:var(--display,Oswald),sans-serif;color:var(--accent);font-size:13px}
+.fx-mc-comp{grid-area:comp;text-align:right;font:600 9.5px/1.3 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-detail{grid-column:1/-1;list-style:none;border:1px solid var(--accent);border-top:0;margin-top:-9px;background:var(--card2)}
+.fx-detail-in{padding:12px 12px 14px;max-width:720px}
+@media (max-width:899px){
+  .fx-cards{gap:8px}
+  .fx-mcard{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'top crests' 'name name' 'comp comp';
+    row-gap:6px;column-gap:10px;padding:10px 12px}
+  .fx-mc-top{flex-direction:row;align-items:baseline;gap:8px}
+  .fx-mc-name{font-size:13px}
+  .fx-mc-comp{text-align:left}
+}
+@media (max-width:420px){
+  .fx-cards{grid-template-columns:1fr}
+}
+
+/* ---------- full match view ---------- */
+body.fx-mv-open{overflow:hidden}
+.fx-mv{position:fixed;inset:0;z-index:90;background:var(--page);overflow-y:auto;overscroll-behavior:contain}
+.fx-mv-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:11px 22px;background:var(--page);border-bottom:1px solid var(--ink)}
+.fx-mv-back{appearance:none;border:1px solid var(--ink);background:none;color:var(--ink);font:600 10.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+.fx-mv-back:hover{border-color:var(--accent);color:var(--accent)}
+.fx-mv-crumb{font:600 10px/1 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-mv-credit{margin-inline-start:auto;font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;white-space:nowrap}
+.fx-mv-credit:hover{color:var(--accent)}
+.fx-mv-in{max-width:1040px;margin:0 auto;padding:24px 22px 70px}
+.fx-mv-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.fx-mv-side{display:flex;align-items:center;gap:12px;min-width:0}
+.fx-mv-side b{font:600 21px/1.1 Oswald,Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.fx-mv-side.is-away{justify-content:flex-end;text-align:end}
+.fx-mv-mid{text-align:center}
+.fx-mv-score{font:600 30px/1 Oswald,Inter,sans-serif;letter-spacing:.02em;color:var(--accent)}
+.fx-mv-meta{margin:12px 0 0;font:600 10px/1.5 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:14px}
+[dir="rtl"] .fx-mv-meta{text-align:right}
+.fx-mv-tabs{display:flex;gap:26px;margin:0 0 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.fx-mv-tabs::-webkit-scrollbar{display:none}
+.fx-mv-tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:12px 0 10px;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap}
+.fx-mv-tab:hover{color:var(--ink)}
+.fx-mv-tab.is-on{color:var(--ink);border-bottom-color:var(--accent)}
+.fx-mv-body{min-height:180px}
+.fx-mv-foot{margin:26px 0 0;padding-top:12px;border-top:1px solid var(--line);text-align:end}
+.fx-mv-foot a{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.fx-crest.is-row{width:16px;height:16px}
+
+/* the pitch: two halves, their own goal at each end, the formation string
+   deciding the lines */
+.fx-pitch{position:relative;display:flex;flex-direction:column;gap:0;background:rgba(0,183,101,.07);border:1px solid var(--hair);padding:14px 12px;min-height:540px}
+.fx-pitch::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(0,183,101,.4)}
+.fx-pitch::after{content:"";position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border:1px solid rgba(0,183,101,.4);border-radius:50%}
+.fx-pitch-half{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:12px 4px}
+.fx-pitch-rows{display:flex;flex-direction:column;justify-content:space-around;height:100%;gap:8px}
+.fx-pitch-row{display:flex;justify-content:space-around;align-items:flex-start;gap:6px}
+.fx-pitch-tag{position:absolute;top:2px;inset-inline-start:6px;font:600 8.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,90,50,.6)}
+.fx-pitch-half.is-home .fx-pitch-tag{top:auto;bottom:2px}
+.fx-pl{display:flex;flex-direction:column;align-items:center;gap:3px;width:66px;min-width:0}
+.fx-pl-photo{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;overflow:hidden;border:1px solid var(--hair);background:var(--card2)}
+.fx-pl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fx-pl-photo b{font:700 12px/1 Oswald,Inter,sans-serif;color:var(--muted)}
+.fx-pl-name{font:600 9.5px/1.15 Inter,sans-serif;letter-spacing:.02em;color:var(--ink);text-align:center;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-pl-cap{font-style:normal;font-size:8px;color:var(--accent);margin-inline-start:2px}
+.fx-pl-cards{display:flex;gap:2px}
+.fx-mk{display:inline-block;width:6px;height:9px;border-radius:1px}
+.fx-mk.is-y{background:#FFB21E}
+.fx-mk.is-r{background:#E90436}
+
+.fx-lineup-subs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+.fx-subs-col h4{margin:0 0 8px;font:600 11px/1 Oswald,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.fx-subs{list-style:none;margin:0;padding:0}
+.fx-subs li{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(23,18,14,.07);font-size:12.5px}
+.fx-sub-min{font:600 10px/1 Inter,sans-serif;color:var(--muted)}
+.fx-sub-in{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-sub-out{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-sub-none{display:block;color:var(--dim);font-size:12px;border:0}
+.fx-subs li.fx-subs-head{border-bottom:1px solid var(--hair);font:600 8.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-bottom:6px}
+.fx-subs li.fx-subs-head span:nth-child(2),.fx-subs li.fx-subs-head span:nth-child(3){font-weight:600}
+
+/* the league table */
+.fx-tablewrap{overflow-x:auto}
+.fx-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.fx-table th{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:end;padding:0 8px 8px;border-bottom:1px solid var(--ink)}
+.fx-table th:nth-child(2){text-align:start}
+.fx-table td{padding:8px;border-bottom:1px solid rgba(23,18,14,.07);text-align:end;color:var(--ink)}
+.fx-table td.c-pos{color:var(--muted);font-weight:600;width:34px}
+.fx-table td.c-team{text-align:start;display:flex;align-items:center;gap:8px;min-width:170px}
+.fx-table td.c-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-table td.c-pts{font-weight:700}
+.fx-table tr.is-club td{background:rgba(176,21,43,.06)}
+.fx-table tr.is-club td.c-team span{font-weight:700}
+.fx-table-note{margin:10px 0 0;font:600 9.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+/* head to head */
+.fx-h2h-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:14px 0}
+.fx-h2h-sum div{display:flex;flex-direction:column;gap:4px}
+.fx-h2h-sum b{font:600 24px/1 Oswald,Inter,sans-serif;color:var(--ink)}
+.fx-h2h-sum span{font:600 9.5px/1.3 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.fx-h2h-list{list-style:none;margin:14px 0 0;padding:0}
+.fx-h2h-list li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(23,18,14,.07);font-size:12.5px}
+.fx-h2h-date{font:600 10px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--muted)}
+.fx-h2h-teams b{color:var(--accent)}
+.fx-h2h-comp{font:600 9px/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:end}
+
+@media (max-width:899px){
+  .fx-mv-bar{padding:10px 14px;gap:10px}
+  .fx-mv-in{padding:18px 14px 60px}
+  .fx-mv-head{grid-template-columns:1fr auto 1fr;gap:10px}
+  .fx-mv-side{flex-direction:column;gap:6px;text-align:center}
+  .fx-mv-side.is-away{justify-content:flex-start;flex-direction:column-reverse}
+  .fx-mv-side b{font-size:13px;line-height:1.2;max-width:110px}
+  .fx-mv-score{font-size:24px}
+  .fx-crest.is-lg{width:36px;height:36px}
+  .fx-mv-tabs{gap:18px}
+  .fx-pitch{min-height:430px;padding:10px 6px}
+  .fx-pl{width:44px}
+  .fx-pl-photo{width:28px;height:28px}
+  .fx-pl-name{font-size:8.5px;max-width:44px}
+  .fx-lineup-subs{grid-template-columns:1fr;gap:16px}
+  .fx-h2h-sum{grid-template-columns:repeat(2,1fr);gap:10px}
+  .fx-h2h-list li{grid-template-columns:74px minmax(0,1fr);row-gap:2px}
+  .fx-h2h-comp{grid-column:2;text-align:start}
+  .fx-table .c-wdl{display:none}
+  .fx-table td.c-team{min-width:120px}
+}
+
+/* ---------- quiet placeholders while a request is in flight ---------- */
+.fx-skel{animation:fx-skel-breath 1.8s ease-in-out infinite}
+.fx-skel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fx-skel-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(9,38,83,.08)}
+.fx-skel-block{width:36px;height:22px;border-radius:2px;background:rgba(9,38,83,.09)}
+.fx-skel-lines{display:grid;gap:7px}
+.fx-skel-line{display:block;height:9px;border-radius:2px;background:rgba(9,38,83,.11)}
+.fx-skel-line.is-dim{background:rgba(9,38,83,.06)}
+.fx-skel-line.is-name{width:82%}
+.fx-skel-line.is-num{width:16px;margin-inline-start:auto}
+.fx-skel-line.is-stat{display:inline-block;width:34px;height:22px}
+.fx-skel-line.is-cap{display:inline-block;width:58px;height:8px;background:rgba(9,38,83,.07)}
+.fx-skel-line.is-comp{display:block;width:64px;margin-inline-start:auto}
+.fx-skel-crest{width:18px;height:18px;border-radius:50%;background:rgba(9,38,83,.10);flex:none}
+.fx-skel.is-table .fx-table td .fx-skel-line{margin-inline-start:auto}
+.fx-skel.is-table .fx-table td.c-pos .fx-skel-line{width:14px;margin-inline-start:0}
+.fx-skel.is-table .fx-table td.c-team .fx-skel-line{margin-inline-start:0}
+.fx-skel.is-pitch .fx-pitch{background:rgba(0,183,101,.06)}
+.fx-pl-photo.is-skel{background:rgba(9,38,83,.10);border-color:rgba(9,38,83,.08)}
+.fx-pl-name.is-skel{display:block;width:34px;height:8px;border-radius:2px;background:rgba(9,38,83,.10)}
+.fx-skel.is-h2h .fx-h2h-sum b .fx-skel-line,.fx-skel.is-h2h .fx-h2h-sum span .fx-skel-line{background:rgba(9,38,83,.11)}
+.fx-skel.is-h2h .fx-h2h-sum div>span{display:block}
+@keyframes fx-skel-breath{0%,100%{opacity:.62}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fx-skel{animation:none;opacity:.85}}
+@media (max-width:899px){
+  .fx-pl-name.is-skel{width:26px;height:7px}
+}
+
+/* ---------- settings ---------- */
+.fx-set{max-width:760px;margin:0 auto;padding:8px 0 40px}
+.fx-set-head{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:6px}
+.fx-set-eyebrow{display:block;font:600 9.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fx-set-title{font:600 34px/1.05 Oswald,Inter,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);margin:8px 0 0}
+.fx-set-group{border-bottom:1px solid var(--line);padding:18px 0}
+.fx-set-group h2{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.fx-set-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fx-set-copy{display:grid;gap:5px;min-width:0}
+.fx-set-copy b{font:600 15px/1.2 Inter,sans-serif;color:var(--ink)}
+.fx-set-copy span{font:400 12px/1.4 Inter,sans-serif;color:var(--muted)}
+.fx-set-opts{display:flex;gap:8px;flex-wrap:wrap}
+.fx-set-opts button{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--hair);padding:9px 14px;cursor:pointer}
+.fx-set-opts button:hover{border-color:var(--ink)}
+.fx-set-opts button.is-on{background:var(--ink);border-color:var(--ink);color:var(--card2)}
+.fx-set-signout{color:var(--accent);border-color:var(--accent)}
+.fx-set-signout:hover{background:var(--accent);color:#fff}
+.fx-set-slot:empty{display:none}
+@media (max-width:899px){
+  .fx-set{padding:4px 0 28px}
+  .fx-set-title{font-size:26px}
+  .fx-set-row{gap:12px}
+  .fx-set-opts{width:100%}
+  .fx-set-opts button{flex:1 1 auto;text-align:center}
+}
+
+/* a sixth nav item has to fit beside the wordmark without crowding it */
+.site-header.wnav nav[data-count="6"] a{width:clamp(72px,8.4vw,124px);font-size:clamp(10.5px,1.2vw,12.5px)}
+@media (max-width:1100px){.site-header.wnav nav[data-count="6"] a{width:72px;font-size:10px;letter-spacing:.06em}}
+
+/* Settings: a rail of sections beside the panels, the same active-tab marking
+   the rest of the app uses. On a phone the rail becomes a horizontal strip. */
+.fx-set-wrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 18px; }
+.fx-set-rail { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 78px; }
+.fx-set-rail button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border: 0; border-left: 2px solid transparent;
+  font: 600 11.5px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: pointer; text-align: start; }
+.fx-set-rail button.is-on { color: var(--ink); border-left-color: var(--red); }
+.fx-set-rail button:hover { color: var(--ink); }
+.fx-set-body { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+.fx-ico { width: 16px; height: 16px; flex: 0 0 16px; margin-inline-end: 8px; vertical-align: -3px; }
+.fx-set-copy b { display: flex; align-items: center; }
+.fx-set-group h2 { display: flex; align-items: center; }
+.fx-set-pass { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+.fx-set-pass label { display: flex; align-items: center; gap: 8px; flex: 1 1 280px; font-size: 13px; color: var(--ink); }
+.fx-set-pass input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--hair); background: var(--card2); font: 400 13px Inter, sans-serif; color: var(--ink); }
+.fx-set-note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.fx-set-note.is-bad { color: var(--red); }
+html[dir="rtl"] .fx-set-rail button { border-left: 0; border-right: 2px solid transparent; }
+html[dir="rtl"] .fx-set-rail button.is-on { border-right-color: var(--red); }
+
+/* reduce motion stops the animations and the transitions, nothing else */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+@media (max-width: 900px) {
+  .fx-set-wrap { grid-template-columns: 1fr; gap: 18px; }
+  .fx-set-rail { position: static; flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
+  .fx-set-rail button { border-left: 0; border-bottom: 2px solid transparent; padding: 8px 10px; white-space: nowrap; }
+  .fx-set-rail button.is-on { border-bottom-color: var(--red); }
+  html[dir="rtl"] .fx-set-rail button.is-on { border-right: 0; border-bottom-color: var(--red); }
+}
+
+/* the settings panel is wider than the single column it used to be, and a row
+   keeps its control on the right instead of dropping it under the label */
+.fx-set { max-width: 1060px; }
+.fx-set-row { flex-wrap: nowrap; }
+.fx-set-copy { flex: 1 1 auto; }
+.fx-set-opts { flex: 0 0 auto; }
+@media (max-width: 900px) {
+  .fx-set-row { flex-wrap: wrap; }
+  .fx-set-opts { width: 100%; }
+  .fx-set-opts button { flex: 1 1 auto; text-align: center; }
+}
+
+/* breathing room between the rows of a settings section */
+.fx-set-row + .fx-set-row { margin-top: 18px; }
+.fx-set-group h2 { margin-bottom: 16px; }
+
+/* on a phone the header is already tight: the size step must not push its
+   labels into each other, so the nav keeps its own size there */
+@media (max-width: 900px) {
+  html[data-uitext="large"] .site-header.wnav nav a { font-size: 11px; }
+  html[data-uitext="small"] .site-header.wnav nav a { font-size: 10px; }
+}
+
+/* ---------- phone header ----------
+   on a phone the wordmark and the session controls keep the top line, and the
+   destinations move to a bottom bar that scrolls sideways when a role has more
+   of them than fit - the same pattern the mobile shell already uses. Every
+   destination stays reachable, in English and in Arabic. */
+.site-header.wnav .nav-toggle { display: none; }
+@media (max-width: 760px) {
+  body { padding-bottom: 54px; }
+  .site-header.wnav { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 12px; }
+  .site-header.wnav .logo { width: 112px; height: auto; }
+  .site-header.wnav .nav-toggle { display: none !important; }
+  .site-header.wnav .right { margin-inline-start: auto; border-left: 0; padding-left: 0; gap: 8px; }
+  .site-header.wnav .right .live { display: none; }
+  .site-header.wnav .role-select { max-width: 88px; }
+  .site-header.wnav nav {
+    position: fixed; inset-inline: 0; bottom: 0; top: auto;
+    display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0; width: 100%;
+    background: var(--page); border-top: 2px solid var(--ink);
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    padding: 0; z-index: 70; transform: none;
+  }
+  .site-header.wnav nav::-webkit-scrollbar { display: none; }
+  .site-header.wnav nav a {
+    flex: 1 0 auto; width: auto; padding: 15px 11px 13px; font-size: 10.5px;
+    letter-spacing: .09em; white-space: nowrap; border: 0; text-align: center;
+  }
+  .site-header.wnav nav a.on::after {
+    content: ""; position: absolute; left: 8px; right: 8px; top: 0; bottom: auto;
+    height: 3px; background: var(--red);
+  }
+}
+
+/* the send markers in a feed row are real controls: same type as the label
+   they replace, no button chrome */
+.feed .row button.tc, .mrow button.mtag { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.feed .row button.tc:hover, .mrow button.mtag:hover { text-decoration: underline; }
+
+/* the results column while the source is still answering: a quiet line in the
+   page's own type, not a sentence in body copy */
+.fx-results-pending { font: 600 10px/1.4 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 16px 0; }
+
+/* the next-match card says nothing it cannot back: until the source answers it
+   shows one quiet line instead of a demo fixture */
+.fx-hero-awaiting { display: none; font: 600 10px/1.5 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0; }
+.workspace-card.is-awaiting .fx-hero-awaiting { display: block; }
+.workspace-card.is-awaiting [data-fx-hero-tag],
+.workspace-card.is-awaiting [data-fx-hero-value],
+.workspace-card.is-awaiting [data-fx-hero-title],
+.workspace-card.is-awaiting [data-fx-hero-note],
+.workspace-card.is-awaiting [data-fx-hero-crests],
+.workspace-card.is-awaiting .app-cta { display: none !important; }
+
+/* ---------- Analysis lab ---------- */
+.an-lab .an-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.an-stat { padding: 16px 18px 14px; border-inline-end: 1px solid var(--line); }
+.an-stat:last-child { border-inline-end: 0; }
+.an-stat b { display: block; font-family: var(--display, Oswald), sans-serif; font-size: 30px; line-height: 1; color: var(--ink); }
+.an-stat span { display: block; margin-top: 8px; font: 600 9.5px/1.3 Inter, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--dim); }
+.an-stat i { display: block; margin-top: 6px; font: 400 11.5px/1.4 Inter, sans-serif; font-style: normal; color: var(--muted); }
+.an-controls { display: flex; flex-wrap: wrap; gap: 14px 18px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.an-controls label { display: flex; flex-direction: column; gap: 6px; min-width: 150px; }
+.an-controls label span { font: 600 9.5px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.an-controls select { font: 600 12px/1 Inter, sans-serif; color: var(--ink); background: var(--card2); border: 1px solid var(--hair); padding: 9px 10px; }
+.an-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px; padding: 20px 0; align-items: start; }
+.an-pitch { margin: 0; }
+.an-svg { width: 100%; height: auto; display: block; }
+.an-pitch figcaption { margin-top: 8px; font: 600 10px/1.4 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.an-profile h3 { margin: 0 0 12px; font-family: var(--display, Oswald), sans-serif; font-size: 22px; color: var(--ink); }
+.an-profile dl { margin: 0; display: grid; gap: 8px; }
+.an-profile dl > div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--hair); padding-bottom: 7px; }
+.an-profile dt { font: 600 10px/1.4 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.an-profile dd { margin: 0; font: 600 12.5px/1.4 Inter, sans-serif; color: var(--ink); }
+.an-compare { margin-top: 20px; }
+.an-compare h4 { margin: 0 0 8px; font: 600 10px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.an-compare p { margin: 6px 0 0; font: 400 11.5px/1.4 Inter, sans-serif; color: var(--muted); }
+.an-note { margin: 10px 0 0; font: 400 11.5px/1.5 Inter, sans-serif; color: var(--muted); }
+.an-feed { padding: 18px 0 0; border-top: 2px solid var(--ink); }
+.an-feed h3 { margin: 0 0 14px; font: 600 10px/1 Inter, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--dim); }
+.an-feed-rows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.an-feed-row { border-inline-start: 2px solid var(--red); padding-inline-start: 10px; }
+.an-feed-row b { display: block; font-family: var(--display, Oswald), sans-serif; font-size: 24px; line-height: 1; color: var(--ink); }
+.an-feed-row span { display: block; margin-top: 6px; font: 400 11px/1.35 Inter, sans-serif; color: var(--muted); }
+@media (max-width: 900px) {
+  .an-lab .an-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .an-grid { grid-template-columns: 1fr; gap: 18px; }
+  .an-feed-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

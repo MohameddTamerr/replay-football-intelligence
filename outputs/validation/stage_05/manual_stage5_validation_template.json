@@ -1,0 +1,229 @@
+{
+  "disclaimer": "NOT GROUND TRUTH. Automated assessments for manual verification only.",
+  "stage": "stage_05_identity",
+  "sample_video": "data\\test\\sample_match.mp4",
+  "total_cases_sampled": 20,
+  "instructions": "Inspect team_overlay.mp4 and jersey_evidence_montage.jpg. Enter actual verified labels in user_* fields.",
+  "cases": [
+    {
+      "track_id": 1,
+      "class_name": "ball",
+      "proposed_team": "UNKNOWN",
+      "proposed_jersey": null,
+      "evidence_frames": 623,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 2,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": 4,
+      "evidence_frames": 9,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 3,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 400,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 4,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 243,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 5,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 163,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 6,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 115,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 7,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 49,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 8,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 127,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 9,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 105,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 10,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 340,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 11,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 184,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 12,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 154,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 13,
+      "class_name": "referee",
+      "proposed_team": "REFEREE",
+      "proposed_jersey": null,
+      "evidence_frames": 166,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 14,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 101,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 15,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 84,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 16,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 7,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 17,
+      "class_name": "referee",
+      "proposed_team": "REFEREE",
+      "proposed_jersey": null,
+      "evidence_frames": 97,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 18,
+      "class_name": "player",
+      "proposed_team": "TEAM_B",
+      "proposed_jersey": null,
+      "evidence_frames": 410,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 19,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 114,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_id": 20,
+      "class_name": "player",
+      "proposed_team": "TEAM_A",
+      "proposed_jersey": null,
+      "evidence_frames": 118,
+      "user_team_label": null,
+      "user_jersey_label": null,
+      "user_notes": null,
+      "user_approved": false
+    }
+  ]
+}

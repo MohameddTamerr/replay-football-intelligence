@@ -1,0 +1,32 @@
+{
+  "video_path": "data\\test\\known_true_replay.mp4",
+  "video_hash": null,
+  "frame_count": 2125,
+  "fps": 25.0,
+  "duration": 85.0,
+  "resolution": [
+    640,
+    360
+  ],
+  "number_of_cuts": 9,
+  "number_of_segments": 10,
+  "live_play_count": 5,
+  "replay_count": 1,
+  "non_play_count": 3,
+  "unknown_count": 1,
+  "analysis_eligible_duration_seconds": 52.56,
+  "excluded_duration_seconds": 32.44,
+  "confirmed_replay_segments": 1,
+  "confirmed_canonical_links": 1,
+  "candidate_links": 0,
+  "rejected_false_matches": 1,
+  "replay_detection_availability": "AVAILABLE",
+  "dinov2_model_identifier": "facebook/dinov2-small",
+  "runtime_breakdown": {
+    "cut_detection_seconds": 1.924,
+    "feature_extraction_seconds": 1.037,
+    "replay_matching_seconds": 122.596,
+    "total_seconds": 125.558
+  },
+  "configuration_hash": "d74cc123ab6b"
+}

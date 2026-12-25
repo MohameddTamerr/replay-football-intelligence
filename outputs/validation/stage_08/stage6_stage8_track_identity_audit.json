@@ -1,0 +1,119 @@
+{
+  "overall_status": "PASS",
+  "total_accept_events_audited": 7,
+  "track_id_preservation": "All Stage 8 player track IDs directly preserve Stage 6 Track IDs without renumbering.",
+  "events": [
+    {
+      "event_id": "act_b_0001",
+      "frame_id": 22,
+      "timestamp_ms": 880,
+      "action_class": "DRIVE",
+      "action_team": "TEAM_A",
+      "stage6_top_candidate": {
+        "track_id": 30,
+        "team_label": "TEAM_A",
+        "dist_m": 1.577
+      },
+      "stage8_inferred_state": "PLAYER_CONTROLLED",
+      "stage8_player_track_id": 30,
+      "stage8_nearest_player_track_id": 30,
+      "exact_match_status": "PASS"
+    },
+    {
+      "event_id": "act_b_0002",
+      "frame_id": 52,
+      "timestamp_ms": 2080,
+      "action_class": "PASS",
+      "action_team": "TEAM_A",
+      "stage6_top_candidate": {
+        "track_id": 30,
+        "team_label": "TEAM_A",
+        "dist_m": 1.298
+      },
+      "stage8_inferred_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "stage8_player_track_id": null,
+      "stage8_nearest_player_track_id": 30,
+      "exact_match_status": "PASS"
+    },
+    {
+      "event_id": "act_b_0003",
+      "frame_id": 126,
+      "timestamp_ms": 5040,
+      "action_class": "PASS",
+      "action_team": null,
+      "stage6_top_candidate": {
+        "track_id": 43,
+        "team_label": "TEAM_A",
+        "dist_m": 2.523
+      },
+      "stage8_inferred_state": "LOOSE_BALL",
+      "stage8_player_track_id": null,
+      "stage8_nearest_player_track_id": 43,
+      "exact_match_status": "PASS"
+    },
+    {
+      "event_id": "act_b_0004",
+      "frame_id": 170,
+      "timestamp_ms": 6800,
+      "action_class": "DRIVE",
+      "action_team": "TEAM_A",
+      "stage6_top_candidate": {
+        "track_id": 55,
+        "team_label": "TEAM_A",
+        "dist_m": 0.971
+      },
+      "stage8_inferred_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "stage8_player_track_id": null,
+      "stage8_nearest_player_track_id": 55,
+      "exact_match_status": "PASS"
+    },
+    {
+      "event_id": "act_b_0005",
+      "frame_id": 300,
+      "timestamp_ms": 12000,
+      "action_class": "PASS",
+      "action_team": "TEAM_A",
+      "stage6_top_candidate": {
+        "track_id": 88,
+        "team_label": "TEAM_A",
+        "dist_m": 0.455
+      },
+      "stage8_inferred_state": "PLAYER_CONTROLLED",
+      "stage8_player_track_id": 88,
+      "stage8_nearest_player_track_id": 88,
+      "exact_match_status": "PASS"
+    },
+    {
+      "event_id": "act_b_0007",
+      "frame_id": 680,
+      "timestamp_ms": 27200,
+      "action_class": "PASS",
+      "action_team": null,
+      "stage6_top_candidate": {
+        "track_id": 141,
+        "team_label": "TEAM_A",
+        "dist_m": 1.11
+      },
+      "stage8_inferred_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "stage8_player_track_id": null,
+      "stage8_nearest_player_track_id": 141,
+      "exact_match_status": "PASS"
+    },
+    {
+      "event_id": "act_b_0008",
+      "frame_id": 706,
+      "timestamp_ms": 28240,
+      "action_class": "PASS",
+      "action_team": null,
+      "stage6_top_candidate": {
+        "track_id": 98,
+        "team_label": "TEAM_A",
+        "dist_m": 1.275
+      },
+      "stage8_inferred_state": "TEAM_CONTROLLED_UNRESOLVED_PLAYER",
+      "stage8_player_track_id": null,
+      "stage8_nearest_player_track_id": 98,
+      "exact_match_status": "PASS"
+    }
+  ]
+}

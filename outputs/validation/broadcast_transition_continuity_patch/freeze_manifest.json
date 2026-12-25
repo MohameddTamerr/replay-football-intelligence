@@ -1,0 +1,89 @@
+{
+  "freeze_type": "CANONICAL_TRANSITION_PATCHES_FREEZE",
+  "timestamp": "2026-10-08T12:38:00+03:00",
+  "approved_components": [
+    {
+      "name": "Broadcast Transition Patch",
+      "status": "PASS / USER APPROVED",
+      "scope": [
+        "hard cuts",
+        "fades",
+        "dissolves",
+        "graphic / replay-stinger transitions",
+        "FPS-aware boundary handling",
+        "false-pan / continuous-play protection"
+      ]
+    },
+    {
+      "name": "Broadcast Transition Continuity Patch",
+      "status": "PASS / USER APPROVED",
+      "scope": [
+        "continuity veto for false soft transitions",
+        "motion-compensated structural correlation guard",
+        "span-window 3D histogram divergence check",
+        "photometric recovery symmetry verification",
+        "diagnostic veto provenance tracking"
+      ]
+    }
+  ],
+  "human_ground_truth_fix": {
+    "fixture": "broadcast_replay_test.mp4 @ frame 975 (39.00s)",
+    "previous_type": "DISSOLVE",
+    "previous_status": "PENDING_HUMAN_REVIEW",
+    "final_classification": "CONTINUOUS_SHOT",
+    "boundary_status": "REMOVED",
+    "final_cut_count": 46
+  },
+  "verified_regressions": {
+    "sample_match.mp4": {
+      "cuts": 0,
+      "segments": 1,
+      "status": "PASS"
+    },
+    "known_true_replay.mp4": {
+      "cuts": 9,
+      "segments": 10,
+      "semantic_boundaries": [
+        "27.52s (frame 688)",
+        "34.36s (frame 859)",
+        "37.88s (frame 947)",
+        "42.08s (frame 1052)",
+        "42.84s (frame 1071)",
+        "54.80s (frame 1370)",
+        "64.12s (frame 1603)",
+        "74.80s (frame 1870)",
+        "83.48s (frame 2087)"
+      ],
+      "status": "PASS"
+    },
+    "broadcast_replay_test.mp4": {
+      "cuts": 46,
+      "segments": 47,
+      "all_20_human_approved_new_boundaries_preserved": true,
+      "status": "PASS"
+    }
+  },
+  "canonical_file_provenance_hashes": {
+    "replay/broadcast/shot_detector.py": "e4c39fb5cfd4bd94307bdb7fdf7cf18a1f4e65e1fbfaab58b5bc39b0bfe7a4b9",
+    "replay/broadcast/config.py": "19494ae2230f6004fc7a3ae686f284aecd7d8875dd1c95a194d6565e4a2f2389",
+    "replay/broadcast/schemas.py": "97faf8f2f927911d8755a9d5e6827c771b44b977b8c28fce6975018b9f67a381",
+    "tests/test_broadcast_transitions.py": "0f18539c1ffbafa0da5811111f9ad2d0f6c20107b31b5301294ad164b73ced29",
+    "tests/test_broadcast_cut_detection.py": "c752bfea10f72c5dc2acf286fd094130fab4735fb8839efaf1a6de84d91cf7d7",
+    "tests/test_broadcast_segment_filter.py": "b53b879b5a9123da2626155d5daebe3fc4cbd676d3abd92635a207e2d608b752"
+  },
+  "test_baseline": "546 passed, 0 failed, 0 skipped",
+  "presentation_defect_backlog": {
+    "defect_id": "DEFECT-VIS-001",
+    "component": "sample_match_regression.jpg",
+    "description": "sample_match_regression.jpg sampled display frames beyond the real video length (video length is ~750 frames / ~30.0s, but visualization attempted to sample at frames 750, 1500, 2250, resulting in black panels).",
+    "severity": "NON_BLOCKING",
+    "status": "BACKLOGGED",
+    "impact": "Visual presentation artifact only; underlying 0 cuts / 1 segment ground truth is 100% verified."
+  },
+  "unfrozen_components": {
+    "Broadcast Segment Filter": "USER_VALIDATION_PENDING",
+    "next_unresolved_issue": "CROSS_VIEW_REPLAY_VERIFICATION",
+    "Stage 11": "USER_VALIDATION_PENDING",
+    "Stage 12": "NOT STARTED"
+  }
+}

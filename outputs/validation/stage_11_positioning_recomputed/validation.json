@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.2.0",
+  "stage_name": "STAGE_11_OFF_BALL_POSITIONING_MISTAKE_CORRECTED_RECOMPUTATION",
+  "timestamp_utc": "2026-10-08T20:10:00Z",
+  "status": "USER_VALIDATION_PENDING",
+  "overall_stage11_status": "USER_VALIDATION_PENDING",
+  "stage12_status": "NOT STARTED",
+  "on_ball_branch_status": "FROZEN_UNCHANGED",
+  "threshold_provenance": {
+    "calibration_scope": "SAMPLE_MATCH_ONLY_PENDING_MULTI_MATCH_VALIDATION",
+    "calibration_methodology": "HEURISTIC_DISTRIBUTION_CALIBRATION",
+    "handwritten_per_context_thresholds_present": false,
+    "defensive_compactness_mistake_reachable": false,
+    "defensive_compactness_audit_status": "MISTAKE_CURRENTLY_UNREACHABLE_FOR_THIS_CONTEXT"
+  },
+  "provenance": {
+    "version_A_old_invalid": {
+      "samples": 261,
+      "episodes": 47,
+      "label": "SUPERSEDED_STAY_0_5"
+    },
+    "version_B_provisional": {
+      "mistake_episodes": 51,
+      "possible_episodes": 79,
+      "label": "PROVISIONAL_NOT_APPROVED"
+    },
+    "version_C_corrected": {
+      "recomputed_canonical_location": "outputs/sample_match/mistakes/stage11_positioning_recomputed/"
+    }
+  },
+  "metrics": {
+    "positioning_opportunities_processed": 3402,
+    "universal_raw_threshold_present": false,
+    "sample_classification_counts": {
+      "MISTAKE": 307,
+      "POSSIBLE_MISTAKE": 483,
+      "NO_CLEAR_MISTAKE": 2449,
+      "INSUFFICIENT_EVIDENCE": 163
+    },
+    "episode_classification_counts": {
+      "MISTAKE": 33,
+      "POSSIBLE_MISTAKE": 150,
+      "NO_CLEAR_MISTAKE": 496,
+      "INSUFFICIENT_EVIDENCE": 18
+    },
+    "saturation_count": 183,
+    "guardrail_verifications": {
+      "high_confidence_mistakes": 10,
+      "sensitivity_stable_mistakes": 33,
+      "single_frame_definitive_mistakes": 0,
+      "low_quality_definitive_mistakes": 0,
+      "medium_quality_high_conf_mistakes": 0,
+      "infeasible_alternative_definitive_mistakes": 0
+    }
+  },
+  "artifacts": {
+    "old_vs_recomputed_positioning_audit": "outputs\\validation\\stage_11_positioning_recomputed\\old_vs_recomputed_positioning_audit.jpg",
+    "positioning_threshold_provenance_audit": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_threshold_provenance_audit.jpg",
+    "positioning_context_classification_audit": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_context_classification_audit.jpg",
+    "positioning_normalization_saturation_audit": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_normalization_saturation_audit.jpg",
+    "positioning_episode_status_accounting_audit": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_episode_status_accounting_audit.jpg",
+    "positioning_classification_sensitivity_audit": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_classification_sensitivity_audit.jpg",
+    "positioning_negative_controls_audit": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_negative_controls_audit.jpg",
+    "positioning_temporal_proofs": "outputs\\validation\\stage_11_positioning_recomputed\\positioning_temporal_proofs.mp4",
+    "contact_sheets": [
+      "outputs\\validation\\stage_11_positioning_recomputed\\positioning_mistake_episode_audit_01.jpg",
+      "outputs\\validation\\stage_11_positioning_recomputed\\positioning_mistake_episode_audit_02.jpg",
+      "outputs\\validation\\stage_11_positioning_recomputed\\positioning_mistake_episode_audit_03.jpg",
+      "outputs\\validation\\stage_11_positioning_recomputed\\positioning_mistake_episode_audit_04.jpg",
+      "outputs\\validation\\stage_11_positioning_recomputed\\positioning_mistake_episode_audit_05.jpg",
+      "outputs\\validation\\stage_11_positioning_recomputed\\positioning_mistake_episode_audit_06.jpg"
+    ]
+  }
+}

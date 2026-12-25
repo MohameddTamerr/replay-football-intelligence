@@ -1,0 +1,31 @@
+{
+  "sources": [
+    {
+      "id": "sample_match",
+      "video": "data/test/sample_match.mp4",
+      "detections": "outputs/sample_match/detections/detections.jsonl",
+      "tracks": "outputs/sample_match/tracking/tracks.jsonl",
+      "calibration": "outputs/validation/combined_best_pipeline/sample_match/calibration.json",
+      "game_state": "outputs/validation/combined_best_pipeline/sample_match/gamestate.jsonl",
+      "verified_scenario_validation": "outputs/validation/phase3d18/sample_match_30s_validation.json"
+    },
+    {
+      "id": "known_true_replay",
+      "video": "data/test/known_true_replay.mp4",
+      "detections": "outputs/known_true_replay/detections/detections.jsonl",
+      "tracks": "outputs/known_true_replay/tracking/tracks.jsonl",
+      "calibration": "outputs/validation/combined_best_pipeline/known_true_replay/calibration.json",
+      "game_state": "outputs/validation/combined_best_pipeline/known_true_replay/gamestate.jsonl",
+      "verified_scenario_validation": null
+    },
+    {
+      "id": "broadcast_replay_test",
+      "video": "data/test/broadcast_replay_test.mp4",
+      "detections": null,
+      "tracks": "outputs/validation/combined_best_pipeline/broadcast_replay_test/tracks.jsonl",
+      "calibration": "outputs/validation/combined_best_pipeline/broadcast_replay_test/calibration.json",
+      "game_state": "outputs/validation/combined_best_pipeline/broadcast_replay_test/gamestate.jsonl",
+      "verified_scenario_validation": null
+    }
+  ]
+}

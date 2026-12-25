@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "stage_name": "STAGE_10_PLAYER_DECISION_ANALYSIS",
+  "execution_timestamp": "2026-10-07T12:07:22.073607+00:00",
+  "total_frames": 750,
+  "stage7_accept_events_analyzed": 7,
+  "player_level_decisions_count": 3,
+  "team_context_only_count": 4,
+  "unavailable_count": 0,
+  "decision_timing_distribution": {
+    "CONFIRMED": 3,
+    "PROBABLE": 0,
+    "APPROXIMATE": 0,
+    "UNRESOLVED": 4
+  },
+  "actual_action_resolution_distribution": {
+    "CONFIRMED": 1,
+    "PROBABLE": 0,
+    "UNRESOLVED": 6
+  },
+  "pass_candidate_distribution": {
+    "total_pass_candidates": 28
+  },
+  "carry_option_distribution": {
+    "total_carry_options": 24
+  },
+  "shot_option_count": 0,
+  "hold_option_count": 3,
+  "decision_analysis_quality_distribution": {
+    "HIGH": 3,
+    "MEDIUM": 0,
+    "LOW": 4,
+    "UNAVAILABLE": 0
+  },
+  "off_ball_positioning_opportunities_count": 3402,
+  "positioning_quality_distribution": {
+    "HIGH": 3173,
+    "MEDIUM": 66,
+    "LOW": 163
+  },
+  "positioning_exclusions": {
+    "OFF_PITCH_SOURCE_POSITION": 208,
+    "STAGE9_DUPLICATE_OR_INELIGIBLE": 1196,
+    "TOTAL_EXCLUDED": 1404
+  },
+  "ball_reliability_gated_windows": [
+    600,
+    627,
+    632,
+    661,
+    662,
+    666,
+    668,
+    737
+  ],
+  "input_file_hashes": {
+    "stage7_actions": "ed299d7467673e18fd63dfef1b14429e5ae37795a2d2762598f8fd38aaad6e00",
+    "stage7_reliability": "760373504589dafaeb3b7ca2177421c0d9f72b7d3aa64738ef461b74ccc287ed",
+    "stage8_trajectory": "226a09fbbb37c3df6c71720cc1a89c80b7ee308cb266128db56564456191a115",
+    "stage8_possession": "9f18012528c7edb84904cad4dbf5b5f46f9793e28d0776a9bbbac09b865960fc",
+    "stage9_tactical_frames": "c1ab71b40f52ff8d785220e222d134a862925fb1d985df2556afb08e49e66e32",
+    "stage9_actor_attributions": "d8baded643072d276eb29b9ce22cacd17dfe04f755e167eb086db7f502a30ac0",
+    "ball_reliability_track": "735f7437cf7872275ee27f51383837f1e3d0b9e845a9cd8dcded30054e23be48",
+    "ball_reliability_candidates": "6ba8c5573319670198911003583b261f29a930f4f0aeafe852a6803ce8317d7c",
+    "ball_reliability_run": "052399199ceba256e41a1e3fd5b48e85df42be7dd788f0c18722aafc08fc9c29",
+    "gamestate": "3be51e8b668bd829d7b45e4ab9c0f405124af6c2ff753c1219c74b459c7e7f82"
+  },
+  "deterministic_validation": true
+}

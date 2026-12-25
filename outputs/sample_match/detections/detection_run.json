@@ -1,0 +1,373 @@
+{
+  "backend": "FootballYOLODetector",
+  "model_architecture": "Ultralytics YOLO11m",
+  "weights_file": "yolo_football_player_detection.pt",
+  "weights_sha256": "69c652bfa9814ef882c439617f04b8fd5749b6b8455aaa3c36110bc2e802aadd",
+  "source_video": "C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+  "source_video_sha256": "077985a55b61fe2ca413221c082711655b7ba736a3bbd8ff97b4dfc0e5b03c57",
+  "source_resolution": [
+    1920,
+    1080
+  ],
+  "source_fps": 25.0,
+  "source_total_frames": 750,
+  "processed_frames": 750,
+  "total_runtime_seconds": 49.34,
+  "average_runtime_per_frame_ms": 65.78,
+  "inference_fps": 15.2,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_vram_mb": 292.7,
+  "input_resolution": 1280,
+  "thresholds": {
+    "conf_person": 0.25,
+    "conf_ball": 0.15,
+    "conf_debug_ball": 0.05,
+    "iou_nms": 0.65
+  },
+  "descriptive_metrics": {
+    "total_frames": 750,
+    "frames_with_person_detection": 750,
+    "frames_with_ball_detection": 629,
+    "person_detection_frame_coverage": 1.0,
+    "ball_detection_frame_coverage": 0.8387,
+    "total_person_detections": 17779,
+    "total_ball_detections": 655,
+    "frames_with_multiple_ball_detections": 26,
+    "average_persons_per_frame": 23.71,
+    "average_balls_per_frame": 0.87
+  },
+  "debug_balls_count": 119,
+  "debug_balls_sample": [
+    {
+      "frame_id": 12,
+      "timestamp_ms": 480,
+      "bbox": [
+        937.5,
+        696.7,
+        951.0,
+        709.1
+      ],
+      "confidence": 0.0598
+    },
+    {
+      "frame_id": 24,
+      "timestamp_ms": 960,
+      "bbox": [
+        1389.6,
+        478.7,
+        1432.2,
+        523.9
+      ],
+      "confidence": 0.0943
+    },
+    {
+      "frame_id": 25,
+      "timestamp_ms": 1000,
+      "bbox": [
+        1090.2,
+        900.1,
+        1110.2,
+        915.0
+      ],
+      "confidence": 0.0875
+    },
+    {
+      "frame_id": 39,
+      "timestamp_ms": 1560,
+      "bbox": [
+        1890.2,
+        412.5,
+        1903.7,
+        424.9
+      ],
+      "confidence": 0.0659
+    },
+    {
+      "frame_id": 61,
+      "timestamp_ms": 2440,
+      "bbox": [
+        563.2,
+        862.5,
+        579.7,
+        878.8
+      ],
+      "confidence": 0.1328
+    },
+    {
+      "frame_id": 110,
+      "timestamp_ms": 4400,
+      "bbox": [
+        480.7,
+        527.7,
+        499.2,
+        544.6
+      ],
+      "confidence": 0.1007
+    },
+    {
+      "frame_id": 121,
+      "timestamp_ms": 4840,
+      "bbox": [
+        431.0,
+        690.1,
+        447.3,
+        707.8
+      ],
+      "confidence": 0.0757
+    },
+    {
+      "frame_id": 157,
+      "timestamp_ms": 6280,
+      "bbox": [
+        270.8,
+        536.4,
+        282.4,
+        547.4
+      ],
+      "confidence": 0.0972
+    },
+    {
+      "frame_id": 169,
+      "timestamp_ms": 6760,
+      "bbox": [
+        221.7,
+        518.0,
+        233.6,
+        528.3
+      ],
+      "confidence": 0.074
+    },
+    {
+      "frame_id": 190,
+      "timestamp_ms": 7600,
+      "bbox": [
+        235.2,
+        516.0,
+        246.4,
+        527.2
+      ],
+      "confidence": 0.0692
+    },
+    {
+      "frame_id": 197,
+      "timestamp_ms": 7880,
+      "bbox": [
+        241.0,
+        516.3,
+        252.8,
+        531.2
+      ],
+      "confidence": 0.0634
+    },
+    {
+      "frame_id": 198,
+      "timestamp_ms": 7920,
+      "bbox": [
+        241.8,
+        516.1,
+        253.5,
+        530.9
+      ],
+      "confidence": 0.0691
+    },
+    {
+      "frame_id": 204,
+      "timestamp_ms": 8160,
+      "bbox": [
+        248.4,
+        515.7,
+        259.2,
+        529.9
+      ],
+      "confidence": 0.0987
+    },
+    {
+      "frame_id": 221,
+      "timestamp_ms": 8840,
+      "bbox": [
+        256.2,
+        514.9,
+        268.6,
+        528.7
+      ],
+      "confidence": 0.0515
+    },
+    {
+      "frame_id": 238,
+      "timestamp_ms": 9520,
+      "bbox": [
+        281.5,
+        512.4,
+        293.0,
+        523.0
+      ],
+      "confidence": 0.1441
+    },
+    {
+      "frame_id": 240,
+      "timestamp_ms": 9600,
+      "bbox": [
+        283.7,
+        511.9,
+        294.7,
+        523.0
+      ],
+      "confidence": 0.077
+    },
+    {
+      "frame_id": 241,
+      "timestamp_ms": 9640,
+      "bbox": [
+        284.4,
+        511.5,
+        295.0,
+        522.8
+      ],
+      "confidence": 0.1164
+    },
+    {
+      "frame_id": 242,
+      "timestamp_ms": 9680,
+      "bbox": [
+        284.8,
+        511.2,
+        295.4,
+        522.8
+      ],
+      "confidence": 0.1442
+    },
+    {
+      "frame_id": 254,
+      "timestamp_ms": 10160,
+      "bbox": [
+        293.0,
+        509.3,
+        304.6,
+        522.0
+      ],
+      "confidence": 0.106
+    },
+    {
+      "frame_id": 255,
+      "timestamp_ms": 10200,
+      "bbox": [
+        292.9,
+        509.1,
+        305.3,
+        521.9
+      ],
+      "confidence": 0.0762
+    },
+    {
+      "frame_id": 256,
+      "timestamp_ms": 10240,
+      "bbox": [
+        295.3,
+        508.8,
+        306.6,
+        520.5
+      ],
+      "confidence": 0.069
+    },
+    {
+      "frame_id": 260,
+      "timestamp_ms": 10400,
+      "bbox": [
+        728.3,
+        479.4,
+        739.3,
+        490.9
+      ],
+      "confidence": 0.1018
+    },
+    {
+      "frame_id": 266,
+      "timestamp_ms": 10640,
+      "bbox": [
+        296.1,
+        508.0,
+        311.1,
+        521.0
+      ],
+      "confidence": 0.1439
+    },
+    {
+      "frame_id": 296,
+      "timestamp_ms": 11840,
+      "bbox": [
+        314.8,
+        526.7,
+        329.2,
+        534.9
+      ],
+      "confidence": 0.1237
+    },
+    {
+      "frame_id": 297,
+      "timestamp_ms": 11880,
+      "bbox": [
+        318.9,
+        526.9,
+        331.2,
+        538.5
+      ],
+      "confidence": 0.1235
+    },
+    {
+      "frame_id": 297,
+      "timestamp_ms": 11880,
+      "bbox": [
+        315.4,
+        526.3,
+        330.4,
+        537.7
+      ],
+      "confidence": 0.0859
+    },
+    {
+      "frame_id": 314,
+      "timestamp_ms": 12560,
+      "bbox": [
+        611.5,
+        447.0,
+        629.2,
+        464.9
+      ],
+      "confidence": 0.1286
+    },
+    {
+      "frame_id": 334,
+      "timestamp_ms": 13360,
+      "bbox": [
+        555.8,
+        514.7,
+        578.1,
+        542.1
+      ],
+      "confidence": 0.0731
+    },
+    {
+      "frame_id": 341,
+      "timestamp_ms": 13640,
+      "bbox": [
+        851.2,
+        754.3,
+        879.1,
+        782.8
+      ],
+      "confidence": 0.1086
+    },
+    {
+      "frame_id": 348,
+      "timestamp_ms": 13920,
+      "bbox": [
+        1152.5,
+        410.7,
+        1169.2,
+        427.9
+      ],
+      "confidence": 0.0589
+    }
+  ]
+}

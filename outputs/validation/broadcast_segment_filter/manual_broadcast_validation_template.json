@@ -1,0 +1,17 @@
+[
+  {
+    "segment_id": "seg_000",
+    "start_time_seconds": 0.0,
+    "end_time_seconds": 30.0,
+    "duration_seconds": 30.0,
+    "automated_segment_type": "LIVE_PLAY",
+    "automated_analysis_eligible": true,
+    "classification_confidence": 0.981,
+    "pitch_visibility_score": 0.5769,
+    "camera_scale": "WIDE",
+    "user_segment_type_correct": null,
+    "user_eligibility_correct": null,
+    "user_notes": null,
+    "user_approved": false
+  }
+]

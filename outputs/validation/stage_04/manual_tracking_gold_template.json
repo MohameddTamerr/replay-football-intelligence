@@ -1,0 +1,56 @@
+{
+  "description": "Manual inspection template for Stage 4 tracking ID consistency",
+  "source_video": "C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+  "sampled_windows": [
+    {
+      "timestamp_s": 5.0,
+      "frame_range": [
+        125,
+        140
+      ],
+      "same_person_across_frames": null,
+      "id_switch_seen": null,
+      "notes": ""
+    },
+    {
+      "timestamp_s": 10.0,
+      "frame_range": [
+        250,
+        265
+      ],
+      "same_person_across_frames": null,
+      "id_switch_seen": null,
+      "notes": ""
+    },
+    {
+      "timestamp_s": 15.0,
+      "frame_range": [
+        375,
+        390
+      ],
+      "same_person_across_frames": null,
+      "id_switch_seen": null,
+      "notes": ""
+    },
+    {
+      "timestamp_s": 20.0,
+      "frame_range": [
+        500,
+        515
+      ],
+      "same_person_across_frames": null,
+      "id_switch_seen": null,
+      "notes": ""
+    },
+    {
+      "timestamp_s": 25.0,
+      "frame_range": [
+        625,
+        640
+      ],
+      "same_person_across_frames": null,
+      "id_switch_seen": null,
+      "notes": ""
+    }
+  ]
+}

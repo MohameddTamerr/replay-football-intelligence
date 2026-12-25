@@ -1,0 +1,156 @@
+[
+  {
+    "event_id": 1,
+    "track_id": 4,
+    "class_name": "player",
+    "frame_before": 705,
+    "frame_event": 706,
+    "frame_after": 707,
+    "displacement_px": 729.68,
+    "appearance_similarity": 0.7779,
+    "reason": "Sudden spatial displacement of 729.7px between consecutive frames"
+  },
+  {
+    "event_id": 2,
+    "track_id": 4,
+    "class_name": "player",
+    "frame_before": 706,
+    "frame_event": 707,
+    "frame_after": 708,
+    "displacement_px": 278.03,
+    "appearance_similarity": 0.7937,
+    "reason": "Sudden spatial displacement of 278.0px between consecutive frames"
+  },
+  {
+    "event_id": 3,
+    "track_id": 4,
+    "class_name": "player",
+    "frame_before": 707,
+    "frame_event": 708,
+    "frame_after": 709,
+    "displacement_px": 614.03,
+    "appearance_similarity": 0.8101,
+    "reason": "Sudden spatial displacement of 614.0px between consecutive frames"
+  },
+  {
+    "event_id": 4,
+    "track_id": 4,
+    "class_name": "player",
+    "frame_before": 709,
+    "frame_event": 710,
+    "frame_after": 711,
+    "displacement_px": 292.35,
+    "appearance_similarity": 0.8278,
+    "reason": "Sudden spatial displacement of 292.3px between consecutive frames"
+  },
+  {
+    "event_id": 5,
+    "track_id": 26,
+    "class_name": "goalkeeper",
+    "frame_before": 344,
+    "frame_event": 345,
+    "frame_after": 346,
+    "displacement_px": 800.9,
+    "appearance_similarity": 0.6612,
+    "reason": "Sudden spatial displacement of 800.9px between consecutive frames"
+  },
+  {
+    "event_id": 6,
+    "track_id": 26,
+    "class_name": "goalkeeper",
+    "frame_before": 348,
+    "frame_event": 349,
+    "frame_after": 350,
+    "displacement_px": 184.42,
+    "appearance_similarity": 0.724,
+    "reason": "Sudden spatial displacement of 184.4px between consecutive frames"
+  },
+  {
+    "event_id": 7,
+    "track_id": 32,
+    "class_name": "player",
+    "frame_before": 511,
+    "frame_event": 512,
+    "frame_after": 513,
+    "displacement_px": 363.12,
+    "appearance_similarity": 0.8543,
+    "reason": "Sudden spatial displacement of 363.1px between consecutive frames"
+  },
+  {
+    "event_id": 8,
+    "track_id": 34,
+    "class_name": "player",
+    "frame_before": 524,
+    "frame_event": 525,
+    "frame_after": 526,
+    "displacement_px": 83.17,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 83.2px between consecutive frames"
+  },
+  {
+    "event_id": 9,
+    "track_id": 34,
+    "class_name": "player",
+    "frame_before": 525,
+    "frame_event": 526,
+    "frame_after": 527,
+    "displacement_px": 83.17,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 83.2px between consecutive frames"
+  },
+  {
+    "event_id": 10,
+    "track_id": 34,
+    "class_name": "player",
+    "frame_before": 526,
+    "frame_event": 527,
+    "frame_after": 528,
+    "displacement_px": 83.18,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 83.2px between consecutive frames"
+  },
+  {
+    "event_id": 11,
+    "track_id": 34,
+    "class_name": "player",
+    "frame_before": 527,
+    "frame_event": 528,
+    "frame_after": 529,
+    "displacement_px": 83.16,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 83.2px between consecutive frames"
+  },
+  {
+    "event_id": 12,
+    "track_id": 34,
+    "class_name": "player",
+    "frame_before": 528,
+    "frame_event": 529,
+    "frame_after": 530,
+    "displacement_px": 83.17,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 83.2px between consecutive frames"
+  },
+  {
+    "event_id": 13,
+    "track_id": 36,
+    "class_name": "goalkeeper",
+    "frame_before": 714,
+    "frame_event": 715,
+    "frame_after": 716,
+    "displacement_px": 264.17,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 264.2px between consecutive frames"
+  },
+  {
+    "event_id": 14,
+    "track_id": 36,
+    "class_name": "goalkeeper",
+    "frame_before": 715,
+    "frame_event": 716,
+    "frame_after": 717,
+    "displacement_px": 264.18,
+    "appearance_similarity": null,
+    "reason": "Sudden spatial displacement of 264.2px between consecutive frames"
+  }
+]

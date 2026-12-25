@@ -1,0 +1,2758 @@
+{
+  "schema_version": "2.0.0",
+  "match_id": "sample_match",
+  "total_tracks": 164,
+  "total_persistent_identities": 155,
+  "confirmed_merges_count": 0,
+  "probable_merges_count": 8,
+  "unresolved_count": 147,
+  "identities": [
+    {
+      "persistent_player_id": "PLAYER_01",
+      "track_ids": [
+        16,
+        34
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          16,
+          34
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 16,
+            "track2": 34,
+            "track1_range": [
+              0,
+              11
+            ],
+            "track2_range": [
+              7,
+              624
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 5,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_02",
+      "track_ids": [
+        24
+      ],
+      "team_label": "UNKNOWN",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 24,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_03",
+      "track_ids": [
+        2
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 2,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_04",
+      "track_ids": [
+        22
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 22,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 56,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.83,
+        "implied_speed_mps": 20.69,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_05",
+      "track_ids": [
+        15,
+        58
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          15,
+          58
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 15,
+            "track2": 58,
+            "track1_range": [
+              0,
+              140
+            ],
+            "track2_range": [
+              139,
+              239
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 2,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_06",
+      "track_ids": [
+        7
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 7,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_07",
+      "track_ids": [
+        19
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 19,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_08",
+      "track_ids": [
+        25
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 25,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_09",
+      "track_ids": [
+        6
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 6,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_10",
+      "track_ids": [
+        9
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 9,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_11",
+      "track_ids": [
+        8
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 8,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_12",
+      "track_ids": [
+        20
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 20,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_13",
+      "track_ids": [
+        12
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 12,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_14",
+      "track_ids": [
+        23
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 23,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_15",
+      "track_ids": [
+        11
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 11,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_16",
+      "track_ids": [
+        14
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 14,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_17",
+      "track_ids": [
+        5,
+        90
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          5,
+          90
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 5,
+            "track2": 90,
+            "track1_range": [
+              0,
+              275
+            ],
+            "track2_range": [
+              271,
+              749
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 5,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_18",
+      "track_ids": [
+        4
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 4,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_19",
+      "track_ids": [
+        10
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 10,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_20",
+      "track_ids": [
+        18
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 18,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_21",
+      "track_ids": [
+        3
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 3,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_22",
+      "track_ids": [
+        30
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 30,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_23",
+      "track_ids": [
+        32
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 32,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_24",
+      "track_ids": [
+        31
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 31,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_25",
+      "track_ids": [
+        29
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 29,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_26",
+      "track_ids": [
+        35
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 35,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_27",
+      "track_ids": [
+        33
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 33,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_28",
+      "track_ids": [
+        26
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 26,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_29",
+      "track_ids": [
+        27
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 27,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_30",
+      "track_ids": [
+        28
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 28,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_31",
+      "track_ids": [
+        36
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 36,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_32",
+      "track_ids": [
+        38
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 38,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_33",
+      "track_ids": [
+        39
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 39,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_34",
+      "track_ids": [
+        42
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 42,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_35",
+      "track_ids": [
+        43
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 43,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_36",
+      "track_ids": [
+        47
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 47,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_37",
+      "track_ids": [
+        48
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 48,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_38",
+      "track_ids": [
+        50
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 50,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_39",
+      "track_ids": [
+        46
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 46,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_40",
+      "track_ids": [
+        44
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 44,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_41",
+      "track_ids": [
+        45
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 45,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_42",
+      "track_ids": [
+        49,
+        153
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          49,
+          153
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 49,
+            "track2": 153,
+            "track1_range": [
+              67,
+              549
+            ],
+            "track2_range": [
+              547,
+              599
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 3,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_43",
+      "track_ids": [
+        52
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 52,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_44",
+      "track_ids": [
+        54
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 54,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 57,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 1.67,
+        "implied_speed_mps": 41.63,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_45",
+      "track_ids": [
+        55,
+        62,
+        88
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          55,
+          62,
+          88
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 55,
+            "track2": 62,
+            "track1_range": [
+              122,
+              239
+            ],
+            "track2_range": [
+              191,
+              239
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 49,
+            "spatial_jump_m": 0.03,
+            "mean_pitch_dist_m": 0.03,
+            "max_bbox_iou": 0.99,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          },
+          {
+            "track1": 62,
+            "track2": 88,
+            "track1_range": [
+              191,
+              239
+            ],
+            "track2_range": [
+              236,
+              350
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 4,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_46",
+      "track_ids": [
+        56
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 56,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 22,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.83,
+        "implied_speed_mps": 20.69,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_47",
+      "track_ids": [
+        57
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 57,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 54,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 1.67,
+        "implied_speed_mps": 41.63,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_48",
+      "track_ids": [
+        64
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 64,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_49",
+      "track_ids": [
+        66
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 66,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_50",
+      "track_ids": [
+        70
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 70,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_51",
+      "track_ids": [
+        73
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 73,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_52",
+      "track_ids": [
+        75
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 75,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_53",
+      "track_ids": [
+        77
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 77,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_54",
+      "track_ids": [
+        79
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 79,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_55",
+      "track_ids": [
+        81
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 81,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_56",
+      "track_ids": [
+        67
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 67,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_57",
+      "track_ids": [
+        83
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 83,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_58",
+      "track_ids": [
+        65,
+        89
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          65,
+          89
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 65,
+            "track2": 89,
+            "track1_range": [
+              199,
+              275
+            ],
+            "track2_range": [
+              271,
+              551
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 5,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_59",
+      "track_ids": [
+        68,
+        91
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          68,
+          91
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 68,
+            "track2": 91,
+            "track1_range": [
+              199,
+              275
+            ],
+            "track2_range": [
+              271,
+              295
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 5,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_60",
+      "track_ids": [
+        69,
+        93
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.75,
+      "evidence": {
+        "merged_tracks": [
+          69,
+          93
+        ],
+        "pairwise_evidence": [
+          {
+            "track1": 69,
+            "track2": 93,
+            "track1_range": [
+              199,
+              275
+            ],
+            "track2_range": [
+              271,
+              503
+            ],
+            "gap_frames": 0,
+            "overlap_frames": 5,
+            "spatial_jump_m": 0.05,
+            "mean_pitch_dist_m": 0.05,
+            "max_bbox_iou": 0.85,
+            "implied_speed_mps": 0.0,
+            "relation": "DUPLICATE_OVERLAP",
+            "confidence": 0.75,
+            "status": "PROBABLE",
+            "reason": "SIMULTANEOUS_DUPLICATE_TRACK_HYPOTHESIS"
+          }
+        ]
+      },
+      "status": "PROBABLE"
+    },
+    {
+      "persistent_player_id": "PLAYER_61",
+      "track_ids": [
+        72
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 72,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 98,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.23,
+        "implied_speed_mps": 5.85,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_62",
+      "track_ids": [
+        74
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 74,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 107,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.46,
+        "implied_speed_mps": 11.4,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_63",
+      "track_ids": [
+        84
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 84,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_64",
+      "track_ids": [
+        71
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 71,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_65",
+      "track_ids": [
+        80
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 80,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_66",
+      "track_ids": [
+        78
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 78,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_67",
+      "track_ids": [
+        86
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 86,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_68",
+      "track_ids": [
+        87
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 87,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_69",
+      "track_ids": [
+        94
+      ],
+      "team_label": "UNKNOWN",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 94,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_70",
+      "track_ids": [
+        101
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 101,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_71",
+      "track_ids": [
+        92
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 92,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_72",
+      "track_ids": [
+        96
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 96,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 68,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 1.59,
+        "implied_speed_mps": 39.64,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_73",
+      "track_ids": [
+        105
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 105,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_74",
+      "track_ids": [
+        100
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 100,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_75",
+      "track_ids": [
+        99
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 99,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_76",
+      "track_ids": [
+        95
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 95,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_77",
+      "track_ids": [
+        103
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 103,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_78",
+      "track_ids": [
+        106
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 106,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_79",
+      "track_ids": [
+        102
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 102,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_80",
+      "track_ids": [
+        98
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 98,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 72,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.23,
+        "implied_speed_mps": 5.85,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_81",
+      "track_ids": [
+        107
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 107,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 74,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.46,
+        "implied_speed_mps": 11.4,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_82",
+      "track_ids": [
+        108
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 108,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_83",
+      "track_ids": [
+        117
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 117,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_84",
+      "track_ids": [
+        120
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 120,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_85",
+      "track_ids": [
+        121
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 121,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_86",
+      "track_ids": [
+        110
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 110,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_87",
+      "track_ids": [
+        109
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 109,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_88",
+      "track_ids": [
+        114
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 114,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 155,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.61,
+        "implied_speed_mps": 15.27,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_89",
+      "track_ids": [
+        118
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 118,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_90",
+      "track_ids": [
+        113
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 113,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_91",
+      "track_ids": [
+        111
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 111,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_92",
+      "track_ids": [
+        116
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 116,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_93",
+      "track_ids": [
+        119
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 119,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_94",
+      "track_ids": [
+        124
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 124,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_95",
+      "track_ids": [
+        123
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 123,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_96",
+      "track_ids": [
+        122
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 122,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_97",
+      "track_ids": [
+        126
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 126,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 164,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.24,
+        "implied_speed_mps": 5.93,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_98",
+      "track_ids": [
+        131
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 131,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_99",
+      "track_ids": [
+        130
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 130,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_100",
+      "track_ids": [
+        129
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 129,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_101",
+      "track_ids": [
+        127
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 127,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_102",
+      "track_ids": [
+        139
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 139,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_103",
+      "track_ids": [
+        138
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 138,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_104",
+      "track_ids": [
+        132
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 132,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_105",
+      "track_ids": [
+        133
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 133,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_106",
+      "track_ids": [
+        136
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 136,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_107",
+      "track_ids": [
+        137
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 137,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_108",
+      "track_ids": [
+        134
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 134,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_109",
+      "track_ids": [
+        141
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 141,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_110",
+      "track_ids": [
+        143
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 143,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_111",
+      "track_ids": [
+        142
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 142,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_112",
+      "track_ids": [
+        144
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 144,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_113",
+      "track_ids": [
+        145
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 145,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_114",
+      "track_ids": [
+        146
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 146,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_115",
+      "track_ids": [
+        152
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 152,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_116",
+      "track_ids": [
+        151
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 151,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_117",
+      "track_ids": [
+        150
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 150,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_118",
+      "track_ids": [
+        149
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 149,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_119",
+      "track_ids": [
+        155
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 155,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 114,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.61,
+        "implied_speed_mps": 15.27,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_120",
+      "track_ids": [
+        154
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 154,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_121",
+      "track_ids": [
+        167
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 167,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_122",
+      "track_ids": [
+        160
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 160,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_123",
+      "track_ids": [
+        157
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 157,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_124",
+      "track_ids": [
+        161
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 161,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_125",
+      "track_ids": [
+        162
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 162,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_126",
+      "track_ids": [
+        166
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 166,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_127",
+      "track_ids": [
+        163
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 163,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_128",
+      "track_ids": [
+        164
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 164,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 188,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.28,
+        "implied_speed_mps": 6.93,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_129",
+      "track_ids": [
+        165
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 165,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_130",
+      "track_ids": [
+        159
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 159,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_131",
+      "track_ids": [
+        158
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 158,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_132",
+      "track_ids": [
+        168
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 168,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_133",
+      "track_ids": [
+        175
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 175,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_134",
+      "track_ids": [
+        181
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 181,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_135",
+      "track_ids": [
+        171
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 171,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_136",
+      "track_ids": [
+        169
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 169,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_137",
+      "track_ids": [
+        180
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 180,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_138",
+      "track_ids": [
+        170
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 170,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_139",
+      "track_ids": [
+        172
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 172,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_140",
+      "track_ids": [
+        173
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 173,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_141",
+      "track_ids": [
+        174
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 174,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_142",
+      "track_ids": [
+        177
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 177,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_143",
+      "track_ids": [
+        178
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 178,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_144",
+      "track_ids": [
+        179
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 179,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_145",
+      "track_ids": [
+        185
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 185,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_146",
+      "track_ids": [
+        186
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 186,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_147",
+      "track_ids": [
+        184
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 184,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_148",
+      "track_ids": [
+        183
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 183,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_149",
+      "track_ids": [
+        187
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 187,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_150",
+      "track_ids": [
+        188
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 188,
+        "merge_status": "REJECTED",
+        "attempted_merge_track_id": 164,
+        "relation": "NORMAL_HANDOFF",
+        "frame_delta": 1,
+        "gap_frames": 1,
+        "overlap_frames": 0,
+        "handoff_distance_m": 0.28,
+        "implied_speed_mps": 6.93,
+        "rejection_reasons": [
+          "HANDOFF_SPEED_IMPLAUSIBLE",
+          "NO_REID_CORROBORATION",
+          "NO_JERSEY_CORROBORATION"
+        ],
+        "reason": "HANDOFF_SPEED_IMPLAUSIBLE / NO_REID_CORROBORATION / NO_JERSEY_CORROBORATION"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_151",
+      "track_ids": [
+        189
+      ],
+      "team_label": "TEAM_B",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 189,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_152",
+      "track_ids": [
+        191
+      ],
+      "team_label": "UNKNOWN",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 191,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_153",
+      "track_ids": [
+        192
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": 1,
+      "jersey_confidence": 0.661,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 192,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_154",
+      "track_ids": [
+        193
+      ],
+      "team_label": "TEAM_A",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 193,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    },
+    {
+      "persistent_player_id": "PLAYER_155",
+      "track_ids": [
+        194
+      ],
+      "team_label": "UNKNOWN",
+      "jersey_number": null,
+      "jersey_confidence": null,
+      "identity_confidence": 0.6,
+      "evidence": {
+        "track_id": 194,
+        "reason": "ISOLATED_TRACK_NO_CONFIDENT_MERGE"
+      },
+      "status": "UNRESOLVED"
+    }
+  ]
+}

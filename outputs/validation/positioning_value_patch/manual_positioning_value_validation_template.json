@@ -1,0 +1,48 @@
+{
+  "patch_name": "PRE_STAGE_11_POSITIONING_VALUE_COMPARABILITY_PATCH",
+  "validation_protocol": "MANUAL_INSPECTION_CHECKLIST",
+  "checklist": [
+    {
+      "id": "CHK_01_SAME_EVALUATOR",
+      "item": "Verify that STAY and movement alternatives are scored with identical formula and weights within context",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "id": "CHK_02_ZERO_DISPLACEMENT",
+      "item": "Verify zero displacement invariant: candidate at current position yields delta == 0.0000",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "id": "CHK_03_STAY_NOT_HARDCODED",
+      "item": "Verify STAY values are dynamically distributed across pitch (count exactly 0.5000 is 0)",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "id": "CHK_04_CONTEXT_SCALE_SAFETY",
+      "item": "Verify achievable score ranges per context are tactically grounded without artificial inflation",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "id": "CHK_05_FEASIBILITY_ENFORCEMENT",
+      "item": "Verify movements require speed <= 6.0 m/s under 1.0s horizon and in-bounds constraints",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "id": "CHK_06_PRESERVE_FROZEN_STAGE10",
+      "item": "Verify outputs/sample_match/decisions/positioning_opportunities.jsonl is untouched",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "id": "CHK_07_PRESERVE_ON_BALL_F022",
+      "item": "Verify on-ball decision mistake F022 audit is preserved with Rank #17, Gap 0.4308",
+      "status": "PASS",
+      "verified": true
+    }
+  ]
+}

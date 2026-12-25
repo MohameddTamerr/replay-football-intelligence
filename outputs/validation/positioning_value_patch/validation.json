@@ -1,0 +1,213 @@
+{
+  "patch_name": "PRE_STAGE_11_POSITIONING_VALUE_COMPARABILITY_PATCH",
+  "status": "PASS",
+  "user_approved": true,
+  "manual_visual_validation": "PASS",
+  "same_evaluator_approved": true,
+  "stay_dynamic_value_approved": true,
+  "zero_displacement_invariant_approved": true,
+  "context_specific_evaluator_approved": true,
+  "context_scale_limitation_approved": true,
+  "weight_sensitivity_approved": true,
+  "previous_positioning_classifications_superseded": true,
+  "stage11_recompute_required": true,
+  "stage_11_status": "USER_VALIDATION_PENDING",
+  "stage_12_status": "NOT_STARTED",
+  "evaluator_parity": "PASS",
+  "stay_hardcoded": false,
+  "total_opportunities_revalued": 3402,
+  "current_position_value_distribution": {
+    "min": 0.151,
+    "P10": 0.35,
+    "P25": 0.4519,
+    "median": 0.5896,
+    "P75": 0.6955,
+    "P90": 0.7564,
+    "max": 0.9994,
+    "count_exactly_0_5000": 0
+  },
+  "context_scale_limitation": {
+    "recorded": true,
+    "implication": "Universal raw delta thresholds (e.g. 0.20) are invalid across differing contexts because defensive contexts have structurally smaller achievable delta bounds.",
+    "achievable_max_deltas": {
+      "ATTACKING_SPACE_OCCUPATION": 0.2123,
+      "ATTACKING_SUPPORT": 0.2915,
+      "DEFENSIVE_COMPACTNESS": 0.0143,
+      "DEFENSIVE_COVER": 0.0747,
+      "LANE_OBSTRUCTION": 0.182,
+      "PRESSURE_ACCESS": 0.2598
+    }
+  },
+  "context_distribution": {
+    "ATTACKING_SPACE_OCCUPATION": {
+      "opportunity_count": 2042,
+      "current_value": {
+        "min": 0.2296,
+        "median": 0.5889,
+        "max": 0.8773
+      },
+      "best_alternative_value": {
+        "min": 0.4399,
+        "median": 0.597,
+        "max": 0.8773
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.2123,
+        "P90": 0.1241,
+        "P95": 0.1423
+      }
+    },
+    "ATTACKING_SUPPORT": {
+      "opportunity_count": 790,
+      "current_value": {
+        "min": 0.2203,
+        "median": 0.6645,
+        "max": 0.9994
+      },
+      "best_alternative_value": {
+        "min": 0.5025,
+        "median": 0.7341,
+        "max": 0.9994
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0511,
+        "max": 0.2915,
+        "P90": 0.1933,
+        "P95": 0.2428
+      }
+    },
+    "DEFENSIVE_COMPACTNESS": {
+      "opportunity_count": 64,
+      "current_value": {
+        "min": 0.307,
+        "median": 0.4375,
+        "max": 0.9782
+      },
+      "best_alternative_value": {
+        "min": 0.307,
+        "median": 0.4375,
+        "max": 0.9782
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0143,
+        "P90": 0.0066,
+        "P95": 0.0116
+      }
+    },
+    "DEFENSIVE_COVER": {
+      "opportunity_count": 149,
+      "current_value": {
+        "min": 0.2225,
+        "median": 0.35,
+        "max": 0.7
+      },
+      "best_alternative_value": {
+        "min": 0.2964,
+        "median": 0.35,
+        "max": 0.7
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 0.0747,
+        "P90": 0.062,
+        "P95": 0.0679
+      }
+    },
+    "LANE_OBSTRUCTION": {
+      "opportunity_count": 219,
+      "current_value": {
+        "min": 0.175,
+        "median": 0.2905,
+        "max": 0.7433
+      },
+      "best_alternative_value": {
+        "min": 0.25,
+        "median": 0.2975,
+        "max": 0.7433
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0103,
+        "max": 0.182,
+        "P90": 0.075,
+        "P95": 0.0946
+      }
+    },
+    "PRESSURE_ACCESS": {
+      "opportunity_count": 138,
+      "current_value": {
+        "min": 0.151,
+        "median": 0.2188,
+        "max": 0.7353
+      },
+      "best_alternative_value": {
+        "min": 0.25,
+        "median": 0.2692,
+        "max": 0.7549
+      },
+      "delta": {
+        "min": 0.0,
+        "median": 0.0619,
+        "max": 0.2598,
+        "P90": 0.1451,
+        "P95": 0.1855
+      }
+    }
+  },
+  "top5_episodes_revaluation": {
+    "pos_ep_0186": {
+      "old_gap": 0.2579,
+      "new_gap": 0.1852,
+      "above_old_threshold": false
+    },
+    "pos_ep_0221": {
+      "old_gap": 0.2516,
+      "new_gap": 0.1771,
+      "above_old_threshold": false
+    },
+    "pos_ep_0042": {
+      "old_gap": 0.2502,
+      "new_gap": 0.1755,
+      "above_old_threshold": false
+    },
+    "pos_ep_0213": {
+      "old_gap": 0.2451,
+      "new_gap": 0.1731,
+      "above_old_threshold": false
+    },
+    "pos_ep_0223": {
+      "old_gap": 0.2445,
+      "new_gap": 0.1774,
+      "above_old_threshold": false
+    }
+  },
+  "mistake_candidates_above_old_threshold": {
+    "samples_above_0_20": 87,
+    "total_samples": 3402,
+    "episodes_above_0_20": 8
+  },
+  "frozen_canonical_patch_outputs": [
+    "outputs/sample_match/positioning_value_patch/positioning_value_assessments.jsonl",
+    "outputs/sample_match/positioning_value_patch/positioning_value_episodes_input.jsonl",
+    "outputs/sample_match/positioning_value_patch/positioning_value_run.json"
+  ],
+  "frozen_validation_artifacts": [
+    "outputs/validation/positioning_value_patch/current_vs_alternative_value_audit.jpg",
+    "outputs/validation/positioning_value_patch/stay_evaluator_audit.jpg",
+    "outputs/validation/positioning_value_patch/context_scale_audit.jpg",
+    "outputs/validation/positioning_value_patch/top5_previous_episode_revaluation.jpg",
+    "outputs/validation/positioning_value_patch/positioning_value_sensitivity_audit.jpg",
+    "outputs/validation/positioning_value_patch/manual_positioning_value_validation_template.json",
+    "outputs/validation/positioning_value_patch/validation.json"
+  ],
+  "preserved_frozen_files": {
+    "stage10_positioning_opportunities": true,
+    "on_ball_f022_mistake": true
+  }
+}

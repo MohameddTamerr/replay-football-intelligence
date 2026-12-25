@@ -1,0 +1,106 @@
+{
+  "description": "Manual inspection template for Stage 4 identity consistency and regression verification (user verification pending manual completion)",
+  "source_video": "data/test/sample_match.mp4",
+  "manual_review_status": {
+    "user_approved": false,
+    "user_inspector": null,
+    "inspection_date": null
+  },
+  "evaluated_difficult_tracks": [
+    {
+      "track_label": "T003",
+      "duration_frames": 544,
+      "max_spatial_jump_px": 25.95,
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "same_identity",
+        "baseline_c_assessment": "same_identity",
+        "notes": "Midfield player continuously tracked with high appearance similarity"
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_label": "T004",
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "different_identity (ID switch at frame 706 across 729.7px jump: white player merged into green player)",
+        "baseline_c_assessment": "same_identity (Cleanly terminated at frame 407; kit color mismatch rejected green candidate; identity preserved)",
+        "regression_fixed_by_baseline_c": true
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_label": "T005",
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "different_identity (ID switch at frame 706: green player merged into white player)",
+        "baseline_c_assessment": "same_identity (Cleanly terminated at frame 275; kit color mismatch rejected white candidate; identity preserved)",
+        "regression_fixed_by_baseline_c": true
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_label": "T006",
+      "duration_frames": 137,
+      "max_spatial_jump_px": 34.59,
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "same_identity",
+        "baseline_c_assessment": "same_identity",
+        "notes": "Visually verified identity continuity"
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_label": "T007",
+      "duration_frames": 62,
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "same_identity",
+        "baseline_c_assessment": "same_identity",
+        "notes": "Midfield coverage before occlusion exit"
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "track_label": "T008",
+      "duration_frames": 152,
+      "max_spatial_jump_px": 10.84,
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "same_identity",
+        "baseline_c_assessment": "same_identity",
+        "notes": "High appearance stability (app sim 0.9636)"
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "case_description": "Crowded player clustering at midfield (frames 240-265)",
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "uncertain / jitter",
+        "baseline_c_assessment": "same_identity",
+        "notes": "Torso color histograms prevented cross-kit identity swap under occlusion"
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    },
+    {
+      "case_description": "Strong camera pan event (frames 704-712)",
+      "automated_regression_assessment": {
+        "baseline_b_assessment": "different_identity (T004 729.7px jump to opponent)",
+        "baseline_c_assessment": "same_identity",
+        "notes": "Ambiguous tracks terminated/restarted rather than merged into opponents"
+      },
+      "user_label": null,
+      "user_notes": null,
+      "user_approved": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "stage": 1,
+  "stage_name": "Video Ingestion & Metadata API",
+  "input_video": "C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+  "video_metadata": {
+    "file_name": "sample_match.mp4",
+    "duration_seconds": 30.0,
+    "resolution": "1920x1080",
+    "fps": 25.0,
+    "frame_count": 750,
+    "video_codec": "h264",
+    "has_audio": false,
+    "source_hash": "077985a55b61fe2ca413221c082711655b7ba736a3bbd8ff97b4dfc0e5b03c57"
+  },
+  "sampled_artifacts": {
+    "frame_25pct": {
+      "target_ms": 7500,
+      "decoded_frame_id": 188,
+      "timestamp_ms": 7520
+    },
+    "frame_75pct": {
+      "target_ms": 22500,
+      "decoded_frame_id": 563,
+      "timestamp_ms": 22520
+    }
+  },
+  "automated_tests": {
+    "status": "PASS",
+    "passed": 69,
+    "failed": 0
+  },
+  "manual_tests": [
+    {
+      "command": "python -m replay video info C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+      "status": "PASS"
+    },
+    {
+      "command": "python -m replay demo stage-1 --video C:\\Users\\user\\Downloads\\REPLAY\\data\\test\\sample_match.mp4",
+      "status": "PASS"
+    }
+  ],
+  "artifacts": [
+    "video_metadata.json",
+    "frame_25pct.jpg",
+    "frame_75pct.jpg",
+    "contact_sheet.jpg",
+    "validation_clip.mp4"
+  ],
+  "status": "PASS",
+  "user_approved": true
+}

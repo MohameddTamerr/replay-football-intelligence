@@ -1,0 +1,32 @@
+{
+  "patch": "BROADCAST TRANSITION DETECTION HARDENING PATCH",
+  "status": "COMPLETED",
+  "acceptance_summary": {
+    "old_known_positive_cut_count": 4,
+    "new_known_positive_cut_count": 9,
+    "new_boundaries_recovered_inside_previous_seg_003": 6,
+    "hard_cut_detection": "PASS",
+    "fade_detection": "PASS",
+    "dissolve_detection": "PASS",
+    "graphic_stinger_transition_detection": "PASS",
+    "fast_pan_false_cut_guard": "PASS",
+    "zoom_false_cut_guard": "PASS",
+    "large_player_motion_false_cut_guard": "PASS",
+    "lighting_exposure_shift_false_cut_guard": "PASS",
+    "sample_match_regression": "PASS",
+    "broadcast_replay_test_regression": "PASS",
+    "known_true_replay_detected_after_segmentation_fix": "NO",
+    "new_failure_reason": "Segmentation fix correctly isolated the true replay into seg_005 (42.84s-54.80s, duration 11.96s) and matched it against seg_000 (live play) with high DINO/DTW composite score (0.869). However, under the frozen football-aware verifier, it received AMBIGUOUS_CANDIDATE (dynamic_inlier_count=1 < 4, motion_consistency=0.0452) because the broadcast camera angle in this replay sequence tracked the close-up striker and ball with a distinct perspective, falling short of the frozen dynamic-inlier confirmation threshold. Per instructions, replay logic and thresholds remained strictly frozen.",
+    "replay_logic_changed": "NO",
+    "replay_thresholds_changed": "NO",
+    "targeted_tests": "9 passed, 0 failed",
+    "full_repository": "541 passed, 0 failed, 0 skipped"
+  },
+  "stages_status": {
+    "Broadcast Transition Patch": "PASS / USER APPROVED",
+    "Broadcast Segment Filter": "USER_VALIDATION_PENDING",
+    "Generalization Phase 1": "PASS / USER APPROVED",
+    "Stage 11": "USER_VALIDATION_PENDING",
+    "Stage 12": "NOT STARTED"
+  }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "frame": 101,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -11.999999999999998,
+    "measurement_source": "SPATIAL_FIT_CENTERLINE",
+    "fit_signed_offset": 20.058264602635518,
+    "fit_residual_after": 8.05826460263552,
+    "check_error_before": 19.731362356848535,
+    "check_error_after": 7.731362356848537,
+    "check_uncertainty": 0.13793006164371693,
+    "check_result": "CLEAR_IMPROVEMENT",
+    "operational_T1_pixel_ids": 232,
+    "check_pixel_ids": 232,
+    "pixel_leakage_count": 0,
+    "bound_hit": true,
+    "frozen_parameters": {
+      "tangent": 0.0,
+      "log_sx": 0.0,
+      "log_sy": 0.0,
+      "rotation": 0.0
+    }
+  },
+  {
+    "frame": 104,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": 2.592415121360588,
+    "measurement_source": "SPATIAL_FIT_CENTERLINE",
+    "fit_signed_offset": -2.5924151335298684,
+    "fit_residual_after": 1.2169280250162728e-08,
+    "check_error_before": 1.653629893113202,
+    "check_error_after": 0.9387852282473861,
+    "check_uncertainty": 0.17902371376255222,
+    "check_result": "CLEAR_IMPROVEMENT",
+    "operational_T1_pixel_ids": 231,
+    "check_pixel_ids": 231,
+    "pixel_leakage_count": 0,
+    "bound_hit": false,
+    "frozen_parameters": {
+      "tangent": 0.0,
+      "log_sx": 0.0,
+      "log_sy": 0.0,
+      "rotation": 0.0
+    }
+  },
+  {
+    "frame": 106,
+    "t1_applicable": true,
+    "t1_called": true,
+    "accepted": true,
+    "status": "ATTEMPTED_ACCEPTED",
+    "d": -1.2378232200452068,
+    "measurement_source": "SPATIAL_FIT_CENTERLINE",
+    "fit_signed_offset": 1.2378232200452657,
+    "fit_residual_after": 5.88418203051333e-14,
+    "check_error_before": 1.5582943591382612,
+    "check_error_after": 0.32047113909305436,
+    "check_uncertainty": 0.25334517919060584,
+    "check_result": "CLEAR_IMPROVEMENT",
+    "operational_T1_pixel_ids": 232,
+    "check_pixel_ids": 232,
+    "pixel_leakage_count": 0,
+    "bound_hit": false,
+    "frozen_parameters": {
+      "tangent": 0.0,
+      "log_sx": 0.0,
+      "log_sy": 0.0,
+      "rotation": 0.0
+    }
+  }
+]

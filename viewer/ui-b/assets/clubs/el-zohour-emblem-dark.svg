@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none"
+     stroke="#F4EAD8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.18">
+  <!-- El Zohour SC emblem, redrawn as line art: a fan of leaves over a shrine core -->
+  <g id="emblem">
+    <!-- stem and root -->
+    <path d="M120 198v-52"/>
+    <path d="M120 198c-7 3-13 6-17 10 6 1 12 0 17-3"/>
+    <path d="M120 198c7 3 13 6 17 10-6 1-12 0-17-3"/>
+
+    <!-- lower leaves, fanning from the stem -->
+    <path d="M120 168c-13-2-27-11-36-25 14 3 27 11 36 21"/>
+    <path d="M120 168c13-2 27-11 36-25-14 3-27 11-36 21"/>
+    <path d="M120 150c-15-1-30-12-38-28 15 4 29 14 38 24"/>
+    <path d="M120 150c15-1 30-12 38-28-15 4-29 14-38 24"/>
+
+    <!-- upper leaves, sharper -->
+    <path d="M120 132c-16-2-31-14-39-32 16 6 30 18 39 28"/>
+    <path d="M120 132c16-2 31-14 39-32-16 6-30 18-39 28"/>
+    <path d="M120 116c-12-4-23-16-28-31 13 7 23 18 28 27"/>
+    <path d="M120 116c12-4 23-16 28-31-13 7-23 18-28 27"/>
+
+    <!-- crown spikes -->
+    <path d="M120 100V62"/>
+    <path d="M120 84c-8-5-13-13-15-23 8 5 13 13 15 20"/>
+    <path d="M120 84c8-5 13-13 15-23-8 5-13 13-15 20"/>
+
+    <!-- shrine core -->
+    <rect x="94" y="96" width="52" height="46" rx="1"/>
+    <rect x="105" y="110" width="30" height="22" rx="1"/>
+    <path d="M94 103h52"/>
+    <path d="M112 96v-7h16v7"/>
+    <path d="M120 117v9"/>
+    <path d="M86 112h-8M86 126h-8M154 112h8M154 126h8"/>
+
+    <!-- seed marks either side of the core -->
+    <path d="M80 140h-9M160 140h9"/>
+    <path d="M84 150h-7M156 150h7"/>
+  </g>
+</svg>

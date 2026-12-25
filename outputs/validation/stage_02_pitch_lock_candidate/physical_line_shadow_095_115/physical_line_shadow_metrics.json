@@ -1,0 +1,3306 @@
+[
+  {
+    "frame": 95,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        513.0,
+        278.0
+      ],
+      [
+        591.0,
+        277.0
+      ]
+    ],
+    "orientation": -0.012819810472900582,
+    "normal_pos": 273.4516773850304,
+    "predicted_normal_pos": 278.2762618592663,
+    "association_score": 0.254513095626266,
+    "canonical_compatibility": 0.7752939000651283,
+    "topology_consistent": true,
+    "fit_count": 4,
+    "fit_span": 39.003204996512785,
+    "fit_uncertainty": 0.19463521121451405,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.5471276941549583,
+    "segment_length": 78.00640999302557,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_001",
+    "state": "NEW",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7125489833441879,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7752939000651283,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6679760078143026,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 0.5,
+      "fit_span": 0.6500534166085464,
+      "centerline_precision": 0.8231348736659011,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.4875400624564098,
+      "line_fit_consistency": 0.5471276941549583
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 4.824584474235905,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      552.0,
+      277.5
+    ]
+  },
+  {
+    "frame": 96,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        418.0,
+        953.0
+      ],
+      [
+        459.0,
+        953.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 953.1559459992025,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.34848914583508733,
+    "canonical_compatibility": 0.7057535753480494,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 20.5,
+    "fit_uncertainty": 0.15437872677376518,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.3731631085954947,
+    "segment_length": 41.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "NEW",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.700958929224675,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7057535753480494,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.638004530980011,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.3416666666666667,
+      "centerline_precision": 0.8569474106179041,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.25625,
+      "line_fit_consistency": 0.3731631085954947
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -7.88591733169028,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      438.5,
+      953.0
+    ]
+  },
+  {
+    "frame": 96,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        749.0,
+        298.0
+      ],
+      [
+        828.0,
+        942.0
+      ]
+    ],
+    "orientation": 1.448735344664503,
+    "normal_pos": -707.5556338445443,
+    "predicted_normal_pos": -706.7878958991889,
+    "association_score": 0.2373413078130886,
+    "canonical_compatibility": 0.7887220450765239,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 324.41370193011267,
+    "fit_uncertainty": 0.39835773338051117,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.9084937749579552,
+    "segment_length": 648.8274038602253,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_003",
+    "state": "NEW",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7147870075127539,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7887220450765239,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.929985928277414,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.6714217947065289,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.9084937749579552
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 0.7677379453554067,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      788.5,
+      620.0
+    ]
+  },
+  {
+    "frame": 97,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        420.0,
+        950.0
+      ],
+      [
+        466.0,
+        950.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 950.4579743476197,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.28255047323007326,
+    "canonical_compatibility": 0.7538585913209372,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 23.0,
+    "fit_uncertainty": 0.186562793549541,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.5228329830382922,
+    "segment_length": 46.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7923097652201562,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7538585913209372,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 1.0,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6705787950323824,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.38333333333333336,
+      "centerline_precision": 0.8298064538226683,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.2875,
+      "line_fit_consistency": 0.5228329830382922
+    },
+    "continuity_score": 0.8137169819194828,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.25,
+      "endpoint_agreement": 0.873534046704501,
+      "orientation_stability": 1.0,
+      "normal_position_consistency": 0.9347751206551317,
+      "association_margin": 0.8239927241572641,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6705787950323824,
+    "persistent": true,
+    "recent_motion_allowance": 2.6979716515827477,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -5.187945680107532,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": 0.35201455168547174,
+    "association_components": {
+      "endpoint_proximity": 0.873534046704501,
+      "orientation_compatibility": 1.0,
+      "normal_position_compatibility": 0.9347751206551317,
+      "spatial_overlap": 0.8780290828116533,
+      "canonical_compatibility": 0.7538585913209372,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      443.0,
+      950.0
+    ]
+  },
+  {
+    "frame": 97,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        753.0,
+        277.0
+      ],
+      [
+        834.0,
+        940.0
+      ]
+    ],
+    "orientation": 1.449226840364143,
+    "normal_pos": -715.3497544536499,
+    "predicted_normal_pos": -707.1300419779039,
+    "association_score": 0.14687948204186785,
+    "canonical_compatibility": 0.8633980261134877,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 333.964818506381,
+    "fit_uncertainty": 0.40245735969592733,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.3579134579164473,
+    "segment_length": 667.929637012762,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_003",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.8097491879590404,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8633980261134877,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.9950971016407547,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.8377647181222815,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.6686748508172419,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.3579134579164473
+    },
+    "continuity_score": 0.7545307799266272,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.25,
+      "endpoint_agreement": 0.7308855446923138,
+      "orientation_stability": 0.9950971016407547,
+      "normal_position_consistency": 0.8229556111098343,
+      "association_margin": 0.728246422116861,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7545307799266272,
+    "persistent": true,
+    "recent_motion_allowance": 7.794120609105562,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 8.21971247574595,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": 0.5435071557662782,
+    "association_components": {
+      "endpoint_proximity": 0.7308855446923138,
+      "orientation_compatibility": 0.9950971016407547,
+      "normal_position_compatibility": 0.8229556111098343,
+      "spatial_overlap": 0.9792627006561176,
+      "canonical_compatibility": 0.8633980261134877,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      793.5,
+      608.5
+    ]
+  },
+  {
+    "frame": 98,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        414.0,
+        948.0
+      ],
+      [
+        456.0,
+        948.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 947.2871026110254,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.3748836770124941,
+    "canonical_compatibility": 0.6873692309832107,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 21.0,
+    "fit_uncertainty": 0.16243204317517865,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.7771404054539843,
+    "segment_length": 42.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7812282051638685,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6873692309832107,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 1.0,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7066190436727847,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.35,
+      "centerline_precision": 0.8500738565827238,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.2625,
+      "line_fit_consistency": 0.7771404054539843
+    },
+    "continuity_score": 0.8343742926657619,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.5,
+      "endpoint_agreement": 0.8137067130515866,
+      "orientation_stability": 1.0,
+      "normal_position_consistency": 0.9237888106056462,
+      "association_margin": 0.7687502323373387,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7066190436727847,
+    "persistent": true,
+    "recent_motion_allowance": 3.284982527107632,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -2.0170739435131964,
+    "normal_prediction_uncertainty": 8.699369934392374,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.46249953532532245,
+    "association_components": {
+      "endpoint_proximity": 0.8137067130515866,
+      "orientation_compatibility": 1.0,
+      "normal_position_compatibility": 0.9237888106056462,
+      "spatial_overlap": 0.8204065831791051,
+      "canonical_compatibility": 0.6873692309832107,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      435.0,
+      948.0
+    ]
+  },
+  {
+    "frame": 98,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        763.0,
+        278.0
+      ],
+      [
+        832.0,
+        935.0
+      ]
+    ],
+    "orientation": 1.4661570871331595,
+    "normal_pos": -732.7792025181967,
+    "predicted_normal_pos": -718.8108896725857,
+    "association_score": 0.14209094329228802,
+    "canonical_compatibility": 0.8675423557401913,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 330.3066756818578,
+    "fit_uncertainty": 0.2623191401632618,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.17446360861605495,
+    "segment_length": 660.6133513637157,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_003",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7852993101826113,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8675423557401913,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8442535053554772,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.8239548482722073,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.7692654810171892,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.17446360861605495
+    },
+    "continuity_score": 0.7556707882243244,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.5,
+      "endpoint_agreement": 0.8942200448866238,
+      "orientation_stability": 0.8442535053554772,
+      "normal_position_consistency": 0.6467883251490228,
+      "association_margin": 0.6487628539548231,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7556707882243244,
+    "persistent": true,
+    "recent_motion_allowance": 19.754452579544793,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 13.968312845610967,
+    "normal_prediction_uncertainty": 10.28019307009245,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.7024742920903536,
+    "association_components": {
+      "endpoint_proximity": 0.8942200448866238,
+      "orientation_compatibility": 0.8442535053554772,
+      "normal_position_compatibility": 0.6467883251490228,
+      "spatial_overlap": 0.988445608958687,
+      "canonical_compatibility": 0.8675423557401913,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      797.5,
+      606.5
+    ]
+  },
+  {
+    "frame": 99,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        421.0,
+        943.0
+      ],
+      [
+        471.0,
+        942.0
+      ]
+    ],
+    "orientation": -0.01999733397315053,
+    "normal_pos": 952.3103238239262,
+    "predicted_normal_pos": 954.2171563746997,
+    "association_score": 0.18246126387829784,
+    "canonical_compatibility": 0.8332169188951976,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 25.004999500099974,
+    "fit_uncertainty": 0.14992650934034743,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.7879236624765712,
+    "segment_length": 50.00999900019995,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.775328249974308,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8332169188951976,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.818752580950651,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7296678967737522,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.4167499916683329,
+      "centerline_precision": 0.8607712327463595,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.31256249375124967,
+      "line_fit_consistency": 0.7879236624765712
+    },
+    "continuity_score": 0.8014535815274831,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.75,
+      "endpoint_agreement": 0.7353127596787687,
+      "orientation_stability": 0.818752580950651,
+      "normal_position_consistency": 0.8819847350518903,
+      "association_margin": 0.6226714134835893,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7296678967737522,
+    "persistent": true,
+    "recent_motion_allowance": 3.8719934026325165,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 1.9068325507735153,
+    "normal_prediction_uncertainty": 9.337884960084459,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.7546571730328212,
+    "association_components": {
+      "endpoint_proximity": 0.7353127596787687,
+      "orientation_compatibility": 0.818752580950651,
+      "normal_position_compatibility": 0.8819847350518903,
+      "spatial_overlap": 0.7524713039051736,
+      "canonical_compatibility": 0.8332169188951976,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      446.0,
+      942.5
+    ]
+  },
+  {
+    "frame": 99,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        771.0,
+        281.0
+      ],
+      [
+        851.0,
+        934.0
+      ]
+    ],
+    "orientation": 1.448892307732381,
+    "normal_pos": -732.083270726026,
+    "predicted_normal_pos": -706.8971815360271,
+    "association_score": 0.3583661621386373,
+    "canonical_compatibility": 0.6988171477726086,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 328.9411041508799,
+    "fit_uncertainty": 0.4570702271756636,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.04292670516290519,
+    "segment_length": 657.8822083017598,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_003",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7567085114171247,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6988171477726086,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8414339207301398,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7793437633866729,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.6331358751571321,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.04292670516290519
+    },
+    "continuity_score": 0.8314660979725464,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.75,
+      "endpoint_agreement": 0.7128924872081898,
+      "orientation_stability": 0.8414339207301398,
+      "normal_position_consistency": 0.9827521815854603,
+      "association_margin": 0.7017179983114887,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7567085114171247,
+    "persistent": true,
+    "recent_motion_allowance": 18.317895349093085,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 25.186089189998825,
+    "normal_prediction_uncertainty": 17.199657611283484,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.5965640033770225,
+    "association_components": {
+      "endpoint_proximity": 0.7128924872081898,
+      "orientation_compatibility": 0.8414339207301398,
+      "normal_position_compatibility": 0.9827521815854603,
+      "spatial_overlap": 0.9791328003900889,
+      "canonical_compatibility": 0.6988171477726086,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      811.0,
+      607.5
+    ]
+  },
+  {
+    "frame": 100,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        384.0,
+        946.0
+      ],
+      [
+        494.0,
+        941.0
+      ]
+    ],
+    "orientation": -0.04542327942157701,
+    "normal_pos": 959.5199994091535,
+    "predicted_normal_pos": 965.0416720694124,
+    "association_score": 0.2555475587465887,
+    "canonical_compatibility": 0.7744923018015037,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 55.056788863863105,
+    "fit_uncertainty": 0.14806757599041348,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.5014712092339223,
+    "segment_length": 110.11357772772621,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7583304788729587,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7744923018015037,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.7754905714362486,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.8282778425062767,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.9176131477310517,
+      "centerline_precision": 0.8623728372743976,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.6882098607982888,
+      "line_fit_consistency": 0.5014712092339223
+    },
+    "continuity_score": 0.8441634693063061,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.8379668855787558,
+      "orientation_stability": 0.7754905714362486,
+      "normal_position_consistency": 0.8350681926424219,
+      "association_margin": 0.6164551661804096,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7583304788729587,
+    "persistent": true,
+    "recent_motion_allowance": 5.820753974552649,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 5.521672660258901,
+    "normal_prediction_uncertainty": 6.182866550576085,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.7670896676391806,
+    "association_components": {
+      "endpoint_proximity": 0.8379668855787558,
+      "orientation_compatibility": 0.7754905714362486,
+      "normal_position_compatibility": 0.8350681926424219,
+      "spatial_overlap": 0.7269040181325431,
+      "canonical_compatibility": 0.7744923018015037,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      439.0,
+      943.5
+    ]
+  },
+  {
+    "frame": 100,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        782.0,
+        280.0
+      ],
+      [
+        851.0,
+        931.0
+      ]
+    ],
+    "orientation": 1.4651997911632042,
+    "normal_pos": -750.556218346529,
+    "predicted_normal_pos": -718.1558775707254,
+    "association_score": 0.3790686821696669,
+    "canonical_compatibility": 0.6844985982029105,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 327.3232347389962,
+    "fit_uncertainty": 0.25623630266336767,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.017421632514834712,
+    "segment_length": 654.6464694779924,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_003",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7556710350712509,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6844985982029105,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8495276122245948,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.798563448518328,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.7739590585951326,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.017421632514834712
+    },
+    "continuity_score": 0.82479255925338,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.8638909366422438,
+      "orientation_stability": 0.8495276122245948,
+      "normal_position_consistency": 0.6301334286504414,
+      "association_margin": 0.605203378003,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7556710350712509,
+    "persistent": true,
+    "recent_motion_allowance": 20.52799880037517,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 32.40034077580367,
+    "normal_prediction_uncertainty": 21.13583513690127,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.7895932439940001,
+    "association_components": {
+      "endpoint_proximity": 0.8638909366422438,
+      "orientation_compatibility": 0.8495276122245948,
+      "normal_position_compatibility": 0.6301334286504414,
+      "spatial_overlap": 0.9893253223449806,
+      "canonical_compatibility": 0.6844985982029105,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      816.5,
+      605.5
+    ]
+  },
+  {
+    "frame": 101,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        436.0,
+        965.0
+      ],
+      [
+        466.0,
+        965.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 965.3282932701477,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.3564516734953804,
+    "canonical_compatibility": 0.7001563067590367,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 15.0,
+    "fit_uncertainty": 0.133917995816695,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.08148933914490282,
+    "segment_length": 30.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7225152022708934,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7001563067590367,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.6349349068663237,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.5656085211221605,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.25,
+      "centerline_precision": 0.8746617875880607,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.1875,
+      "line_fit_consistency": 0.08148933914490282
+    },
+    "continuity_score": 0.7356550366745022,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.5403416725253676,
+      "orientation_stability": 0.6349349068663237,
+      "normal_position_consistency": 0.8648429523378274,
+      "association_margin": 0.3738106883174941,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.5656085211221605,
+    "persistent": true,
+    "recent_motion_allowance": 7.769514546472783,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -20.058264602635518,
+    "normal_prediction_uncertainty": 9.321876446560807,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.2523786233650118,
+    "association_components": {
+      "endpoint_proximity": 0.5403416725253676,
+      "orientation_compatibility": 0.6349349068663237,
+      "normal_position_compatibility": 0.8648429523378274,
+      "spatial_overlap": 0.5811569205392764,
+      "canonical_compatibility": 0.7001563067590367,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      451.0,
+      965.0
+    ]
+  },
+  {
+    "frame": 101,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        792.0,
+        281.0
+      ],
+      [
+        859.0,
+        926.0
+      ]
+    ],
+    "orientation": 1.4672915722062636,
+    "normal_pos": -761.6797914778725,
+    "predicted_normal_pos": -719.5862871976084,
+    "association_score": 0.494584189947156,
+    "canonical_compatibility": 0.6098244257115844,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 324.2352540980083,
+    "fit_uncertainty": 0.26408483730711557,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.005186542260082119,
+    "segment_length": 648.4705081960166,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_003",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7648539791955934,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6098244257115844,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.9792994494619758,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7955158219788941,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.7679083896132819,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.005186542260082119
+    },
+    "continuity_score": 0.8698771616415208,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.7941454791302671,
+      "orientation_stability": 0.9792994494619758,
+      "normal_position_consistency": 0.7572291765104543,
+      "association_margin": 0.6885888647464282,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7648539791955934,
+    "persistent": true,
+    "recent_motion_allowance": 20.47266330731074,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 42.09350428026414,
+    "normal_prediction_uncertainty": 30.86387289110752,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.6228222705071434,
+    "association_components": {
+      "endpoint_proximity": 0.7941454791302671,
+      "orientation_compatibility": 0.9792994494619758,
+      "normal_position_compatibility": 0.7572291765104543,
+      "spatial_overlap": 0.9851187949056582,
+      "canonical_compatibility": 0.6098244257115844,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      825.5,
+      603.5
+    ]
+  },
+  {
+    "frame": 102,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        658.0,
+        278.0
+      ],
+      [
+        689.0,
+        277.0
+      ]
+    ],
+    "orientation": -0.03224688243525392,
+    "normal_pos": 295.30848248513394,
+    "predicted_normal_pos": 300.5915823180082,
+    "association_score": 0.3760529410420155,
+    "canonical_compatibility": 0.6865659845615112,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 15.508062419270823,
+    "fit_uncertainty": 0.1835786956260122,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.516651104192016,
+    "segment_length": 31.016124838541646,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_004",
+    "state": "NEW",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.6977609974269185,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6865659845615112,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6335426612140049,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.25846770698784705,
+      "centerline_precision": 0.8322863758632817,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.19385078024088528,
+      "line_fit_consistency": 0.516651104192016
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 5.283099832874257,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      673.5,
+      277.5
+    ]
+  },
+  {
+    "frame": 102,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        398.0,
+        935.0
+      ],
+      [
+        517.0,
+        933.0
+      ]
+    ],
+    "orientation": -0.016805140515041995,
+    "normal_pos": 942.1050732438491,
+    "predicted_normal_pos": 952.8144206735769,
+    "association_score": 0.19210645583085384,
+    "canonical_compatibility": 0.8252190144396587,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 59.508402768012516,
+    "fit_uncertainty": 0.13821378922470667,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.26219456699345317,
+    "segment_length": 119.01680553602503,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7784215657833645,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8252190144396587,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8453103802605288,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.811461465755232,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.9918067128002086,
+      "centerline_precision": 0.8709124801375739,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.7438550346001565,
+      "line_fit_consistency": 0.26219456699345317
+    },
+    "continuity_score": 0.6914530264902626,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.4530045777074996,
+      "orientation_stability": 0.8453103802605288,
+      "normal_position_consistency": 0.5595734395148053,
+      "association_margin": 0.2908297614587424,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6914530264902626,
+    "persistent": true,
+    "recent_motion_allowance": 7.885982405342135,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 10.709347429727814,
+    "normal_prediction_uncertainty": 10.027293906007001,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.4183404770825152,
+    "association_components": {
+      "endpoint_proximity": 0.4530045777074996,
+      "orientation_compatibility": 0.8453103802605288,
+      "normal_position_compatibility": 0.5595734395148053,
+      "spatial_overlap": 0.5436659295618408,
+      "canonical_compatibility": 0.8252190144396587,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      457.5,
+      934.0
+    ]
+  },
+  {
+    "frame": 103,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        662.0,
+        275.0
+      ],
+      [
+        700.0,
+        275.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 275.69825957834956,
+    "predicted_normal_pos": 278.1910213448071,
+    "association_score": 0.2700146062424684,
+    "canonical_compatibility": 0.7633683443122936,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 19.0,
+    "fit_uncertainty": 0.3066449639611666,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.7322778790947454,
+    "segment_length": 38.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_004",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7479544763521441,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7633683443122936,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.7243585138005713,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6703927292523434,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.31666666666666665,
+      "centerline_precision": 0.7359118297526481,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.2375,
+      "line_fit_consistency": 0.7322778790947454
+    },
+    "continuity_score": 0.6481797831796289,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.25,
+      "endpoint_agreement": 0.8206633078041364,
+      "orientation_stability": 0.7243585138005713,
+      "normal_position_consistency": 0.6124698436272553,
+      "association_margin": 0.4815870338458105,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6481797831796289,
+    "persistent": true,
+    "recent_motion_allowance": 19.610222906784372,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 2.4927617664575337,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": 1.036825932308379,
+    "association_components": {
+      "endpoint_proximity": 0.8206633078041364,
+      "orientation_compatibility": 0.7243585138005713,
+      "normal_position_compatibility": 0.6124698436272553,
+      "spatial_overlap": 0.7871007909539612,
+      "canonical_compatibility": 0.7633683443122936,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      681.0,
+      275.0
+    ]
+  },
+  {
+    "frame": 103,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        425.0,
+        931.0
+      ],
+      [
+        527.0,
+        931.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 931.2883956963155,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.39709441190126893,
+    "canonical_compatibility": 0.6722705522953759,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 51.0,
+    "fit_uncertainty": 0.21588483748709178,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.1741733656655337,
+    "segment_length": 102.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7529301554259842,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6722705522953759,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8453103802605288,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7445835772307192,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.85,
+      "centerline_precision": 0.8058280977187811,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.6375,
+      "line_fit_consistency": 0.1741733656655337
+    },
+    "continuity_score": 0.7923268163254292,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.625914423844989,
+      "orientation_stability": 0.8453103802605288,
+      "normal_position_consistency": 0.7630612782346912,
+      "association_margin": 0.5196748156123668,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7445835772307192,
+    "persistent": true,
+    "recent_motion_allowance": 10.451312837638492,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 13.981632971196632,
+    "normal_prediction_uncertainty": 11.096919444069025,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.9606503687752663,
+    "association_components": {
+      "endpoint_proximity": 0.625914423844989,
+      "orientation_compatibility": 0.8453103802605288,
+      "normal_position_compatibility": 0.7630612782346912,
+      "spatial_overlap": 0.8424897770267019,
+      "canonical_compatibility": 0.6722705522953759,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      476.0,
+      931.0
+    ]
+  },
+  {
+    "frame": 104,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        663.0,
+        280.0
+      ],
+      [
+        705.0,
+        278.0
+      ]
+    ],
+    "orientation": -0.047583103276983396,
+    "normal_pos": 308.5443470472789,
+    "predicted_normal_pos": 311.1367621808088,
+    "association_score": 0.28877267496016457,
+    "canonical_compatibility": 0.749182493986796,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 21.02379604162864,
+    "fit_uncertainty": 0.21658560013560174,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.7232127126753286,
+    "segment_length": 42.04759208325728,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_004",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7284251597121782,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.749182493986796,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.6213684642862728,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6902783941980634,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.3503966006938107,
+      "centerline_precision": 0.8052636012988836,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.26279745052035797,
+      "line_fit_consistency": 0.7232127126753286
+    },
+    "continuity_score": 0.6388897177911154,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.5,
+      "endpoint_agreement": 0.8824969025845955,
+      "orientation_stability": 0.6213684642862728,
+      "normal_position_consistency": 0.4399244872329917,
+      "association_margin": 0.389548452642832,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6388897177911154,
+    "persistent": true,
+    "recent_motion_allowance": 36.03990158777492,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 2.592415133529869,
+    "normal_prediction_uncertainty": 6.172994008436214,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.220903094714336,
+    "association_components": {
+      "endpoint_proximity": 0.8824969025845955,
+      "orientation_compatibility": 0.6213684642862728,
+      "normal_position_compatibility": 0.4399244872329917,
+      "spatial_overlap": 0.8700285692127632,
+      "canonical_compatibility": 0.749182493986796,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      684.0,
+      279.0
+    ]
+  },
+  {
+    "frame": 104,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        386.0,
+        929.0
+      ],
+      [
+        537.0,
+        929.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 928.9471718506383,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.3104003880461305,
+    "canonical_compatibility": 0.7331533516123571,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 75.5,
+    "fit_uncertainty": 0.20303320101671316,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.12998228564127784,
+    "segment_length": 151.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7888588919353928,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7331533516123571,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 1.0,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.8149972377082069,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.8162511406079637,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.94375,
+      "line_fit_consistency": 0.12998228564127784
+    },
+    "continuity_score": 0.8940129554644481,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.6935499407467155,
+      "orientation_stability": 1.0,
+      "normal_position_consistency": 0.9431493832258173,
+      "association_margin": 0.7273784088141562,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7888588919353928,
+    "persistent": true,
+    "recent_motion_allowance": 12.557416694542592,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 16.322856816873923,
+    "normal_prediction_uncertainty": 18.603627243959135,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.5452431823716877,
+    "association_components": {
+      "endpoint_proximity": 0.6935499407467155,
+      "orientation_compatibility": 1.0,
+      "normal_position_compatibility": 0.9431493832258173,
+      "spatial_overlap": 0.8369228893817258,
+      "canonical_compatibility": 0.7331533516123571,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      461.5,
+      929.0
+    ]
+  },
+  {
+    "frame": 105,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        683.0,
+        277.0
+      ],
+      [
+        722.0,
+        277.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 278.5682183132192,
+    "predicted_normal_pos": 278.1910213448071,
+    "association_score": 0.08134987902597557,
+    "canonical_compatibility": 0.921871091652826,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 19.5,
+    "fit_uncertainty": 0.29591360218750656,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.953944656709498,
+    "segment_length": 39.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_004",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7572065926565165,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.921871091652826,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.6213684642862728,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7110910581854216,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.325,
+      "centerline_precision": 0.7438516924030317,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.24375,
+      "line_fit_consistency": 0.953944656709498
+    },
+    "continuity_score": 0.6182801545926345,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.75,
+      "endpoint_agreement": 0.6280127239525762,
+      "orientation_stability": 0.6213684642862728,
+      "normal_position_consistency": 0.47264853656407535,
+      "association_margin": 0.23765120275288254,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6182801545926345,
+    "persistent": true,
+    "recent_motion_allowance": 34.23112955437742,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -0.37719696841207906,
+    "normal_prediction_uncertainty": 3.0360748177388195,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.524697594494235,
+    "association_components": {
+      "endpoint_proximity": 0.6280127239525762,
+      "orientation_compatibility": 0.6213684642862728,
+      "normal_position_compatibility": 0.47264853656407535,
+      "spatial_overlap": 0.5570122694740857,
+      "canonical_compatibility": 0.921871091652826,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      702.5,
+      277.0
+    ]
+  },
+  {
+    "frame": 105,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        429.0,
+        952.0
+      ],
+      [
+        458.0,
+        952.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 952.6698274365028,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.2864564467597162,
+    "canonical_compatibility": 0.7509197828086309,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 14.5,
+    "fit_uncertainty": 0.15373736088147022,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.39654139350265255,
+    "segment_length": 29.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7918199638014385,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7509197828086309,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 1.0,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6128258773197198,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.24166666666666667,
+      "centerline_precision": 0.8574972037489995,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.18125,
+      "line_fit_consistency": 0.39654139350265255
+    },
+    "continuity_score": 0.734796271975128,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.4818347368524365,
+      "orientation_stability": 1.0,
+      "normal_position_consistency": 0.5526301047252116,
+      "association_margin": 0.37431279027311926,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6128258773197198,
+    "persistent": true,
+    "recent_motion_allowance": 23.382385205905695,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -7.3997987689906495,
+    "normal_prediction_uncertainty": 18.986860875859772,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.2513744194537615,
+    "association_components": {
+      "endpoint_proximity": 0.4818347368524365,
+      "orientation_compatibility": 1.0,
+      "normal_position_compatibility": 0.5526301047252116,
+      "spatial_overlap": 0.5660769831660818,
+      "canonical_compatibility": 0.7509197828086309,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      443.5,
+      952.0
+    ]
+  },
+  {
+    "frame": 106,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        700.0,
+        281.0
+      ],
+      [
+        736.0,
+        280.0
+      ]
+    ],
+    "orientation": -0.027770636593421036,
+    "normal_pos": 298.73810093568716,
+    "predicted_normal_pos": 297.5002777156419,
+    "association_score": 0.2770601189570023,
+    "canonical_compatibility": 0.7580089250346778,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 18.006943105369107,
+    "fit_uncertainty": 0.32132055415641114,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.8566482376136239,
+    "segment_length": 36.013886210738214,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_004",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7525880245573918,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7580089250346778,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.7575192223096733,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6845069159453124,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.3001157184228184,
+      "centerline_precision": 0.7251907508183181,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.22508678881711383,
+      "line_fit_consistency": 0.8566482376136239
+    },
+    "continuity_score": 0.7356200600261604,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.672161785937742,
+      "orientation_stability": 0.7575192223096733,
+      "normal_position_consistency": 0.6039601466681819,
+      "association_margin": 0.38007920524136574,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6845069159453124,
+    "persistent": true,
+    "recent_motion_allowance": 32.75725166802307,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -1.237823220045243,
+    "normal_prediction_uncertainty": 4.5060502299519305,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.2398415895172685,
+    "association_components": {
+      "endpoint_proximity": 0.672161785937742,
+      "orientation_compatibility": 0.7575192223096733,
+      "normal_position_compatibility": 0.6039601466681819,
+      "spatial_overlap": 0.5925375607711624,
+      "canonical_compatibility": 0.7580089250346778,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      718.0,
+      280.5
+    ]
+  },
+  {
+    "frame": 106,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        442.0,
+        949.0
+      ],
+      [
+        470.0,
+        949.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 949.0576815526173,
+    "predicted_normal_pos": 945.2700286675122,
+    "association_score": 0.14700035665233238,
+    "canonical_compatibility": 0.8632936695205637,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 14.0,
+    "fit_uncertainty": 0.14452757574443592,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.6228456083075432,
+    "segment_length": 28.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_002",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.810548944920094,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8632936695205637,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 1.0,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6494349981349251,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.23333333333333334,
+      "centerline_precision": 0.8654310471686739,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.175,
+      "line_fit_consistency": 0.6228456083075432
+    },
+    "continuity_score": 0.8879102854222296,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.7251519910262889,
+      "orientation_stability": 1.0,
+      "normal_position_consistency": 0.9136537148485122,
+      "association_margin": 0.6886560066585768,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6494349981349251,
+    "persistent": true,
+    "recent_motion_allowance": 23.382385205905695,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -3.7876528851051035,
+    "normal_prediction_uncertainty": 18.977651090722738,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.6226879866828463,
+    "association_components": {
+      "endpoint_proximity": 0.7251519910262889,
+      "orientation_compatibility": 1.0,
+      "normal_position_compatibility": 0.9136537148485122,
+      "spatial_overlap": 0.5567072251555291,
+      "canonical_compatibility": 0.8632936695205637,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      456.0,
+      949.0
+    ]
+  },
+  {
+    "frame": 108,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        555.0,
+        912.0
+      ],
+      [
+        584.0,
+        912.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 913.6146308703557,
+    "predicted_normal_pos": 914.2321667245055,
+    "association_score": 0.133800605222396,
+    "canonical_compatibility": 0.8747644706820131,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 14.5,
+    "fit_uncertainty": 0.14212051899095254,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.9257121166964155,
+    "segment_length": 29.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "NEW",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7291274117803356,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8747644706820131,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7026909135519012,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.24166666666666667,
+      "centerline_precision": 0.8675166979483246,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.18125,
+      "line_fit_consistency": 0.9257121166964155
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 0.6175358541498781,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      569.5,
+      912.0
+    ]
+  },
+  {
+    "frame": 108,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        874.0,
+        290.0
+      ],
+      [
+        940.0,
+        911.0
+      ]
+    ],
+    "orientation": 1.4649136051501037,
+    "normal_pos": -834.6314117424474,
+    "predicted_normal_pos": -838.6364738107821,
+    "association_score": 0.0705140726069726,
+    "canonical_compatibility": 0.9319146249652733,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 312.24869895645685,
+    "fit_uncertainty": 0.22528899090311524,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.6061469936535987,
+    "segment_length": 624.4973979129137,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_006",
+    "state": "NEW",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7386524374942122,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.9319146249652733,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.9007387469718148,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.7982854881772911,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.6061469936535987
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": -4.005062068334723,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      907.0,
+      600.5
+    ]
+  },
+  {
+    "frame": 109,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        549.0,
+        912.0
+      ],
+      [
+        595.0,
+        913.0
+      ]
+    ],
+    "orientation": 0.021735706841792667,
+    "normal_pos": 898.5146675741117,
+    "predicted_normal_pos": 901.6968352436861,
+    "association_score": 0.22056693415618991,
+    "canonical_compatibility": 0.8020639515910838,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 23.005434140654682,
+    "fit_uncertainty": 0.16222598363435148,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.6718158836271525,
+    "segment_length": 46.010868281309364,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7677844261887866,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8020639515910838,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8046426055416354,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6988427921982328,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.38342390234424467,
+      "centerline_precision": 0.8502490404598152,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.28756792675818355,
+      "line_fit_consistency": 0.6718158836271525
+    },
+    "continuity_score": 0.7176521354004671,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.25,
+      "endpoint_agreement": 0.9382510293050034,
+      "orientation_stability": 0.8046426055416354,
+      "normal_position_consistency": 0.6855738306623711,
+      "association_margin": 0.6274453468937933,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6988427921982328,
+    "persistent": true,
+    "recent_motion_allowance": 15.099963296243914,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 3.182167669574369,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": 0.7451093062124133,
+    "association_components": {
+      "endpoint_proximity": 0.9382510293050034,
+      "orientation_compatibility": 0.8046426055416354,
+      "normal_position_compatibility": 0.6855738306623711,
+      "spatial_overlap": 0.814768100952015,
+      "canonical_compatibility": 0.8020639515910838,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      572.0,
+      912.5
+    ]
+  },
+  {
+    "frame": 109,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        879.0,
+        293.0
+      ],
+      [
+        943.0,
+        908.0
+      ]
+    ],
+    "orientation": 1.4671045225305446,
+    "normal_pos": -846.9177805636198,
+    "predicted_normal_pos": -840.1494913778796,
+    "association_score": 0.11118244427161782,
+    "canonical_compatibility": 0.8947754873743606,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 309.160556992641,
+    "fit_uncertainty": 0.2647449615621679,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.4291125036271509,
+    "segment_length": 618.321113985282,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_006",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.8121840960499273,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8947754873743606,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.9783290889252028,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.8660856909272349,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.7674016419362583,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.4291125036271509
+    },
+    "continuity_score": 0.7730473072845531,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.25,
+      "endpoint_agreement": 0.9048374180359595,
+      "orientation_stability": 0.9783290889252028,
+      "normal_position_consistency": 0.7355334795535,
+      "association_margin": 0.7695838571926567,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7730473072845531,
+    "persistent": true,
+    "recent_motion_allowance": 12.286368821172346,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 6.768289185740173,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": 0.46083228561468664,
+    "association_components": {
+      "endpoint_proximity": 0.9048374180359595,
+      "orientation_compatibility": 0.9783290889252028,
+      "normal_position_compatibility": 0.7355334795535,
+      "spatial_overlap": 0.9919346400676522,
+      "canonical_compatibility": 0.8947754873743606,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      911.0,
+      600.5
+    ]
+  },
+  {
+    "frame": 110,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        541.0,
+        909.0
+      ],
+      [
+        578.0,
+        910.0
+      ]
+    ],
+    "orientation": 0.02702044918726479,
+    "normal_pos": 892.9404869592812,
+    "predicted_normal_pos": 898.5844324154249,
+    "association_score": 0.2764667169543768,
+    "canonical_compatibility": 0.7584588625325045,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 18.506755523321747,
+    "fit_uncertainty": 0.1544612588070656,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.49386494887316906,
+    "segment_length": 37.013511046643494,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7844972644333725,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7584588625325045,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.9485247240677304,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6484203343712575,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.3084459253886958,
+      "centerline_precision": 0.8568766879241584,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.23133444404152184,
+      "line_fit_consistency": 0.49386494887316906
+    },
+    "continuity_score": 0.7840189273906756,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.5,
+      "endpoint_agreement": 0.7251519910262889,
+      "orientation_stability": 0.9485247240677304,
+      "normal_position_consistency": 0.8699195739252611,
+      "association_margin": 0.6605172753247736,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6484203343712575,
+    "persistent": true,
+    "recent_motion_allowance": 17.39853465726896,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 5.643945456143683,
+    "normal_prediction_uncertainty": 3.955474585443364,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.6789654493504529,
+    "association_components": {
+      "endpoint_proximity": 0.7251519910262889,
+      "orientation_compatibility": 0.9485247240677304,
+      "normal_position_compatibility": 0.8699195739252611,
+      "spatial_overlap": 0.7195588649928517,
+      "canonical_compatibility": 0.7584588625325045,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      559.5,
+      909.5
+    ]
+  },
+  {
+    "frame": 110,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        897.0,
+        293.0
+      ],
+      [
+        951.0,
+        906.0
+      ]
+    ],
+    "orientation": 1.4829317832033395,
+    "normal_pos": -866.5277848259757,
+    "predicted_normal_pos": -850.959340021266,
+    "association_score": 0.31558442080970045,
+    "canonical_compatibility": 0.7293624950688206,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 307.6869350492477,
+    "fit_uncertainty": 0.4401252233882566,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.14283636557773796,
+    "segment_length": 615.3738700984954,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_006",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7638299239276459,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7293624950688206,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8536170484970553,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7977986905478991,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.6439557777096563,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.14283636557773796
+    },
+    "continuity_score": 0.7031353129619973,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.5,
+      "endpoint_agreement": 0.7218339734088105,
+      "orientation_stability": 0.8536170484970553,
+      "normal_position_consistency": 0.6124731914643777,
+      "association_margin": 0.5308876644017398,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7031353129619973,
+    "persistent": true,
+    "recent_motion_allowance": 21.37719749431351,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 15.568444804709657,
+    "normal_prediction_uncertainty": 7.875181112558364,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.9382246711965203,
+    "association_components": {
+      "endpoint_proximity": 0.7218339734088105,
+      "orientation_compatibility": 0.8536170484970553,
+      "normal_position_compatibility": 0.6124731914643777,
+      "spatial_overlap": 0.9787762291650774,
+      "canonical_compatibility": 0.7293624950688206,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      924.0,
+      599.5
+    ]
+  },
+  {
+    "frame": 111,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        538.0,
+        909.0
+      ],
+      [
+        584.0,
+        908.0
+      ]
+    ],
+    "orientation": -0.021735706841792667,
+    "normal_pos": 917.0348354189979,
+    "predicted_normal_pos": 926.3355944946939,
+    "association_score": 0.13031041832877233,
+    "canonical_compatibility": 0.8778228963064505,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 23.005434140654682,
+    "fit_uncertainty": 0.14136942026510713,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.31267377496838716,
+    "segment_length": 46.010868281309364,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.748657494305576,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.8778228963064505,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.6141220695270058,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6419723562452272,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.38342390234424467,
+      "centerline_precision": 0.8681685334005477,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.28756792675818355,
+      "line_fit_consistency": 0.31267377496838716
+    },
+    "continuity_score": 0.7276366186320699,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.75,
+      "endpoint_agreement": 0.9559311465676031,
+      "orientation_stability": 0.6141220695270058,
+      "normal_position_consistency": 0.547518673243145,
+      "association_margin": 0.4982478224546657,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6419723562452272,
+    "persistent": true,
+    "recent_motion_allowance": 28.435038739608643,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 9.300759075695964,
+    "normal_prediction_uncertainty": 6.9733688362071415,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.0035043550906686,
+    "association_components": {
+      "endpoint_proximity": 0.9559311465676031,
+      "orientation_compatibility": 0.6141220695270058,
+      "normal_position_compatibility": 0.547518673243145,
+      "spatial_overlap": 0.8986700787374121,
+      "canonical_compatibility": 0.8778228963064505,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      561.0,
+      908.5
+    ]
+  },
+  {
+    "frame": 111,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        901.0,
+        296.0
+      ],
+      [
+        965.0,
+        903.0
+      ]
+    ],
+    "orientation": 1.465747876189147,
+    "normal_pos": -867.8845569255028,
+    "predicted_normal_pos": -839.213084959174,
+    "association_score": 0.3789558803578435,
+    "canonical_compatibility": 0.6845758152400073,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 305.18232255489505,
+    "fit_uncertainty": 0.2860068574902474,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.027766250799705437,
+    "segment_length": 610.3646451097901,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_006",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7544484164834827,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6845758152400073,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8421146836608889,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7965039524980321,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.751257464188488,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.027766250799705437
+    },
+    "continuity_score": 0.8488922318915119,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.75,
+      "endpoint_agreement": 0.7985162187593771,
+      "orientation_stability": 0.8421146836608889,
+      "normal_position_consistency": 0.9666495077002132,
+      "association_margin": 0.7360729812285917,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7544484164834827,
+    "persistent": true,
+    "recent_motion_allowance": 23.144390726271105,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 28.671471966328795,
+    "normal_prediction_uncertainty": 11.15105656749574,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.5278540375428167,
+    "association_components": {
+      "endpoint_proximity": 0.7985162187593771,
+      "orientation_compatibility": 0.8421146836608889,
+      "normal_position_compatibility": 0.9666495077002132,
+      "spatial_overlap": 0.9843039963167559,
+      "canonical_compatibility": 0.6845758152400073,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      933.0,
+      599.5
+    ]
+  },
+  {
+    "frame": 112,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        777.0,
+        288.0
+      ],
+      [
+        810.0,
+        288.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 286.9125318277099,
+    "predicted_normal_pos": 296.18557678309094,
+    "association_score": 0.3208758287508123,
+    "canonical_compatibility": 0.7255133332941068,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 16.5,
+    "fit_uncertainty": 0.2721283133921372,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.3137588381838473,
+    "segment_length": 33.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_007",
+    "state": "NEW",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7042522222156844,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7255133332941068,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.5927942249067617,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.275,
+      "centerline_precision": 0.7617565112567234,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.20625,
+      "line_fit_consistency": 0.3137588381838473
+    },
+    "continuity_score": 0.16666666666666666,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.0,
+      "endpoint_agreement": 0,
+      "orientation_stability": 0,
+      "normal_position_consistency": 0,
+      "association_margin": 0.0,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.16666666666666666,
+    "persistent": false,
+    "recent_motion_allowance": null,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 9.27304495538101,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": null,
+    "association_components": {},
+    "mid": [
+      793.5,
+      288.0
+    ]
+  },
+  {
+    "frame": 112,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        533.0,
+        902.0
+      ],
+      [
+        576.0,
+        902.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 902.3406849910984,
+    "predicted_normal_pos": 914.2321667245055,
+    "association_score": 0.3073155320838856,
+    "canonical_compatibility": 0.7354185161571553,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 21.5,
+    "fit_uncertainty": 0.13699245624393996,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.22617749390851308,
+    "segment_length": 43.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7566768536164652,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7354185161571553,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8046426055416354,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6208729385549074,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.35833333333333334,
+      "centerline_precision": 0.8719768040875983,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.26875,
+      "line_fit_consistency": 0.22617749390851308
+    },
+    "continuity_score": 0.806555842884863,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.7946848135476092,
+      "orientation_stability": 0.8046426055416354,
+      "normal_position_consistency": 0.6925645995674207,
+      "association_margin": 0.5474430386525131,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6208729385549074,
+    "persistent": true,
+    "recent_motion_allowance": 21.865423663057797,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 11.89148173340709,
+    "normal_prediction_uncertainty": 8.276126457060974,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.9051139226949738,
+    "association_components": {
+      "endpoint_proximity": 0.7946848135476092,
+      "orientation_compatibility": 0.8046426055416354,
+      "normal_position_compatibility": 0.6925645995674207,
+      "spatial_overlap": 0.7978485740226804,
+      "canonical_compatibility": 0.7354185161571553,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      554.5,
+      902.0
+    ]
+  },
+  {
+    "frame": 112,
+    "semantic_id": "HALFWAY_LINE",
+    "endpoints": [
+      [
+        912.0,
+        297.0
+      ],
+      [
+        975.0,
+        900.0
+      ]
+    ],
+    "orientation": 1.4666963886852973,
+    "normal_pos": -878.9879704117819,
+    "predicted_normal_pos": -839.8679451632544,
+    "association_score": 0.5128992702032014,
+    "canonical_compatibility": 0.5987571012493297,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 303.1410562757872,
+    "fit_uncertainty": 0.32025031493912454,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.0075213987369253344,
+    "segment_length": 606.2821125515744,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_006",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "HALFWAY_LINE": 1.0
+    },
+    "identity_score": 0.7648861363660941,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.5987571012493297,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.9905597169472347,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7889147821010124,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.725967293869149,
+      "field_mask_purity": 1.0,
+      "segment_support": 1.0,
+      "line_fit_consistency": 0.0075213987369253344
+    },
+    "continuity_score": 0.865983410241653,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.7682133469754031,
+      "orientation_stability": 0.9905597169472347,
+      "normal_position_consistency": 0.7576109094831607,
+      "association_margin": 0.67951648804412,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7648861363660941,
+    "persistent": true,
+    "recent_motion_allowance": 18.00082689603146,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 39.120025248527554,
+    "normal_prediction_uncertainty": 20.060552932638778,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.6409670239117601,
+    "association_components": {
+      "endpoint_proximity": 0.7682133469754031,
+      "orientation_compatibility": 0.9905597169472347,
+      "normal_position_compatibility": 0.7576109094831607,
+      "spatial_overlap": 0.9823993184252726,
+      "canonical_compatibility": 0.5987571012493297,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      943.5,
+      598.5
+    ]
+  },
+  {
+    "frame": 113,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        788.0,
+        290.0
+      ],
+      [
+        820.0,
+        288.0
+      ]
+    ],
+    "orientation": -0.06241880999595735,
+    "normal_pos": 337.6265200957427,
+    "predicted_normal_pos": 346.4908757843563,
+    "association_score": 0.3249020379956822,
+    "canonical_compatibility": 0.7225981373368091,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 16.0312195418814,
+    "fit_uncertainty": 0.22922906995579112,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.3302040570006122,
+    "segment_length": 32.0624390837628,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_007",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7097157201827115,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7225981373368091,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5356961837594604,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.5988212770228277,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.26718699236468996,
+      "centerline_precision": 0.7951463684981461,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.20039024427351748,
+      "line_fit_consistency": 0.3302040570006122
+    },
+    "continuity_score": 0.5006934046494981,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.25,
+      "endpoint_agreement": 0.7682133469754031,
+      "orientation_stability": 0.5356961837594604,
+      "normal_position_consistency": 0.2814361418476853,
+      "association_margin": 0.16881475531443935,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.5006934046494981,
+    "persistent": true,
+    "recent_motion_allowance": 50.71398826803278,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 8.864355688613614,
+    "normal_prediction_uncertainty": null,
+    "normal_prediction_uncertainty_state": "UNAVAILABLE",
+    "association_cost": 1.6623704893711213,
+    "association_components": {
+      "endpoint_proximity": 0.7682133469754031,
+      "orientation_compatibility": 0.5356961837594604,
+      "normal_position_compatibility": 0.2814361418476853,
+      "spatial_overlap": 0.679085759280319,
+      "canonical_compatibility": 0.7225981373368091,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      804.0,
+      289.0
+    ]
+  },
+  {
+    "frame": 113,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        492.0,
+        899.0
+      ],
+      [
+        636.0,
+        899.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 899.1998636702945,
+    "predicted_normal_pos": 914.2321667245055,
+    "association_score": 0.28390389020789486,
+    "canonical_compatibility": 0.7528389964287214,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 72.0,
+    "fit_uncertainty": 0.14915039290210974,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.15273698612518535,
+    "segment_length": 144.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7921398327381203,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7528389964287214,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 1.0,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.8190294228145989,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 1.0,
+      "centerline_precision": 0.861439550762408,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.9,
+      "line_fit_consistency": 0.15273698612518535
+    },
+    "continuity_score": 0.9049768954878341,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.7795326265926658,
+      "orientation_stability": 1.0,
+      "normal_position_consistency": 0.9244830773070605,
+      "association_margin": 0.7258456690272788,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7921398327381203,
+    "persistent": true,
+    "recent_motion_allowance": 28.215417672755404,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 15.03230305421107,
+    "normal_prediction_uncertainty": 11.214687721394005,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.5483086619454425,
+    "association_components": {
+      "endpoint_proximity": 0.7795326265926658,
+      "orientation_compatibility": 1.0,
+      "normal_position_compatibility": 0.9244830773070605,
+      "spatial_overlap": 0.6486647126191275,
+      "canonical_compatibility": 0.7528389964287214,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      564.0,
+      899.0
+    ]
+  },
+  {
+    "frame": 114,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        803.0,
+        294.0
+      ],
+      [
+        832.0,
+        294.0
+      ]
+    ],
+    "orientation": 0.0,
+    "normal_pos": 289.81998502511686,
+    "predicted_normal_pos": 296.18557678309094,
+    "association_score": 0.06046472510603372,
+    "canonical_compatibility": 0.9413269736419402,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 14.5,
+    "fit_uncertainty": 0.1650983286010629,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.4512657035874522,
+    "segment_length": 29.0,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_007",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7461705262335667,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.9413269736419402,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.5356961837594604,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6203321177065105,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.24166666666666667,
+      "centerline_precision": 0.8478103359849445,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.18125,
+      "line_fit_consistency": 0.4512657035874522
+    },
+    "continuity_score": 0.5302571900326583,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.5,
+      "endpoint_agreement": 0.6977429564889825,
+      "orientation_stability": 0.5356961837594604,
+      "normal_position_consistency": 0.3026545034288224,
+      "association_margin": 0.14544949651868389,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.5302571900326583,
+    "persistent": true,
+    "recent_motion_allowance": 51.415556724567075,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 6.365591757974073,
+    "normal_prediction_uncertainty": 9.536760004053047,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.7091010069626322,
+    "association_components": {
+      "endpoint_proximity": 0.6977429564889825,
+      "orientation_compatibility": 0.5356961837594604,
+      "normal_position_compatibility": 0.3026545034288224,
+      "spatial_overlap": 0.5486840148740433,
+      "canonical_compatibility": 0.9413269736419402,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      817.5,
+      294.0
+    ]
+  },
+  {
+    "frame": 114,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        541.0,
+        895.0
+      ],
+      [
+        628.0,
+        896.0
+      ]
+    ],
+    "orientation": 0.011493746715030522,
+    "normal_pos": 889.5218906585137,
+    "predicted_normal_pos": 907.656975915607,
+    "association_score": 0.44502292041598285,
+    "canonical_compatibility": 0.640809588241666,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 43.502873468312416,
+    "fit_uncertainty": 0.17236724098115744,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.1036344311735666,
+    "segment_length": 87.00574693662483,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7553719122594021,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.640809588241666,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.8914218853147476,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.702356376891175,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.7250478911385403,
+      "centerline_precision": 0.8416700206810372,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.5437859183539052,
+      "line_fit_consistency": 0.1036344311735666
+    },
+    "continuity_score": 0.7994432541265949,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.5945705738796188,
+      "orientation_stability": 0.8914218853147476,
+      "normal_position_consistency": 0.7850959610504132,
+      "association_margin": 0.5255711045147891,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.702356376891175,
+    "persistent": true,
+    "recent_motion_allowance": 17.114957648918327,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 18.135085257093237,
+    "normal_prediction_uncertainty": 14.894718189025335,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.9488577909704219,
+    "association_components": {
+      "endpoint_proximity": 0.5945705738796188,
+      "orientation_compatibility": 0.8914218853147476,
+      "normal_position_compatibility": 0.7850959610504132,
+      "spatial_overlap": 0.799628479310955,
+      "canonical_compatibility": 0.640809588241666,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      584.5,
+      895.5
+    ]
+  },
+  {
+    "frame": 115,
+    "semantic_id": "TOUCHLINE_TOP",
+    "endpoints": [
+      [
+        769.0,
+        302.0
+      ],
+      [
+        818.0,
+        301.0
+      ]
+    ],
+    "orientation": -0.020405330686538086,
+    "normal_pos": 307.24967414062996,
+    "predicted_normal_pos": 312.7674318496709,
+    "association_score": 0.31857782188814776,
+    "canonical_compatibility": 0.7271824850395112,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 24.50510150968569,
+    "fit_uncertainty": 0.14706874377497403,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.5017166737055317,
+    "segment_length": 49.01020301937138,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_007",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_TOP": 1.0
+    },
+    "identity_score": 0.7571002312737596,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.7271824850395112,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.815418902603046,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.6799472390734257,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.4084183584947615,
+      "centerline_precision": 0.8632346333691897,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.30631376887107115,
+      "line_fit_consistency": 0.5017166737055317
+    },
+    "continuity_score": 0.6801655177715751,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 0.75,
+      "endpoint_agreement": 0.5333301927497088,
+      "orientation_stability": 0.815418902603046,
+      "normal_position_consistency": 0.6467844274369983,
+      "association_margin": 0.33545958383969754,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.6799472390734257,
+    "persistent": true,
+    "recent_motion_allowance": 52.117125181101365,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 5.51775770904095,
+    "normal_prediction_uncertainty": 9.61734713929793,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 1.329080832320605,
+    "association_components": {
+      "endpoint_proximity": 0.5333301927497088,
+      "orientation_compatibility": 0.815418902603046,
+      "normal_position_compatibility": 0.6467844274369983,
+      "spatial_overlap": 0.48397505907441096,
+      "canonical_compatibility": 0.7271824850395112,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      793.5,
+      301.5
+    ]
+  },
+  {
+    "frame": 115,
+    "semantic_id": "TOUCHLINE_BOTTOM",
+    "endpoints": [
+      [
+        522.0,
+        892.0
+      ],
+      [
+        627.0,
+        893.0
+      ]
+    ],
+    "orientation": 0.009523521593612855,
+    "normal_pos": 887.7827329563812,
+    "predicted_normal_pos": 908.7926158767443,
+    "association_score": 0.4055579242899004,
+    "canonical_compatibility": 0.6666047920837017,
+    "topology_consistent": true,
+    "fit_count": 8,
+    "fit_span": 52.502380898393554,
+    "fit_uncertainty": 0.1617512741028465,
+    "field_mask_purity": 1.0,
+    "line_fit_consistency": 0.0723503227438871,
+    "segment_length": 105.00476179678711,
+    "keypoint_support": 0.0,
+    "image_motion": null,
+    "track_id": "LINE_TRACK_005",
+    "state": "CONTINUING",
+    "hypotheses": {
+      "TOUCHLINE_BOTTOM": 1.0
+    },
+    "identity_score": 0.7745158936348409,
+    "identity_score_type": "HEURISTIC_IDENTITY_SCORE",
+    "identity_components": {
+      "hypothesis_margin": 1.0,
+      "canonical_compatibility": 0.6666047920837017,
+      "topology_consistency": 1.0,
+      "orientation_compatibility": 0.9804905697253437,
+      "keypoint_support": 0.0,
+      "temporal_hypothesis_consistency": 1.0
+    },
+    "observation_score": 0.7423870872022965,
+    "observation_score_type": "HEURISTIC_OBSERVATION_SCORE",
+    "observation_components": {
+      "fit_cross_sections": 1.0,
+      "fit_span": 0.8750396816398925,
+      "centerline_precision": 0.8506527576000802,
+      "field_mask_purity": 1.0,
+      "segment_support": 0.6562797612299194,
+      "line_fit_consistency": 0.0723503227438871
+    },
+    "continuity_score": 0.9123871522321964,
+    "continuity_score_type": "HEURISTIC_CONTINUITY_SCORE",
+    "continuity_components": {
+      "track_age": 1.0,
+      "endpoint_agreement": 0.7702750171885563,
+      "orientation_stability": 0.9804905697253437,
+      "normal_position_consistency": 0.9574527153882035,
+      "association_margin": 0.7661046110910738,
+      "missing_history": 1.0
+    },
+    "local_t1_evidence_score": 0.7423870872022965,
+    "persistent": true,
+    "recent_motion_allowance": 19.36995410882291,
+    "motion_history_window_frames": 5,
+    "prediction_residual": 21.00988292036311,
+    "normal_prediction_uncertainty": 16.70981469773392,
+    "normal_prediction_uncertainty_state": "AVAILABLE",
+    "association_cost": 0.46779077781785255,
+    "association_components": {
+      "endpoint_proximity": 0.7702750171885563,
+      "orientation_compatibility": 0.9804905697253437,
+      "normal_position_compatibility": 0.9574527153882035,
+      "spatial_overlap": 0.8933493046477963,
+      "canonical_compatibility": 0.6666047920837017,
+      "topology_consistency": 1.0,
+      "image_motion_compatibility": 0.5
+    },
+    "mid": [
+      574.5,
+      892.5
+    ]
+  }
+]
