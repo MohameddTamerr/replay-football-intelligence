@@ -538,7 +538,9 @@
   }
 
   function paintSettings() {
-    const box = root('settings') && root('settings').querySelector('.fx-set');
+    /* the settings screen lives inside the role stage, not in a root screen of
+       its own, so it is found by its own element */
+    const box = document.querySelector('.fx-set');
     if (!box) return;
     const club = window.replayClub || null;
     const clubEl = box.querySelector('[data-set-club]');
