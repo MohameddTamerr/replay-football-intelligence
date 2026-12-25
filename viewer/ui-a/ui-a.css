@@ -113,7 +113,19 @@ a.stat:hover { background: var(--raised); }
 .match-state { font-weight: 700; color: var(--tone); text-align: right; white-space: nowrap; } .match-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tone); flex: none; }
 .empty { padding: 24px 0; max-width: 60ch; } .empty h2, .empty h1 { font-size: 18px; margin-bottom: 6px; } .empty .btn { margin-top: 16px; } section.empty { padding: 32px; }
-.scroll { overflow-x: auto; }
+/* A wide table scrolls inside its card. The scroller has to be allowed to be
+   narrower than its content, or a grid child grows to the table's width and
+   takes the whole page sideways with it on a phone. */
+.scroll { overflow-x: auto; min-width: 0; max-width: 100%; -webkit-overflow-scrolling: touch; }
+
+/* The page itself is never wider than the screen. Measured on a 390 px phone the
+   analysis screen: body scrollWidth 390, documentElement 589, with the wide table
+   correctly clipped inside its own scroller - so the extra came from something
+   painted past the viewport edge, not from the layout. The root stops scrolling
+   sideways here; the table keeps its own horizontal scroller. */
+html { overflow-x: clip; }
+.page, #main { min-width: 0; max-width: 100%; }
+.card > .scroll { width: 100%; }
 .table { width: 100%; border-collapse: collapse; } .table th, .table td { text-align: left; padding: 13px 14px 13px 0; border-top: 1px solid var(--line); white-space: nowrap; } .table thead th { color: var(--muted); font-size: 12px; border: 0; padding-top: 0; } .table tbody th { font-weight: 700; font-size: 15px; }
 .table td.green, .table td.yellow, .table td.red { color: var(--tone); }
 .meter { display: grid; grid-template-columns: 48px minmax(80px, 150px); align-items: center; gap: 10px; } .spark { width: 96px; color: var(--tone); display: block; }
