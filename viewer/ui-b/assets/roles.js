@@ -287,7 +287,8 @@
         </div>
         <div class="role-list-grid">
           <div class="role-list-left">
-          <div class="workspace-card cut">
+          <div class="workspace-card cut${cfg.heroAwaiting ? ' is-awaiting' : ''}">
+            ${cfg.heroAwaiting ? `<p class="fx-hero-awaiting">${pick('Reading the fixture list\u2026', '\u062c\u0627\u0631\u064d \u0642\u0631\u0627\u0621\u0629 \u062c\u062f\u0648\u0644 \u0627\u0644\u0645\u0628\u0627\u0631\u064a\u0627\u062a\u2026')}</p>` : ''}
             <span class="tag ${cfg.heroTagClass || ''}" data-fx-hero-tag>${cfg.heroTag}</span>
             <div class="fx-hero-crests" data-fx-hero-crests hidden></div>
             <h2 class="fx-hero-title" style="margin-top:14px;line-height:1" data-fx-hero-value${cfg.heroPending ? ' hidden' : ''}>${cfg.heroValue}</h2>
@@ -726,6 +727,7 @@
           } : null,
           ctaLabel: 'PREP SESSION',
           ctaReview: 32600,
+          heroAwaiting: !noMatchData,
           fixtures: true,
           results: true,
           items: [],

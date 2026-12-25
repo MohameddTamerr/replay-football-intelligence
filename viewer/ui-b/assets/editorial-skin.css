@@ -959,3 +959,14 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 /* the results column while the source is still answering: a quiet line in the
    page's own type, not a sentence in body copy */
 .fx-results-pending { font: 600 10px/1.4 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 16px 0; }
+
+/* the next-match card says nothing it cannot back: until the source answers it
+   shows one quiet line instead of a demo fixture */
+.fx-hero-awaiting { display: none; font: 600 10px/1.5 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0; }
+.workspace-card.is-awaiting .fx-hero-awaiting { display: block; }
+.workspace-card.is-awaiting [data-fx-hero-tag],
+.workspace-card.is-awaiting [data-fx-hero-value],
+.workspace-card.is-awaiting [data-fx-hero-title],
+.workspace-card.is-awaiting [data-fx-hero-note],
+.workspace-card.is-awaiting [data-fx-hero-crests],
+.workspace-card.is-awaiting .app-cta { display: none !important; }

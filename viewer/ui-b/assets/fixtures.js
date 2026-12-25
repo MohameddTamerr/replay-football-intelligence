@@ -283,6 +283,9 @@
     const note = scope.querySelector('[data-fx-hero-note]');
     const crestBox = scope.querySelector('[data-fx-hero-crests]');
     if (!value || !title) return;
+    /* the card stops waiting the moment the source answers */
+    const heroCard = value.closest('.workspace-card');
+    if (heroCard) heroCard.classList.remove('is-awaiting');
 
     const team = { name: (data.team && data.team.name) || '', slug: (data.team && data.team.slug) || '' };
     const next = (data.matches || [])
@@ -973,6 +976,25 @@
           body.innerHTML = `<p class="fx-empty">${isArabic()
             ? 'تعذّر تحميل جدول المباريات الآن.'
             : 'The fixture list could not be loaded right now.'}</p>`;
+        }
+        /* a source that never answers must not leave the card waiting: it says
+           so in the same place the fixture would have been */
+        const scope = strip.closest('.role-list-page') || document;
+        const card = scope.querySelector('.workspace-card.is-awaiting');
+        if (card) {
+          card.classList.remove('is-awaiting');
+          const tag = card.querySelector('[data-fx-hero-tag]');
+          const note = card.querySelector('[data-fx-hero-note]');
+          const value = card.querySelector('[data-fx-hero-value]');
+          const title = card.querySelector('[data-fx-hero-title]');
+          if (value) value.hidden = true;
+          if (title) title.hidden = true;
+          if (tag) tag.textContent = isArabic() ? 'تحضير المباراة' : 'MATCH PREP';
+          if (note) {
+            note.textContent = isArabic()
+              ? 'تعذّر تحميل جدول المباريات الآن. جلسة التحضير ومراجعة المباراة بالـ3D جاهزة.'
+              : 'The fixture list could not be loaded right now. Prep session and 3D match review ready.';
+          }
         }
         strip.hidden = false;
       });
