@@ -367,8 +367,12 @@
     const events = (m.incidents || []).map((ev) => {
       const side = ev.side === 'home' ? m.home : m.away;
       const minute = ev.time !== null && ev.time !== undefined ? `${ev.time}'` : '';
+      /* substitutions carry player_in / player_out and an empty player field */
+      const who = ev.is_sub
+        ? [ev.player_in, ev.player_out].filter(Boolean).join(isArabic() ? ' \u0628\u062f\u0644 ' : ' for ')
+        : (ev.player || '');
       const score = ev.is_goal && ev.home_score !== null && ev.home_score !== undefined ? ` <b>${ev.home_score}\u2013${ev.away_score}</b>` : '';
-      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${ev.type || ''}</span><span class="fx-ev-who">${ev.player || ''}<i>${side}</i></span>${score}</li>`;
+      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${ev.type || ''}</span><span class="fx-ev-who">${who}<i>${side}</i></span>${score}</li>`;
     }).join('');
 
     const stats = (m.stats || []).map((s) => {
