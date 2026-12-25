@@ -1,0 +1,53 @@
+/* Fixtures, results and the match view in UI A.
+   Logical properties throughout, so the Arabic view mirrors without a second
+   file: inline-start/inline-end flip with the document direction. */
+
+.fx-card { display: grid; gap: 12px; }
+.fx-card h2 small { font-weight: 400; font-size: 12px; color: var(--muted); margin-inline-start: auto; }
+
+.fx-line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; padding: 10px 0; }
+.fx-side { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; min-width: 0; }
+.fx-side:last-child { justify-content: flex-end; }
+.fx-side b { overflow-wrap: anywhere; }
+.fx-when { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--muted); font-weight: 700; }
+.fx-when em { font-style: normal; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-text, var(--text)); }
+
+.fx-crest { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.fx-crest.is-empty { display: inline-grid; place-items: center; border-radius: 50%; background: var(--raised); color: var(--muted); font-size: 12px; font-weight: 800; }
+.fx-face { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; margin-inline-end: 8px; vertical-align: middle; }
+.fx-face.is-empty { display: inline-block; background: var(--raised); }
+
+.fx-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fx-result { display: grid; grid-template-columns: 96px 1fr auto 1fr auto; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--text);
+  font: inherit; text-align: start; cursor: pointer; }
+.fx-result:hover { background: var(--raised); }
+.fx-date, .fx-comp { font-size: 11px; color: var(--muted); font-weight: 700; }
+.fx-team { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; font-size: 14px; }
+.fx-team.away { justify-content: flex-end; }
+.fx-score { font-size: 15px; letter-spacing: .04em; }
+
+.fx-view { width: min(1100px, 94vw); max-height: 88vh; overflow: auto; padding: 0; border: 1px solid var(--line);
+  border-radius: 18px; background: var(--panel); color: var(--text); }
+.fx-view::backdrop { background: rgba(4, 10, 18, .66); }
+.fx-view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px 12px; }
+.fx-view-head h2 { font-size: 24px; margin: 4px 0; }
+.fx-view-grid { display: grid; gap: 22px; padding: 0 22px 22px; }
+.fx-view-grid section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
+.fx-lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fx-lineup h3 { font-size: 13px; margin-bottom: 6px; }
+.fx-num, .fx-pos { color: var(--muted); font-variant-numeric: tabular-nums; }
+.fx-table td, .fx-table th { white-space: nowrap; }
+.fx-table .fx-crest { width: 18px; height: 18px; margin-inline-end: 6px; vertical-align: middle; }
+.fx-h2h { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.fx-h2h li { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.fx-h2h li span:first-child, .fx-h2h li span:last-child { color: var(--muted); font-size: 12px; }
+
+@media (max-width: 760px) {
+  .fx-result { grid-template-columns: 1fr auto 1fr; grid-template-areas: "date date date" "home score away"; row-gap: 4px; }
+  .fx-result .fx-date { grid-area: date; }
+  .fx-result .fx-comp { display: none; }
+  .fx-lineups { grid-template-columns: 1fr; }
+  .fx-line { grid-template-columns: 1fr; justify-items: start; }
+  .fx-side:last-child { justify-content: flex-start; }
+}

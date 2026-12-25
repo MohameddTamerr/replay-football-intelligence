@@ -1023,5 +1023,16 @@
     clear() { try { const club = window.replayClub; if (club) localStorage.removeItem(key(club)); } catch (err) { /* private mode */ } },
   };
 
-  window.ReplayFixtures = { hydrate, pull, searchTerms, _key: key, repaint, zoneLabel, closeMatchView, openMatchView, hasMatchParam: () => Boolean(new URLSearchParams(window.location.search).get('match')) };
+  /* The data itself, for a screen that is not this one: UI A reads the same
+     SportScore source, so a fixture, a result, a line-up, a table and a
+     head-to-head come from one place in both interfaces. Nothing here renders. */
+  window.ReplayFixtures = {
+    hydrate, pull, searchTerms, _key: key, repaint, zoneLabel, closeMatchView, openMatchView,
+    hasMatchParam: () => Boolean(new URLSearchParams(window.location.search).get('match')),
+    schedule: club => pull(club),
+    match: id => matchData(id),
+    standings: slug => tableData(slug),
+    headToHead: (a, b) => h2hData(a, b),
+    labels: { day: dayLabel, time: timeLabel, zone: zoneLabel },
+  };
 })();

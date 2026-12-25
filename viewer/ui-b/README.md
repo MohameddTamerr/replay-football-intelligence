@@ -51,7 +51,7 @@ The [UI B design file](https://www.figma.com/design/MFW6zyWTuKLwEvo4APMtfF/RE-PL
 | [assets/ui.js](assets/ui.js) and [assets/teams.js](assets/teams.js) | Navigation, theme switching, match review, and locally saved team activity |
 | [assets/match-data.js](assets/match-data.js) | Coverage summary from the bundled scenario and the flagged Stage 11 event |
 | [assets/backend.js](assets/backend.js) | Connection to the local server. Inactive on a static host |
-| [assets/skin.js](assets/skin.js) | Figma look (default for admin) or the editorial skin, set in More > Appearance |
+| [assets/skin.js](assets/skin.js) | Editorial skin (the default everywhere) or the Figma look for admin and sign-in, set in More > Appearance or with ?skin=figma |
 | [assets/ui.css](assets/ui.css) | Layout, typography, and both themes |
 | [img/frames](img/frames/) | Exported Figma frames used in the gallery |
 
