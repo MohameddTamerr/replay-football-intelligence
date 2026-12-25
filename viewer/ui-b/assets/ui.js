@@ -7,6 +7,10 @@
   /* 'club' paints the club's own palette, 'replay' keeps the RE:PLAY one. Read
      from the account's saved preferences before the first paint */
   let palette = 'club';
+  let textScale = 'default';
+  let tzPref = 'cairo';
+  let landingPref = 'home';
+  let motionPref = 'on';
   let authScreen = 'login';
   /* nothing in the workspace opens without a session: a signed-out visitor
      lands on the sign-in screen whatever the URL asks for */
@@ -540,6 +544,46 @@
     paintSettings();
   }
 
+  function langIsAr() { return (window.ReplayI18n && window.ReplayI18n.lang) === 'ar'; }
+
+  /* the rail marks the section on screen the way the app marks an active tab */
+  function goToSection(id) {
+    const panel = document.getElementById('fx-sec-' + id);
+    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('[data-set-section]').forEach((b) => {
+      const on = b.dataset.setSection === id;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+  }
+
+  function dataNote(text, bad) {
+    const el = document.querySelector('[data-data-note]');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('is-bad', Boolean(bad));
+  }
+
+  async function runDataRefresh() {
+    const ar = langIsAr();
+    if (!navigator.onLine) { dataNote(ar ? 'لا يوجد اتصال. البيانات المحفوظة زي ما هي.' : 'No connection. The stored fixtures are unchanged.', true); return; }
+    dataNote(ar ? 'جارٍ التحديث…' : 'Refreshing…', false);
+    try {
+      if (window.ReplayData && window.ReplayData.refresh) await window.ReplayData.refresh();
+      dataNote(ar ? 'تم التحديث.' : 'Updated.', false);
+    } catch (err) {
+      dataNote(ar ? 'تعذّر التحديث. البيانات المحفوظة زي ما هي.' : 'Could not refresh. The stored fixtures are unchanged.', true);
+    }
+    paintSettings();
+  }
+
+  function runDataClear() {
+    const ar = langIsAr();
+    if (window.ReplayData && window.ReplayData.clear) window.ReplayData.clear();
+    dataNote(ar ? 'تم مسح المباريات المحفوظة على هذا الجهاز.' : 'The fixtures stored on this device are cleared.', false);
+    paintSettings();
+  }
+
   function paintSettings() {
     /* the settings screen lives inside the role stage, not in a root screen of
        its own, so it is found by its own element */
@@ -561,6 +605,31 @@
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
+    box.querySelectorAll('[data-pref-scale]').forEach((b) => {
+      const on = b.dataset.prefScale === textScale;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    [['[data-pref-tz]', 'prefTz', tzPref], ['[data-pref-landing]', 'prefLanding', landingPref], ['[data-pref-motion]', 'prefMotion', motionPref]]
+      .forEach(([sel, key, val]) => box.querySelectorAll(sel).forEach((b) => {
+        const on = b.dataset[key] === val;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }));
+    const tzNote = box.querySelector('[data-tz-note]');
+    if (tzNote) {
+      const zone = (window.ReplayFixtures && window.ReplayFixtures.zoneLabel) ? window.ReplayFixtures.zoneLabel() : '';
+      tzNote.textContent = zone
+        ? (langIsAr() ? `المباريات معروضة بتوقيت ${zone}` : `Fixtures are shown in ${zone}`)
+        : '';
+    }
+    const updated = box.querySelector('[data-data-updated]');
+    if (updated) {
+      const stamp = window.ReplayData && window.ReplayData.lastUpdated ? window.ReplayData.lastUpdated() : null;
+      updated.textContent = stamp
+        ? new Date(stamp).toLocaleString(langIsAr() ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+        : (langIsAr() ? 'لم يُقرأ بعد على هذا الجهاز' : 'Not read yet on this device');
+    }
     const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
     box.querySelectorAll('[data-set-lang]').forEach((b) => {
       const on = b.dataset.setLang === lang;
@@ -574,6 +643,61 @@
     if (store && store.setPrefs) store.setPrefs({ palette });
     syncClubTheme();
     paintSettings();
+  }
+
+  /* the workspace is drawn in px, so the size step scales the root itself and
+     every heading, table, pitch label and the nav follow it together */
+  function applyTextScale() {
+    const root = document.documentElement;
+    if (textScale === 'small' || textScale === 'large') root.setAttribute('data-uitext', textScale);
+    else root.removeAttribute('data-uitext');
+  }
+  function setTextScale(next) {
+    textScale = (next === 'small' || next === 'large') ? next : 'default';
+    if (store && store.setPrefs) store.setPrefs({ textScale });
+    applyTextScale();
+    paintSettings();
+  }
+
+  /* the other three preferences: the zone kick-offs are shown in, the screen
+     the workspace opens on, and whether motion runs at all */
+  function applyMotion() {
+    const root = document.documentElement;
+    if (motionPref === 'off') root.setAttribute('data-motion', 'off');
+    else root.removeAttribute('data-motion');
+  }
+  function setTz(next) {
+    tzPref = next === 'club' ? 'club' : 'cairo';
+    if (store && store.setPrefs) store.setPrefs({ timezone: tzPref });
+    paintSettings();
+    if (window.ReplayFixtures && window.ReplayFixtures.repaint) window.ReplayFixtures.repaint();
+  }
+  function setLanding(next) {
+    landingPref = next === 'matches' ? 'matches' : 'home';
+    if (store && store.setPrefs) store.setPrefs({ landing: landingPref });
+    paintSettings();
+  }
+  function setMotion(next) {
+    motionPref = next === 'off' ? 'off' : 'on';
+    if (store && store.setPrefs) store.setPrefs({ reduceMotion: motionPref === 'off' });
+    applyMotion();
+    paintSettings();
+  }
+
+  /* what the fixture layer reads: the zone and the rest of the saved prefs */
+  window.ReplayPrefs = () => ({ palette, textScale, timezone: tzPref, landing: landingPref, reduceMotion: motionPref === 'off' });
+
+  function readPrefs() {
+    try {
+      const saved = store.getPrefs ? store.getPrefs() : {};
+      palette = saved.palette === 'replay' ? 'replay' : 'club';
+      textScale = (saved.textScale === 'small' || saved.textScale === 'large') ? saved.textScale : 'default';
+      tzPref = saved.timezone === 'club' ? 'club' : 'cairo';
+      landingPref = saved.landing === 'matches' ? 'matches' : 'home';
+      motionPref = saved.reduceMotion ? 'off' : 'on';
+    } catch (err) { palette = 'club'; }
+    applyTextScale();
+    applyMotion();
   }
 
   /* ---------- interface language ---------- */
@@ -657,10 +781,10 @@
     try { window.replayClub = await store.currentClub(); } catch (err) { window.replayClub = null; }
     try { if (window.ReplayI18n && store.language) window.ReplayI18n.setLang(store.language()); } catch (err) {}
     role = ROLE_FOR[user.role] || 'club';
-    try { const saved = store.getPrefs ? store.getPrefs() : {}; palette = saved.palette === 'replay' ? 'replay' : 'club'; } catch (err) { palette = 'club'; }
+    readPrefs();
     authScreen = 'login';
     renderNavForRole();
-    go('home');
+    go(landingPref);
     showToast(`Signed in as ${user.name}`);
   }
 
@@ -677,6 +801,29 @@
 
   document.addEventListener('submit', async event => {
     if (!store) return;
+    /* change password, from inside Settings: it stays on the screen and says
+       what happened, in the reader's own language */
+    if (event.target.matches('[data-change-password]')) {
+      event.preventDefault();
+      const form = event.target;
+      const note = document.querySelector('[data-pass-note]');
+      const ar = langIsAr();
+      const say = (text, bad) => { if (note) { note.hidden = false; note.textContent = text; note.classList.toggle('is-bad', Boolean(bad)); } };
+      if (form.dataset.busy) return;
+      const next = (form.querySelector('input[name=newpass]') || {}).value || '';
+      if (next.length < 6) { say(ar ? 'كلمة المرور لازم ٦ أحرف على الأقل.' : 'The new password needs at least 6 characters.', true); return; }
+      form.dataset.busy = '1';
+      try {
+        if (!store.changePassword) throw new Error('unsupported');
+        await store.changePassword(next);
+        form.reset();
+        say(ar ? 'تم تغيير كلمة المرور.' : 'Password changed.', false);
+      } catch (err) {
+        say(ar ? 'تعذّر تغيير كلمة المرور.' : 'Could not change the password.', true);
+      }
+      delete form.dataset.busy;
+      return;
+    }
     if (event.target.matches('[data-auth-login]')) {
       event.preventDefault();
       const form = event.target;
@@ -729,6 +876,13 @@
     const rejectBtn = event.target.closest('[data-app-reject]');
     const signOutBtn = event.target.closest('[data-signout]');
     const prefBtn = event.target.closest('[data-pref-palette]');
+    const scaleBtn = event.target.closest('[data-pref-scale]');
+    const tzBtn = event.target.closest('[data-pref-tz]');
+    const landingBtn = event.target.closest('[data-pref-landing]');
+    const motionBtn = event.target.closest('[data-pref-motion]');
+    const refreshBtn = event.target.closest('[data-data-refresh]');
+    const clearBtn = event.target.closest('[data-data-clear]');
+    const setSection = event.target.closest('[data-set-section]');
     const langBtn = event.target.closest('[data-set-lang]');
     const page = event.target.closest('[data-page]');
     const themeButton = event.target.closest('[data-theme]');
@@ -767,6 +921,13 @@
       showToast(result.ok ? 'Request rejected' : 'That request was already decided');
     }
     else if (prefBtn) { setPalette(prefBtn.dataset.prefPalette); }
+    else if (scaleBtn) { setTextScale(scaleBtn.dataset.prefScale); }
+    else if (tzBtn) { setTz(tzBtn.dataset.prefTz); }
+    else if (landingBtn) { setLanding(landingBtn.dataset.prefLanding); }
+    else if (motionBtn) { setMotion(motionBtn.dataset.prefMotion); }
+    else if (refreshBtn) { runDataRefresh(); }
+    else if (clearBtn) { runDataClear(); }
+    else if (setSection) { goToSection(setSection.dataset.setSection); }
     else if (langBtn) { setLanguage(langBtn.dataset.setLang); }
     else if (signOutBtn) { await store.signOut(); leaveWorkspace('Signed out'); }
     else if (page) { event.preventDefault(); go(page.dataset.page); }
@@ -841,7 +1002,7 @@
         sessionUser = user;
         try { window.replayClub = await store.currentClub(); } catch (err) { clubErr = 'club:' + err.message; window.replayClub = null; }
         try { if (window.ReplayI18n && store.language) window.ReplayI18n.setLang(store.language()); } catch (err) { clubErr = (clubErr || '') + ' lang:' + err.message; }
-        try { const saved = store.getPrefs ? store.getPrefs() : {}; palette = saved.palette === 'replay' ? 'replay' : 'club'; } catch (err) { /* default palette */ }
+        readPrefs();
         role = ROLE_FOR[user.role] || 'club';
         if (role === 'admin') { try { await store.refreshApplications(); } catch (err) { /* queue stays empty */ } }
       }

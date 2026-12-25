@@ -863,3 +863,47 @@ body.fx-mv-open{overflow:hidden}
 /* a sixth nav item has to fit beside the wordmark without crowding it */
 .site-header.wnav nav[data-count="6"] a{width:clamp(72px,8.4vw,124px);font-size:clamp(10.5px,1.2vw,12.5px)}
 @media (max-width:1100px){.site-header.wnav nav[data-count="6"] a{width:72px;font-size:10px;letter-spacing:.06em}}
+
+/* Settings: a rail of sections beside the panels, the same active-tab marking
+   the rest of the app uses. On a phone the rail becomes a horizontal strip. */
+.fx-set-wrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: 18px; }
+.fx-set-rail { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 78px; }
+.fx-set-rail button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border: 0; border-left: 2px solid transparent;
+  font: 600 11.5px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: pointer; text-align: start; }
+.fx-set-rail button.is-on { color: var(--ink); border-left-color: var(--red); }
+.fx-set-rail button:hover { color: var(--ink); }
+.fx-set-body { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+.fx-ico { width: 16px; height: 16px; flex: 0 0 16px; margin-inline-end: 8px; vertical-align: -3px; }
+.fx-set-copy b { display: flex; align-items: center; }
+.fx-set-group h2 { display: flex; align-items: center; }
+.fx-set-pass { display: flex; gap: 10px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+.fx-set-pass label { display: flex; align-items: center; gap: 8px; flex: 1 1 280px; font-size: 13px; color: var(--ink); }
+.fx-set-pass input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--hair); background: var(--card2); font: 400 13px Inter, sans-serif; color: var(--ink); }
+.fx-set-note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.fx-set-note.is-bad { color: var(--red); }
+html[dir="rtl"] .fx-set-rail button { border-left: 0; border-right: 2px solid transparent; }
+html[dir="rtl"] .fx-set-rail button.is-on { border-right-color: var(--red); }
+
+/* reduce motion stops the animations and the transitions, nothing else */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+@media (max-width: 900px) {
+  .fx-set-wrap { grid-template-columns: 1fr; gap: 18px; }
+  .fx-set-rail { position: static; flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
+  .fx-set-rail button { border-left: 0; border-bottom: 2px solid transparent; padding: 8px 10px; white-space: nowrap; }
+  .fx-set-rail button.is-on { border-bottom-color: var(--red); }
+  html[dir="rtl"] .fx-set-rail button.is-on { border-right: 0; border-bottom-color: var(--red); }
+}
+
+/* the settings panel is wider than the single column it used to be, and a row
+   keeps its control on the right instead of dropping it under the label */
+.fx-set { max-width: 1060px; }
+.fx-set-row { flex-wrap: nowrap; }
+.fx-set-copy { flex: 1 1 auto; }
+.fx-set-opts { flex: 0 0 auto; }
+@media (max-width: 900px) {
+  .fx-set-row { flex-wrap: wrap; }
+  .fx-set-opts { width: 100%; }
+  .fx-set-opts button { flex: 1 1 auto; text-align: center; }
+}

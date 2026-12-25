@@ -507,54 +507,103 @@
       </div>`;
   }
 
-  /* Settings: the two preferences that change how the workspace looks, and the
-     account line that already lived at the bottom of More. The last group is an
-     empty slot so one more setting can be added without touching the layout. */
+  /* Settings: sections with their own rail, each one a real preference that
+     persists with the session. Icons are inline thin-line SVG in the same
+     language as the timeline icons - single colour, no fills, no emoji. */
+  const SET_ICON = {
+    appearance: '<circle cx="8" cy="8" r="5.4"/><path d="M8 2.6a5.4 5.4 0 0 1 0 10.8"/>',
+    text: '<path d="M3.2 12.6 6.3 3.4h1.4l3.1 9.2"/><path d="M4.5 9.3h5.9"/>',
+    language: '<circle cx="8" cy="8" r="5.4"/><path d="M2.6 8h10.8"/><path d="M8 2.6c2.3 1.7 2.3 9.1 0 10.8M8 2.6c-2.3 1.7-2.3 9.1 0 10.8"/>',
+    timezone: '<circle cx="8" cy="8" r="5.4"/><path d="M8 4.7V8l2.5 1.6"/>',
+    data: '<ellipse cx="8" cy="4.6" rx="4.5" ry="1.8"/><path d="M3.5 4.6v6.9c0 1 2 1.8 4.5 1.8s4.5-.8 4.5-1.8V4.6"/><path d="M3.5 8c0 1 2 1.8 4.5 1.8S12.5 9 12.5 8"/>',
+    refresh: '<path d="M12.9 8a4.9 4.9 0 1 1-1.6-3.6"/><path d="M13 2.9v2.7h-2.7"/>',
+    account: '<circle cx="8" cy="6" r="2.6"/><path d="M3.4 13.2c.6-2.3 2.4-3.4 4.6-3.4s4 1.1 4.6 3.4"/>',
+    password: '<rect x="3.6" y="7" width="8.8" height="6.2" rx="1"/><path d="M5.8 7V5.6a2.2 2.2 0 0 1 4.4 0V7"/>',
+    signout: '<path d="M6.6 3.4H3.6v9.2h3"/><path d="M9.4 5.6 12.4 8l-3 2.4"/><path d="M12.4 8H6.8"/>',
+    landing: '<path d="M3 7.4 8 3.4l5 4v5.2H3z"/>',
+    motion: '<rect x="5" y="3.4" width="2" height="9.2" rx=".6"/><rect x="9" y="3.4" width="2" height="9.2" rx=".6"/>',
+  };
+  const setIco = (name) => `<svg class="fx-ico" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${SET_ICON[name] || ''}</svg>`;
+
   function renderSettings(theme) {
     const club = (typeof window !== 'undefined' && window.replayClub) || null;
+    const row = (icon, label, note, opts) => `
+          <div class="fx-set-row">
+            <div class="fx-set-copy">
+              <b>${setIco(icon)}${label}</b>
+              <span>${note}</span>
+            </div>
+            <div class="fx-set-opts">${opts}</div>
+          </div>`;
+    const section = (id, icon, title, body) => `
+        <section class="fx-set-group" id="fx-sec-${id}" data-set-panel="${id}">
+          <h2>${setIco(icon)}${title}</h2>
+          ${body}
+        </section>`;
+    const railItem = (id, icon, label) => `<button type="button" data-set-section="${id}">${setIco(icon)}<span>${label}</span></button>`;
+
     return `<div class="role-list-page">
       <div class="fx-set">
         <header class="fx-set-head">
           <span class="fx-set-eyebrow">${pick('CLUB · SETTINGS', 'النادي · الإعدادات')}</span>
           <h1 class="fx-set-title">${pick('SETTINGS', 'الإعدادات')}</h1>
         </header>
-        <section class="fx-set-group">
-          <h2>${pick('APPEARANCE', 'المظهر')}</h2>
-          <div class="fx-set-row">
+        <div class="fx-set-wrap">
+          <nav class="fx-set-rail" aria-label="${pick('Settings sections', 'أقسام الإعدادات')}">
+            ${railItem('appearance', 'appearance', pick('Appearance', 'المظهر'))}
+            ${railItem('language', 'language', pick('Language', 'اللغة'))}
+            ${railItem('timezone', 'timezone', pick('Time zone', 'المنطقة الزمنية'))}
+            ${railItem('data', 'data', pick('Data', 'البيانات'))}
+            ${railItem('account', 'account', pick('Account', 'الحساب'))}
+          </nav>
+          <div class="fx-set-body">
+          ${section('appearance', 'appearance', pick('APPEARANCE', 'المظهر'),
+            row('appearance', pick('Palette', 'الألوان'), pick("Your club's colours, or the default RE:PLAY palette", 'ألوان ناديك، أو ألوان RE:PLAY الافتراضية'),
+              `<button type="button" data-pref-palette="club">${pick('Club colours', 'ألوان النادي')}</button>
+              <button type="button" data-pref-palette="replay">${pick('RE:PLAY default', 'ألوان RE:PLAY')}</button>`)
+            + row('text', pick('Text size', 'حجم الخط'), pick('Scales the whole workspace, headings and tables included', 'يكبّر المساحة كلها، بما فيها العناوين والجداول'),
+              `<button type="button" data-pref-scale="small">${pick('Small', 'صغير')}</button>
+              <button type="button" data-pref-scale="default">${pick('Default', 'افتراضي')}</button>
+              <button type="button" data-pref-scale="large">${pick('Large', 'كبير')}</button>`)
+            + row('motion', pick('Reduce motion', 'تقليل الحركة'), pick('Stops the animations and transitions', 'يوقف الحركات والانتقالات'),
+              `<button type="button" data-pref-motion="on">${pick('Animate', 'تحريك')}</button>
+              <button type="button" data-pref-motion="off">${pick('Still', 'بلا حركة')}</button>`))}
+          ${section('language', 'language', pick('LANGUAGE', 'اللغة'),
+            row('language', pick('Interface language', 'لغة الواجهة'), pick('Applies to every screen, right to left in Arabic', 'تُطبَّق على كل الشاشات، ومن اليمين لليسار بالعربية'),
+              `<button type="button" data-set-lang="en">${pick('English', 'الإنجليزية')}</button>
+              <button type="button" data-set-lang="ar" lang="ar">العربية</button>`)
+            + row('landing', pick('After sign-in', 'بعد تسجيل الدخول'), pick('The screen the workspace opens on', 'الشاشة التي تفتح عليها المساحة'),
+              `<button type="button" data-pref-landing="home">${pick('Home', 'الرئيسية')}</button>
+              <button type="button" data-pref-landing="matches">${pick('Matches', 'المباريات')}</button>`))}
+          ${section('timezone', 'timezone', pick('TIME ZONE', 'المنطقة الزمنية'),
+            row('timezone', pick('Kick-off times', 'مواعيد المباريات'), pick('Show fixtures in Cairo time or in the club\'s own time zone', 'اعرض المباريات بتوقيت القاهرة أو بتوقيت النادي'),
+              `<button type="button" data-pref-tz="cairo">${pick('Cairo', 'القاهرة')}</button>
+              <button type="button" data-pref-tz="club">${pick('Club time zone', 'توقيت النادي')}</button>`)
+            + `<p class="fx-set-note" data-tz-note></p>`)}
+          ${section('data', 'data', pick('DATA', 'البيانات'),
+            row('data', pick('Last updated', 'آخر تحديث'), `<span data-data-updated>—</span>`, '')
+            + row('refresh', pick('Refresh now', 'تحديث الآن'), pick('Re-reads fixtures and tables from the source', 'يعيد قراءة المباريات والجداول من المصدر'),
+              `<button type="button" data-data-refresh>${pick('Refresh', 'تحديث')}</button>`)
+            + row('data', pick('Clear cache', 'مسح الذاكرة المؤقتة'), pick('Drops the stored fixtures on this device, so the next load starts clean', 'يمسح المباريات المحفوظة على هذا الجهاز'),
+              `<button type="button" data-data-clear>${pick('Clear', 'مسح')}</button>`)
+            + `<p class="fx-set-note" data-data-note></p>`)}
+          ${section('account', 'account', pick('ACCOUNT', 'الحساب'),
+            `<div class="fx-set-row">
             <div class="fx-set-copy">
-              <b>${pick('Palette', 'الألوان')}</b>
-              <span>${pick("Your club's colours, or the default RE:PLAY palette", 'ألوان ناديك، أو ألوان RE:PLAY الافتراضية')}</span>
-            </div>
-            <div class="fx-set-opts" role="group" aria-label="${pick('Palette', 'الألوان')}">
-              <button type="button" data-pref-palette="club">${pick('Club colours', 'ألوان النادي')}</button>
-              <button type="button" data-pref-palette="replay">${pick('RE:PLAY default', 'ألوان RE:PLAY')}</button>
-            </div>
-          </div>
-        </section>
-        <section class="fx-set-group">
-          <h2>${pick('LANGUAGE', 'اللغة')}</h2>
-          <div class="fx-set-row">
-            <div class="fx-set-copy">
-              <b>${pick('Interface language', 'لغة الواجهة')}</b>
-              <span>${pick('Applies to every screen, right to left in Arabic', 'تُطبَّق على كل الشاشات، ومن اليمين لليسار بالعربية')}</span>
-            </div>
-            <div class="fx-set-opts" role="group" aria-label="${pick('Language', 'اللغة')}">
-              <button type="button" data-set-lang="en">${pick('English', '\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629')}</button>
-              <button type="button" data-set-lang="ar" lang="ar">العربية</button>
-            </div>
-          </div>
-        </section>
-        <section class="fx-set-group">
-          <h2>${pick('ACCOUNT', 'الحساب')}</h2>
-          <div class="fx-set-row">
-            <div class="fx-set-copy">
-              <b data-set-club>${club && club.name ? club.name : pick('Club workspace', 'مساحة النادي')}</b>
+              <b>${setIco('account')}<span data-set-club>${club && club.name ? club.name : pick('Club workspace', 'مساحة النادي')}</span></b>
               <span data-set-account></span>
             </div>
             <div class="fx-set-opts"><button type="button" class="fx-set-signout" data-signout>${pick('Sign out', 'تسجيل الخروج')}</button></div>
           </div>
-        </section>
-        <section class="fx-set-group fx-set-slot" data-set-slot hidden></section>
+          <form class="fx-set-pass" data-change-password>
+            <label><span>${setIco('password')}${pick('Change password', 'تغيير كلمة المرور')}</span>
+              <input type="password" name="newpass" minlength="6" autocomplete="new-password" required placeholder="${pick('New password, 6 characters or more', 'كلمة مرور جديدة، ٦ أحرف أو أكثر')}"/>
+            </label>
+            <button type="submit" class="app-cta">${pick('Update', 'تحديث')}</button>
+          </form>
+          <p class="fx-set-note" data-pass-note hidden></p>`)}
+          </div>
+        </div>
       </div>
     </div>`;
   }

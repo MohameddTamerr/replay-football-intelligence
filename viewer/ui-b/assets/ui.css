@@ -897,3 +897,16 @@ body[data-layout='mobile'] .auth-apply-grid{grid-template-columns:1fr}
 /* the results column carries the fixture cards themselves */
 .findings[data-fx-results].is-cards { display: block; }
 .findings[data-fx-results] .fx-cards { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+/* text size: three steps. The workspace and the match view scale together;
+   the header keeps its own row of fixed widths and only its labels grow, so
+   the nav never collides at the largest step. */
+html[data-uitext="large"] main.site-pages,
+html[data-uitext="large"] .fx-mv { zoom: 1.12; }
+html[data-uitext="small"] main.site-pages,
+html[data-uitext="small"] .fx-mv { zoom: 0.9; }
+html[data-uitext="large"] .site-header.wnav nav a { font-size: 14px; }
+html[data-uitext="small"] .site-header.wnav nav a { font-size: 11px; }
+html[data-uitext="large"] .site-header.wnav .right { font-size: 11px; }
+html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
+

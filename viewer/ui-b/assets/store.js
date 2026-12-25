@@ -276,11 +276,19 @@
     return { ok: true };
   }
 
+  /* changing the password of the signed-in account, from inside the app */
+  async function changePassword(next) {
+    if (!next || String(next).length < 6) throw new Error('weak');
+    const { error } = await client.auth.updateUser({ password: String(next) });
+    if (error) throw error;
+    return true;
+  }
+
   window.ReplayStore = {
     DEMO,
     client,
     ready,
-    currentUser, currentClub, language, setLanguage, signIn, signOut, getPrefs, setPrefs,
+    currentUser, currentClub, language, setLanguage, signIn, signOut, getPrefs, setPrefs, changePassword,
     submitApplication, refreshApplications, isFresh,
     listApplications, pendingCount,
     approveApplication, rejectApplication,

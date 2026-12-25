@@ -40,6 +40,25 @@
 
   function key(club) { return STORE_PREFIX + (club.slug || slugify(club.name)); }
 
+  /* kick-offs are shown in Cairo time, or in the club's own zone when the
+     reader asks for it - a Madrid club reads its own clock, not Cairo's */
+  const CLUB_ZONES = {
+    'al-ahly': 'Africa/Cairo', 'el-zohour': 'Africa/Cairo', 'nile-fc': 'Africa/Cairo',
+    'realmadrid': 'Europe/Madrid', 'real-madrid': 'Europe/Madrid', 'barcelona': 'Europe/Madrid',
+    'tottenham': 'Europe/London', 'tottenham-hotspur': 'Europe/London',
+  };
+  function prefZone() {
+    const p = (window.ReplayPrefs && window.ReplayPrefs()) || {};
+    if (p.timezone !== 'club') return 'Africa/Cairo';
+    const slug = String((window.replayClub && window.replayClub.slug) || '').toLowerCase();
+    return CLUB_ZONES[slug] || 'Africa/Cairo';
+  }
+  function zoneLabel() {
+    const z = prefZone();
+    if (z === 'Africa/Cairo') return isArabic() ? '\u0627\u0644\u0642\u0627\u0647\u0631\u0629' : 'Cairo';
+    return z.split('/')[1].replace(/_/g, ' ');
+  }
+
   function read(club) {
     try {
       const raw = localStorage.getItem(key(club));
@@ -174,20 +193,20 @@
   function dayLabel(iso) {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(LOCALE(), { weekday: 'short', day: '2-digit', month: 'short' }).toUpperCase();
+    return d.toLocaleDateString(LOCALE(), { weekday: 'short', day: '2-digit', month: 'short', timeZone: prefZone() }).toUpperCase();
   }
 
   function timeLabel(iso) {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit', hour12: false });
+    return d.toLocaleTimeString(LOCALE(), { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: prefZone() });
   }
 
   /* a meeting from an earlier season needs its year */
   function dayLabelFull(iso) {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(LOCALE(), { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+    return d.toLocaleDateString(LOCALE(), { day: '2-digit', month: 'short', year: 'numeric', timeZone: prefZone() }).toUpperCase();
   }
 
   function played(m) {
@@ -201,7 +220,10 @@
 
   const dateKey = (iso) => {
     const d = new Date(iso);
-    return isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    if (isNaN(d.getTime())) return '';
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: prefZone(), year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(d);
+    const get = (t) => (parts.find((x) => x.type === t) || {}).value || '';
+    return `${get('year')}-${get('month')}-${get('day')}`;
   };
 
   const groundWord = (home) => (home
@@ -949,5 +971,28 @@
       });
   }
 
-  window.ReplayFixtures = { hydrate, pull, searchTerms, _key: key, closeMatchView, openMatchView, hasMatchParam: () => Boolean(new URLSearchParams(window.location.search).get('match')) };
+  /* Settings owns the data controls: the stamp of the last read, a refresh
+     that works while the page is up, and a clear that only touches this device */
+  function repaint() {
+    const strip = document.querySelector('[data-fixture-strip]');
+    const club = window.replayClub;
+    if (!strip || !club) return false;
+    const hit = read(club);
+    if (!hit) return false;
+    paint(strip, hit, club);
+    return true;
+  }
+  window.ReplayData = {
+    lastUpdated() { const club = window.replayClub; const hit = club ? read(club) : null; return hit && hit.at ? hit.at : null; },
+    async refresh() {
+      const club = window.replayClub;
+      if (!club) throw new Error('no club');
+      const data = await pull(club);
+      repaint();
+      return data;
+    },
+    clear() { try { const club = window.replayClub; if (club) localStorage.removeItem(key(club)); } catch (err) { /* private mode */ } },
+  };
+
+  window.ReplayFixtures = { hydrate, pull, searchTerms, _key: key, repaint, zoneLabel, closeMatchView, openMatchView, hasMatchParam: () => Boolean(new URLSearchParams(window.location.search).get('match')) };
 })();
