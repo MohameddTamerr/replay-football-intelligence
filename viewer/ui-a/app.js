@@ -77,6 +77,53 @@ function paintStatus() {
   $('.avatar').textContent = app.author().split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
 }
 
+/* A signed-in club brings its own name, crest and colours, exactly as it does in
+   UI B: the same row from the same Supabase table, painted as UI A's variables.
+   With no club signed in nothing changes and the RE:PLAY palette stays. */
+function applyClub(club) {
+  const body = document.body;
+  const style = document.getElementById('club-theme');
+  if (!club) {
+    delete body.dataset.club;
+    if (style) style.remove();
+    const crest = $('.brand img');
+    if (crest) crest.src = document.documentElement.dataset.theme === 'light' ? 'img/wordmark-light.svg' : 'img/wordmark-dark.png';
+    return;
+  }
+  body.dataset.club = club.slug || club.id || 'club';
+  const ink = hex => {
+    const channel = at => { const c = parseInt(String(hex).slice(at, at + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const light = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+    return light > 0.18 ? '#0B1226' : '#FFFFFF';
+  };
+  const primary = club.primaryDark || club.primary;
+  const accent = club.accentDark || club.accent;
+  const sheet = style || document.createElement('style');
+  sheet.id = 'club-theme';
+  sheet.textContent = [
+    `body[data-club]{--fill-red:${primary || 'var(--fill-red)'};--club-ink:${ink(primary || '#0B1226')};`,
+    accent ? `--accent-text:${accent};--club-accent:${accent};` : '',
+    `}`,
+  ].join('');
+  if (!style) document.head.append(sheet);
+  const brand = $('.brand');
+  if (brand) {
+    brand.setAttribute('aria-label', `${club.name || 'Club'} on RE:PLAY`);
+    brand.title = club.name || '';
+    /* the club's own crest beside the RE:PLAY wordmark, when the row carries one */
+    let crest = brand.querySelector('.club-crest');
+    if (club.crest) {
+      if (!crest) {
+        crest = document.createElement('img');
+        crest.className = 'club-crest';
+        crest.alt = '';
+        brand.prepend(crest);
+      }
+      crest.src = club.crest;
+    } else if (crest) { crest.remove(); }
+  }
+}
+
 function applyTheme() {
   const theme = app.prefs.theme === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
@@ -123,6 +170,15 @@ async function saveTeams(change) {
   }
 }
 
+async function loadClub() {
+  try {
+    if (!app.store) return null;
+    window.replayClub = await app.store.currentClub();
+  } catch { window.replayClub = null; }
+  applyClub(window.replayClub);
+  return window.replayClub;
+}
+
 async function loadMatches() { app.matches = (await api.get('/matches')).matches; return app.matches; }
 async function loadAlerts() {
   app.alerts = (await api.get('/alerts')).alerts;
@@ -152,6 +208,7 @@ function loadAccounts() {
     app.store = window.ReplayStore;
     await app.store.ready;
     app.account = app.store.currentUser();
+    await loadClub();
     paintStatus();
     return app.store;
   })().catch(error => { accounts = undefined; throw error; });
@@ -166,6 +223,8 @@ function enter(mode) {
 async function signOut() {
   if (app.account) await app.store.signOut();
   app.account = null;
+  window.replayClub = null;
+  applyClub(null);
   try { localStorage.removeItem('replay.entry'); } catch { /* nothing stored */ }
   app.go('login');
 }

@@ -51,3 +51,6 @@
   .fx-line { grid-template-columns: 1fr; justify-items: start; }
   .fx-side:last-child { justify-content: flex-start; }
 }
+
+/* the signed-in club's crest, beside the RE:PLAY wordmark */
+.top .brand .club-crest { width: 26px; height: 26px; object-fit: contain; margin-inline-end: 10px; vertical-align: middle; }
