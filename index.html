@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RE:PLAY</title>
+  <link rel="icon" type="image/svg+xml" href="viewer/ui-a/img/favicon.svg">
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-content: center; gap: 28px; padding: 24px; box-sizing: border-box; background: #050A18; color: #fff; font: 16px/1.5 system-ui, sans-serif; }
+    img { width: 220px; } h1 { font-size: 22px; margin: 0; }
+    nav { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    a { color: inherit; text-decoration: none; border: 1px solid #33415f; border-radius: 14px; padding: 20px; } a:hover, a:focus-visible { border-color: #FFD200; outline: 0; }
+    b { display: block; font-size: 18px; } span { color: #A7B1C6; }
+  </style>
+</head>
+<body>
+  <img src="viewer/ui-a/img/wordmark-dark.png" alt="RE:PLAY">
+  <h1>Choose how to work. Both share your matches and sessions.</h1>
+  <nav aria-label="Interfaces">
+    <a href="viewer/ui-a/"><b>UI A</b><span>Control room with tables and cards</span></a>
+    <a href="viewer/ui-b/web.html"><b>UI B</b><span>One main finding at a time</span></a>
+    <a href="viewer/tactical-3d/?scenario=full-30s"><b>3D viewer</b><span>Needs a build: npm ci &amp;&amp; npm run build in tactical-3d</span></a>
+  </nav>
+</body>
+</html>

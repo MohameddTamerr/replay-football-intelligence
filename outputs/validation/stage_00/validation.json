@@ -2,17 +2,17 @@
   "stage": 0,
   "stage_name": "Project Foundation & Data Contracts",
   "python_environment": {
-    "version": "3.11.0",
-    "executable": "C:\\Users\\user\\Downloads\\REPLAY\\.venv\\Scripts\\python.exe"
+    "version": "3.10.12",
+    "executable": "/usr/bin/python3"
   },
   "gpu_diagnostics": {
-    "nvidia_gpu_detected": true,
-    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
-    "driver_version": "617.42",
+    "nvidia_gpu_detected": false,
+    "gpu_name": "N/A",
+    "driver_version": null,
     "pytorch_installed": false,
     "cuda_available": false,
     "selected_device": "cpu",
-    "selection_reason": "NVIDIA hardware detected, but PyTorch is not installed in this environment"
+    "selection_reason": "No NVIDIA GPU hardware detected"
   },
   "automated_tests": {
     "status": "PASS",
