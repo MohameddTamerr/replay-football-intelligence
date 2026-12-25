@@ -455,7 +455,10 @@
     syncRoleButtons();
   }
 
-  let authInit = location.hash.slice(1);
+  /* the route the page was opened on: a link that names a screen must land on
+     that screen once the session has told us the role */
+  const BOOT_ROUTE = location.hash.slice(1);
+  let authInit = BOOT_ROUTE;
   if (['login', 'apply', 'splash1', 'splash2', 'splash3'].includes(authInit)) authScreen = authInit;
 
   function go(route, update = 'push') {
@@ -819,10 +822,11 @@
     document.querySelectorAll('.live').forEach(label => { label.textContent = 'DEMO'; });
     document.querySelectorAll('.statusbar').forEach(bar => { bar.innerHTML = '<span class="match">RE:PLAY · DEMO WORKSPACE</span><span class="right">Supabase</span>'; });
     applyTheme();
-    go(location.hash.slice(1), 'replace');
+    go(BOOT_ROUTE || 'home', 'replace');
+    if (BOOT_ROUTE && location.hash.slice(1) !== BOOT_ROUTE) go(BOOT_ROUTE, 'replace');
     /* ?match=<id> without a hash used to land on home and open nothing: the
        shared link has to land on the match itself */
-    if (window.ReplayFixtures && window.ReplayFixtures.hasMatchParam && role !== 'login' && role !== 'admin' && location.hash.slice(1) !== 'matches') {
+    if (window.ReplayFixtures && window.ReplayFixtures.hasMatchParam && window.ReplayFixtures.hasMatchParam() && role !== 'login' && role !== 'admin' && location.hash.slice(1) !== 'matches') {
       go('matches');
     }
   }
