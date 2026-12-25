@@ -2563,6 +2563,14 @@ def main(argv: list[str] | None = None) -> int:
     live_parser.add_argument("--max-frames", type=int, default=None, help="Maximum frames to process")
     live_parser.add_argument("--no-ocr", action="store_true", help="Disable async jersey OCR")
 
+    # serve command
+    serve_parser = subparsers.add_parser(
+        "serve",
+        help="Run the local app: UI A, UI B, 3D viewer and the API over real pipeline artifacts",
+    )
+    serve_parser.add_argument("--port", type=int, default=8000, help="Port on this computer (default: 8000)")
+    serve_parser.add_argument("--data-dir", default=None, help="Folder for sessions and uploads (default: data/app)")
+
     # calibrate command
     calibrate_parser = subparsers.add_parser(
         "calibrate",
@@ -2689,6 +2697,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"Stage {stage_meta.number} ({stage_meta.name}) is fully planned in roadmap.")
             return 0
+    elif args.command == "serve":
+        from replay.server import serve
+
+        root = find_project_root()
+        return serve(root, Path(args.data_dir) if args.data_dir else root / "data" / "app", port=args.port)
     elif args.command == "live":
         return run_live_stream(
             video_path_str=args.video,

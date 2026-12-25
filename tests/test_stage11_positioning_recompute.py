@@ -50,11 +50,13 @@ def test_no_single_universal_raw_mistake_threshold():
     unique_floors = set(floors.values())
     # There are at least 5 different mistake floors across the 6 contexts!
     assert len(unique_floors) >= 5
-    assert floors["ATTACKING_SUPPORT"] == 0.1898
-    assert floors["ATTACKING_SPACE_OCCUPATION"] == 0.1222
-    assert floors["PRESSURE_ACCESS"] == 0.1368
-    assert floors["LANE_OBSTRUCTION"] == 0.0741
-    assert floors["DEFENSIVE_COVER"] == 0.0621
+    # Floors are derived from player tracks only: officials (the referee tracks in
+    # this clip) are excluded from Stage 10 candidates and from this distribution.
+    assert floors["ATTACKING_SUPPORT"] == 0.1930
+    assert floors["ATTACKING_SPACE_OCCUPATION"] == 0.1246
+    assert floors["PRESSURE_ACCESS"] == 0.1369
+    assert floors["LANE_OBSTRUCTION"] == 0.0724
+    assert floors["DEFENSIVE_COVER"] == 0.0300
     assert floors["DEFENSIVE_COMPACTNESS"] == 0.0300
 
 
@@ -66,11 +68,11 @@ def test_no_single_universal_raw_possible_threshold():
     floors = {ctx: meta["possible_raw_floor"] for ctx, meta in CONTEXT_CALIBRATION.items()}
     unique_floors = set(floors.values())
     assert len(unique_floors) >= 5
-    assert floors["ATTACKING_SUPPORT"] == 0.1088
-    assert floors["ATTACKING_SPACE_OCCUPATION"] == 0.0566
-    assert floors["PRESSURE_ACCESS"] == 0.0964
-    assert floors["LANE_OBSTRUCTION"] == 0.0446
-    assert floors["DEFENSIVE_COVER"] == 0.0348
+    assert floors["ATTACKING_SUPPORT"] == 0.1125
+    assert floors["ATTACKING_SPACE_OCCUPATION"] == 0.0617
+    assert floors["PRESSURE_ACCESS"] == 0.0970
+    assert floors["LANE_OBSTRUCTION"] == 0.0447
+    assert floors["DEFENSIVE_COVER"] == 0.0100
     assert floors["DEFENSIVE_COMPACTNESS"] == 0.0100
 
 
@@ -83,7 +85,7 @@ def test_context_calibration_differs_by_distribution():
     # Each context has its distinct scale (P95)
     assert len(set(scales.values())) == 6
 
-    # DEFENSIVE_COMPACTNESS mistake floor (0.0300) exceeds its empirical max (0.0143)
+    # DEFENSIVE_COMPACTNESS mistake floor (0.0300) exceeds its empirical max (0.0103)
     compact = CONTEXT_CALIBRATION["DEFENSIVE_COMPACTNESS"]
     assert compact["mistake_raw_floor"] > compact["max_delta"]
     assert "noise" in compact["notes"].lower() or "noise" in compact.get("derivation", "").lower()
@@ -108,10 +110,16 @@ def test_all_four_statuses_produce_episodes():
     assert "NO_CLEAR_MISTAKE" in counts and counts["NO_CLEAR_MISTAKE"] > 0
     assert "INSUFFICIENT_EVIDENCE" in counts and counts["INSUFFICIENT_EVIDENCE"] > 0
 
-    assert counts["MISTAKE"] == 33
-    assert counts["POSSIBLE_MISTAKE"] == 150
-    assert counts["NO_CLEAR_MISTAKE"] == 496
+    # Players only. Before referees were excluded the same file held
+    # 33 / 150 / 496 / 18; the referee track (P013) contributed one MISTAKE and
+    # its opportunities moved the derived per-context floors.
+    assert counts["MISTAKE"] == 30
+    assert counts["POSSIBLE_MISTAKE"] == 133
+    assert counts["NO_CLEAR_MISTAKE"] == 457
     assert counts["INSUFFICIENT_EVIDENCE"] == 18
+    # an official is not a player: no referee track may appear in the episode list
+    # (track 24 is a goalkeeper whose team the tracker could not assign, so it stays)
+    assert not [e for e in episodes if str(e["team"]).upper() in ("REFEREE", "REF", "OFFICIAL")]
 
 
 # -----------------------------------------------------------------------------
@@ -123,7 +131,7 @@ def test_bounded_normalization_saturation_preserves_ranking():
     samples = [json.loads(l) for l in p_samples.read_text(encoding="utf-8").strip().split("\n") if l]
 
     saturated = [s for s in samples if s["context_normalized_delta_bounded"] == 1.0]
-    assert len(saturated) == 183
+    assert len(saturated) == 166
 
     # Check that saturated samples have differing unbounded values
     unbounded_vals = [s["context_relative_delta_unbounded"] for s in saturated]
@@ -487,19 +495,19 @@ def test_small_sample_support_is_recorded():
 
     # Sparse contexts < 150 eligible samples
     assert contracts["DEFENSIVE_COMPACTNESS"]["calibration_support"] == "CALIBRATION_LOW_SUPPORT"
-    assert contracts["DEFENSIVE_COMPACTNESS"]["eligible_sample_count"] == 61
+    assert contracts["DEFENSIVE_COMPACTNESS"]["eligible_sample_count"] == 55
     assert contracts["DEFENSIVE_COVER"]["calibration_support"] == "CALIBRATION_LOW_SUPPORT"
-    assert contracts["DEFENSIVE_COVER"]["eligible_sample_count"] == 129
+    assert contracts["DEFENSIVE_COVER"]["eligible_sample_count"] == 95
     assert contracts["PRESSURE_ACCESS"]["calibration_support"] == "CALIBRATION_LOW_SUPPORT"
-    assert contracts["PRESSURE_ACCESS"]["eligible_sample_count"] == 127
+    assert contracts["PRESSURE_ACCESS"]["eligible_sample_count"] == 126
 
     # Adequate support contexts >= 150 eligible samples
     assert contracts["ATTACKING_SPACE_OCCUPATION"]["calibration_support"] == "CALIBRATION_ADEQUATE_SUPPORT"
-    assert contracts["ATTACKING_SPACE_OCCUPATION"]["eligible_sample_count"] == 1955
+    assert contracts["ATTACKING_SPACE_OCCUPATION"]["eligible_sample_count"] == 1827
     assert contracts["ATTACKING_SUPPORT"]["calibration_support"] == "CALIBRATION_ADEQUATE_SUPPORT"
-    assert contracts["ATTACKING_SUPPORT"]["eligible_sample_count"] == 761
+    assert contracts["ATTACKING_SUPPORT"]["eligible_sample_count"] == 732
     assert contracts["LANE_OBSTRUCTION"]["calibration_support"] == "CALIBRATION_ADEQUATE_SUPPORT"
-    assert contracts["LANE_OBSTRUCTION"]["eligible_sample_count"] == 206
+    assert contracts["LANE_OBSTRUCTION"]["eligible_sample_count"] == 177
 
 
 # -----------------------------------------------------------------------------
@@ -512,7 +520,7 @@ def test_unreachable_classification_state_explicitly_exposed():
     c_compact = calib["context_contracts"]["DEFENSIVE_COMPACTNESS"]
 
     assert c_compact["mistake_reachable_in_observed_distribution"] is False
-    assert c_compact["distribution"]["max"] == 0.0143
+    assert c_compact["distribution"]["max"] == 0.0103
     assert c_compact["mistake_raw_floor"] == 0.0300
     assert c_compact["mistake_raw_floor"] > c_compact["distribution"]["max"]
     assert "MISTAKE_CURRENTLY_UNREACHABLE_FOR_THIS_CONTEXT" in c_compact["notes"]

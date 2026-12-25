@@ -143,7 +143,7 @@
       : `<div class="stripes"></div>
         <div class="lines"><i class="half"></i><i class="circle"></i><i class="box-l"></i><i class="box-r"></i></div>
         <div class="dots">
-          <svg width="1441" height="803" viewBox="0 0 1441 803" fill="none">
+          <svg preserveAspectRatio="none" width="1441" height="803" viewBox="0 0 1441 803" fill="none">
             <line x1="332" y1="327" x2="556" y2="449" style="stroke:var(--yellow)" stroke-width="4"/>
             <line x1="556" y1="449" x2="821" y2="260" style="stroke:var(--green)" stroke-width="3" stroke-dasharray="7 6"/>
           </svg>
@@ -191,7 +191,7 @@
           </div>
         </aside>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.statusLeft || 'DEMO WORKSPACE'}</span><span class="right">Supabase</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.statusLeft || 'DEMO WORKSPACE'}</span><span class="right">Sample data</span></div>`;
   }
 
   function renderSplitDetail(cfg) {
@@ -234,7 +234,7 @@
           </div>
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Sample data</span></div>`;
   }
 
   function renderReport(cfg) {
@@ -275,7 +275,7 @@
           </div>
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Sample data</span></div>`;
   }
 
   function renderListScreen(cfg) {
@@ -311,7 +311,7 @@
           ${cfg.fixtures ? fixtureStrip() : ''}
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">${cfg.fixtures || cfg.results ? 'Live fixtures' : 'Sample data'}</span></div>`;
   }
 
   /* the upcoming strip: played matches stay where they are, this sits under
@@ -350,7 +350,7 @@
           ${cfg.cards.map(c => `<div class="workspace-card cut"><span class="eyebrow">${c.num} · ${c.label}</span><h2 style="margin-top:8px">${c.value}</h2><p style="margin:4px 0 0">${c.sub}</p></div>`).join('')}
         </div>
       </div>
-      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
+      <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Sample data</span></div>`;
   }
 
   function renderMoreMenu(cfg, currentRole, currentClubTheme, currentTheme) {
@@ -437,12 +437,7 @@
         <span class="auth-fixture">NILE FC <b>2\u20131</b> PYRAMIDS</span>
         <span class="auth-clock">32:40</span>
       </div>`;
-    const demo = `
-      <div class="auth-demo">
-        <b>DEMO</b>
-        <span><em>Admin</em> admin@nilefc.com / replay123</span>
-        <span><em>Club</em> club@nilefc.com / replay123</span>
-      </div>`;
+    /* the demo accounts still work, but they are not printed on the sign-in screen */
 
     const loginForm = `
       <form class="auth-form" data-auth-login>
@@ -490,7 +485,7 @@
       : `<h1>WELCOME <em>BACK</em></h1>
          <p class="auth-copy">Your club's mistakes, cut and ready to review. Sign in to the control room.</p>
          ${loginForm}
-         ${demo}`;
+         `;
 
     return `
       <div class="auth-stage${isApply ? ' auth-stage-apply' : ''}">

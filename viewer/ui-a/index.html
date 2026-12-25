@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RE:PLAY</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="../shared/review.css">
+  <link rel="stylesheet" href="ui-a.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('replay.theme') === 'light' ? 'light' : 'dark'; } catch { /* keep dark */ }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#home" aria-label="RE:PLAY home"><img data-wordmark src="img/wordmark-dark.png" alt="RE:PLAY"></a>
+    <nav class="tabs" aria-label="Main"></nav>
+    <div class="top-tools">
+      <span class="server" role="status"></span>
+      <a class="bell" href="#alerts" aria-label="Alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><i hidden></i></a>
+      <a class="avatar" href="#profile" aria-label="Profile"></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="status">
+    <a href="#sessions" class="status-session"><i></i><span></span></a>
+  </footer>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>RE:PLAY needs JavaScript.</noscript>
+  <script src="../ui-b/assets/team-data.js"></script>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/local-api.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/session.js"></script>
+  <script src="../shared/pitch.js"></script>
+  <script src="../shared/review.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

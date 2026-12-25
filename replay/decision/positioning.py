@@ -11,6 +11,25 @@ from replay.decision.schemas import (
     PositioningOpportunity,
 )
 
+# A positioning candidate is a player. Referees, assistant referees, coaches,
+# staff and the ball are tracked on the same pitch and can score well against a
+# geometric model, but they have no tactical role to judge: the scenario's track
+# 13 is a referee, and it produced a "MISTAKE" before this filter existed.
+NON_PLAYER_CLASSES = {"referee", "ball", "official", "staff", "coach", "other"}
+NON_PLAYER_ROLES = {"referee", "match_official", "assistant_referee", "official", "ball"}
+NON_PLAYER_TEAMS = {"REFEREE", "REF", "OFFICIAL", "BALL", "OTHER"}
+
+
+def is_player_entity(entity: Dict[str, Any]) -> bool:
+    """True when the tracked entity is a player (or a goalkeeper), not an official."""
+    if str(entity.get("team_label") or entity.get("team") or "").upper() in NON_PLAYER_TEAMS:
+        return False
+    if str(entity.get("class_name") or "").lower() in NON_PLAYER_CLASSES:
+        return False
+    if str(entity.get("role_hint") or "").lower() in NON_PLAYER_ROLES:
+        return False
+    return True
+
 
 def evaluate_off_ball_positioning_frame(
     frame_id: int,
@@ -57,6 +76,10 @@ def evaluate_off_ball_positioning_frame(
         
         # Check tactical analysis eligibility (suppresses duplicate tracks and off-pitch detections)
         if not ent.get("tactical_analysis_eligible", True):
+            continue
+        # Only players are judged on positioning: referees and officials are on
+        # the pitch but carry no tactical role.
+        if not is_player_entity(ent):
             continue
         if tid is None or px is None or py is None or tid == poss_player_tid:
             continue

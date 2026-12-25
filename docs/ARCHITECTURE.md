@@ -378,6 +378,10 @@ class BaseCalibrator(ABC):
 
 ---
 
+## Application layer
+
+`replay/server/` reads the pipeline's finished artifacts and serves them to the interfaces in `viewer/`. It never writes to `outputs/` and never changes a pipeline result: a coach verdict is stored beside the pipeline's answer. It adds no framework (standard library HTTP server, SQLite, Pydantic). See [viewer/README.md](../viewer/README.md) and [UI_INTEGRATION.md](UI_INTEGRATION.md).
+
 ## 5. Modular Directory Layout
 
 ```

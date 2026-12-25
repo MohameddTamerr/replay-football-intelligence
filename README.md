@@ -58,6 +58,15 @@ The output is three **3840 × 2160** PNGs in `docs/screenshots/`, captured from 
 
 ## Try the prototype
 
+### The full app: UI A, UI B and 3D together
+
+```bash
+python -m pip install -r requirements/base.txt
+python -m replay serve
+```
+
+Open `http://127.0.0.1:8000/`. Uploads, sessions, notes, verdicts and teams are saved on your computer and shared by both interfaces. See [viewer/README.md](viewer/README.md) for the 3D build, the API and the tests.
+
 The `video` branch contains both viewers and the bundled 30-second reconstruction.
 
 ### Tactical 3D viewer
@@ -96,6 +105,7 @@ The layouts live in `web.html` and `mobile.html`. `assets/ui.js` handles navigat
 | [Coordinate system](docs/COORDINATE_SYSTEM.md) | Pitch dimensions and coordinate conventions |
 | [Environments](docs/ENVIRONMENTS.md) | Python environments and process isolation |
 | [Datasets](docs/DATASETS.md) and [external components](docs/EXTERNAL_COMPONENTS.md) | Data sources and third-party dependencies |
+| [App guide](viewer/README.md) and [UI integration](docs/UI_INTEGRATION.md) | Running UI A and UI B, the API, what is connected and what is not |
 | [Roadmap](docs/ROADMAP.md) | Planned development, including headset training |
 
 ## Pipeline setup and validation

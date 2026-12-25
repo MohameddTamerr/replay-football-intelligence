@@ -105,8 +105,8 @@
     </section>`);
   root('matches').classList.add('match-stage');
   addRoute('more', 'WORKSPACE', 'SETTINGS', `
-    <div class="workspace-card"><h2>Appearance</h2><p>Choose a theme for the current workspace.</p><div class="review-actions"><button data-theme="light" type="button">Light</button><button data-theme="dark" type="button">Dark</button></div></div>
-    <div class="workspace-card"><h2>Views and data</h2><p>Club activity is demo data. Added clubs and activity stay in this browser. Match review uses the bundled reconstruction.</p>
+    <div class="workspace-card"><h2>Appearance</h2><p>Choose a theme for the current workspace.</p><div class="review-actions"><button data-theme="light" type="button">Light</button><button data-theme="dark" type="button">Dark</button></div><p>Style</p><div class="review-actions"><button data-skin="figma" type="button">Figma</button><button data-skin="editorial" type="button">Editorial</button></div></div>
+    <div class="workspace-card"><h2>Views and data</h2><p>Club activity is demo data. <span data-storage-note>Added clubs and activity stay in this browser.</span> Match review uses the bundled reconstruction.</p>
     <div class="review-actions"><a href="${mobile ? 'web.html' : 'mobile.html'}" data-other-layout>${mobile ? 'Desktop layout' : 'Mobile layout'}</a><a href="design-frames.html">Design gallery</a></div></div>
     <div class="workspace-card"><h2>Admin extra</h2><p>Open the additional Admin screens from the Figma file.</p>
     <div class="review-actions"><button type="button" data-admin-extra="applications">Requests</button><button type="button" data-admin-extra="help">Help</button><button type="button" data-admin-extra="profile">Profile</button><button type="button" data-admin-extra="alerts">Alerts</button><button type="button" data-admin-extra="admin-matches">All Matches</button></div></div>
@@ -202,6 +202,7 @@
     }
     syncRecording(true);
     updateMatchTime();
+    window.dispatchEvent(new CustomEvent('replay-ui-camera', { detail: camera }));
   }
 
   function updateFullscreen() {
@@ -243,7 +244,8 @@
       const marker = document.createElement('i');
       marker.className = `${point.team === 'TEAM_A' ? 'y' : 'r'}${point.id === moment.reference ? ' sel' : ''}`;
       marker.style.left = `${point.x}%`;
-      marker.style.top = `${point.y}%`;
+      /* y grows towards the far touchline, which the broadcast shows at the top */
+      marker.style.top = `${100 - point.y}%`;
       marker.textContent = point.id;
       marker.title = point.name;
       return marker;
@@ -354,6 +356,13 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 2400);
   }
 
+  /* readable text on a club colour that comes from the database */
+  function inkOn(hex) {
+    const channel = at => { const c = parseInt(String(hex).slice(at, at + 2), 16) / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+    const light = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+    return light > 0.18 ? '#0B1226' : '#FFFFFF';
+  }
+
   /* the signed-in club's colours are painted over the skin as variables, so a
      second club gets a second theme without a line of CSS changing */
   function applyClubTheme(club) {
@@ -378,8 +387,8 @@
     const el = old || document.createElement('style');
     el.id = 'club-theme';
     el.textContent = [
-      `body[data-club].light{--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifLight ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
-      `body[data-club].dark{--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifDark ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
+      `body[data-club].light{--nav-club-ink:${inkOn(club.primary)};--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifLight ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
+      `body[data-club].dark{--nav-club-ink:${inkOn(club.primaryDark)};--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifDark ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
     ].join('\n');
     if (!old) document.head.appendChild(el);
   }
@@ -537,7 +546,8 @@
       for (const screen of screens) screen.hidden = screen !== roleStage;
       roleStage.innerHTML = rolesApi.renderAuthScreen(authScreen);
       const wanted = `${buildQuery()}#${authScreen}`;
-      if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
+      if (location.search + location.hash !== wanted) history[`${update}State`](null, '', location.pathname + wanted);
+      window.dispatchEvent(new CustomEvent('replay-ui-route', { detail: 'login' }));
       return;
     }
 
@@ -550,7 +560,7 @@
        rewritten to match, so a copied URL never lies about the screen */
     if (asked !== route) {
       const wanted = `${buildQuery()}#${route}`;
-      if (location.search + location.hash !== wanted) history.replaceState(null, '', wanted);
+      if (location.search + location.hash !== wanted) history.replaceState(null, '', location.pathname + wanted);
     }
 
     renderNavForRole();
@@ -597,7 +607,7 @@
       updateFullscreen();
     }
     const wanted = `${buildQuery()}#${route}`;
-    if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
+    if (location.search + location.hash !== wanted) history[`${update}State`](null, '', location.pathname + wanted);
     if (activeRoute !== route) window.scrollTo(0, 0);
     activeRoute = route;
     if (document.body.classList.contains('nav-open')) {
@@ -607,6 +617,7 @@
     }
     paintLanguage();
     paintSettings();
+    window.dispatchEvent(new CustomEvent('replay-ui-route', { detail: route }));
   }
 
   function langIsAr() { return (window.ReplayI18n && window.ReplayI18n.lang) === 'ar'; }
@@ -814,6 +825,7 @@
     role = 'admin';
     seekMatch(ms);
     go('matches');
+    window.dispatchEvent(new CustomEvent('replay-ui-review', { detail: ms }));
   }
 
   roleSelect.addEventListener('change', () => {
@@ -953,7 +965,8 @@
     const setSection = event.target.closest('[data-set-section]');
     const langBtn = event.target.closest('[data-set-lang]');
     const page = event.target.closest('[data-page]');
-    const themeButton = event.target.closest('[data-theme]');
+    const themeButton = event.target.closest('button[data-theme]');
+    const skinButton = event.target.closest('button[data-skin]');
     const review = event.target.closest('[data-review-time]');
     const bucket = event.target.closest('[data-bucket]');
     const club = event.target.closest('[data-show-club]');
@@ -999,6 +1012,7 @@
     else if (langBtn) { setLanguage(langBtn.dataset.setLang); }
     else if (signOutBtn) { await store.signOut(); leaveWorkspace('Signed out'); }
     else if (page) { event.preventDefault(); go(page.dataset.page); }
+    else if (skinButton) { window.replaySkin.set(skinButton.dataset.skin); }
     else if (themeButton) { theme = themeButton.dataset.theme; applyTheme(); go(location.hash.slice(1), 'replace'); }
     else if (switchRole) { role = switchRole.dataset.switchRole; renderNavForRole(); go('home'); }
     else if (ctBtn) { clubTheme = ctBtn.dataset.clubTheme; applyTheme(); go(location.hash.slice(1), 'replace'); }
@@ -1017,13 +1031,13 @@
     else if (toggleSent) {
       const sent = toggleSent.textContent.trim() === 'SENT';
       toggleSent.textContent = sent ? 'SEND' : 'SENT';
-      showToast(sent ? 'Clip returned to queue' : 'Clip sent to MR headset');
+      showToast(sent ? 'Clip returned to queue' : 'Marked as sent. No headset is connected in this demo.');
     }
     else if (toggleRead) {
       const isRead = toggleRead.textContent.trim() === 'READ';
       toggleRead.textContent = isRead ? 'UNREAD' : 'READ';
     }
-    else if (toastBtn) { showToast(toastBtn.dataset.roleToast); }
+    else if (toastBtn) { event.preventDefault(); showToast(langIsAr() ? 'هذا الزر جزء من التصميم ولم يُربط بعد.' : 'This button is part of the design and is not connected yet.'); }
     else if (review) openReview(Number(review.dataset.reviewTime));
     else if (bucket) selectBucket(Number(bucket.dataset.bucket));
     else if (event.target.closest('.review-bucket')) openReview(match.segments[selectedBucket].start);
@@ -1061,6 +1075,17 @@
       go('matches');
     }
   }
+
+  /* what assets/backend.js and assets/skin.js need when the local server runs */
+  window.ReplayUIB = {
+    mobile, root, go, seekMatch, setRecording, showToast, video, comparison,
+    bootRoute: BOOT_ROUTE,
+    get route() { return activeRoute; },
+    get role() { return role; },
+    get user() { return sessionUser; },
+    get timeMs() { return reviewMs; },
+    enterLocal() { role = 'admin'; renderNavForRole(); go('home'); },
+  };
 
   if (store && store.ready) {
     store.ready.then(async () => {

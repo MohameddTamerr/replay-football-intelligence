@@ -1,0 +1,73 @@
+/* One navigation bar for every role, theme and club.
+   Shape, size, type and position are fixed here. A theme only sets the colours:
+   --nav-tab (active tab and line), --nav-tab-ink (text on it), plus --page and --ink. */
+:root { --nav-size: 13px; --nav-font: Inter, "Cairo", "Segoe UI", system-ui, sans-serif; }
+:root[data-uitext=small] { --nav-size: 12px; }
+:root[data-uitext=large] { --nav-size: 14px; }
+
+/* colours per theme */
+body { --nav-tab: var(--yellow); --nav-tab-ink: #0B1226; }
+html[data-skin=editorial] body { --nav-tab: var(--red); --nav-tab-ink: var(--page); }
+body[data-club-theme=nile] { --nav-tab: var(--green); }
+body[data-club-theme=zohour] { --nav-tab: var(--red); --nav-tab-ink: #FFF; }
+html[data-skin=editorial] body[data-club-theme=nile] { --nav-tab: var(--green); }
+html body[data-club] { --nav-tab: var(--accent); --nav-tab-ink: var(--nav-club-ink, #FFF); }
+
+/* the bar */
+:root body .site-header.wnav {
+  display: grid; grid-template-columns: 156px minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  width: 100%; max-width: none; height: 66px; min-height: 66px; margin: 0; padding: 0 var(--site-gutter);
+  background: var(--page); border: 0; border-bottom: 4px solid var(--nav-tab);
+}
+:root body .site-header.wnav::after, :root body .site-header.wnav .nav-toggle { content: none; display: none; }
+:root body .site-header .logo { filter: none; }
+:root body .site-header.wnav .logo { width: 156px; height: 40px; }
+:root body .site-header.wnav nav { display: flex; justify-self: start; align-items: stretch; gap: 0; height: 62px; margin: 0; max-width: 100%; min-width: 0; overflow: visible; }
+:root body .site-header.wnav nav[data-count] a, :root body .site-header.wnav nav a {
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: auto; min-width: 0; height: 62px; padding: 0 clamp(8px, 1.25vw, 22px); overflow: visible; white-space: nowrap;
+  font: 800 var(--nav-size)/1 var(--nav-font); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
+}
+:root body .site-header.wnav nav a:hover:not(.on) { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+:root body .site-header.wnav nav[data-count] a.on { color: var(--nav-tab-ink); }
+:root body .site-header.wnav nav a.on::before { content: ""; display: block; position: absolute; z-index: -1; inset: 0; background: var(--nav-tab); transform: skewX(-11deg); }
+:root body .site-header.wnav nav a.on::after { content: none; }
+:root body .site-header.wnav nav a:focus-visible { outline: 2px solid var(--ink); outline-offset: -6px; }
+
+/* language, role, demo label and avatar */
+:root body .site-header.wnav .right { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; white-space: nowrap; }
+:root body .site-header .lang-toggle { margin: 0; padding: 8px 10px; border: 0; background: none; color: var(--ink); font: 700 13px/1 var(--nav-font); letter-spacing: 0; cursor: pointer; }
+:root body .site-header .role-select { height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; background: var(--panel2); color: var(--ink); font: 800 11px/1 var(--nav-font); letter-spacing: .08em; text-transform: uppercase; }
+:root body .site-header.wnav .role-select { width: 168px; max-width: none; }
+:root body .site-header .live { padding: 7px 12px; border: 0; background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); font: 800 11px/1 var(--nav-font); letter-spacing: .14em; }
+:root body .site-header .avatar { border: 2px solid var(--nav-tab); background: var(--page); color: var(--ink); font: 800 11px/1 var(--nav-font); }
+:root body .site-header .nav-badge { background: #D50F29; color: #FFF; font-family: var(--nav-font); }
+:root body[data-auth='1'] .site-header.wnav .right { display: none; }
+:root[dir=rtl] body .site-header.wnav nav[data-count] a { letter-spacing: 0; }
+
+/* narrower desktops and tablets: same bar, tighter */
+@media (max-width: 1340px) { :root body .site-header.wnav .live { display: none; } :root body .site-header.wnav { gap: 16px; } :root body .site-header.wnav .role-select { width: 118px; } }
+@media (max-width: 1180px) { :root { --nav-size: 12px; } :root body .site-header.wnav { grid-template-columns: 118px minmax(0, 1fr) auto; gap: 10px; } :root body .site-header.wnav .logo { width: 118px; } :root body .site-header.wnav nav[data-count] a { padding: 0 9px; letter-spacing: .03em; } :root body .site-header.wnav .role-select { width: 96px; } }
+@media (max-width: 960px) { :root { --nav-size: 11px; } :root body .site-header.wnav nav[data-count] a { padding: 0 7px; letter-spacing: 0; } }
+
+/* phone: the same slanted tab, in the bottom bar */
+:root body .site-header.mtop { height: auto; min-height: 66px; background: var(--page); border: 0; border-bottom: 4px solid var(--nav-tab); }
+:root body .site-header.mtop::after { content: none; }
+:root body .mtabs { height: 54px; background: var(--page); border: 0; border-top: 1px solid var(--line); }
+:root body .mtabs a { color: var(--ink); font: 800 10px/1 var(--nav-font); letter-spacing: .05em; text-transform: uppercase; }
+:root body .mtabs a span { padding: 9px 7px; }
+:root body .mtabs a.on { color: var(--nav-tab-ink); }
+:root body .mtabs a.on span::before { content: ""; display: block; position: absolute; z-index: -1; inset: -5px -2px; background: var(--nav-tab); transform: skewX(-10deg); }
+:root body .mtabs a.on::before, :root body .mtabs a.on::after { content: none; }
+
+@media (max-width: 760px) {
+  :root body .site-header.wnav { display: flex; height: 60px; min-height: 60px; padding: 0 12px; }
+  :root body .site-header.wnav .right { margin-inline-start: auto; }
+  :root body .site-header.wnav nav { position: fixed; inset: auto 0 0; z-index: 70; width: 100%; height: 54px; overflow-x: auto; background: var(--page); border-top: 1px solid var(--line); }
+  :root body .site-header.wnav nav[data-count] a { flex: 1 0 auto; height: 54px; }
+}
+
+/* the Figma look's own settings buttons */
+html[data-skin=figma] .review-actions [aria-pressed=true] { background: var(--yellow); color: #0B1226; border-color: var(--yellow); }
+/* Clips is hidden for the admin, who reaches it from More. For a player it is a main tab. */
+:root body .mtabs[data-count="5"] a[href="#clips"] { display: flex; }
