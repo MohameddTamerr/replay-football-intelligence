@@ -248,7 +248,10 @@ def test_filters_use_the_real_episodes(visit, api):
     page = enter_a(visit)
     page.goto(page.url.split("#")[0] + "#analysis")
     rows = page.locator("[data-episodes] tbody tr")
-    expect(rows).to_have_count(33)
+    # the count comes from the run, not from a number written in the test: the
+    # positioning list is players only, so it moves when the pipeline's input does
+    every = api("GET", "/api/matches/sample_match/positioning?status=MISTAKE")[1]["episodes"]
+    expect(rows).to_have_count(len(every))
     page.locator("[data-context]").select_option("LANE_OBSTRUCTION")
     expected = api("GET", "/api/matches/sample_match/positioning?status=MISTAKE&context=LANE_OBSTRUCTION")[1]["episodes"]
     expect(rows).to_have_count(len(expected))
