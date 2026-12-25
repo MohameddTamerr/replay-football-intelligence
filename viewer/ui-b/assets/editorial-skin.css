@@ -804,3 +804,31 @@ body.fx-mv-open{overflow:hidden}
   .fx-table .c-wdl{display:none}
   .fx-table td.c-team{min-width:120px}
 }
+
+/* ---------- quiet placeholders while a request is in flight ---------- */
+.fx-skel{display:grid;gap:0;animation:fx-skel-breath 1.8s ease-in-out infinite}
+.fx-skel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fx-skel-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(9,38,83,.08)}
+.fx-skel-block{width:36px;height:22px;border-radius:2px;background:rgba(9,38,83,.09)}
+.fx-skel-lines{display:grid;gap:7px}
+.fx-skel-line{display:block;height:9px;border-radius:2px;background:rgba(9,38,83,.11)}
+.fx-skel-line.is-dim{background:rgba(9,38,83,.06)}
+.fx-skel.is-table{gap:0;padding-top:2px}
+.fx-skel-row{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(6,minmax(0,1fr));gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid rgba(9,38,83,.07)}
+.fx-skel-row.is-head{padding-top:4px}
+.fx-skel-cell{display:block;height:9px;border-radius:2px;background:rgba(9,38,83,.09)}
+.fx-skel-cell.is-wide{background:rgba(9,38,83,.13)}
+.fx-skel.is-pitch{gap:0;border:1px solid rgba(9,38,83,.10);background:rgba(0,183,101,.06);padding:10px 6px}
+.fx-skel-half{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 6px;justify-items:center;padding:14px 4px}
+.fx-skel-half.is-home{border-top:1px solid rgba(9,38,83,.10)}
+.fx-skel-dot{width:26px;height:26px;border-radius:50%;background:rgba(9,38,83,.10)}
+.fx-skel.is-h2h{gap:0}
+.fx-skel-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 0 16px;border-bottom:1px solid rgba(9,38,83,.10)}
+.fx-skel-stat{display:block;height:26px;border-radius:2px;background:rgba(9,38,83,.09)}
+@keyframes fx-skel-breath{0%,100%{opacity:.6}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fx-skel{animation:none;opacity:.85}}
+@media (max-width:899px){
+  .fx-skel-row{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr))}
+  .fx-skel-row .fx-skel-cell:nth-child(n+6){display:none}
+  .fx-skel-dot{width:22px;height:22px}
+}

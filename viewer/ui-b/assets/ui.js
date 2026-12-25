@@ -358,8 +358,12 @@
   }
 
   function syncClubTheme() {
-    const club = role === 'club' ? (window.replayClub || null) : null;
-    applyClubTheme(club);
+    /* the club belongs to the session, not to the demo role preview: a signed-in
+       club account keeps its colours through a refresh, a shared link and a
+       switch to another role, instead of dropping to the default palette */
+    const club = window.replayClub || null;
+    const sessionClub = Boolean(club && sessionUser && sessionUser.role === 'club');
+    applyClubTheme(sessionClub || role === 'club' ? club : null);
     if (rolesApi && rolesApi.ROLES.club) {
       rolesApi.ROLES.club.badge = (club && club.crest) ? club.crest : 'CL';
     }
@@ -377,6 +381,12 @@
     document.body.dataset.auth = isAuth ? '1' : '';
     headerRight.hidden = isAuth;
     roleSelect.value = role;
+    const sessionLine = root('more') && root('more').querySelector('[data-session-line]');
+    if (sessionLine) {
+      sessionLine.textContent = sessionUser
+        ? `Signed in as ${sessionUser.name} · ${sessionUser.email} · ${sessionUser.role}`
+        : 'Signed out';
+    }
     if (isAuth) return;
     const cfg = rolesApi.ROLES[role];
     const avatarEl = document.querySelector('.site-header .avatar');
@@ -392,12 +402,6 @@
         const requests = navEl.querySelector('[data-page="applications"]');
         if (requests) requests.insertAdjacentHTML('beforeend', `<i class="nav-badge">${store.pendingCount()}</i>`);
       }
-    }
-    const sessionLine = root('more') && root('more').querySelector('[data-session-line]');
-    if (sessionLine) {
-      sessionLine.textContent = sessionUser
-        ? `Signed in as ${sessionUser.name} · ${sessionUser.email} · ${sessionUser.role}`
-        : 'Signed out';
     }
   }
 
@@ -415,7 +419,11 @@
   }
 
   function buildQuery() {
-    const params = new URLSearchParams(query);
+    /* read the address bar as it is now: a cache-buster and the match the
+       viewer has open belong to that visit, not to every screen after it */
+    const params = new URLSearchParams(location.search);
+    params.delete('match');
+    params.delete('cb');
     if (theme === 'dark') params.set('theme', 'dark');
     else params.delete('theme');
     if (role !== 'admin') params.set('role', role);
@@ -447,6 +455,11 @@
   if (['login', 'apply', 'splash1', 'splash2', 'splash3'].includes(authInit)) authScreen = authInit;
 
   function go(route, update = 'push') {
+    /* the match page is opened over a screen; moving to another screen ends it,
+       so a stale overlay never sits on top of a page it does not belong to */
+    if (activeRoute && activeRoute !== route && window.ReplayFixtures && window.ReplayFixtures.closeMatchView) {
+      window.ReplayFixtures.closeMatchView({ silent: true });
+    }
     /* the access queue is the one screen backed by live rows: refetch it when
        it is opened, then re-render once so the list is never stale */
     if (store && role === 'admin' && route === 'applications' && !store.isFresh()) {
@@ -607,6 +620,7 @@
   }
 
   function leaveWorkspace(message) {
+    if (window.ReplayFixtures && window.ReplayFixtures.closeMatchView) window.ReplayFixtures.closeMatchView({ silent: true });
     sessionUser = null;
     window.replayClub = null;
     role = 'login';
@@ -762,6 +776,11 @@
     document.querySelectorAll('.statusbar').forEach(bar => { bar.innerHTML = '<span class="match">RE:PLAY · DEMO WORKSPACE</span><span class="right">Supabase</span>'; });
     applyTheme();
     go(location.hash.slice(1), 'replace');
+    /* ?match=<id> without a hash used to land on home and open nothing: the
+       shared link has to land on the match itself */
+    if (window.ReplayFixtures && window.ReplayFixtures.hasMatchParam && role !== 'login' && role !== 'admin' && location.hash.slice(1) !== 'matches') {
+      go('matches');
+    }
   }
 
   if (store && store.ready) {

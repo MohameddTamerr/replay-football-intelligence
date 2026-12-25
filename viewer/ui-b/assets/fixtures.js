@@ -18,6 +18,12 @@
   const API = 'https://sportscore.com/api/v1';
   const TTL = 6 * 60 * 60 * 1000;
   const GAP_MS = 1100;
+  /* a shared link names the match in the query. The shell rewrites the address
+     bar on every route change, so the id is read once, here, before any of that
+     happens; the query is then free to carry only what the current screen needs */
+  const INITIAL_MATCH = (() => {
+    try { return new URLSearchParams(window.location.search).get('match'); } catch (err) { return null; }
+  })();
   const PAST_DAYS = 30;
   const AHEAD_DAYS = 14;
   const UPCOMING_MAX = 5;
@@ -301,6 +307,35 @@
         ? 'جلسة التحضير ومراجعة المباراة بالـ3D جاهزة.'
         : 'Prep session and 3D match review ready.';
     }
+  }
+
+  /* quiet placeholders while a request is in flight: same surfaces, same rules,
+     a slow breath instead of a shimmer that fights the cream and navy */
+  function skelLines(widths) {
+    return widths.map((w, i) => `<span class="fx-skel-line${i ? ' is-dim' : ''}" style="width:${w}%"></span>`).join('');
+  }
+  function skelList(n, label) {
+    let items = '';
+    for (let i = 0; i < n; i++) {
+      items += `<div class="fx-skel-item"><span class="fx-skel-block"></span><div class="fx-skel-lines">${skelLines([62 - (i % 3) * 9, 34 + (i % 2) * 12])}</div></div>`;
+    }
+    return `<div class="fx-skel" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>${items}</div>`;
+  }
+  function skelTable(n, label) {
+    let rows = `<div class="fx-skel-row is-head">${'<span class="fx-skel-cell"></span>'.repeat(7)}</div>`;
+    for (let i = 0; i < n; i++) {
+      rows += `<div class="fx-skel-row"><span class="fx-skel-cell is-wide"></span>${'<span class="fx-skel-cell"></span>'.repeat(6)}</div>`;
+    }
+    return `<div class="fx-skel is-table" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>${rows}</div>`;
+  }
+  function skelPitch(label) {
+    const half = (side) => `<div class="fx-skel-half is-${side}">${'<span class="fx-skel-dot"></span>'.repeat(6)}</div>`;
+    return `<div class="fx-skel is-pitch" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>${half('away')}${half('home')}</div>`;
+  }
+  function skelH2h(label) {
+    return `<div class="fx-skel is-h2h" role="status" aria-busy="true"><span class="fx-skel-sr">${label || ''}</span>
+      <div class="fx-skel-stats">${'<span class="fx-skel-stat"></span>'.repeat(4)}</div>
+      ${skelList(4, '')}</div>`;
   }
 
   function paint(strip, data, club) {
@@ -641,7 +676,13 @@
     if (!box) return;
     const m = MV.data;
     if (!m) {
-      box.innerHTML = `<p class="fx-loading">${T('Loading the match\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629\u2026')}</p>`;
+      /* every tab holds the shape it is about to fill, so the page does not
+         jump when the payload lands */
+      const loading = T('Loading the match\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629\u2026');
+      box.innerHTML = MV.tab === 'lineup' ? skelPitch(loading)
+        : MV.tab === 'table' ? skelTable(8, loading)
+          : MV.tab === 'h2h' ? skelH2h(loading)
+            : skelList(5, loading);
       return;
     }
     if (MV.tab === 'lineup') { box.innerHTML = lineupTab(m); return; }
@@ -665,14 +706,14 @@
 
   function loadTable(el) {
     const m = MV.data;
-    if (!m) { MV.pane = `<p class="fx-loading">${T('Loading the table\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644\u2026')}</p>`; mvBody(el); return; }
+    if (!m) { MV.pane = skelTable(8, T('Loading the table\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644\u2026')); mvBody(el); return; }
     if (!m.competitionSlug) {
       MV.tableDone = true;
       MV.pane = `<p class="fx-d-empty">${T('No table for this competition.', '\u0644\u0627 \u064a\u0648\u062c\u062f \u062c\u062f\u0648\u0644 \u0644\u0644\u0645\u0633\u0627\u0628\u0642\u0629 \u062f\u064a.')}</p>`;
       mvBody(el);
       return;
     }
-    MV.pane = `<p class="fx-loading">${T('Loading the table\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644\u2026')}</p>`;
+    MV.pane = skelTable(8, T('Loading the table\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u062c\u062f\u0648\u0644\u2026'));
     mvBody(el);
     tableData(m.competitionSlug).then((res) => {
       MV.pane = tableTab(res, m);
@@ -687,14 +728,14 @@
 
   function loadH2h(el) {
     const m = MV.data;
-    if (!m) { MV.pane = `<p class="fx-loading">${T('Loading the head-to-head\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a\u2026')}</p>`; mvBody(el); return; }
+    if (!m) { MV.pane = skelH2h(T('Loading the head-to-head\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a\u2026')); mvBody(el); return; }
     if (!m.homeSlug || !m.awaySlug) {
       MV.h2hDone = true;
       MV.pane = `<p class="fx-d-empty">${T('No head-to-head record for these two clubs.', '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u062c\u0644 \u0645\u0648\u0627\u062c\u0647\u0627\u062a \u0644\u0644\u0641\u0631\u064a\u0642\u064a\u0646.')}</p>`;
       mvBody(el);
       return;
     }
-    MV.pane = `<p class="fx-loading">${T('Loading the head-to-head\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a\u2026')}</p>`;
+    MV.pane = skelH2h(T('Loading the head-to-head\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u0648\u0627\u062c\u0647\u0627\u062a\u2026'));
     mvBody(el);
     h2hData(m.homeSlug, m.awaySlug).then((res) => {
       MV.pane = h2hTab(res, m);
@@ -707,15 +748,46 @@
     });
   }
 
-  function closeMatchView() {
+  /* the match page is a real page: it owns one history entry, so the browser
+     back control closes it and lands back on the list instead of skipping it */
+  function matchUrl(id) {
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set('match', id);
+    else url.searchParams.delete('match');
+    return url.pathname + url.search + url.hash;
+  }
+
+  function removeOverlay() {
     const el = document.querySelector('[data-fx-mv]');
     if (el) el.remove();
     document.body.classList.remove('fx-mv-open');
+    MV.id = null;
   }
 
-  function openMatchView(id) {
+  function closeMatchView(opts) {
+    const o = opts || {};
+    if (!document.querySelector('[data-fx-mv]')) return;
+    if (o.silent) { removeOverlay(); return; }
+    const state = window.history.state;
+    /* the entry behind this one is the list: step back to it and let popstate
+       take the view down, so back and the close control end in the same place */
+    if (state && state.fxmv && !state.fxmvRoot) { window.history.back(); return; }
+    removeOverlay();
+    try { window.history.replaceState(null, '', matchUrl(null)); } catch (err) { /* no history, no problem */ }
+  }
+
+  window.addEventListener('popstate', () => {
+    let id = null;
+    try { id = new URLSearchParams(window.location.search).get('match'); } catch (err) { id = null; }
+    const open = Boolean(document.querySelector('[data-fx-mv]'));
+    if (id) { if (!open || MV.id !== id) openMatchView(id, { fromHistory: true }); return; }
+    if (open) removeOverlay();
+  });
+
+  function openMatchView(id, opts) {
     if (!id) return;
-    closeMatchView();
+    const o = opts || {};
+    removeOverlay();
     MV.id = id;
     MV.data = MV.cache[id] || null;
     MV.tab = 'incidents';
@@ -732,6 +804,10 @@
     el.innerHTML = mvShell(meta);
     document.body.appendChild(el);
     document.body.classList.add('fx-mv-open');
+    try {
+      if (o.fromHistory) window.history.replaceState({ fxmv: id, fxmvRoot: Boolean(o.root) }, '', matchUrl(id));
+      else window.history.pushState({ fxmv: id }, '', matchUrl(id));
+    } catch (err) { /* no history API: the view still opens, back just leaves */ }
     el.addEventListener('click', (ev) => {
       if (ev.target.closest('[data-fx-mv-close]')) { closeMatchView(); return; }
       const tab = ev.target.closest('[data-fx-mv-tab]');
@@ -771,11 +847,13 @@
 
   /* a shared link can name the match: the shell's router does not know a match
      route, so the query carries the id instead of the hash */
+  let queryOpened = false;
   function openFromQuery() {
-    try {
-      const id = new URLSearchParams(window.location.search).get('match');
-      if (id) openMatchView(id);
-    } catch (err) { /* no URL support, no deep link */ }
+    /* the strip repaints on every route change; a deep link is a page load,
+       not a standing instruction to reopen the match for the rest of the visit */
+    if (queryOpened) return;
+    queryOpened = true;
+    if (INITIAL_MATCH) openMatchView(INITIAL_MATCH, { fromHistory: true, root: true });
   }
 
   document.addEventListener('click', (event) => {
@@ -812,6 +890,10 @@
       return;
     }
     strip.hidden = false;
+    const pendingBody = strip.querySelector('[data-fx-body]');
+    if (pendingBody && !pendingBody.querySelector('.fx-skel')) {
+      pendingBody.innerHTML = skelList(4, isArabic() ? 'جارٍ تحميل المباريات' : 'Loading matches');
+    }
     pull(club)
       .then((data) => paint(strip, data, club))
       .catch(() => {
@@ -825,5 +907,5 @@
       });
   }
 
-  window.ReplayFixtures = { hydrate, pull, searchTerms, _key: key };
+  window.ReplayFixtures = { hydrate, pull, searchTerms, _key: key, closeMatchView, openMatchView, hasMatchParam: () => Boolean(new URLSearchParams(window.location.search).get('match')) };
 })();
