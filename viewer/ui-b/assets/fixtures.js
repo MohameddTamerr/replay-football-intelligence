@@ -1,32 +1,36 @@
-/* Upcoming fixtures, from SportScore.
+/* Upcoming fixtures and match detail, from SportScore.
    Two sources on one screen: the played matches come from the club's imported
-   TactiCore data, this strip is SportScore's live fixture list. It sits low on
-   the Matches screen and never blocks the rest of the page.
+   TactiCore data, this strip is SportScore's own schedule. It sits low on the
+   Matches screen and never blocks the rest of the page.
 
-   SportScore has no "next games for this club" endpoint, so: resolve the club's
-   team slug once, pull the next 14 days of football (one request per day, at
-   least a second apart), then keep the club's matches. The combined result is
-   cached for six hours so a reload does not refetch. */
+   SportScore's date endpoint is not usable for this: a day holds more matches
+   than its 100 (or even 200) cap returns, so a club is simply missing from the
+   slice. The team endpoint does the filtering on their side and returns the
+   club's whole schedule, cups included:
+     GET /api/v1/team/?slug=<team slug>   -> { team, matches[] }
+   The team slug is resolved from their own search, never guessed, and a club
+   whose row name differs from theirs ("Al Ahly SC" vs "Al Ahly FC") is found by
+   searching the name with its club suffix dropped and with FC on either side.
+   The resolved club is the candidate whose own schedule actually contains
+   matches in the window, so a reserve side or a namesake in another country
+   never stands in for it. Everything is cached for six hours. */
 (function () {
   const API = 'https://sportscore.com/api/v1';
-  const DAYS = 14;
   const TTL = 6 * 60 * 60 * 1000;
   const GAP_MS = 1100;
-  const STORE_PREFIX = 'replay.sportscore.v1.';
+  const PAST_DAYS = 30;
+  const AHEAD_DAYS = 14;
+  const UPCOMING_MAX = 5;
+  const RESULTS_MAX = 2;
+  const STORE_PREFIX = 'replay.sportscore.v2.';
 
   const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const slugify = (s) => norm(s).replace(/ /g, '-');
+  const words = (name) => String(name || '').trim().split(/\s+/).filter(Boolean).length;
   /* reserve sides, youth sides and other sports share a club's name but are not
      the club: "Tottenham Hotspur U21", "F.C.Barcelona Futsal", "Barcelona BA" */
-  const NOT_THE_CLUB = /(^| )(u ?\d{2}|women|womens|futsal|beach|reserves?|youth|academy|primavera|atletico|atl|ba|ii|iii|b|legends?)( |$)/;
+  const NOT_THE_CLUB = /(^| )(u ?\d{2}|women|womens|futsal|beach|reserves?|youth|academy|primavera|atletico|atletic|atl|ba|ii|iii|b|legends?)( |$)/;
   const CLUB_SUFFIX = /\s+(sc|fc|cf|afc|ac|club|calcio|sporting)$/i;
-  function searchTerms(name) {
-    const base = String(name || '').trim();
-    const bare = base.replace(CLUB_SUFFIX, '').trim();
-    return bare && bare !== base ? [base, bare] : [base];
-  }
-
-  const words = (name) => String(name || '').trim().split(/\s+/).filter(Boolean).length;
 
   function key(club) { return STORE_PREFIX + (club.slug || slugify(club.name)); }
 
@@ -53,35 +57,25 @@
 
   const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-  /* the club's teams on SportScore: an exact name or slug, or a name that
-     starts with the club's and carries no reserve/youth/other-sport marker.
-     Which of them is the club is settled by the fixture list itself, below -
-     a name alone cannot tell "Tottenham Hotspur" from "Tottenham (R)". */
-  function candidates(teams, name) {
-    const want = norm(name);
-    if (!want) return [];
-    const list = (teams || []).filter((t) => t && t.name && t.slug);
-    const exact = list.filter((t) => norm(t.name) === want || t.slug === slugify(name));
-    const near = list.filter((t) => {
-      const n = norm(t.name);
-      return n.indexOf(want + ' ') === 0 && !NOT_THE_CLUB.test(n);
+  /* the names to search for: the row's own name, the same without its club
+     suffix, and with FC on either side, which is how "Barcelona" reaches
+     "FC Barcelona" - SportScore's search matches names, not clubs */
+  function searchTerms(name) {
+    const base = String(name || '').trim();
+    if (!base) return [];
+    const bare = base.replace(CLUB_SUFFIX, '').trim();
+    const out = [];
+    [base, bare, 'FC ' + bare, bare + ' FC'].forEach((term) => {
+      const t = term.trim();
+      if (t && out.indexOf(t) === -1) out.push(t);
     });
-    const seen = {};
-    return exact.concat(near).filter((t) => {
-      if (seen[t.slug]) return false;
-      seen[t.slug] = true;
-      return true;
-    });
+    return out;
   }
 
-  function slim(m) {
-    return {
-      home: m.home, away: m.away,
-      homeSlug: m.home_slug, awaySlug: m.away_slug,
-      time: m.time, competition: m.competition,
-      status: m.status, statusText: m.status_text,
-      homeScore: m.home_score, awayScore: m.away_score,
-    };
+  function candidatesFrom(teams) {
+    return (teams || [])
+      .filter((t) => t && t.slug && t.name && !NOT_THE_CLUB.test(norm(t.name)))
+      .map((t) => ({ name: t.name, slug: t.slug }));
   }
 
   /* is this side of a fixture the club? SportScore names the same team two
@@ -96,58 +90,73 @@
     return Boolean(name) && (n === name || n.slice(-(name.length + 1)) === ' ' + name) && !NOT_THE_CLUB.test(n);
   }
 
-  function forClub(matches, team) {
-    return matches.filter((m) => isTeam(m.home, m.homeSlug, team) || isTeam(m.away, m.awaySlug, team));
+  function withinWindow(iso) {
+    const t = new Date(iso).getTime();
+    if (isNaN(t)) return false;
+    const now = Date.now();
+    return t >= now - PAST_DAYS * 864e5 && t <= now + AHEAD_DAYS * 864e5;
   }
 
-  /* one request per day, a second apart, then the club's own matches. The team
-     is the candidate the pulled list actually contains - most fixtures first,
-     then the plainest name - so a reserve side never stands in for the club. */
+  function matchId(m) {
+    if (m.id) return m.id;
+    const url = String(m.url || '');
+    const parts = url.split('/').filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : '';
+  }
+
+  function slim(m) {
+    return {
+      id: matchId(m),
+      home: m.home, away: m.away,
+      homeSlug: m.home_slug, awaySlug: m.away_slug,
+      homeLogo: m.home_logo, awayLogo: m.away_logo,
+      homeScore: m.home_score, awayScore: m.away_score,
+      status: m.status, statusText: m.status_text,
+      time: m.time, competition: m.competition, competitionSlug: m.competition_slug,
+    };
+  }
+
+  /* resolve the club's SportScore team, then take its own schedule */
   async function pull(club) {
     const cached = read(club);
     if (cached) return cached;
 
-    /* the club row may carry its suffix ("Al Ahly SC") while SportScore files
-       the team without it ("Al Ahly FC"), so a bare search is tried too */
-    let options = [];
+    const seen = {};
+    const candidates = [];
     for (const term of searchTerms(club.name)) {
-      const found = await getJSON(API + '/search/?q=' + encodeURIComponent(term));
-      options = candidates(found && found.teams, term);
-      if (options.length) break;
+      let found = null;
+      try { found = await getJSON(API + '/search/?q=' + encodeURIComponent(term)); } catch (err) { found = null; }
+      candidatesFrom(found && found.teams).forEach((c) => {
+        if (seen[c.slug]) return;
+        seen[c.slug] = true;
+        candidates.push(c);
+      });
+      if (candidates.length >= 5) break;
+      await wait(GAP_MS);
     }
-    if (!options.length) {
+
+    if (!candidates.length) {
       const none = { at: Date.now(), team: null, matches: [], reason: 'no_team' };
       write(club, none);
       return none;
     }
 
-    const today = new Date();
-    const collected = [];
-    for (let i = 0; i < DAYS; i += 1) {
-      const day = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-      const stamp = [
-        day.getFullYear(),
-        String(day.getMonth() + 1).padStart(2, '0'),
-        String(day.getDate()).padStart(2, '0'),
-      ].join('-');
-      try {
-        const page = await getJSON(API + '/fixtures/?sport=football&date=' + stamp + '&limit=100');
-        (page && page.matches ? page.matches : []).forEach((m) => collected.push(slim(m)));
-      } catch (err) {
-        if (i === 0) throw err;
-      }
-      if (i < DAYS - 1) await wait(GAP_MS);
+    let best = null;
+    for (const candidate of candidates.slice(0, 5)) {
+      let page = null;
+      try { page = await getJSON(API + '/team/?slug=' + encodeURIComponent(candidate.slug)); } catch (err) { page = null; }
+      const list = (page && page.matches) || [];
+      const own = list.filter((m) => isTeam(m.home, m.home_slug, candidate) || isTeam(m.away, m.away_slug, candidate));
+      const inWindow = own.filter((m) => withinWindow(m.time)).length;
+      const score = inWindow * 10 + (words(candidate.name) === words(club.name) ? 1 : 0);
+      if (!best || score > best.score) best = { team: candidate, score, matches: own };
+      await wait(GAP_MS);
     }
-
-    const ranked = options
-      .map((t) => ({ team: t, count: forClub(collected, t).length }))
-      .sort((a, b) => (b.count - a.count) || (words(a.team.name) - words(b.team.name)) || (a.team.name.length - b.team.name.length));
-    const best = ranked[0] && ranked[0].count > 0 ? ranked[0].team : options[0];
 
     const result = {
       at: Date.now(),
-      team: { name: best.name, slug: best.slug },
-      matches: forClub(collected, best),
+      team: best ? { name: best.team.name, slug: best.team.slug } : null,
+      matches: best ? best.matches.map(slim) : [],
     };
     write(club, result);
     return result;
@@ -173,17 +182,25 @@
       && m.awayScore !== null && m.awayScore !== undefined;
   }
 
+  const crest = (src) => (src ? `<img class="fx-crest" src="${src}" alt="" loading="lazy">` : '<span class="fx-crest is-empty"></span>');
+
   function row(m, team) {
     const home = isTeam(m.home, m.homeSlug, team);
     const opponent = home ? m.away : m.home;
+    const logo = home ? m.awayLogo : m.homeLogo;
     const done = played(m);
-    const score = done ? `${m.homeScore}\u2013${m.awayScore}` : '';
-    const where = home ? (isArabic() ? '\u0639\u0644\u0649 \u0623\u0631\u0636\u0647' : 'HOME') : (isArabic() ? '\u062e\u0627\u0631\u062c \u0627\u0644\u0623\u0631\u0636' : 'AWAY');
-    return `<li class="fx-row${done ? ' is-done' : ''}">
+    const where = home ? (isArabic() ? 'على أرضه' : 'HOME') : (isArabic() ? 'خارج الأرض' : 'AWAY');
+    const join = isArabic() ? 'ضد' : (home ? 'vs' : 'at');
+    /* a played match prints both sides with the score between them, so the
+       order of the numbers can never be misread */
+    const label = done
+      ? `${m.home} <b>${m.homeScore}–${m.awayScore}</b> ${m.away}`
+      : `${join} ${opponent}`;
+    return `<li class="fx-row${done ? ' is-done' : ''}" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
       <span class="fx-day">${dayLabel(m.time)}</span>
-      <span class="fx-time">${done ? (isArabic() ? '\u0627\u0646\u062a\u0647\u062a' : 'FT') : timeLabel(m.time)}</span>
-      <span class="fx-opp">${isArabic() ? '\u0636\u062f' : (home ? 'vs' : 'at')} ${opponent}${score ? ` <b>${score}</b>` : ''}</span>
-      <span class="fx-comp">${m.competition || ''} \u00b7 ${where}</span>
+      <span class="fx-time">${done ? (isArabic() ? 'انتهت' : 'FT') : timeLabel(m.time)}</span>
+      <span class="fx-opp">${crest(logo)}<span class="fx-opp-name">${label}</span></span>
+      <span class="fx-comp">${m.competition || ''} · ${where}</span>
     </li>`;
   }
 
@@ -200,16 +217,16 @@
 
     const team = { name: (data.team && data.team.name) || '', slug: (data.team && data.team.slug) || '' };
     const next = (data.matches || [])
-      .filter((m) => !played(m))
+      .filter((m) => !played(m) && new Date(m.time).getTime() > Date.now() - 36e5)
       .sort((a, b) => new Date(a.time) - new Date(b.time))[0];
 
     if (!next) {
-      if (tag) tag.textContent = isArabic() ? '\u062a\u062d\u0636\u064a\u0631 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629' : 'MATCH PREP';
+      if (tag) tag.textContent = isArabic() ? 'تحضير المباراة' : 'MATCH PREP';
       value.hidden = true;
       title.hidden = true;
       if (note) {
         note.textContent = isArabic()
-          ? '\u0644\u0627 \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0642\u0627\u062f\u0645\u0629 \u062e\u0644\u0627\u0644 \u0627\u0644\u0623\u064a\u0627\u0645 \u0627\u0644\u0661\u0664 \u0627\u0644\u0642\u0627\u062f\u0645\u0629. \u062c\u0644\u0633\u0629 \u0627\u0644\u062a\u062d\u0636\u064a\u0631 \u0648\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0628\u0627\u0644\u0663D \u062c\u0627\u0647\u0632\u0629.'
+          ? 'لا مباريات قادمة خلال الأيام الـ14 القادمة. جلسة التحضير ومراجعة المباراة بالـ3D جاهزة.'
           : 'No fixture in the next 14 days. Prep session and 3D match review ready.';
       }
       return;
@@ -217,34 +234,29 @@
 
     const kick = new Date(next.time);
     const now = new Date();
-    const dayMs = 24 * 60 * 60 * 1000;
     const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const days = Math.max(0, Math.round((startOf(kick) - startOf(now)) / dayMs));
+    const days = Math.max(0, Math.round((startOf(kick) - startOf(now)) / 864e5));
     const home = isTeam(next.home, next.homeSlug, team);
     const opponent = home ? next.away : next.home;
 
-    if (tag) tag.textContent = isArabic() ? '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u0642\u0627\u062f\u0645\u0629' : 'NEXT MATCH';
+    if (tag) tag.textContent = isArabic() ? 'المباراة القادمة' : 'NEXT MATCH';
     value.hidden = false;
     title.hidden = false;
     value.textContent = days === 0
-      ? (isArabic() ? '\u0627\u0644\u064a\u0648\u0645' : 'TODAY')
+      ? (isArabic() ? 'اليوم' : 'TODAY')
       : days === 1
-        ? (isArabic() ? '\u063a\u062f\u064b\u0627' : 'TOMORROW')
-        : (isArabic() ? `\u0628\u0639\u062f ${days} \u064a\u0648\u0645` : `${days} DAYS`);
-    title.textContent = `${clubNameSafe(data)} ${home ? 'vs' : 'at'} ${opponent}`.toUpperCase();
+        ? (isArabic() ? 'غدًا' : 'TOMORROW')
+        : (isArabic() ? `بعد ${days} يوم` : `${days} DAYS`);
+    const clubName = (window.replayClub && window.replayClub.name) || (data.team && data.team.name) || 'Club';
+    title.textContent = `${clubName} ${home ? 'vs' : 'at'} ${opponent}`.toUpperCase();
     if (note) {
       const when = days === 0
-        ? (isArabic() ? '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u064a\u0648\u0645' : 'Kicks off today')
-        : (isArabic() ? `\u0628\u0627\u0642\u064a ${days} \u064a\u0648\u0645 \u0639\u0644\u0649 \u0627\u0644\u0628\u062f\u0627\u064a\u0629` : `${days} day${days === 1 ? '' : 's'} to kick off`);
-      const comp = next.competition ? ` \u00b7 ${next.competition}` : '';
-      const where = home ? (isArabic() ? '\u0639\u0644\u0649 \u0623\u0631\u0636\u0647' : 'HOME') : (isArabic() ? '\u062e\u0627\u0631\u062c \u0627\u0644\u0623\u0631\u0636' : 'AWAY');
-      note.textContent = `${when} \u00b7 ${dayLabel(next.time)} ${timeLabel(next.time)}${comp} \u00b7 ${where}. Prep session and 3D match review ready.`;
+        ? (isArabic() ? 'المباراة اليوم' : 'Kicks off today')
+        : (isArabic() ? `باقي ${days} يوم على البداية` : `${days} day${days === 1 ? '' : 's'} to kick off`);
+      const comp = next.competition ? ` · ${next.competition}` : '';
+      const where = home ? (isArabic() ? 'على أرضه' : 'HOME') : (isArabic() ? 'خارج الأرض' : 'AWAY');
+      note.textContent = `${when} · ${dayLabel(next.time)} ${timeLabel(next.time)}${comp} · ${where}. Prep session and 3D match review ready.`;
     }
-  }
-
-  function clubNameSafe(data) {
-    const c = window.replayClub;
-    return (c && c.name) || (data && data.team && data.team.name) || 'Club';
   }
 
   function paint(strip, data, club) {
@@ -253,33 +265,128 @@
     if (!body) return;
     const team = { name: (data.team && data.team.name) || club.name, slug: (data.team && data.team.slug) || '' };
     paintHero(strip, data);
-    const list = (data.matches || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
-    const upcoming = list.filter((m) => !played(m));
-    const results = list.filter(played);
 
-    if (!list.length) {
+    const all = (data.matches || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
+    const upcoming = all.filter((m) => !played(m));
+    const results = all.filter(played);
+
+    if (!upcoming.length && !results.length) {
       body.innerHTML = `<p class="fx-empty">${isArabic()
         ? 'لا توجد مباريات لهذا الفريق في الأيام الـ14 القادمة.'
         : 'No fixtures for this club in the next 14 days.'}</p>`;
-      if (note) note.textContent = isArabic() ? '١٤ يوم · SportScore' : 'Next 14 days · SportScore';
+      if (note) note.textContent = isArabic() ? '14 يوم · SportScore' : 'Next 14 days · SportScore';
       strip.hidden = false;
       return;
     }
 
-    const head = upcoming.slice(0, 5);
-    const past = results.slice(-2).reverse();
+    const head = upcoming.slice(0, UPCOMING_MAX);
+    const past = results.slice(-RESULTS_MAX).reverse();
     body.innerHTML = `
       ${head.length ? `<ul class="fx-list">${head.map((m) => row(m, team)).join('')}</ul>` : ''}
       ${past.length ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
         <ul class="fx-list">${past.map((m) => row(m, team)).join('')}</ul>` : ''}`;
     if (note) {
+      const shown = head.length;
       const when = upcoming.length
-        ? (isArabic() ? `${upcoming.length} مباراة قادمة` : `${upcoming.length} upcoming`)
+        ? (shown < upcoming.length
+          ? (isArabic() ? `${shown} من ${upcoming.length} قادمة` : `${shown} of ${upcoming.length} upcoming`)
+          : (isArabic() ? `${upcoming.length} مباراة قادمة` : `${upcoming.length} upcoming`))
         : (isArabic() ? 'لا مباريات قادمة' : 'No upcoming matches');
-      note.textContent = `${when} · ${isArabic() ? 'SportScore' : 'SportScore'}`;
+      note.textContent = `${when} · SportScore`;
     }
     strip.hidden = false;
   }
+
+  /* ---------- match detail ---------- */
+  const detailCache = {};
+
+  function detailHTML(m) {
+    const kick = new Date(m.time);
+    const done = played(m);
+    const score = done ? `${m.homeScore} \u2013 ${m.awayScore}` : (isArabic() ? 'ضد' : 'vs');
+    const meta = [
+      m.competition || '',
+      m.round || '',
+      `${dayLabel(m.time)} ${timeLabel(m.time)}`,
+      m.referee ? (isArabic() ? `الحكم ${m.referee}` : `Referee ${m.referee}`) : '',
+    ].filter(Boolean).join(' · ');
+
+    const events = (m.incidents || []).map((ev) => {
+      const side = ev.side === 'home' ? m.home : m.away;
+      const minute = ev.time !== null && ev.time !== undefined ? `${ev.time}'` : '';
+      const score = ev.is_goal && ev.home_score !== null && ev.home_score !== undefined ? ` <b>${ev.home_score}\u2013${ev.away_score}</b>` : '';
+      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${ev.type || ''}</span><span class="fx-ev-who">${ev.player || ''}<i>${side}</i></span>${score}</li>`;
+    }).join('');
+
+    const stats = (m.stats || []).map((s) => {
+      const label = s.name || s.label || s.type || '';
+      const home = s.home !== undefined ? s.home : (s.home_value !== undefined ? s.home_value : '');
+      const away = s.away !== undefined ? s.away : (s.away_value !== undefined ? s.away_value : '');
+      return `<li class="fx-stat"><b>${home}</b><span>${label}</span><b>${away}</b></li>`;
+    }).join('');
+
+    const empty = !done
+      ? `<p class="fx-d-empty">${isArabic() ? 'الأحداث والتشكيل تظهر بعد صافرة البداية.' : 'Events and line-ups appear here once it kicks off.'}</p>`
+      : `<p class="fx-d-empty">${isArabic() ? 'لا توجد أحداث مسجلة لهذه المباراة.' : 'No events were recorded for this match.'}</p>`;
+
+    return `<div class="fx-detail-in">
+      <div class="fx-d-head">
+        <div class="fx-d-side">${crest(m.homeLogo)}<b>${m.home}</b></div>
+        <div class="fx-d-score">${score}</div>
+        <div class="fx-d-side is-away"><b>${m.away}</b>${crest(m.awayLogo)}</div>
+      </div>
+      <p class="fx-d-meta">${meta}</p>
+      ${done && events ? `<ul class="fx-events">${events}</ul>` : empty}
+      ${stats ? `<ul class="fx-stats">${stats}</ul>` : ''}
+      <p class="fx-d-credit"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p>
+    </div>`;
+  }
+
+  function closeDetail(rowEl) {
+    const next = rowEl.nextElementSibling;
+    if (next && next.classList.contains('fx-detail')) next.remove();
+    rowEl.classList.remove('is-open');
+    rowEl.setAttribute('aria-expanded', 'false');
+  }
+
+  function openDetail(rowEl) {
+    if (rowEl.classList.contains('is-open')) { closeDetail(rowEl); return; }
+    const id = rowEl.getAttribute('data-fx-match');
+    if (!id) return;
+    rowEl.classList.add('is-open');
+    rowEl.setAttribute('aria-expanded', 'true');
+    const holder = document.createElement('li');
+    holder.className = 'fx-detail';
+    holder.innerHTML = `<div class="fx-detail-in"><p class="fx-d-empty">${isArabic() ? 'جارٍ تحميل تفاصيل المباراة…' : 'Loading the match…'}</p></div>`;
+    rowEl.after(holder);
+
+    const paintDetail = (m) => { holder.innerHTML = detailHTML(m); };
+    if (detailCache[id]) { paintDetail(detailCache[id]); return; }
+    getJSON('https://sportscore.com/api/widget/match/?sport=football&id=' + encodeURIComponent(id))
+      .then((res) => {
+        const m = (res && res.match) || null;
+        if (!m) throw new Error('no match');
+        detailCache[id] = m;
+        paintDetail(m);
+      })
+      .catch(() => {
+        holder.innerHTML = `<div class="fx-detail-in"><p class="fx-d-empty">${isArabic() ? 'تعذّر تحميل تفاصيل المباراة الآن.' : 'The match detail could not be loaded right now.'}</p><p class="fx-d-credit"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p></div>`;
+      });
+  }
+
+  document.addEventListener('click', (event) => {
+    const rowEl = event.target.closest ? event.target.closest('[data-fx-match]') : null;
+    if (!rowEl) return;
+    event.preventDefault();
+    openDetail(rowEl);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const rowEl = event.target.closest ? event.target.closest('[data-fx-match]') : null;
+    if (!rowEl) return;
+    event.preventDefault();
+    openDetail(rowEl);
+  });
 
   const inFlight = new WeakMap();
 
@@ -313,5 +420,5 @@
       });
   }
 
-  window.ReplayFixtures = { hydrate, pull, candidates, _key: key };
+  window.ReplayFixtures = { hydrate, pull, searchTerms, _key: key };
 })();
