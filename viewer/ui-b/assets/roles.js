@@ -112,7 +112,7 @@
         <b>${cfg.trendValue}</b>
         <span class="lbl">${cfg.trendLabel}</span>
         <em class="delta">${cfg.trendDelta}</em>
-        <div class="spark">${bars.map(h => `<i style="height:${h}%"></i>`).join('')}</div>
+        ${cfg.empty ? '' : `<div class="spark">${bars.map(h => `<i style="height:${h}%"></i>`).join('')}</div>`}
       </div>
       <div class="mtiles">
         ${cfg.stats.slice(0, 3).map(s => `<div class="mtile${tileClass(s.color)}"><b>${s.value}</b><span>${s.label}</span></div>`).join('')}
@@ -170,13 +170,13 @@
           <div class="hr"></div>
           <div class="sec" style="display:flex;justify-content:space-between"><span>${cfg.trendLabel}</span><span style="letter-spacing:0;text-transform:none;font-weight:600">${cfg.trendSub || 'last 7 days'}</span></div>
           <div class="big" style="margin-top:10px"><b>${cfg.trendValue}</b><em>${cfg.trendDelta}</em></div>
-          <div class="spark">
+          ${cfg.empty ? '' : `<div class="spark">
             <svg width="322" height="72" viewBox="0 0 322 86" fill="none">
               <defs><linearGradient id="g-${cfg.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--red)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--red)" stop-opacity="0"/></linearGradient></defs>
               <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12 L322 86 L0 86 Z" fill="url(#g-${cfg.id})"/>
               <path d="M0 70 L26 52 L52 60 L78 40 L104 52 L130 30 L156 44 L182 26 L208 36 L234 18 L260 30 L286 10 L312 18 L322 12" style="stroke:var(--red)" stroke-width="2.5" fill="none"/>
             </svg>
-          </div>
+          </div>`}
           <div class="hr" style="margin:14px 0 0"></div>
           <div class="sec" style="margin-top:14px">LIVE FEED</div>
           <div class="feed">
@@ -485,20 +485,40 @@
   const ROLE_SCREENS = {
     club: (clubTheme) => {
       const ct = CLUB_THEMES[clubTheme] || CLUB_THEMES.nile;
+      /* a club with no imported matches has no numbers of its own: the mistake
+         panels say so instead of borrowing another club's sample. A club row
+         without the flag keeps the sample, so Al Ahly and El Zohour are unchanged. */
+      const signedInClub = (typeof window !== 'undefined' && window.replayClub) || null;
+      const noMatchData = !!(signedInClub && signedInClub.hasMatchData === false);
+      const emptyPanels = noMatchData ? {
+        ribbon: pick('NO MATCHES IMPORTED YET', 'لا توجد مباريات مستوردة بعد'),
+        action: {
+          value: pick('IMPORT A MATCH', 'استورد مباراة'),
+          label: pick('to see mistakes, clips and the live feed', 'لعرض الأخطاء والكليبات والبث المباشر'),
+          color: '',
+        },
+        feed: {
+          title: pick('No matches imported yet', 'لا توجد مباريات مستوردة بعد'),
+          sub: pick('Flagged mistakes appear here after the first match', 'الأخطاء المرصودة تظهر هنا بعد أول مباراة'),
+          tag: '', tc: '',
+        },
+        delta: pick('no data yet', 'لا توجد بيانات بعد'),
+      } : null;
       return {
         home: renderPitchHome({
           id: 'club-home',
           eyebrow: 'CLUB · DASHBOARD',
           title: pick(`${clubName()} IS`, ''),
           em: pick('IMPROVING', 'في تحسّن'),
+          empty: noMatchData,
           stats: [
-            { value: '128', label: 'MATCHES' },
-            { value: '342', label: 'MISTAKES', color: 'red' },
-            { value: '57', label: 'VR SESSIONS', color: 'blue' },
+            { value: noMatchData ? '—' : '128', label: 'MATCHES' },
+            { value: noMatchData ? '—' : '342', label: 'MISTAKES', color: 'red' },
+            { value: noMatchData ? '—' : '57', label: 'VR SESSIONS', color: 'blue' },
             { value: '4', label: 'TEAMS', color: 'green' },
           ],
-          ribbon: 'AI FLAGGED A MISTAKE · 32:36',
-          actions: [
+          ribbon: noMatchData ? emptyPanels.ribbon : 'AI FLAGGED A MISTAKE · 32:36',
+          actions: noMatchData ? [emptyPanels.action] : [
             { value: '#10', label: 'pass chosen' },
             { value: '21 → 92', label: 'best option', color: 'green' },
             { value: 'MR', label: 'ready to send', color: 'red' },
@@ -509,9 +529,10 @@
             { value: '11', label: 'Processed', color: 'green' },
           ],
           trendLabel: 'MISTAKES FOUND',
-          trendValue: '342',
-          trendDelta: '+18% vs last week',
-          feed: [
+          trendValue: noMatchData ? '—' : '342',
+          trendDelta: noMatchData ? emptyPanels.delta : '+18% vs last week',
+          trendSub: noMatchData ? '' : undefined,
+          feed: noMatchData ? [emptyPanels.feed] : [
             { title: 'Wrong pass chosen', sub: '#10 · First team', tag: '32:36', tc: 'red', color: 'red' },
             { title: 'Late press', sub: '#6 · U18', tag: '28:12', tc: 'yellow' },
             { title: 'Lost his mark', sub: '#4 · First team', tag: '19:40', tc: 'red', color: 'red' },

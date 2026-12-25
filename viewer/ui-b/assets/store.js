@@ -47,9 +47,11 @@
     supportDark: row.color_support_dark || row.color_support || '',
     motifLight: row.motif_light || '',
     motifDark: row.motif_dark || row.motif_light || '',
+    /* false only when the club row says it has no imported matches yet */
+    hasMatchData: row.has_match_data !== false,
   };
 
-  const CLUB_FIELDS = 'id, name, name_ar, slug, crest, color_primary, color_primary_dark, color_accent, color_accent_dark, color_support, color_support_dark, motif_light, motif_dark';
+  const CLUB_FIELDS = 'id, name, name_ar, slug, crest, color_primary, color_primary_dark, color_accent, color_accent_dark, color_support, color_support_dark, motif_light, motif_dark, has_match_data';
 
   /* the theme is data: the club row is read once with the profile */
   async function loadClub(profileRow) {
