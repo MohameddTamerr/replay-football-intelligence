@@ -217,7 +217,7 @@
     return `<li class="fx-mcard" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
       <span class="fx-mc-top"><b>${timeLabel(m.time)}</b><i>${groundWord(home)}</i></span>
       <span class="fx-mc-crests">${crest(m.homeLogo, 'is-card')}<span class="fx-mc-vs">${isArabic() ? '\u0636\u062f' : 'vs'}</span>${crest(m.awayLogo, 'is-card')}</span>
-      <span class="fx-mc-name">${isArabic() ? '\u0636\u062f' : (home ? 'vs' : 'at')} ${home ? m.away : m.home}</span>
+      <span class="fx-mc-name">${home ? m.away : m.home}</span>
       <span class="fx-mc-comp">${m.competition || ''}</span>
     </li>`;
   }
@@ -377,9 +377,24 @@
 
     const head = upcoming.slice(0, UPCOMING_MAX);
     const past = results.slice(-RESULTS_MAX).reverse();
+    /* when the screen has its own results column, the real results go there and
+       the strip keeps to the upcoming list - one list of results, from the source */
+    /* the space under the next-match card carries the source's own count, so the
+       column is not half blank while the results run long on the right */
+    const sumBox = document.querySelector('[data-fx-summary]');
+    if (sumBox) {
+      const ar = isArabic();
+      sumBox.innerHTML = `<span class="tag">${ar ? 'المصدر' : 'SOURCE'}</span>
+        <h2 style="margin-top:12px;line-height:1">${all.length}</h2>
+        <p style="font-weight:800;color:var(--navy);margin-top:8px">${ar ? 'مباراة من SportScore' : 'matches from SportScore'}</p>
+        <p class="fx-sum-line">${upcoming.length} ${ar ? 'قادمة' : 'upcoming'} \u00b7 ${results.length} ${ar ? 'نتيجة' : 'results'} \u00b7 ${ar ? 'آخر 14 يوم' : 'last 14 days'}</p>`;
+      sumBox.hidden = false;
+    }
+    const resultsBox = document.querySelector('[data-fx-results]');
+    if (resultsBox) paintResults(resultsBox, past, team);
     body.innerHTML = `
       ${head.length ? dayGroups(head, team, cardUpcoming) : ''}
-      ${past.length ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
+      ${(!resultsBox && past.length) ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
         ${dayGroups(past, team, cardResult)}` : ''}`;
     if (note) {
       const shown = head.length;
@@ -392,6 +407,28 @@
     }
     strip.hidden = false;
     openFromQuery();
+  }
+
+  /* the results column: only what the source returned, in the same row family
+     as the rest of the list. A source with no played matches says so. */
+  function paintResults(box, past, team) {
+    if (!past.length) {
+      box.innerHTML = `<div class="finding-empty"><h4>${isArabic() ? 'لا توجد نتائج بعد' : 'No results yet'}</h4><p>${isArabic() ? 'النتائج تظهر هنا بعد أول مباراة مستوردة' : 'Results appear here after the first imported match'}</p></div>`;
+      return;
+    }
+    box.innerHTML = past.map((m) => {
+      const home = isTeam(m.home, m.homeSlug, team);
+      const ours = home ? m.homeScore : m.awayScore;
+      const theirs = home ? m.awayScore : m.homeScore;
+      const outcome = ours > theirs ? 'W' : ours < theirs ? 'L' : 'D';
+      const cls = outcome === 'W' ? 'g' : outcome === 'L' ? 'b' : '';
+      const id = matchId(m);
+      return `<div class="finding"${id ? ` data-fx-match="${id}" tabindex="0" role="button"` : ''}>
+        <span class="n ${cls}">${outcome}</span>
+        <div><h4>${m.home} vs ${m.away}</h4><p>${m.competition || ''}</p></div>
+        <b class="${cls}">${m.homeScore}\u2013${m.awayScore}</b>
+      </div>`;
+    }).join('');
   }
 
   function slimWidget(m) {

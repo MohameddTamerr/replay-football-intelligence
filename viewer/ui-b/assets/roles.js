@@ -290,13 +290,16 @@
             <p data-fx-hero-note>${cfg.heroNote}</p>
             <button type="button" class="app-cta" ${cfg.ctaReview ? `data-review-time="${cfg.ctaReview}"` : `data-role-toast="${cfg.ctaLabel} opened"`}>${cfg.ctaLabel}</button>
           </div>
-          <div class="findings" style="position:static;width:auto">
-            ${cfg.emptyList ? `<div class="finding-empty"><h4>${cfg.emptyList.title}</h4><p>${cfg.emptyList.sub}</p></div>` : cfg.items.map(it => `
+          ${cfg.fixtures ? '<div class="workspace-card cut fx-summary" data-fx-summary hidden></div>' : ''}
+          <div class="findings" style="position:static;width:auto"${cfg.results ? ' data-fx-results' : ''}>
+            ${cfg.results
+              ? `<div class="fx-results-pending">${pick('Loading results\u2026', '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c\u2026')}</div>`
+              : (cfg.emptyList ? `<div class="finding-empty"><h4>${cfg.emptyList.title}</h4><p>${cfg.emptyList.sub}</p></div>` : cfg.items.map(it => `
               <div class="finding">
                 <span class="n ${it.color || ''}">${it.left}</span>
                 <div><h4>${it.title}</h4><p>${it.sub}</p></div>
                 <b class="${it.color || ''}" ${it.toggleRead ? 'data-toggle-read style="cursor:pointer"' : ''}>${it.right}</b>
-              </div>`).join('')}
+              </div>`).join(''))}
           </div>
           ${cfg.fixtures ? fixtureStrip() : ''}
         </div>
@@ -534,7 +537,7 @@
               <span>${pick('Applies to every screen, right to left in Arabic', 'تُطبَّق على كل الشاشات، ومن اليمين لليسار بالعربية')}</span>
             </div>
             <div class="fx-set-opts" role="group" aria-label="${pick('Language', 'اللغة')}">
-              <button type="button" data-set-lang="en">English</button>
+              <button type="button" data-set-lang="en">${pick('English', '\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629')}</button>
               <button type="button" data-set-lang="ar" lang="ar">العربية</button>
             </div>
           </div>
@@ -669,13 +672,8 @@
           ctaLabel: 'PREP SESSION',
           ctaReview: 32600,
           fixtures: true,
-          items: noMatchData ? [] : [
-            { left: 'W', color: 'g', title: `${clubProper()} vs El Shams`, sub: 'League · 2 – 1', right: '2-1' },
-            { left: 'D', color: '', title: `${clubProper()} vs Nasr`, sub: 'League · 1 – 1', right: '1-1' },
-            { left: 'W', color: 'g', title: `${clubProper()} vs Maadi`, sub: 'Cup · 3 – 0', right: '3-0' },
-            { left: 'L', color: 'b', title: `Heliopolis vs ${clubProper()}`, sub: 'League · 1 – 0', right: '0-1' },
-            { left: 'W', color: 'g', title: `${clubProper()} vs El Entag`, sub: 'League · 2 – 0', right: '2-0' },
-          ],
+          results: true,
+          items: [],
         }),
         settings: (theme) => renderSettings(theme),
         more: (theme) => renderMoreMenu({

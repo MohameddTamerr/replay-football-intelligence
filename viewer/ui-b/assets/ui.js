@@ -550,9 +550,11 @@
     const accountEl = box.querySelector('[data-set-account]');
     if (clubEl && club && club.name) clubEl.textContent = club.name;
     if (accountEl) {
-      accountEl.textContent = sessionUser
-        ? `${sessionUser.email} · ${sessionUser.role}`
-        : '';
+      const arNow = (window.ReplayI18n && window.ReplayI18n.lang) === 'ar';
+      const roleWord = sessionUser && arNow
+        ? ({ club: '\u0646\u0627\u062f\u064d', admin: '\u0623\u062f\u0645\u0646', coach: '\u0645\u062f\u0631\u0628', player: '\u0644\u0627\u0639\u0628', support: '\u062f\u0639\u0645', maint: '\u0635\u064a\u0627\u0646\u0629' }[sessionUser.role] || sessionUser.role)
+        : (sessionUser ? sessionUser.role : '');
+      accountEl.textContent = sessionUser ? `${sessionUser.email} \u00b7 ${roleWord}` : '';
     }
     box.querySelectorAll('[data-pref-palette]').forEach((b) => {
       const on = b.dataset.prefPalette === palette;
