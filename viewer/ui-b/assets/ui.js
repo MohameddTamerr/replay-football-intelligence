@@ -382,9 +382,43 @@
     }
   }
 
+  /* the phone header carries one control instead of a row of links: it opens
+     the same destinations as a drawer, in the same type as the rest of the app */
+  function ensureNavToggle() {
+    const header = document.querySelector('.site-header.wnav');
+    if (!header || header.querySelector('[data-nav-toggle]')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-toggle';
+    btn.setAttribute('data-nav-toggle', '');
+    btn.setAttribute('aria-label', 'Menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<i></i><i></i><i></i>';
+    header.insertBefore(btn, header.querySelector('.right') || null);
+    btn.addEventListener('click', () => {
+      const open = document.body.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && document.body.classList.contains('nav-open')) {
+        document.body.classList.remove('nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('click', (ev) => {
+      if (!document.body.classList.contains('nav-open')) return;
+      const link = ev.target.closest && ev.target.closest('.site-header.wnav nav a');
+      if (link || (ev.target.closest && ev.target.closest('.nav-backdrop'))) {
+        document.body.classList.remove('nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   function renderNavForRole() {
     if (!rolesApi) return;
     syncClubTheme();
+    ensureNavToggle();
     const isAuth = role === 'login';
     const navEl = document.querySelector('.wnav nav, .mtabs');
     if (navEl) navEl.hidden = isAuth;
@@ -545,6 +579,11 @@
     if (location.search + location.hash !== wanted) history[`${update}State`](null, '', wanted);
     if (activeRoute !== route) window.scrollTo(0, 0);
     activeRoute = route;
+    if (document.body.classList.contains('nav-open')) {
+      document.body.classList.remove('nav-open');
+      const t = document.querySelector('[data-nav-toggle]');
+      if (t) t.setAttribute('aria-expanded', 'false');
+    }
     paintLanguage();
     paintSettings();
   }
