@@ -383,15 +383,22 @@
     paintHero(strip, data);
 
     const all = (data.matches || []).slice().sort((a, b) => new Date(a.time) - new Date(b.time));
-    const upcoming = all.filter((m) => !played(m));
-    const results = all.filter(played);
+    /* the labels say 14 days, so the lists are the 14-day window: the next
+       fourteen days ahead and the fourteen behind. Nothing is widened quietly -
+       a window a club's data cannot fill says so. */
+    const WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+    const NOW = Date.now();
+    const ahead = (m) => { const t = new Date(m.time).getTime(); return !isNaN(t) && t >= NOW - 3 * 60 * 60 * 1000 && t <= NOW + WINDOW_MS; };
+    const behind = (m) => { const t = new Date(m.time).getTime(); return !isNaN(t) && t >= NOW - WINDOW_MS && t < NOW; };
+    const upcoming = all.filter((m) => !played(m) && ahead(m));
+    const results = all.filter((m) => played(m) && behind(m));
     CLUB_TEAM = team;
     all.forEach((m) => { const id = matchId(m); if (id) MATCHES[id] = m; });
 
     if (!upcoming.length && !results.length) {
       body.innerHTML = `<p class="fx-empty">${isArabic()
-        ? 'لا توجد مباريات لهذا الفريق في الأيام الـ14 القادمة.'
-        : 'No fixtures for this club in the next 14 days.'}</p>`;
+        ? 'لا توجد مباريات لهذا الفريق في الأيام الـ14 القادمة ولا الـ14 الماضية.'
+        : 'No fixtures for this club in the next or the last 14 days.'}</p>`;
       if (note) note.textContent = isArabic() ? '14 يوم · SportScore' : 'Next 14 days · SportScore';
       strip.hidden = false;
       return;
@@ -408,14 +415,14 @@
       const ar = isArabic();
       sumBox.innerHTML = `<span class="tag">${ar ? 'المصدر' : 'SOURCE'}</span>
         <h2 style="margin-top:12px;line-height:1">${all.length}</h2>
-        <p style="font-weight:800;color:var(--navy);margin-top:8px">${ar ? 'مباراة من SportScore' : 'matches from SportScore'}</p>
-        <p class="fx-sum-line">${upcoming.length} ${ar ? 'قادمة' : 'upcoming'} \u00b7 ${results.length} ${ar ? 'نتيجة' : 'results'} \u00b7 ${ar ? 'آخر 14 يوم' : 'last 14 days'}</p>`;
+        <p style="font-weight:800;color:var(--navy);margin-top:8px">${ar ? 'مباراة مقروءة من SportScore' : 'matches read from SportScore'}</p>
+        <p class="fx-sum-line">${upcoming.length} ${ar ? 'قادمة' : 'upcoming'} \u00b7 ${results.length} ${ar ? 'نتيجة' : 'results'} \u00b7 ${ar ? 'نافذة 14 يوماً' : '14-day window'}</p>`;
       sumBox.hidden = false;
     }
     const resultsBox = document.querySelector('[data-fx-results]');
     if (resultsBox) paintResults(resultsBox, results.slice(-10).reverse(), team);
     body.innerHTML = `
-      ${head.length ? dayGroups(head, team, cardUpcoming) : ''}
+      ${head.length ? dayGroups(head, team, cardUpcoming) : `<p class="fx-empty">${isArabic() ? 'لا مباريات قادمة خلال 14 يوماً.' : 'No fixtures in the next 14 days.'}</p>`}
       ${(!resultsBox && past.length) ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
         ${dayGroups(past, team, cardResult)}` : ''}`;
     if (note) {
@@ -436,7 +443,7 @@
      palettes. Only what the source returned, and each card opens its match. */
   function paintResults(box, past, team) {
     if (!past.length) {
-      box.innerHTML = `<div class="finding-empty"><h4>${isArabic() ? 'لا توجد نتائج بعد' : 'No results yet'}</h4><p>${isArabic() ? 'النتائج تظهر هنا بعد أول مباراة مستوردة' : 'Results appear here after the first imported match'}</p></div>`;
+      box.innerHTML = `<div class="finding-empty"><h4>${isArabic() ? 'لا نتائج في آخر 14 يوماً' : 'No results in the last 14 days'}</h4><p>${isArabic() ? 'النتائج تظهر هنا عندما يعيد المصدر مباريات لعبت في آخر أسبوعين.' : 'Results appear here when the source returns matches played in the last two weeks.'}</p></div>`;
       return;
     }
     box.classList.add('is-cards');
