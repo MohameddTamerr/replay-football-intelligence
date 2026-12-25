@@ -406,3 +406,83 @@ html[dir="rtl"] .mtile span,
 html[dir="rtl"] .mnav a{
   font-family:'Cairo','Segoe UI',system-ui,sans-serif;
 }
+
+/* ================= the front door ================= */
+/* The editorial skin starts after sign-in. The sign-in and application screens
+   keep the RE:PLAY brand treatment they had before the restyle: pitch ground,
+   white clipped card, yellow slab, navy ink, brand red/yellow/green.
+   Same fields, same wording, same behaviour - only the skin of those screens. */
+
+body[data-auth='1']{
+  --page:#FFFFFF; --panel:#F4F6FB; --panel2:#F9FAFD; --card:#E9F2ED; --card2:#FFFFFF;
+  --navy:#0B1226; --ink:#1A2340; --muted:#6B7690; --dim:#9AA3B8;
+  --line:rgba(11,18,38,.10);
+  --red:#E8112D; --yellow:#FFD200; --green:#00C46A; --blue:#4C9BFF;
+  --pitch:#0D7743; --pitch2:#0A5734;
+  --paper:#FFFFFF; --hair:rgba(11,18,38,.10); --accent:#E8112D;
+  --display:Inter,"Segoe UI",system-ui,sans-serif;
+  --body:Inter,"Segoe UI",system-ui,sans-serif;
+  --serif:Inter,"Segoe UI",system-ui,sans-serif;
+}
+
+body[data-auth='1'] .auth-stage{
+  background-color:#0D7743 !important;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 46px,rgba(0,0,0,0) 46px 92px) !important;
+}
+body[data-auth='1'] .auth-left,
+body[data-auth='1'] .auth-right,
+body[data-auth='1'] .auth-field{background-color:transparent !important; background-image:none !important}
+body[data-auth='1'] .auth-field{border-left:0}
+body[data-auth='1'] .auth-field .stripes{display:flex}
+body[data-auth='1'] .auth-field .lines{display:none}
+
+body[data-auth='1'] .auth-card{
+  background:#FFFFFF; border:0; box-shadow:0 26px 64px rgba(3,18,10,.30);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%) !important;
+}
+body[data-auth='1'] .auth-card h1{
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-weight:900;
+  letter-spacing:-.02em; line-height:.94; color:#0B1226;
+}
+body[data-auth='1'] .auth-card h1 em{color:#D8A800; font-weight:900}
+body[data-auth='1'] .auth-copy,
+body[data-auth='1'] .auth-card .auth-copy{color:#6B7690; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-slab{background:#FFD200; color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-slab .sq{background:#0B1226}
+body[data-auth='1'] .auth-form label{
+  color:#6B7690; font-size:12px; font-weight:800; letter-spacing:.08em;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif;
+}
+body[data-auth='1'] .auth-form input,
+body[data-auth='1'] .auth-card .auth-form input{
+  background:#FFFFFF; border:1px solid rgba(11,18,38,.10); border-radius:0; height:44px;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-size:inherit; color:#0B1226;
+}
+body[data-auth='1'] .auth-form input:focus,
+body[data-auth='1'] .auth-card .auth-form input:focus{border-color:#FFD200; box-shadow:inset 0 0 0 1px #FFD200}
+body[data-auth='1'] .auth-switch,
+body[data-auth='1'] .auth-card .auth-switch{color:#6B7690; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-switch button,
+body[data-auth='1'] .auth-card .auth-switch button{color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif; letter-spacing:0}
+body[data-auth='1'] .auth-demo{border-top:1px solid rgba(11,18,38,.10); color:#6B7690}
+body[data-auth='1'] .auth-demo b{color:#E8112D; letter-spacing:.16em}
+body[data-auth='1'] .auth-demo em{color:#0B1226}
+body[data-auth='1'] .auth-error{color:#E8112D; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-dots button{background:rgba(11,18,38,.10)}
+body[data-auth='1'] .auth-dots button.on{background:#FFD200}
+
+body[data-auth='1'] .auth-ticker{background:rgba(4,26,16,.62); color:#FFFFFF; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-live{background:#E8112D}
+body[data-auth='1'] .auth-fixture{color:rgba(255,255,255,.72)}
+body[data-auth='1'] .auth-fixture b{color:#FFFFFF}
+body[data-auth='1'] .auth-clock{color:#FFD200; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-stats{background:rgba(4,26,16,.62); color:#FFFFFF}
+body[data-auth='1'] .auth-stats span{color:rgba(255,255,255,.62)}
+body[data-auth='1'] .auth-stats div{border-right:1px solid rgba(255,255,255,.12)}
+body[data-auth='1'] .auth-flag-ribbon{
+  background:#FFD200; color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif; letter-spacing:.14em;
+}
+body[data-auth='1'] .auth-flag-body{background:#FFFFFF; border:0}
+body[data-auth='1'] .auth-flag-body .c b{color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif}
+body[data-auth='1'] .auth-flag-body .c span{color:#6B7690}
+body[data-auth='1'] .auth-submit{width:100%; background:#E8112D; color:#FFFFFF}

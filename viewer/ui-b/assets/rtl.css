@@ -109,3 +109,6 @@ html[dir="rtl"] .auth-field .lines .box-r{left:0;right:auto}
 html[dir="rtl"] .auth-stats div{border-left:1px solid rgba(242,233,216,.18);border-right:0}
 html[dir="rtl"] .mtabs a.on::after{right:8%;left:8%}
 html[dir="rtl"] body[data-club-ar]:has(.role-select option[value="club"]:checked) #role-stage .hero-title::after{left:26px;right:auto}
+html[dir="rtl"] html[dir="rtl"] .mbody > .statusbar,html[dir="rtl"] html[dir="rtl"] .mstage > .statusbar{left:auto;right:0}
+html[dir="rtl"] body[data-auth='1'] .auth-field{border-right:0;border-left:0}
+html[dir="rtl"] body[data-auth='1'] .auth-stats div{border-left:1px solid rgba(255,255,255,.12);border-right:0}
