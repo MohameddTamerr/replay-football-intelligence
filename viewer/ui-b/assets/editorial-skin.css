@@ -614,3 +614,51 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
   .fx-ev{grid-template-columns:36px minmax(0,1fr);row-gap:2px}
   .fx-ev-type{grid-column:1/-1}
 }
+
+/* ---------- the Matches screen, designed ----------
+   the next fixture is a card, the list is grouped by day, results carry the
+   outcome in the club's own accent, and nothing here is neutral grey */
+.fx-hero-crests{display:flex;align-items:center;gap:10px;margin-top:16px}
+.fx-hero-crests[hidden]{display:none}
+.fx-crest.is-lg{width:52px;height:52px}
+.fx-vs{font:600 10px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fx-hero-title{font-size:clamp(22px,2.1vw,30px);line-height:1.06;letter-spacing:-.01em;font-family:var(--display,Oswald),sans-serif;text-transform:uppercase;color:var(--ink)}
+
+.fx-daygroup{margin-top:14px}
+.fx-daygroup:first-child{margin-top:6px}
+.fx-dayhead{display:flex;align-items:center;gap:12px;padding:6px 0 4px}
+.fx-dayhead span{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.fx-dayhead i{flex:1;height:1px;background:var(--hair)}
+.fx-row{grid-template-columns:56px minmax(0,1fr) minmax(0,.9fr);border-bottom:1px solid rgba(23,18,14,.07);padding:8px 0}
+.fx-row:last-child{border-bottom:0}
+.fx-time{font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--ink)}
+.fx-opp-name{font-weight:700;font-size:14.5px}
+.fx-row.is-done{background:none}
+.fx-chip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:2px;font:700 11px/1 Inter,sans-serif;letter-spacing:.02em}
+.fx-chip.is-w{background:var(--accent);color:var(--page)}
+.fx-chip.is-d{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fx-chip.is-l{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.fx-result{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;color:var(--ink)}
+.fx-result b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-result i{font-style:normal;font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--accent);white-space:nowrap}
+.fx-sub{margin:22px 0 2px;color:var(--accent);border-bottom:1px solid var(--hair);padding-bottom:6px}
+.fx-detail{border-bottom:1px solid var(--hair);background:rgba(23,18,14,.02)}
+.fx-detail-in{padding:14px 0 16px;max-width:720px}
+.fx-d-score{color:var(--accent)}
+.fx-d-meta{color:var(--muted)}
+.fx-d-credit a{color:var(--accent);border-bottom-color:var(--accent)}
+.fx-ev.is-goal .fx-ev-type{color:var(--accent)}
+
+@media (max-width:899px){
+  .fx-crest.is-lg{width:36px;height:36px}
+  .fx-row{grid-template-columns:44px minmax(0,1fr);row-gap:3px}
+  .fx-opp{grid-column:1/-1;grid-row:1}
+  .fx-time{grid-column:1;grid-row:2;font-size:13px}
+  .fx-comp{grid-column:2;grid-row:2;text-align:right;max-width:none;white-space:normal}
+  .fx-result{flex-wrap:wrap;gap:6px}
+  .fx-result b{max-width:45%}
+  .fx-row.is-done{grid-template-columns:28px minmax(0,1fr);row-gap:4px}
+  .fx-row.is-done .fx-chip{grid-column:1;grid-row:1;align-self:center}
+  .fx-row.is-done .fx-result{grid-column:2;grid-row:1}
+  .fx-row.is-done .fx-comp{grid-column:2;grid-row:2;text-align:left}
+}

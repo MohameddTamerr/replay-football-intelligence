@@ -182,37 +182,71 @@
       && m.awayScore !== null && m.awayScore !== undefined;
   }
 
-  const crest = (src) => (src ? `<img class="fx-crest" src="${src}" alt="" loading="lazy">` : '<span class="fx-crest is-empty"></span>');
+  const crest = (src, cls) => (src
+    ? `<img class="fx-crest${cls ? ' ' + cls : ''}" src="${src}" alt="" loading="lazy">`
+    : `<span class="fx-crest${cls ? ' ' + cls : ''} is-empty"></span>`);
 
-  function row(m, team) {
+  const dateKey = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  };
+
+  const groundWord = (home) => (home
+    ? (isArabic() ? 'على أرضه' : 'HOME')
+    : (isArabic() ? 'خارج الأرض' : 'AWAY'));
+
+  function upcomingRow(m, team) {
     const home = isTeam(m.home, m.homeSlug, team);
     const opponent = home ? m.away : m.home;
     const logo = home ? m.awayLogo : m.homeLogo;
-    const done = played(m);
-    const where = home ? (isArabic() ? 'على أرضه' : 'HOME') : (isArabic() ? 'خارج الأرض' : 'AWAY');
     const join = isArabic() ? 'ضد' : (home ? 'vs' : 'at');
-    /* a played match prints both sides with the score between them, so the
-       order of the numbers can never be misread */
-    const label = done
-      ? `${m.home} <b>${m.homeScore}–${m.awayScore}</b> ${m.away}`
-      : `${join} ${opponent}`;
-    return `<li class="fx-row${done ? ' is-done' : ''}" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
-      <span class="fx-day">${dayLabel(m.time)}</span>
-      <span class="fx-time">${done ? (isArabic() ? 'انتهت' : 'FT') : timeLabel(m.time)}</span>
-      <span class="fx-opp">${crest(logo)}<span class="fx-opp-name">${label}</span></span>
-      <span class="fx-comp">${m.competition || ''} · ${where}</span>
+    return `<li class="fx-row" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
+      <span class="fx-time">${timeLabel(m.time)}</span>
+      <span class="fx-opp">${crest(logo)}<span class="fx-opp-name">${join} ${opponent}</span></span>
+      <span class="fx-comp">${m.competition || ''} · ${groundWord(home)}</span>
     </li>`;
   }
 
-  /* the NEXT MATCH card above the strip is the same fixture data, so the two
-     can never disagree. No upcoming fixture means the card makes no claim:
-     the countdown and the opponent line go, and it is a prep-session card. */
+  /* a played match carries its outcome as a chip in the club's own colour, and
+     prints both sides with the score between them so the order cannot be misread */
+  function resultRow(m, team) {
+    const home = isTeam(m.home, m.homeSlug, team);
+    const ours = home ? m.homeScore : m.awayScore;
+    const theirs = home ? m.awayScore : m.homeScore;
+    const outcome = ours > theirs ? 'W' : ours < theirs ? 'L' : 'D';
+    const mark = isArabic() ? ({ W: 'ف', D: 'ت', L: 'خ' })[outcome] : outcome;
+    return `<li class="fx-row is-done" data-fx-match="${m.id}" tabindex="0" role="button" aria-expanded="false">
+      <span class="fx-chip is-${outcome.toLowerCase()}">${mark}</span>
+      <span class="fx-result">${crest(m.homeLogo)}<b>${m.home}</b><i>${m.homeScore}\u2013${m.awayScore}</i><b>${m.away}</b>${crest(m.awayLogo)}</span>
+      <span class="fx-comp">${m.competition || ''}</span>
+    </li>`;
+  }
+
+  /* the fixtures read as a fixture list: one day header, then that day's matches,
+     instead of the date repeated down every row */
+  function dayGroups(list, team, renderRow) {
+    const groups = [];
+    list.forEach((m) => {
+      const k = dateKey(m.time);
+      let g = groups.filter((x) => x.key === k)[0];
+      if (!g) { g = { key: k, time: m.time, items: [] }; groups.push(g); }
+      g.items.push(m);
+    });
+    return groups.map((g) => `<div class="fx-daygroup">
+      <div class="fx-dayhead"><span>${dayLabel(g.time)}</span><i></i></div>
+      <ul class="fx-list">${g.items.map((m) => renderRow(m, team)).join('')}</ul>
+    </div>`).join('');
+  }
+
+  /* the next fixture is a card, not a countdown: both crests, the competition,
+     the kick-off and the ground, with the countdown kept as a quiet label */
   function paintHero(strip, data) {
     const scope = strip.closest('.role-list-page') || document;
     const tag = scope.querySelector('[data-fx-hero-tag]');
     const value = scope.querySelector('[data-fx-hero-value]');
     const title = scope.querySelector('[data-fx-hero-title]');
     const note = scope.querySelector('[data-fx-hero-note]');
+    const crestBox = scope.querySelector('[data-fx-hero-crests]');
     if (!value || !title) return;
 
     const team = { name: (data.team && data.team.name) || '', slug: (data.team && data.team.slug) || '' };
@@ -224,6 +258,7 @@
       if (tag) tag.textContent = isArabic() ? 'تحضير المباراة' : 'MATCH PREP';
       value.hidden = true;
       title.hidden = true;
+      if (crestBox) { crestBox.hidden = true; crestBox.innerHTML = ''; }
       if (note) {
         note.textContent = isArabic()
           ? 'لا مباريات قادمة خلال الأيام الـ14 القادمة. جلسة التحضير ومراجعة المباراة بالـ3D جاهزة.'
@@ -238,24 +273,26 @@
     const days = Math.max(0, Math.round((startOf(kick) - startOf(now)) / 864e5));
     const home = isTeam(next.home, next.homeSlug, team);
     const opponent = home ? next.away : next.home;
-
-    if (tag) tag.textContent = isArabic() ? 'المباراة القادمة' : 'NEXT MATCH';
-    value.hidden = false;
-    title.hidden = false;
-    value.textContent = days === 0
+    const countdown = days === 0
       ? (isArabic() ? 'اليوم' : 'TODAY')
       : days === 1
         ? (isArabic() ? 'غدًا' : 'TOMORROW')
-        : (isArabic() ? `بعد ${days} يوم` : `${days} DAYS`);
+        : (isArabic() ? `بعد ${days} يوم` : `IN ${days} DAYS`);
+
+    if (tag) tag.textContent = `${isArabic() ? 'المباراة القادمة' : 'NEXT MATCH'} · ${countdown}`;
+    if (crestBox) {
+      crestBox.innerHTML = `${crest(next.homeLogo, 'is-lg')}<span class="fx-vs">${isArabic() ? 'ضد' : 'vs'}</span>${crest(next.awayLogo, 'is-lg')}`;
+      crestBox.hidden = false;
+    }
     const clubName = (window.replayClub && window.replayClub.name) || (data.team && data.team.name) || 'Club';
-    title.textContent = `${clubName} ${home ? 'vs' : 'at'} ${opponent}`.toUpperCase();
+    value.hidden = false;
+    title.hidden = false;
+    value.textContent = `${clubName} ${home ? 'vs' : 'at'} ${opponent}`.toUpperCase();
+    title.textContent = `${next.competition || ''} · ${groundWord(home)} · ${dayLabel(next.time)} ${timeLabel(next.time)}`;
     if (note) {
-      const when = days === 0
-        ? (isArabic() ? 'المباراة اليوم' : 'Kicks off today')
-        : (isArabic() ? `باقي ${days} يوم على البداية` : `${days} day${days === 1 ? '' : 's'} to kick off`);
-      const comp = next.competition ? ` · ${next.competition}` : '';
-      const where = home ? (isArabic() ? 'على أرضه' : 'HOME') : (isArabic() ? 'خارج الأرض' : 'AWAY');
-      note.textContent = `${when} · ${dayLabel(next.time)} ${timeLabel(next.time)}${comp} · ${where}. Prep session and 3D match review ready.`;
+      note.textContent = isArabic()
+        ? 'جلسة التحضير ومراجعة المباراة بالـ3D جاهزة.'
+        : 'Prep session and 3D match review ready.';
     }
   }
 
@@ -282,9 +319,9 @@
     const head = upcoming.slice(0, UPCOMING_MAX);
     const past = results.slice(-RESULTS_MAX).reverse();
     body.innerHTML = `
-      ${head.length ? `<ul class="fx-list">${head.map((m) => row(m, team)).join('')}</ul>` : ''}
+      ${head.length ? dayGroups(head, team, upcomingRow) : ''}
       ${past.length ? `<div class="fx-sub">${isArabic() ? 'نتائج' : 'RESULTS'}</div>
-        <ul class="fx-list">${past.map((m) => row(m, team)).join('')}</ul>` : ''}`;
+        ${dayGroups(past, team, resultRow)}` : ''}`;
     if (note) {
       const shown = head.length;
       const when = upcoming.length
