@@ -893,3 +893,7 @@ body[data-layout='mobile'] .auth-apply-grid{grid-template-columns:1fr}
 .fx-summary .fx-sum-line { margin-top: 6px; color: var(--ink-soft, #5b5b5b); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 /* the left column of a list screen stacks: the next-match card, then the source card */
 .role-list-left { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* the results column carries the fixture cards themselves */
+.findings[data-fx-results].is-cards { display: block; }
+.findings[data-fx-results] .fx-cards { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }

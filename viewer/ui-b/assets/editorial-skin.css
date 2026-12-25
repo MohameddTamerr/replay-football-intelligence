@@ -639,9 +639,10 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
 .fx-opp-name{font-weight:700;font-size:14.5px}
 .fx-row.is-done{background:none}
 .fx-chip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:2px;font:700 11px/1 Inter,sans-serif;letter-spacing:.02em}
-.fx-chip.is-w{background:var(--accent);color:var(--page)}
-.fx-chip.is-d{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.fx-chip.is-l{background:none;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+/* the outcome reads by colour in both palettes: win green, draw yellow, loss red */
+.fx-chip.is-w{background:#00B765;color:#092653}
+.fx-chip.is-d{background:#FFB21E;color:#092653;box-shadow:none}
+.fx-chip.is-l{background:#E90436;color:#FFFFFF}
 .fx-result{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;color:var(--ink)}
 .fx-result b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx-result i{font-style:normal;font-family:var(--display,Oswald),sans-serif;font-size:15px;color:var(--accent);white-space:nowrap}

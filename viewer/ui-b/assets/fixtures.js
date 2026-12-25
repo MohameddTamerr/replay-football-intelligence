@@ -409,26 +409,16 @@
     openFromQuery();
   }
 
-  /* the results column: only what the source returned, in the same row family
-     as the rest of the list. A source with no played matches says so. */
+  /* the results column: the same card language as the fixtures, with the
+     outcome carried by colour - win green, draw yellow, loss red - in both
+     palettes. Only what the source returned, and each card opens its match. */
   function paintResults(box, past, team) {
     if (!past.length) {
       box.innerHTML = `<div class="finding-empty"><h4>${isArabic() ? 'لا توجد نتائج بعد' : 'No results yet'}</h4><p>${isArabic() ? 'النتائج تظهر هنا بعد أول مباراة مستوردة' : 'Results appear here after the first imported match'}</p></div>`;
       return;
     }
-    box.innerHTML = past.map((m) => {
-      const home = isTeam(m.home, m.homeSlug, team);
-      const ours = home ? m.homeScore : m.awayScore;
-      const theirs = home ? m.awayScore : m.homeScore;
-      const outcome = ours > theirs ? 'W' : ours < theirs ? 'L' : 'D';
-      const cls = outcome === 'W' ? 'g' : outcome === 'L' ? 'b' : '';
-      const id = matchId(m);
-      return `<div class="finding"${id ? ` data-fx-match="${id}" tabindex="0" role="button"` : ''}>
-        <span class="n ${cls}">${outcome}</span>
-        <div><h4>${m.home} vs ${m.away}</h4><p>${m.competition || ''}</p></div>
-        <b class="${cls}">${m.homeScore}\u2013${m.awayScore}</b>
-      </div>`;
-    }).join('');
+    box.classList.add('is-cards');
+    box.innerHTML = `<ul class="fx-cards">${past.map((m) => cardResult(m, team)).join('')}</ul>`;
   }
 
   function slimWidget(m) {
