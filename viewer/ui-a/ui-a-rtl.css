@@ -1,0 +1,54 @@
+/* UI A in Arabic.
+   The document is RTL, so flex and grid rows, form order and the reading order
+   of tables flip on their own. What does not flip is everything this file's
+   sibling (ui-a.css) placed with an explicit left or right: the slanted tab, the
+   coloured edge on a card, the badge on the bell, the meter and the switch. Each
+   of those is mirrored here, once. */
+
+html[dir="rtl"] body { font-family: "Noto Sans", "Cairo", system-ui, sans-serif; }
+
+/* the slanted tab leans the other way and keeps its gap on the left */
+html[dir="rtl"] .tabs .on { margin-right: 0; margin-left: 18px; }
+html[dir="rtl"] .tabs .on::after { right: auto; left: -19px; transform: skewX(14deg); background: linear-gradient(270deg, var(--fill-red) 0 6px, transparent 6px 8px, #00B45F 8px); }
+html[dir="rtl"] .tabs a span { flex-direction: row-reverse; }
+
+/* the coloured edge of a card moves to the other side */
+html[dir="rtl"] .stat::before { left: auto; right: -3px; transform: skewX(13deg); transform-origin: 100% 100%; }
+html[dir="rtl"] .side-red { border-left: 0; border-right: 6px solid var(--fill-red); border-radius: 18px 4px 4px 18px; }
+html[dir="rtl"] .insight,
+html[dir="rtl"] .menu { border-left: 0; border-right: 5px solid var(--tone); border-radius: 18px 4px 4px 18px; }
+
+/* text that was aligned to the left edge now aligns to the right edge */
+html[dir="rtl"] .table th,
+html[dir="rtl"] .table td { text-align: right; padding: 13px 0 13px 14px; }
+html[dir="rtl"] .cells > *,
+html[dir="rtl"] .pick button,
+html[dir="rtl"] .insight,
+html[dir="rtl"] .head { text-align: right; }
+html[dir="rtl"] .match-state,
+html[dir="rtl"] .match-actions { text-align: left; justify-content: flex-start; }
+html[dir="rtl"] .card h2 small,
+html[dir="rtl"] .card h2 a { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .tag-note,
+html[dir="rtl"] .match-name .pill { margin-left: 0; margin-right: 8px; }
+
+/* small markers */
+html[dir="rtl"] .bell i { right: auto; left: -6px; }
+html[dir="rtl"] .skip { left: auto; right: 16px; }
+html[dir="rtl"] .over.left { left: auto; right: 14px; }
+html[dir="rtl"] .over.right { right: auto; left: 14px; }
+html[dir="rtl"] .over i { margin-right: 0; margin-left: 8px; }
+html[dir="rtl"] .meter u { right: 0; left: auto; }
+html[dir="rtl"] .switch i::after { left: auto; right: 3px; }
+html[dir="rtl"] .switch input:checked + i::after { transform: translateX(-18px); }
+html[dir="rtl"] .drop-zone svg,
+html[dir="rtl"] .toast { text-align: right; }
+
+/* the language control */
+.top-tools .lang {
+  height: 34px; min-width: 40px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--text);
+  font: 700 13px/1 "Noto Sans", sans-serif; cursor: pointer;
+}
+.top-tools .lang:hover { background: var(--raised); }
+html[dir="rtl"] .top-tools { flex-direction: row-reverse; }

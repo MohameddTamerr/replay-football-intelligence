@@ -255,6 +255,135 @@
     }],
 
   ];
+  /* UI A. Its screens are built from templates, so a sentence sometimes reaches
+     the DOM in pieces (a title and its accent word are separate elements): both
+     pieces are here and they keep their order. */
+  Object.assign(AR, {
+    /* shell, sign-in */
+    'Skip to content': 'تخطَّ إلى المحتوى',
+    'Connected': 'متصل', 'Offline': 'غير متصل', 'Bundled match': 'المباراة المرفقة',
+    'Serving from this machine': 'يعمل من هذا الجهاز', 'Switch language': 'تغيير اللغة',
+    'WELCOME BACK': 'أهلاً بعودتك', 'Sign in': 'تسجيل الدخول',
+    'Sign in to manage users, or continue with the matches on this computer.':
+      'سجّل الدخول لإدارة المستخدمين، أو تابع بالمباريات الموجودة على هذا الجهاز.',
+    'Continue without an account': 'المتابعة بدون حساب',
+    'Email or password is wrong.': 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+    'Your request is still under review.': 'طلبك لا يزال قيد المراجعة.',
+    'This request was not approved.': 'لم تتم الموافقة على هذا الطلب.',
+    'No review session open': 'لا توجد جلسة مراجعة مفتوحة',
+    'Review session': 'جلسة مراجعة', 'saved': 'محفوظة', 'saving…': 'جارٍ الحفظ…',
+    'not saved, retrying': 'لم تُحفظ، إعادة المحاولة', 'not saved': 'لم تُحفظ',
+    'Alerts': 'التنبيهات', 'waiting': 'بالانتظار', 'Users': 'المستخدمون',
+    'Help': 'المساعدة', 'Settings': 'الإعدادات', 'Billing': 'الفواتير', 'Audit': 'السجل',
+    'Profile': 'الملف', 'Sessions': 'الجلسات', 'More': 'المزيد',
+    'Home': 'الرئيسية', 'Teams': 'الفرق', 'Matches': 'المباريات', 'Analysis': 'التحليل',
+
+    /* home */
+    'Every mistake is a': 'كل خطأ', 'lesson': 'درس',
+    'Flagged decisions': 'قرارات مرصودة', 'Review sessions': 'جلسات المراجعة',
+    'Flagged moment': 'اللحظة المرصودة', 'carry chosen': 'الاختيار: الاستحواذ',
+    'best option': 'الخيار الأفضل', 'pass to P': 'تمريرة إلى P',
+    'open this moment': 'افتح هذه اللحظة', 'review': 'مراجعة',
+    'Positioning candidates': 'مرشحو التمركز', 'the clip': 'المقطع',
+    'Off-ball positions the model scored as clear mistakes. Not yet validated by a person.':
+      'تمركزات بدون كرة صنّفها النموذج كأخطاء واضحة. لم يتحقق منها إنسان بعد.',
+    'Positioning candidates per five seconds': 'مرشحو التمركز لكل خمس ثوانٍ',
+    'To do': 'المطلوب', 'To review': 'للمراجعة', 'Processing': 'قيد المعالجة', 'Ready': 'جاهزة',
+    'Candidate mistake': 'خطأ مرشح', 'Sample match': 'مباراة العينة',
+    'Sample match review': 'مراجعة مباراة العينة', 'Demo activity': 'نشاط تجريبي',
+
+    /* teams */
+    'All teams': 'كل الفرق', 'by time logged': 'بحسب الوقت المسجل', 'time logged': 'الوقت المسجل',
+    'Level': 'المستوى', 'Players': 'اللاعبون', 'Hours, 30 days': 'الساعات، ٣٠ يوماً',
+    'Last active': 'آخر نشاط', 'Activity': 'النشاط', 'Senior': 'الفريق الأول', 'Youth': 'شباب',
+    'Active today': 'نشط اليوم', 'Active yesterday': 'نشط أمس', 'days ago': 'أيام مضت',
+    'Idle': 'متوقف', 'Active': 'نشط', 'Needs attention': 'يحتاج انتباه',
+    'has gone quiet': 'توقف عن النشاط', 'against': 'مقابل',
+    'in 30 days': 'في ٣٠ يوماً', 'Logged in': 'مسجل', 'Add a': 'أضف', 'club': 'نادياً',
+    'Add club': 'إضافة نادٍ', 'players': 'لاعبين', 'Already in your account': 'موجود في حسابك',
+    'Time and': 'الوقت', 'progress': 'والتقدم', 'Remove team': 'حذف الفريق',
+    'Matches uploaded': 'مباريات مرفوعة', 'Hours per week': 'الساعات أسبوعياً',
+    'last': 'آخر', 'weeks': 'أسابيع', 'This week': 'هذا الأسبوع',
+    'Minutes per day': 'الدقائق يومياً', 'choose a day to edit it': 'اختر يوماً لتعديله',
+    'Save minutes': 'حفظ الدقائق', 'Daily minutes': 'الدقائق اليومية', 'minutes': 'دقيقة',
+    'Upload a match': 'ارفع مباراة', 'ago': 'مضت',
+
+    /* matches */
+    'Upload and': 'ارفع', 'review.': 'وراجع', 'Uploaded this month': 'مرفوعة هذا الشهر',
+    'Processing now': 'قيد المعالجة الآن', 'Failed, needs retry': 'فشلت، تحتاج إعادة محاولة',
+    'Upload match video': 'ارفع فيديو مباراة', 'Drag a file here, or pick one': 'اسحب ملفاً هنا، أو اختر ملفاً',
+    'Match name': 'اسم المباراة', 'Team': 'الفريق', 'Competition': 'المسابقة',
+    'No team': 'بدون فريق', 'Upload': 'رفع', 'Cancel upload': 'إلغاء الرفع',
+    'Upload only video you have the right to use. It stays on this computer.':
+      'ارفع فقط فيديو تملك حق استخدامه. يبقى على هذا الجهاز.',
+    'Uploading needs the RE:PLAY server on a machine with the pipeline. This published copy can review the bundled match.':
+      'الرفع يحتاج سيرفر RE:PLAY على جهاز به خط المعالجة. هذه النسخة المنشورة تراجع المباراة المرفقة فقط.',
+    'Recent': 'الأحدث', 'All': 'الكل', 'Video only': 'فيديو فقط', 'Failed': 'فشلت',
+    'Bundled pipeline run': 'تشغيل خط المعالجة المرفق', 'Rename session': 'تغيير اسم الجلسة',
+    'New session': 'جلسة جديدة', 'Cancel': 'إلغاء', 'Retry': 'إعادة المحاولة',
+    'Rename': 'تغيير الاسم', 'Delete': 'حذف', 'Archive': 'أرشفة', 'Continue': 'متابعة',
+    'Choose a match': 'اختر مباراة', 'Archived': 'مؤرشفة', 'Saved sessions': 'الجلسات المحفوظة',
+
+    /* review */
+    'Tactical map': 'الخريطة التكتيكية', 'Boxes': 'الإطارات', 'Numbers': 'الأرقام',
+    'Path': 'المسار', 'Heatmap': 'الخريطة الحرارية', 'Broadcast': 'البث',
+    'Third person': 'شخص ثالث', 'First person': 'شخص أول', 'Full screen': 'شاشة كاملة',
+    'Exit full screen': 'خروج من الشاشة الكاملة', 'seen': 'مرصود', 'estimated': 'مقدّر',
+    'Play': 'تشغيل', 'Pause': 'إيقاف', 'Speed': 'السرعة', 'Moments': 'اللحظات',
+    'Notes': 'الملاحظات', 'Note at': 'ملاحظة عند', 'Add note': 'أضف ملاحظة',
+    'No notes yet.': 'لا ملاحظات بعد.', 'Decision': 'القرار', 'Coach verdict': 'حكم المدرب',
+    'Confirm': 'تأكيد', 'Reject': 'رفض', 'Needs evidence': 'يحتاج دليلاً', 'Clear': 'مسح',
+    'This stays a candidate until a coach decides.': 'يبقى مرشحاً حتى يقرر المدرب.',
+    'What should the player see here?': 'ماذا يرى اللاعب هنا؟',
+    'Not enough evidence': 'دليل غير كافٍ', 'Not assessed': 'لم يُقيَّم',
+    'Drive': 'استحواذ', 'Pass': 'تمريرة', 'High pass': 'تمريرة طويلة', 'drive': 'استحواذ',
+    'pass': 'تمريرة', 'Reconstruction view': 'عرض إعادة البناء', 'Overlays': 'الطبقات',
+    'Broadcast video': 'فيديو البث', 'Previous frame': 'الإطار السابق', 'Next frame': 'الإطار التالي',
+    'Choose a moment to see what the analysis found.': 'اختر لحظة لعرض ما وجده التحليل.',
+    'tracker IDs': 'معرّفات التتبع', 'not names': 'وليست أسماء',
+
+    /* analysis */
+    'Space': 'مساحة', 'Support': 'دعم', 'Lane': 'ممر', 'Press': 'ضغط',
+    'Compact': 'تقارب', 'Cover': 'تغطية',
+    'Positioning candidates by type': 'مرشحو التمركز بحسب النوع',
+    'Positioning episodes': 'حالات التمركز', 'clear candidates': 'مرشح واضح',
+    'waiting for validation': 'بانتظار التحقق', 'Type': 'النوع', 'All types': 'كل الأنواع',
+    'Attacking space occupation': 'شغل المساحات الهجومية', 'Attacking support': 'الدعم الهجومي',
+    'Pressure access': 'الوصول تحت الضغط', 'Lane obstruction': 'إعاقة الممر',
+    'All players': 'كل اللاعبين', 'When': 'متى', 'Lasted': 'استمرت',
+    'Better spot scored': 'البديل الأفضل', 'Watch': 'شاهد', 'Team a': 'الفريق أ', 'Team b': 'الفريق ب',
+    'Most positioning was fine': 'أغلب التمركز كان سليماً',
+    'Positioning': 'التمركز', 'Match intelligence': 'ذكاء المباراة',
+  });
+
+  Object.assign(AR, {
+    /* review, split sentences and the add-club flow */
+    'Review': 'مراجعة', 'Theme': 'المظهر', 'Not available': 'غير متاح', 'Summary': 'الملخص',
+    'best option': 'الخيار الأفضل', 'pass to P': 'تمريرة إلى P', 'the clip': 'المقطع',
+    'Pitch at': 'الملعب عند', 'carried the ball': 'استحوذ على الكرة',
+    'the best scored option was a pass to P': 'أفضل خيار مسجّل كان تمريرة إلى P',
+    'Positioning candidates per five seconds': 'مرشحو التمركز لكل خمس ثوانٍ',
+    'has gone quiet': 'توقف عن النشاط', 'against': 'مقابل', 'days ago': 'أيام مضت',
+    'for First team. Idle': 'مقابل الفريق الأول. متوقف', 'days ago.': 'أيام مضت.',
+    'last': 'آخر', 'weeks': 'أسابيع', 'ago': 'مضت', 'min': 'د', 'minutes': 'دقيقة',
+    'matches for this team yet': 'مباريات لهذا الفريق بعد',
+    'No matches for this team yet': 'لا مباريات لهذا الفريق بعد',
+    'Pick this team when you upload a video and it will show here.':
+      'اختر هذا الفريق عند رفع فيديو وسيظهر هنا.',
+    'Hours per week': 'الساعات أسبوعياً', 'This week': 'هذا الأسبوع',
+    'Dec': 'ديسمبر', 'Nov': 'نوفمبر', 'Jan': 'يناير', 'Feb': 'فبراير', 'Mar': 'مارس',
+    'Apr': 'أبريل', 'May': 'مايو', 'Jun': 'يونيو', 'Jul': 'يوليو', 'Aug': 'أغسطس',
+    'Sep': 'سبتمبر', 'Oct': 'أكتوبر',
+    'Continent': 'القارة', 'Country': 'الدولة', 'League': 'الدوري', 'Club name': 'اسم النادي',
+    'Africa': 'أفريقيا', 'Europe': 'أوروبا', 'Asia': 'آسيا', 'South America': 'أمريكا الجنوبية',
+    'Egypt': 'مصر', 'Morocco': 'المغرب', 'Tunisia': 'تونس', 'Algeria': 'الجزائر',
+    'Premier League': 'الدوري الممتاز', 'Second Division': 'الدوري الثاني',
+    'Youth League': 'دوري الشباب', 'Included with RE': 'مشمول مع RE',
+    'Main': 'التنقل الرئيسي', 'PLAY needs JavaScript.': 'RE:PLAY يحتاج JavaScript.',
+    'PLAY home': 'الصفحة الرئيسية لـ RE:PLAY', 'PLAY': 'RE:PLAY',
+    'Logged in': 'مسجل', 'days': 'أيام', 'teams': 'فرق', 'waiting': 'بالانتظار',
+  });
+
   const AR_MONTH = { JAN: 'يناير', FEB: 'فبراير', MAR: 'مارس', APR: 'أبريل', MAY: 'مايو', JUN: 'يونيو',
     JUL: 'يوليو', AUG: 'أغسطس', SEP: 'سبتمبر', OCT: 'أكتوبر', NOV: 'نوفمبر', DEC: 'ديسمبر',
     Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو',
@@ -327,17 +456,48 @@
     });
   }
 
-  function setLang(next) {
+  /* Screens that redraw themselves (UI A renders a page as HTML on every route)
+     are translated as they land: the observer watches for new nodes only, so
+     writing Arabic back into a text node cannot set it off again. */
+  let watching = false;
+  let queued = 0;
+  function watch() {
+    if (watching || typeof MutationObserver === 'undefined') return;
+    watching = true;
+    const observer = new MutationObserver(records => {
+      if (lang !== 'ar') return;
+      if (!records.some(record => record.addedNodes.length || record.type === 'childList')) return;
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(() => { try { apply(document.body); } catch { /* next render */ } });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function setLang(next, keep) {
     lang = next === 'ar' ? 'ar' : 'en';
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.body.dataset.lang = lang;
+    if (!keep) { try { localStorage.setItem('replay.lang', lang); } catch { /* this visit */ } }
     try { apply(document.body); } catch (err) { if (window.console) console.warn('i18n apply', err); }
+    watch();
+    window.dispatchEvent(new CustomEvent('replay-lang', { detail: lang }));
+  }
+
+  function stored() {
+    try { return localStorage.getItem('replay.lang') === 'ar' ? 'ar' : 'en'; } catch { return 'en'; }
   }
 
   window.ReplayI18n = {
     get lang() { return lang; },
-    setLang, apply, translate,
+    setLang, apply, translate, watch,
+    toggle: () => setLang(lang === 'ar' ? 'en' : 'ar'),
     name: (latin, arabic) => (lang === 'ar' ? (arabic || latin) : latin),
   };
+
+  if (stored() === 'ar') {
+    const start = () => setLang('ar', true);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  }
 })();
