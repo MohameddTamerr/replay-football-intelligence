@@ -486,3 +486,32 @@ body[data-auth='1'] .auth-flag-body{background:#FFFFFF; border:0}
 body[data-auth='1'] .auth-flag-body .c b{color:#0B1226; font-family:Inter,"Segoe UI",system-ui,sans-serif}
 body[data-auth='1'] .auth-flag-body .c span{color:#6B7690}
 body[data-auth='1'] .auth-submit{width:100%; background:#E8112D; color:#FFFFFF}
+
+/* ---------- the club's own identity on the pitch ---------- */
+/* the kit pattern sits behind the page; the monogram stands in for a club that
+   has no vector emblem yet. Both come from the club row, so a new club needs
+   no code to look like itself. */
+body[data-club] .stage .pitch::before{
+  content:""; position:absolute; inset:0;
+  background-image:var(--club-pattern, none);
+  pointer-events:none; z-index:0;
+}
+body[data-club] .stage .pitch::after{
+  content:var(--club-crest, "");
+  position:absolute; right:3%; bottom:-2%;
+  font-family:var(--display); font-weight:700;
+  font-size:min(26vw, 340px); line-height:.78; letter-spacing:-.03em;
+  color:var(--red); opacity:.07; pointer-events:none; z-index:0;
+}
+
+/* ---------- a chart bar answers a finger ---------- */
+.chart i[data-value], .spark i[data-value]{cursor:pointer}
+.chart i[data-value]:focus-visible, .spark i[data-value]:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+.chart-tip{
+  position:fixed; z-index:140; transform:translateX(-50%);
+  background:var(--ink); color:var(--page);
+  font-family:var(--display); font-size:11px; letter-spacing:.12em;
+  padding:5px 9px; white-space:nowrap; opacity:0; pointer-events:none;
+  transition:opacity .12s ease;
+}
+.chart-tip.on{opacity:1}

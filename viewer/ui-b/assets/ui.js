@@ -340,11 +340,19 @@
     }
     body.dataset.club = club.slug || club.id;
     if (club.nameAr) body.dataset.clubAr = '1'; else delete body.dataset.clubAr;
+    /* the club's own pattern, drawn from the kit: a club should read as itself
+       before a single number is read. Kept as gradients so it costs no request. */
+    const CLUB_PATTERNS = {
+      tottenham: 'repeating-linear-gradient(135deg, rgba(19,34,87,.10) 0 26px, rgba(0,0,0,0) 26px 88px)',
+      'real-madrid': 'repeating-linear-gradient(90deg, rgba(168,135,76,.16) 0 1px, rgba(0,0,0,0) 1px 26px)',
+      barcelona: 'repeating-linear-gradient(90deg, rgba(165,0,68,.09) 0 32px, rgba(0,77,152,.09) 32px 64px)',
+    };
+    const pattern = CLUB_PATTERNS[club.slug] || 'none';
     const el = old || document.createElement('style');
     el.id = 'club-theme';
     el.textContent = [
-      `body[data-club].light{--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'}}`,
-      `body[data-club].dark{--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'}}`,
+      `body[data-club].light{--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifLight ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
+      `body[data-club].dark{--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifDark ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
     ].join('\n');
     if (!old) document.head.appendChild(el);
   }

@@ -95,7 +95,9 @@
   const pick = (en, ar) => (isArabic() ? ar : en);
 
   function sparkBars(values, cls = '') {
-    return values.map(v => `<i class="${cls}" style="height:${v}%"></i>`).join('');
+    /* the bar carries its own value so a pointer, a finger or the keyboard can
+       read it: the chart is not a picture of a number, it holds the number */
+    return values.map(v => `<i class="${cls}" style="height:${v}%" data-value="${v}" tabindex="0" role="img" aria-label="${v}"></i>`).join('');
   }
 
   /* the same dashboard numbers, laid out for a phone instead of a cropped artboard */
@@ -112,7 +114,7 @@
         <b>${cfg.trendValue}</b>
         <span class="lbl">${cfg.trendLabel}</span>
         <em class="delta">${cfg.trendDelta}</em>
-        ${cfg.empty ? '' : `<div class="spark">${bars.map(h => `<i style="height:${h}%"></i>`).join('')}</div>`}
+        ${cfg.empty ? '' : `<div class="spark">${bars.map(h => `<i style="height:${h}%" data-value="${h}" tabindex="0" role="img" aria-label="${h}"></i>`).join('')}</div>`}
       </div>
       <div class="mtiles">
         ${cfg.stats.slice(0, 3).map(s => `<div class="mtile${tileClass(s.color)}"><b>${s.value}</b><span>${s.label}</span></div>`).join('')}
