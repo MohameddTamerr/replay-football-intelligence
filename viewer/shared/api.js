@@ -47,15 +47,18 @@
       });
     } catch (error) {
       if (error.name === 'AbortError') throw error;
-      /* nothing answered: from here on this page is the published copy */
-      if (window.ReplayLocal) { mode = 'browser'; return locally(method, path, body); }
+      /* Nothing has answered yet: this page is the published copy. Once a server
+         has answered, a failed request is an outage, not a different source of
+         truth - switching there would answer from browser storage and drop the
+         session the server still holds. */
+      if (window.ReplayLocal && mode === 'unknown') { mode = 'browser'; return locally(method, path, body); }
       throw new ApiError(0, null);
     }
     /* A static host answers /api/... with its own page, not JSON. That is not a
        server: from here on this page is the published copy. */
     const data = await response.json().catch(() => null);
     if (data === null) {
-      if (window.ReplayLocal) { mode = 'browser'; return locally(method, path, body); }
+      if (window.ReplayLocal && mode === 'unknown') { mode = 'browser'; return locally(method, path, body); }
       throw new ApiError(response.status, null);
     }
     if (!response.ok) throw new ApiError(response.status, data);

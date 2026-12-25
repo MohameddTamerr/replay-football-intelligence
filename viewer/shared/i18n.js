@@ -384,6 +384,55 @@
     'Logged in': 'مسجل', 'days': 'أيام', 'teams': 'فرق', 'waiting': 'بالانتظار',
   });
 
+  /* Sentences both interfaces build around a number or a name: the pieces never
+     reach the DOM on their own. */
+  const STATUS_AR = { 'saved': 'محفوظة', 'saving…': 'جارٍ الحفظ…', 'not saved, retrying': 'لم تُحفظ، إعادة المحاولة', 'not saved': 'لم تُحفظ' };
+  PATTERNS.push(
+    [/^(.+), (saved|saving…|not saved, retrying|not saved)$/, m => `${translateWords(m[1])}، ${STATUS_AR[m[2]]}`],
+    [/^(.+), (\d+) waiting$/, m => `${translateWords(m[1])}، ${m[2]} بالانتظار`],
+    [/^best option: pass to (P\d+)$/, m => `الخيار الأفضل: تمريرة إلى ${m[1]}`],
+    [/^pass to (P\d+)$/, m => `تمريرة إلى ${m[1]}`],
+    [/^by (\d+) s of the clip$/, m => `خلال ${m[1]} ث من المقطع`],
+    [/^Pitch at ([\d.]+) s\. (.+) carried the ball, the best scored option was a pass to (P\d+)\.$/,
+      m => `الملعب عند ${m[1]} ث. ${m[2]} استحوذ على الكرة، وأفضل خيار مسجّل كان تمريرة إلى ${m[3]}.`],
+    [/^for (.+)\. Idle (\d+) days ago\.$/, m => `مقابل ${m[1]}. متوقف منذ ${m[2]} أيام.`],
+    [/^(Active|Idle) (\d+) days ago$/, m => `${m[1] === 'Active' ? 'نشط' : 'متوقف'} منذ ${m[2]} أيام`],
+    [/^Active today$/, () => 'نشط اليوم'],
+    [/^Active yesterday$/, () => 'نشط أمس'],
+    [/^(\d+) matches? for this team yet$/, m => `${m[1]} مباراة لهذا الفريق حتى الآن`],
+    [/^(\d+) of (\d+) frames have an observed ball position\.$/, m => `${m[1]} من ${m[2]} إطار فيها موضع كرة مرصود.`],
+    [/^At ([\d.]+) s, (\d+) notes?\. Last used (.+)$/, m => `عند ${m[1]} ث، ${m[2]} ملاحظة. آخر استخدام ${m[3]}`],
+    [/^(\d+) min$/, m => `${m[1]} دقيقة`],
+    [/^(\d+) players?$/, m => `${m[1]} لاعب`],
+    [/^(\d+) teams?$/, m => `${m[1]} فريق`],
+    [/^(\d+) days?$/, m => `${m[1]} يوم`],
+    [/^(.+) v (.+)$/, m => `${m[1]} ضد ${m[2]}`],
+  );
+
+  Object.assign(AR, {
+    'Sample match review': 'مراجعة مباراة العينة', 'saved': 'محفوظة',
+    'Teams to follow': 'فرق للمتابعة', 'Women': 'نساء', 'Add': 'إضافة',
+    'Included with RE': 'مشمول مع RE', 'PLAY': 'RE:PLAY', 'Club name': 'اسم النادي',
+    'The club list is the sample from the design. The repository has no clubs database':
+      'قائمة الأندية عينة من التصميم. لا توجد قاعدة بيانات أندية في المستودع',
+    'type any other club by name.': 'اكتب أي نادٍ آخر بالاسم.',
+    'First team v Giza United': 'الفريق الأول ضد جيزة يونايتد',
+    'Nile FC': 'نادي النيل', 'Giza United': 'جيزة يونايتد', 'Cairo FC': 'نادي القاهرة', 'Suez SC': 'السويس',
+    'Next fixture': 'المباراة القادمة', 'Recent results': 'أحدث النتائج',
+    'SportScore does not know this club. The club list is the sample from the design.':
+      'SportScore لا يعرف هذا النادي. قائمة الأندية عينة من التصميم.',
+    'From SportScore, the same source UI B reads. Times are Cairo time.':
+      'من SportScore، نفس المصدر الذي يقرأه UI B. التوقيت بتوقيت القاهرة.',
+    'Open a result for the line-up, the table and the head-to-head.':
+      'افتح نتيجة لعرض التشكيل والجدول والمواجهات السابقة.',
+    'Line-up': 'التشكيل', 'Table': 'الجدول', 'Head to head': 'المواجهات السابقة',
+    'Match': 'مباراة', 'Close': 'إغلاق', 'Player': 'اللاعب', 'Pos': 'المركز',
+    'No line-up in SportScore for this match.': 'لا تشكيل في SportScore لهذه المباراة.',
+    'SportScore has no table for this competition.': 'لا جدول في SportScore لهذه المسابقة.',
+    'SportScore has no earlier meetings on file.': 'لا مواجهات سابقة محفوظة في SportScore.',
+    'Reading the match from SportScore…': 'جارٍ قراءة المباراة من SportScore…',
+  });
+
   const AR_MONTH = { JAN: 'يناير', FEB: 'فبراير', MAR: 'مارس', APR: 'أبريل', MAY: 'مايو', JUN: 'يونيو',
     JUL: 'يوليو', AUG: 'أغسطس', SEP: 'سبتمبر', OCT: 'أكتوبر', NOV: 'نوفمبر', DEC: 'ديسمبر',
     Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو',
