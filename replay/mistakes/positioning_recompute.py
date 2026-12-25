@@ -183,6 +183,16 @@ FEASIBILITY_HORIZON_S: float = 1.0
 MIN_SENSITIVITY_STABILITY: float = 0.75
 MIN_SENSITIVITY_GAP_FACTOR: float = 0.70
 
+# An official is not a player: the same exclusion Stage 10 applies to candidates
+# is applied again here, so a frozen assessment file made before that filter
+# cannot put a referee in the episode list.
+NON_PLAYER_TEAMS = {"REFEREE", "REF", "OFFICIAL", "BALL", "OTHER"}
+
+
+def is_player_assessment(opportunity: Dict[str, Any]) -> bool:
+    return str(opportunity.get("team") or "").upper() not in NON_PLAYER_TEAMS
+
+
 ROLE_DISCLAIMER: str = (
     "Geometric tactical model evaluation only. Does not assume unmodeled tactical role responsibilities."
 )
@@ -538,6 +548,13 @@ def run_positioning_recompute_pipeline(
     logger.info("Loading canonical frozen assessments from %s", p_in)
     raw_opps = [json.loads(l) for l in p_in.read_text(encoding="utf-8").strip().split("\n") if l]
     logger.info("Loaded %d positioning opportunities", len(raw_opps))
+    players_only = [o for o in raw_opps if is_player_assessment(o)]
+    if len(players_only) != len(raw_opps):
+        logger.info(
+            "Excluded %d opportunities on non-player tracks (referees and officials)",
+            len(raw_opps) - len(players_only),
+        )
+    raw_opps = players_only
 
     # 0. Derive context calibration dynamically from input opportunities
     derived_contracts = derive_context_calibration(raw_opps)

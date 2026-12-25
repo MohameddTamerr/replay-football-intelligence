@@ -1,0 +1,60 @@
+/* Pages fill the same width as the navigation bar, and every role's Home uses
+   the responsive pitch layout the admin Home already had. Before this the role
+   homes were a fixed 1441 x 803 drawing that started below a second, empty header. */
+:root body .site-pages { width: 100%; max-width: none; margin-inline: 0; }
+:root body .site-pages #role-stage[data-fixed] { margin-inline: 0; }
+:root body .site-pages .statusbar { max-width: none; margin-inline: 0; }
+:root body .site-pages #web-teams .statusbar, :root body .site-pages #web-analysis .statusbar, :root body .site-pages .coach-stage .statusbar { margin-inline: calc(-1 * var(--site-gutter)); }
+
+:root body #role-stage > .pitch {
+  --rail-width: clamp(230px, 26vw, 368px);
+  position: relative; inset: auto; zoom: 1; flex: 1; width: 100%; height: auto; min-height: 560px;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-width); grid-template-rows: auto auto minmax(65px, 1fr) auto auto;
+  align-items: start; gap: 12px var(--site-gutter); padding: clamp(18px, 2.5vw, 36px) var(--site-gutter);
+}
+:root body #role-stage > .pitch::before, :root body #role-stage > .pitch::after { position: absolute; }
+:root body #role-stage > .pitch .lines, :root body #role-stage > .pitch .dots { position: absolute; inset: 0 calc(var(--rail-width) + var(--site-gutter)) 0 0; pointer-events: none; }
+:root body #role-stage > .pitch .dots svg { width: 100%; height: 100%; }
+:root body #role-stage > .pitch .lines .half { left: 50%; }
+:root body #role-stage > .pitch .lines .circle { left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(125px, 30%, 300px); height: auto; aspect-ratio: 1; }
+:root body #role-stage > .pitch .lines .box-l, :root body #role-stage > .pitch .lines .box-r { top: 28%; width: 16%; height: 44%; }
+:root body #role-stage > .pitch .hero-title, :root body #role-stage > .pitch .statcard, :root body #role-stage > .pitch .ribbon, :root body #role-stage > .pitch .actionbar, :root body #role-stage > .pitch .rail { position: relative; inset: auto; grid-column: 1; max-width: 100%; height: auto; }
+:root body #role-stage > .pitch .hero-title { grid-row: 1; width: max-content; padding: 14px clamp(15px, 2vw, 26px) 18px; }
+:root body #role-stage > .pitch .hero-title h1 { font-size: clamp(27px, 3.6vw, 54px); }
+:root body #role-stage > .pitch .statcard { grid-row: 2; width: max-content; min-width: 226px; padding: 10px 18px; }
+:root body #role-stage > .pitch .ribbon { grid-row: 4; width: fit-content; padding: 10px 25px 10px 14px; }
+:root body #role-stage > .pitch .actionbar { grid-row: 5; width: fit-content; flex-wrap: wrap; gap: 9px 28px; margin-top: -12px; padding: 16px clamp(12px, 2vw, 26px); }
+:root body #role-stage > .pitch .actionbar .c { padding: 0; }
+:root body #role-stage > .pitch .rail { grid-column: 2; grid-row: 1 / -1; align-self: stretch; width: auto; min-width: 0; padding: 18px; }
+:root body #role-stage > .pitch .rail .hr { margin: 16px 0; }
+:root body #role-stage > .pitch .rail .today { flex-wrap: wrap; gap: 10px 26px; }
+:root body #role-stage > .pitch .spark svg { width: 100%; }
+:root body #role-stage > .pitch .feed .tc { font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+/* the pitch starts to the right of the panels, so no player is half hidden */
+@media (min-width: 1000px) {
+  :root body .site-pages .pitch .lines, :root body .site-pages .pitch .dots { left: clamp(150px, 15vw, 260px) !important; }
+  :root[dir=rtl] body .site-pages .pitch .lines, :root[dir=rtl] body .site-pages .pitch .dots { left: calc(var(--rail-width) + var(--site-gutter)) !important; right: clamp(150px, 15vw, 260px) !important; }
+}
+@media (min-width: 1000px) {
+  :root body .site-pages .pitch .lines { border-inline-start: 2px solid rgba(255, 255, 255, .35); }
+  html[data-skin=editorial] body .site-pages .pitch .lines { border-inline-start: 1px solid color-mix(in srgb, var(--red) 55%, transparent); }
+}
+
+/* the selected clip's time no longer touches its yellow marker */
+:root body .coach-queue .crow { padding-inline: 10px 6px; }
+
+/* bars given in percent need a column with a height */
+:root body .role-report .minchart > div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+
+/* a club's Arabic name sits beside the headline, not on top of it */
+:root body[data-club-ar] #role-stage > .pitch .hero-title { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 28px; }
+:root body[data-club-ar] #role-stage > .pitch .hero-title .tag { grid-column: 1 / -1; justify-self: start; }
+:root body[data-club-ar] #role-stage > .pitch .hero-title::after { position: static !important; font-size: clamp(38px, 4vw, 62px) !important; text-align: end; }
+
+@media (max-width: 760px) {
+  :root body #role-stage > .pitch { display: flex; flex-direction: column; min-height: 0; padding-block: 16px; }
+  :root body #role-stage > .pitch .lines, :root body #role-stage > .pitch .dots { display: none; }
+  :root body #role-stage > .pitch .rail { width: 100%; }
+  :root body #role-stage > .pitch .actionbar { margin-top: 0; }
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "stage_name": "STAGE_11_TACTICAL_MISTAKE_DETECTION_CORRECTED",
-  "timestamp_utc": "2026-10-08T17:12:24.061352+00:00",
+  "timestamp_utc": "2026-12-25T16:29:34.173673+00:00",
   "overall_stage11_status": "USER_VALIDATION_PENDING",
   "stage11_positioning_recompute_status": "USER_VALIDATION_PENDING",
   "stage12_status": "NOT STARTED",
@@ -41,28 +41,28 @@
       },
       "version_C_corrected_recompute": {
         "sample_counts": {
-          "MISTAKE": 307,
-          "POSSIBLE_MISTAKE": 483,
-          "NO_CLEAR_MISTAKE": 2449,
-          "INSUFFICIENT_EVIDENCE": 163
+          "MISTAKE": 281,
+          "POSSIBLE_MISTAKE": 437,
+          "NO_CLEAR_MISTAKE": 2294,
+          "INSUFFICIENT_EVIDENCE": 149
         },
         "episode_counts": {
-          "MISTAKE": 33,
-          "POSSIBLE_MISTAKE": 150,
-          "NO_CLEAR_MISTAKE": 496,
+          "MISTAKE": 30,
+          "POSSIBLE_MISTAKE": 133,
+          "NO_CLEAR_MISTAKE": 457,
           "INSUFFICIENT_EVIDENCE": 18
         },
         "label": "CANONICAL_CORRECTED"
       }
     },
-    "saturation_count": 183,
+    "saturation_count": 166,
     "mistakes_by_context": {
       "PRESSURE_ACCESS": 1,
-      "LANE_OBSTRUCTION": 2,
       "ATTACKING_SPACE_OCCUPATION": 18,
-      "ATTACKING_SUPPORT": 12
+      "ATTACKING_SUPPORT": 10,
+      "LANE_OBSTRUCTION": 1
     },
-    "high_confidence_mistakes": 10,
-    "sensitivity_stable_mistakes": 33
+    "high_confidence_mistakes": 7,
+    "sensitivity_stable_mistakes": 30
   }
 }

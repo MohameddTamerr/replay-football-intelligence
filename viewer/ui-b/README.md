@@ -15,6 +15,8 @@ A desktop and mobile workspace built from the UI B designs. Open `index.html` to
 
 ## Run locally
 
+To use uploads, saved sessions, decisions and notes, run `python -m replay serve` from the repository root and open `http://127.0.0.1:8000/ui-b/`. See the [app guide](../README.md). The steps below serve UI B alone.
+
 From the repository root in PowerShell, copy the sample broadcast and the matching camera recordings into the site's media folder, then start the server:
 
 ```powershell
@@ -35,8 +37,8 @@ The [UI B design file](https://www.figma.com/design/MFW6zyWTuKLwEvo4APMtfF/RE-PL
 | Design area | Local implementation |
 | --- | --- |
 | Page 1, Admin Web Light/Dark and Mobile Light/Dark | Home, Teams, Matches, Analysis and More. The club add and team-detail actions open local editing dialogs. |
-| Admin match upload and review, settings, billing, users, audit | The supplied match is playable and More has appearance settings. Match upload and reconstruction, account settings, billing, users and audit remain design screens. |
-| Admin extra | More and the existing match review are available. Help, profile and alerts remain design screens. |
+| Admin match upload and review, settings, billing, users, audit | The supplied match is playable and More has appearance settings. With the local server, Matches also has upload, a processing queue, sessions, decisions and notes. Account settings, billing, users and audit remain design screens here and are in UI A. |
+| Admin extra | More and the existing match review are available. With the local server, Alerts and All Matches list real rows. Help and profile remain design screens. |
 | Club themed dashboards and Club, Coach, Player, Support and Maintenance roles | Separate role workspaces and club branding remain in the design file. |
 | Login & Onboarding | Login and onboarding remain design screens. |
 
@@ -48,6 +50,8 @@ The [UI B design file](https://www.figma.com/design/MFW6zyWTuKLwEvo4APMtfF/RE-PL
 | [web.html](web.html) and [mobile.html](mobile.html) | Desktop and mobile layouts |
 | [assets/ui.js](assets/ui.js) and [assets/teams.js](assets/teams.js) | Navigation, theme switching, match review, and locally saved team activity |
 | [assets/match-data.js](assets/match-data.js) | Coverage summary from the bundled scenario and the flagged Stage 11 event |
+| [assets/backend.js](assets/backend.js) | Connection to the local server. Inactive on a static host |
+| [assets/skin.js](assets/skin.js) | Figma look (default for admin) or the editorial skin, set in More > Appearance |
 | [assets/ui.css](assets/ui.css) | Layout, typography, and both themes |
 | [img/frames](img/frames/) | Exported Figma frames used in the gallery |
 

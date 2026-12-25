@@ -1,0 +1,10 @@
+/* Colours both Figma designs share. Each interface maps them to its own roles. */
+:root {
+  --rp-yellow: #FFD200;
+  --rp-red: #E8112D;
+  --rp-green: #00C46A;
+  --rp-blue: #4C9BFF;
+  --rp-night: #050A18;
+  --rp-pitch: #0B5C38;
+  --rp-pitch-alt: #0E6640;
+}
