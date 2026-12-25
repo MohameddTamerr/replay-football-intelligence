@@ -18,7 +18,8 @@
   const slugify = (s) => norm(s).replace(/ /g, '-');
   /* reserve sides, youth sides and other sports share a club's name but are not
      the club: "Tottenham Hotspur U21", "F.C.Barcelona Futsal", "Barcelona BA" */
-  const NOT_THE_CLUB = /(^| )(u ?\d{2}|women|womens|futsal|beach|reserves?|youth|academy|primavera|atletico|atl|ba|ii|iii|b)( |$)/;
+  const NOT_THE_CLUB = /(^| )(u ?\d{2}|women|womens|futsal|beach|reserves?|youth|academy|primavera|atletico|atl|ba|ii|iii|b|legends?)( |$)/;
+  const words = (name) => String(name || '').trim().split(/\s+/).filter(Boolean).length;
 
   function key(club) { return STORE_PREFIX + (club.slug || slugify(club.name)); }
 
