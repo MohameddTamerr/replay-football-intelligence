@@ -18,6 +18,7 @@ const PARENT = { 'add-club': 'teams', team: 'teams', review: 'matches', 'all-mat
 export const app = {
   api, health: null, matches: [], alerts: [], account: null, prefs: { theme: document.documentElement.dataset.theme },
   session: window.ReplaySession.create('ui-a'),
+  dataReady: null,
   teams: null,
   store: null,
   author: () => app.account?.name || app.prefs.display_name || 'Coach',
@@ -214,9 +215,12 @@ function loadAccounts() {
   })().catch(error => { accounts = undefined; throw error; });
   return accounts;
 }
-function enter(mode) {
+async function enter(mode) {
   try { localStorage.setItem('replay.entry', mode); } catch { /* ask again next time */ }
   document.body.classList.remove('signed-out');
+  /* the shell painted before the data landed; a screen that needs the match
+     waits for it rather than showing an empty state it will have to undo */
+  await app.dataReady?.catch(() => {});
   paintStatus();
   app.go('home');
 }
@@ -253,6 +257,9 @@ async function route() {
   try { entry = localStorage.getItem('replay.entry'); } catch { entry = 'local'; }
   const id = !entry && name !== 'login' ? 'login' : screens[name] ? name : 'home';
   const screen = screens[id];
+  /* the sign-in screen paints at once; a screen built from the match waits for
+     the data it draws, so it never renders an empty state and then undo it */
+  if (app.dataReady && !['login', 'apply'].includes(id)) await app.dataReady.catch(() => {});
   const mine = ++turn;
   mounted?.destroy?.();
   mounted = null;
@@ -334,15 +341,13 @@ async function start() {
   const first = !ready;
   if (first) route();
   let failed = null;
-  try {
+  app.dataReady = (async () => {
     app.health = await api.get('/health');
     const [prefs] = await Promise.all([prefsDoc.load(), loadTeams(), loadMatches()]);
     app.prefs = { ...app.prefs, ...prefs };
     await Promise.all([loadAlerts(), app.session.current ? null : app.session.resume()]);
-  } catch (error) {
-    failed = error;
-    app.health = null;
-  }
+  })();
+  try { await app.dataReady; } catch (error) { failed = error; app.health = null; }
   applyTheme();
   paintStatus();
   if (failed) {
