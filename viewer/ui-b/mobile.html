@@ -10,6 +10,17 @@
 <link rel="stylesheet" href="assets/rtl.css"/>
 <script src="assets/skin.js"></script>
 <script>
+/* One look, decided before anything paints. The shell hides every screen until it
+   knows which one wins - the role stage or a static section - so a refresh never
+   shows one look and then swaps to the other. */
+(function () {
+  document.documentElement.dataset.booting = '1';
+  const done = () => { delete document.documentElement.dataset.booting; };
+  window.addEventListener('replay-ui-route', done);
+  setTimeout(done, 8000);
+})();
+</script>
+<script>
 /* this page is the phone layout: above a phone it hands over to the desktop shell */
 (function () {
   if (window.innerWidth >= 900 && !/web\.html$/.test(location.pathname)) {
@@ -97,6 +108,7 @@
 <script src="assets/teams.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/store.js"></script>
+<script src="../shared/idle.js"></script>
 <script src="../shared/i18n.js"></script>
 <script src="assets/analysis-data.js"></script>
 <script src="assets/analysis-lab.js"></script>

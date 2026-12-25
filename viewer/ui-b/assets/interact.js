@@ -8,8 +8,13 @@
   /* ---------- figures count up ---------- */
   const FIGURES = '.statcard .r b, .rail .big b, .today b, .mtile b, .mhero b';
 
+  /* A figure reads its value from the first frame. It used to count up over
+     620 ms, which meant a refresh could show 87 matches where the page held 128:
+     the same page looked like it held different numbers on every load. */
   function animateNumber(el) {
     if (!el || el.dataset.counted) return;
+    el.dataset.counted = '1';
+    return;
     const raw = (el.textContent || '').trim();
     const m = raw.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);
     if (!m) return;

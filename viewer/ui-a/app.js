@@ -220,6 +220,19 @@ function enter(mode) {
   paintStatus();
   app.go('home');
 }
+/* five minutes with no interaction returns to the sign-in screen */
+function startIdle() {
+  if (!window.ReplayIdle) return;
+  window.ReplayIdle.start(() => {
+    if (app.account) { signOut().catch(() => {}); return; }
+    try { localStorage.removeItem('replay.entry'); } catch { /* nothing stored */ }
+    app.account = null;
+    window.replayClub = null;
+    applyClub(null);
+    app.go('login');
+  });
+}
+
 async function signOut() {
   if (app.account) await app.store.signOut();
   app.account = null;
@@ -308,20 +321,37 @@ async function watch() {
 
 let ready = false;
 async function start() {
+  /* The shell paints first. Sign-in used to wait for the health check, the
+     preferences, the teams, the matches, the alerts and the session before it
+     drew anything, so a slow Supabase round trip was a blank loading screen.
+     Now the screen the visitor came for is on screen at once and the data fills
+     in behind it. */
+  app.teams = app.teams || { clubs: [], selectedId: null };
+  app.matches = app.matches || [];
+  applyTheme();
+  paintStatus();
+  paintTabs('home');
+  const first = !ready;
+  if (first) route();
+  let failed = null;
   try {
     app.health = await api.get('/health');
     const [prefs] = await Promise.all([prefsDoc.load(), loadTeams(), loadMatches()]);
     app.prefs = { ...app.prefs, ...prefs };
     await Promise.all([loadAlerts(), app.session.current ? null : app.session.resume()]);
   } catch (error) {
+    failed = error;
     app.health = null;
-    applyTheme(); paintStatus(); paintTabs('home');
-    $('#main').innerHTML = `<div class="page"><section class="card empty"><h1>The RE:PLAY server is not running</h1><p>${esc(error.message)} Start it with <code>python -m replay serve</code>, then try again.</p><button class="btn" type="button">Try again</button></section></div>`;
-    $('#main button').addEventListener('click', start);
-    return;
   }
   applyTheme();
   paintStatus();
+  if (failed) {
+    $('#main').innerHTML = `<div class="page"><section class="card empty"><h1>RE:PLAY is not answering</h1><p>${esc(failed.message)}</p><button class="btn" type="button">Try again</button></section></div>`;
+    $('#main button').addEventListener('click', () => { start(); });
+    return;
+  }
+  /* the data landed: repaint the screen that is already open */
+  if (first) route();
   let entry = null;
   try { entry = localStorage.getItem('replay.entry'); } catch { /* local */ }
   if (entry === 'account') loadAccounts().then(() => { if (!app.account) { try { localStorage.removeItem('replay.entry'); } catch { /* none */ } route(); } }).catch(error => toast(error.message, true));
@@ -336,6 +366,7 @@ async function start() {
     });
     watch();
   }
+  startIdle();
   route();
 }
 start();
