@@ -950,3 +950,8 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
     height: 3px; background: var(--red);
   }
 }
+
+/* the send markers in a feed row are real controls: same type as the label
+   they replace, no button chrome */
+.feed .row button.tc, .mrow button.mtag { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.feed .row button.tc:hover, .mrow button.mtag:hover { text-decoration: underline; }

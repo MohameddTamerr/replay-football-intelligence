@@ -185,7 +185,9 @@
           <div class="hr" style="margin:14px 0 0"></div>
           <div class="sec" style="margin-top:14px">LIVE FEED</div>
           <div class="feed">
-            ${cfg.feed.map(f => `<div class="row"><i class="bar ${f.color || ''}" style="height:34px"></i><div><div class="m">${f.title}</div><div class="s">${f.sub}</div></div><span class="tc ${f.tc || ''}">${f.tag}</span></div>`).join('')}
+            ${cfg.feed.map(f => `<div class="row"><i class="bar ${f.color || ''}" style="height:34px"></i><div><div class="m">${f.title}</div><div class="s">${f.sub}</div></div>${(f.tag === 'SEND' || f.tag === 'SENT')
+              ? `<button type="button" class="tc ${f.tc || ''}" data-toggle-sent>${f.tag}</button>`
+              : `<span class="tc ${f.tc || ''}">${f.tag}</span>`}</div>`).join('')}
           </div>
         </aside>
       </div>
