@@ -351,6 +351,25 @@
     };
   }
 
+  /* timeline icons: a ball, the two cards, and the swap for a substitution.
+     They ride beside the word, never instead of it, and use only the brand
+     yellow/red for the cards - everything else is the row's own ink. */
+  const EV_ICON = {
+    goal: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5.05 10.45 6.83 9.51 9.72H6.49L5.55 6.83Z" fill="currentColor"/></svg>',
+    yellow: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="2.4" width="5.6" height="11.2" rx="1" fill="#FFB21E"/></svg>',
+    red: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="2.4" width="5.6" height="11.2" rx="1" fill="#E90436"/></svg>',
+    sub: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h8.2l-2-2M13 10H4.8l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+
+  function evIcon(type) {
+    const s = String(type || '').toLowerCase();
+    if (s.indexOf('sub') >= 0) return EV_ICON.sub;
+    if (s.indexOf('yellow') >= 0) return EV_ICON.yellow;
+    if (s.indexOf('red') >= 0) return EV_ICON.red;
+    if (s.indexOf('goal') >= 0) return EV_ICON.goal;
+    return '';
+  }
+
   const detailCache = {};
 
   function detailHTML(m) {
@@ -372,7 +391,7 @@
         ? [ev.player_in, ev.player_out].filter(Boolean).join(isArabic() ? ' \u0628\u062f\u0644 ' : ' for ')
         : (ev.player || '');
       const score = ev.is_goal && ev.home_score !== null && ev.home_score !== undefined ? ` <b>${ev.home_score}\u2013${ev.away_score}</b>` : '';
-      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${ev.type || ''}</span><span class="fx-ev-who">${who}<i>${side}</i></span>${score}</li>`;
+      return `<li class="fx-ev${ev.is_goal ? ' is-goal' : ''}"><span class="fx-ev-min">${minute}</span><span class="fx-ev-type">${evIcon(ev.type)}${ev.type || ''}</span><span class="fx-ev-who">${who}<i>${side}</i></span>${score}</li>`;
     }).join('');
 
     const stats = (m.stats || []).map((s) => {
