@@ -517,7 +517,7 @@
             { value: noMatchData ? '—' : '128', label: 'MATCHES' },
             { value: noMatchData ? '—' : '342', label: 'MISTAKES', color: 'red' },
             { value: noMatchData ? '—' : '57', label: 'VR SESSIONS', color: 'blue' },
-            { value: '4', label: 'TEAMS', color: 'green' },
+            { value: noMatchData ? '—' : '4', label: 'TEAMS', color: 'green' },
           ],
           ribbon: noMatchData ? emptyPanels.ribbon : 'AI FLAGGED A MISTAKE · 32:36',
           actions: noMatchData ? [emptyPanels.action] : [
@@ -526,9 +526,9 @@
             { value: 'MR', label: 'ready to send', color: 'red' },
           ],
           today: [
-            { value: '3', label: 'Renewals due' },
-            { value: '2', label: 'Idle teams', color: 'red' },
-            { value: '11', label: 'Processed', color: 'green' },
+            { value: noMatchData ? '—' : '3', label: 'Renewals due' },
+            { value: noMatchData ? '—' : '2', label: 'Idle teams', color: 'red' },
+            { value: noMatchData ? '—' : '11', label: 'Processed', color: 'green' },
           ],
           trendLabel: 'MISTAKES FOUND',
           trendValue: noMatchData ? '' : '342',

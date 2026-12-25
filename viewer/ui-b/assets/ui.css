@@ -416,7 +416,7 @@ body{min-height:100dvh;display:flex;flex-direction:column;--site-gutter:clamp(16
 
 body[data-layout='mobile'] .site-header{padding-inline:16px}
 body[data-layout='mobile'] .site-pages .stage{display:flex;flex-direction:column}
-body[data-layout='mobile'] .mbody{position:static;width:auto;height:auto;flex:1;overflow:visible;padding:20px 16px 24px}
+body[data-layout='mobile'] .mbody{position:static;width:auto;height:auto;flex:1;overflow:visible;padding:20px 16px calc(66px + env(safe-area-inset-bottom, 0px))}
 body[data-layout='mobile'] .mtabs{position:sticky;left:0;top:auto;bottom:0;width:100%;flex:none;z-index:20}
 body[data-layout='mobile'] .workspace-page{margin-top:14px}
 .chart[data-has-selection] .day-bar[aria-pressed='false']::before,.minchart[data-has-selection] .bucket[aria-pressed='false'] i{opacity:.34}
