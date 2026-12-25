@@ -225,7 +225,10 @@
       ctx.font = '700 11px system-ui, sans-serif';
       for (const [id, , , observed, box] of frame.e) {
         if (!box) continue;
-        const team = byId.get(id)?.team;
+        const player = byId.get(id);
+        /* referees are tracked but not players: no box, no label, nowhere */
+        if (player && (player.team === 'REFEREE' || player.role === 'referee')) continue;
+        const team = player?.team;
         const color = team === 'TEAM_A' ? '#FFD200' : team === 'TEAM_B' ? '#FF4D5E' : '#DDE4F2';
         const chosen = id === state.track;
         const [x0, y0, x1, y1] = [dx + box[0] * scale, dy + box[1] * scale, dx + box[2] * scale, dy + box[3] * scale];
@@ -328,7 +331,7 @@
       const player = byId.get(state.track);
       $('[data-player]').innerHTML = player ? `<div class="rv-player"><b>${esc(player.label)}</b><span>${esc(sentence(player.role))}, ${esc(sentence(player.team))}</span>
         <dl><div><dt>On the pitch</dt><dd>${Math.round(player.coverage * 100)}%</dd></div><div><dt>Seen</dt><dd>${player.observed_frames}</dd></div><div><dt>Estimated</dt><dd>${player.inferred_frames}</dd></div></dl></div>` : '';
-      $('.rv-players').innerHTML = players.map(p => `<li><button type="button" data-track="${p.track_id}" aria-pressed="${p.track_id === state.track}"><i class="${esc(p.team)}"></i>${esc(p.label)}<small>${Math.round(p.coverage * 100)}%</small></button></li>`).join('');
+      $('.rv-players').innerHTML = players.filter(p => p.team !== 'REFEREE' && p.role !== 'referee').map(p => `<li><button type="button" data-track="${p.track_id}" aria-pressed="${p.track_id === state.track}"><i class="${esc(p.team)}"></i>${esc(p.label)}<small>${Math.round(p.coverage * 100)}%</small></button></li>`).join('');
     }
 
     function selectTrack(id) {

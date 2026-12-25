@@ -461,6 +461,12 @@ const analysis = {
     const data = await sampleData(app);
     if (!data) { page.innerHTML = `${head('Admin · Analysis', 'What you', 'should know')}<section class="card">${empty('No analysed match', 'Run the pipeline or restore the bundled reconstruction.')}</section>`; return null; }
     const { summary, events } = data;
+    /* the ball, track and decision numbers come from the same generated run the
+       Analysis lab reads (tools/build_analysis.py over outputs/sample_match), so
+       the two interfaces cannot quote different coverage for the same match */
+    const run = window.replayAnalysis || null;
+    const match = run && run.match;
+    const mistakes = run && run.mistakes;
     const flagged = events.find(event => event.flagged);
     const p = summary.positioning;
     const clear = p.by_status.NO_CLEAR_MISTAKE || 0;
@@ -468,10 +474,22 @@ const analysis = {
     const clubs = [...app.teams.clubs].sort((a, b) => T.total(b) - T.total(a)).slice(0, 6);
     const contexts = Object.entries(p.by_context);
     const card = (tone, title, text, value) => `<div class="card insight ${tone}"><div><h2>${esc(title)}</h2><p>${esc(text)}</p></div><b>${esc(value)}</b></div>`;
+    const coverage = match ? `${match.coverage}%` : `${Math.round(summary.ball.observed / summary.ball.frames * 100)}%`;
+    const coverageText = match
+      ? `${match.ballObserved} observed, ${match.ballPredicted} predicted, ${match.frames} frames.`
+      : `${summary.ball.observed} seen, ${summary.ball.inferred} estimated, ${summary.ball.missing} missing.`;
+    const decisionValue = mistakes ? `${mistakes.decisionMistakes}/${mistakes.assessed}` : summary.events.flagged;
+    const runStats = match ? `<div class="stats four">
+        ${stat(coverage, 'Ball coverage', 'yellow')}
+        ${stat(match.tracks, 'Tracks, ' + match.playerTracks + ' player tracks', 'green')}
+        ${stat(run.players.length, 'Players tracked', 'blue')}
+        ${stat(mistakes.decisionMistakes, 'Decision mistakes of ' + mistakes.assessed + ' assessed', 'red')}
+      </div>` : '';
     page.innerHTML = `${head('Admin · Analysis', 'What you', 'should know')}
+      ${runStats}
       <div class="insights">
-        <button type="button" class="card insight red" data-flag><div><h2>${flagged ? `${esc(flagged.actor)} carried when a pass was on` : 'No flagged decisions'}</h2><p>${flagged ? `${esc(flagged.decision.options[0].target)} scored ${flagged.decision.value_gap.toFixed(2)} higher. ${esc(window.ReplayReview.eventState(flagged).text)}.` : ''}</p></div><b>${summary.events.flagged}</b></button>
-        ${card('yellow', 'The ball was seen in most frames', `${summary.ball.observed} seen, ${summary.ball.inferred} estimated, ${summary.ball.missing} missing.`, `${Math.round(summary.ball.observed / summary.ball.frames * 100)}%`)}
+        <button type="button" class="card insight red" data-flag><div><h2>${flagged ? `${esc(flagged.actor)} carried when a pass was on` : 'No flagged decisions'}</h2><p>${flagged ? `${esc(flagged.decision.options[0].target)} scored ${flagged.decision.value_gap.toFixed(2)} higher. ${esc(window.ReplayReview.eventState(flagged).text)}.` : ''}</p></div><b>${decisionValue}</b></button>
+        ${card('yellow', 'The ball was seen in most frames', coverageText, coverage)}
         ${card('green', 'Most positioning was fine', `${clear} of ${p.episodes} episodes had no clear mistake.`, `${Math.round(clear / p.episodes * 100)}%`)}
         ${card('blue', repeat.length ? `${repeat.length} players repeat a candidate` : 'No repeated candidates', repeat.length ? `${repeat.slice(0, 3).map(item => `${item.label} (${item.count})`).join(', ')}. Tracker IDs, not verified players.` : '', repeat.length)}
       </div>
@@ -483,7 +501,7 @@ const analysis = {
         <div class="row"><label class="inline">Type<select data-context><option value="">All types</option>${contexts.map(([id]) => `<option value="${id}">${esc(sentence(id))}</option>`).join('')}</select></label>
         <label class="inline">Player<select data-player><option value="">All players</option>${repeat.map(item => `<option value="${item.track_id}">${item.label}</option>`).join('')}</select></label></div>
         <div class="scroll" data-episodes></div></section>
-      <p class="fine">All of this comes from the bundled 30 second clip in outputs/sample_match. These are model outputs, not measured accuracy.</p>`;
+      <p class="fine">Ball coverage, tracks and decision counts come from the generated run in outputs/sample_match (tools/build_analysis.py), the same data the Analysis lab reads. Positioning counts come from the same regenerated stage 11 artifacts. These are model outputs, not measured accuracy.</p>`;
     const load = async () => {
       const query = new URLSearchParams({ status: 'MISTAKE', limit: '200' });
       const context = $('[data-context]', page).value;
