@@ -296,9 +296,25 @@
                 <b class="${it.color || ''}" ${it.toggleRead ? 'data-toggle-read style="cursor:pointer"' : ''}>${it.right}</b>
               </div>`).join('')}
           </div>
+          ${cfg.fixtures ? fixtureStrip() : ''}
         </div>
       </div>
       <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">Supabase</span></div>`;
+  }
+
+  /* the upcoming strip: played matches stay where they are, this sits under
+     them, quiet, and fills itself from SportScore once the page is up */
+  function fixtureStrip() {
+    return `<section class="fixture-strip" data-fixture-strip hidden>
+      <div class="fx-head">
+        <span class="eyebrow"><i class="sq"></i>${pick('UPCOMING', 'المباريات القادمة')}</span>
+        <span class="fx-note" data-fx-note>${pick('Next 14 days · SportScore', '١٤ يوم · SportScore')}</span>
+      </div>
+      <div class="fx-body" data-fx-body>
+        <span class="fx-loading">${pick('Loading the fixture list…', 'جارٍ تحميل جدول المباريات…')}</span>
+      </div>
+      <div class="fx-foot"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></div>
+    </section>`;
   }
 
   function renderProfileCards(cfg) {
@@ -590,6 +606,7 @@
           heroNote: '5 days to kick off. Prep session and 3D match review ready.',
           ctaLabel: 'PREP SESSION',
           ctaReview: 32600,
+          fixtures: true,
           items: [
             { left: 'W', color: 'g', title: `${clubProper()} vs El Shams`, sub: 'League · 2 – 1', right: '2-1' },
             { left: 'D', color: '', title: `${clubProper()} vs Nasr`, sub: 'League · 1 – 1', right: '1-1' },

@@ -493,6 +493,8 @@
       const rendered = rolesApi.ROLE_SCREENS[role](clubTheme)[route];
       roleStage.innerHTML = typeof rendered === 'function' ? rendered(theme) : rendered;
       fitRoleStage();
+      /* the fixture strip fills itself in the background; the screen is already usable */
+      if (window.ReplayFixtures) window.ReplayFixtures.hydrate(roleStage);
     } else {
       for (const screen of screens) screen.hidden = screen !== root(route);
     }
