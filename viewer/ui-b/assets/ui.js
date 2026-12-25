@@ -4,6 +4,9 @@
   const rolesApi = window.replayRoles;
   let role = rolesApi?.ROLES[query.get('role')] ? query.get('role') : (query.get('role') === 'login' ? 'login' : 'admin');
   let clubTheme = rolesApi?.CLUB_THEMES[query.get('clubTheme')] ? query.get('clubTheme') : 'default';
+  /* 'club' paints the club's own palette, 'replay' keeps the RE:PLAY one. Read
+     from the account's saved preferences before the first paint */
+  let palette = 'club';
   let authScreen = 'login';
   /* nothing in the workspace opens without a session: a signed-out visitor
      lands on the sign-in screen whatever the URL asks for */
@@ -363,7 +366,8 @@
        switch to another role, instead of dropping to the default palette */
     const club = window.replayClub || null;
     const sessionClub = Boolean(club && sessionUser && sessionUser.role === 'club');
-    applyClubTheme(sessionClub || role === 'club' ? club : null);
+    const wantClub = palette !== 'replay';
+    applyClubTheme(wantClub && (sessionClub || role === 'club') ? club : null);
     if (rolesApi && rolesApi.ROLES.club) {
       rolesApi.ROLES.club.badge = (club && club.crest) ? club.crest : 'CL';
     }
@@ -530,6 +534,39 @@
     if (activeRoute !== route) window.scrollTo(0, 0);
     activeRoute = route;
     paintLanguage();
+    paintSettings();
+  }
+
+  function paintSettings() {
+    const box = root('settings') && root('settings').querySelector('.fx-set');
+    if (!box) return;
+    const club = window.replayClub || null;
+    const clubEl = box.querySelector('[data-set-club]');
+    const accountEl = box.querySelector('[data-set-account]');
+    if (clubEl && club && club.name) clubEl.textContent = club.name;
+    if (accountEl) {
+      accountEl.textContent = sessionUser
+        ? `${sessionUser.email} · ${sessionUser.role}`
+        : '';
+    }
+    box.querySelectorAll('[data-pref-palette]').forEach((b) => {
+      const on = b.dataset.prefPalette === palette;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
+    box.querySelectorAll('[data-set-lang]').forEach((b) => {
+      const on = b.dataset.setLang === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function setPalette(next) {
+    palette = next === 'replay' ? 'replay' : 'club';
+    if (store && store.setPrefs) store.setPrefs({ palette });
+    syncClubTheme();
+    paintSettings();
   }
 
   /* ---------- interface language ---------- */
@@ -613,6 +650,7 @@
     try { window.replayClub = await store.currentClub(); } catch (err) { window.replayClub = null; }
     try { if (window.ReplayI18n && store.language) window.ReplayI18n.setLang(store.language()); } catch (err) {}
     role = ROLE_FOR[user.role] || 'club';
+    try { const saved = store.getPrefs ? store.getPrefs() : {}; palette = saved.palette === 'replay' ? 'replay' : 'club'; } catch (err) { palette = 'club'; }
     authScreen = 'login';
     renderNavForRole();
     go('home');
@@ -683,6 +721,8 @@
     const approveBtn = event.target.closest('[data-app-approve]');
     const rejectBtn = event.target.closest('[data-app-reject]');
     const signOutBtn = event.target.closest('[data-signout]');
+    const prefBtn = event.target.closest('[data-pref-palette]');
+    const langBtn = event.target.closest('[data-set-lang]');
     const page = event.target.closest('[data-page]');
     const themeButton = event.target.closest('[data-theme]');
     const review = event.target.closest('[data-review-time]');
@@ -719,6 +759,8 @@
       go('applications');
       showToast(result.ok ? 'Request rejected' : 'That request was already decided');
     }
+    else if (prefBtn) { setPalette(prefBtn.dataset.prefPalette); }
+    else if (langBtn) { setLanguage(langBtn.dataset.setLang); }
     else if (signOutBtn) { await store.signOut(); leaveWorkspace('Signed out'); }
     else if (page) { event.preventDefault(); go(page.dataset.page); }
     else if (themeButton) { theme = themeButton.dataset.theme; applyTheme(); go(location.hash.slice(1), 'replace'); }
@@ -791,6 +833,7 @@
         sessionUser = user;
         try { window.replayClub = await store.currentClub(); } catch (err) { clubErr = 'club:' + err.message; window.replayClub = null; }
         try { if (window.ReplayI18n && store.language) window.ReplayI18n.setLang(store.language()); } catch (err) { clubErr = (clubErr || '') + ' lang:' + err.message; }
+        try { const saved = store.getPrefs ? store.getPrefs() : {}; palette = saved.palette === 'replay' ? 'replay' : 'club'; } catch (err) { /* default palette */ }
         role = ROLE_FOR[user.role] || 'club';
         if (role === 'admin') { try { await store.refreshApplications(); } catch (err) { /* queue stays empty */ } }
       }

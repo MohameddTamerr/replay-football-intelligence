@@ -102,6 +102,19 @@
     return profile;
   }
 
+  /* per-account preferences on this device. The profiles row has no column for
+     these, so they are keyed by the account id and read back before the first
+     paint; a column would be needed to carry them across devices */
+  function prefsKey() { return 'replay.prefs.' + ((profile && profile.id) || 'anon'); }
+  function getPrefs() {
+    try { return JSON.parse(localStorage.getItem(prefsKey()) || '{}') || {}; } catch (err) { return {}; }
+  }
+  function setPrefs(next) {
+    const merged = Object.assign({}, getPrefs(), next || {});
+    try { localStorage.setItem(prefsKey(), JSON.stringify(merged)); } catch (err) { /* private mode */ }
+    return merged;
+  }
+
   /* the interface language is per account, so it follows the person across devices */
   function language() {
     return (profile && profile.language) || localStorage.getItem('replay.lang') || 'en';
@@ -267,7 +280,7 @@
     DEMO,
     client,
     ready,
-    currentUser, currentClub, language, setLanguage, signIn, signOut,
+    currentUser, currentClub, language, setLanguage, signIn, signOut, getPrefs, setPrefs,
     submitApplication, refreshApplications, isFresh,
     listApplications, pendingCount,
     approveApplication, rejectApplication,

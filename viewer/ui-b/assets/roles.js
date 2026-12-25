@@ -22,6 +22,7 @@
         { id: 'teams', label: 'TEAMS' },
         { id: 'matches', label: 'MATCHES' },
         { id: 'analysis', label: 'ANALYSIS' },
+        { id: 'settings', label: 'SETTINGS' },
         { id: 'more', label: 'MORE' },
       ],
     },
@@ -501,6 +502,58 @@
       </div>`;
   }
 
+  /* Settings: the two preferences that change how the workspace looks, and the
+     account line that already lived at the bottom of More. The last group is an
+     empty slot so one more setting can be added without touching the layout. */
+  function renderSettings(theme) {
+    const club = (typeof window !== 'undefined' && window.replayClub) || null;
+    return `<div class="role-list-page">
+      <div class="fx-set">
+        <header class="fx-set-head">
+          <span class="fx-set-eyebrow">${pick('CLUB · SETTINGS', 'النادي · الإعدادات')}</span>
+          <h1 class="fx-set-title">${pick('SETTINGS', 'الإعدادات')}</h1>
+        </header>
+        <section class="fx-set-group">
+          <h2>${pick('APPEARANCE', 'المظهر')}</h2>
+          <div class="fx-set-row">
+            <div class="fx-set-copy">
+              <b>${pick('Palette', 'الألوان')}</b>
+              <span>${pick("Your club's colours, or the default RE:PLAY palette", 'ألوان ناديك، أو ألوان RE:PLAY الافتراضية')}</span>
+            </div>
+            <div class="fx-set-opts" role="group" aria-label="${pick('Palette', 'الألوان')}">
+              <button type="button" data-pref-palette="club">${pick('Club colours', 'ألوان النادي')}</button>
+              <button type="button" data-pref-palette="replay">${pick('RE:PLAY default', 'ألوان RE:PLAY')}</button>
+            </div>
+          </div>
+        </section>
+        <section class="fx-set-group">
+          <h2>${pick('LANGUAGE', 'اللغة')}</h2>
+          <div class="fx-set-row">
+            <div class="fx-set-copy">
+              <b>${pick('Interface language', 'لغة الواجهة')}</b>
+              <span>${pick('Applies to every screen, right to left in Arabic', 'تُطبَّق على كل الشاشات، ومن اليمين لليسار بالعربية')}</span>
+            </div>
+            <div class="fx-set-opts" role="group" aria-label="${pick('Language', 'اللغة')}">
+              <button type="button" data-set-lang="en">English</button>
+              <button type="button" data-set-lang="ar" lang="ar">العربية</button>
+            </div>
+          </div>
+        </section>
+        <section class="fx-set-group">
+          <h2>${pick('ACCOUNT', 'الحساب')}</h2>
+          <div class="fx-set-row">
+            <div class="fx-set-copy">
+              <b data-set-club>${club && club.name ? club.name : pick('Club workspace', 'مساحة النادي')}</b>
+              <span data-set-account></span>
+            </div>
+            <div class="fx-set-opts"><button type="button" class="fx-set-signout" data-signout>${pick('Sign out', 'تسجيل الخروج')}</button></div>
+          </div>
+        </section>
+        <section class="fx-set-group fx-set-slot" data-set-slot hidden></section>
+      </div>
+    </div>`;
+  }
+
   const ROLE_SCREENS = {
     club: (clubTheme) => {
       const ct = CLUB_THEMES[clubTheme] || CLUB_THEMES.nile;
@@ -624,13 +677,14 @@
             { left: 'W', color: 'g', title: `${clubProper()} vs El Entag`, sub: 'League · 2 – 0', right: '2-0' },
           ],
         }),
+        settings: (theme) => renderSettings(theme),
         more: (theme) => renderMoreMenu({
           eyebrow: 'CLUB · SETTINGS',
           avatar: `${CLUB().crest}`,
           name: `${clubName()}`,
           sub: 'Club workspace · Pro plan',
           tiles: [
-            { tag: '01', label: 'SETTINGS', sub: 'Club preferences & branding' },
+            { tag: '01', label: 'SETTINGS', sub: 'Club preferences & branding', route: 'settings' },
             { tag: '02', label: 'BILLING', sub: '4 teams · 86 active players' },
             { tag: '03', label: 'HELP', sub: '24/7 support desk', route: 'help' },
             { tag: '04', label: 'PRIVACY', sub: 'Data & video permissions' },
