@@ -518,7 +518,7 @@
     const cards = (marks[norm(full)] || []).map((c) => `<i class="fx-mk is-${c}"></i>`).join('');
     return `<div class="fx-pl" title="${full}">
       <span class="fx-pl-photo">${num}${photo}</span>
-      <span class="fx-pl-name">${short}${p.captain ? '<i class="fx-pl-cap">C</i>' : ''}</span>
+      <span class="fx-pl-name" dir="ltr">${short}${p.captain ? '<i class="fx-pl-cap">C</i>' : ''}</span>
       ${cards ? `<span class="fx-pl-cards">${cards}</span>` : ''}
     </div>`;
   }
@@ -528,7 +528,7 @@
     const ordered = side === 'home' ? lines.slice().reverse() : lines;
     return `<div class="fx-pitch-half is-${side}">
       <div class="fx-pitch-rows">${ordered.map((row) => `<div class="fx-pitch-row">${row.map((p) => playerChip(p, marks)).join('')}</div>`).join('')}</div>
-      <span class="fx-pitch-tag">${name}${formation ? ` \u00b7 ${formation}` : ''}</span>
+      <span class="fx-pitch-tag" dir="ltr">${name}${formation ? ` \u00b7 ${formation}` : ''}</span>
     </div>`;
   }
 
