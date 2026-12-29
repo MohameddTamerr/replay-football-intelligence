@@ -902,3 +902,15 @@
     'Roles & Club Themes': 'Roller ve kulüp temaları',
   });
 })();
+
+  /* the clip strip's three labels */
+(function () {
+  const i18n = window.ReplayI18n;
+  if (!i18n || !i18n.addDict) return;
+  i18n.addDict('fr', { 'pass chosen': 'passe choisie', 'best option': 'meilleure option', 'ready to send': 'prêt à envoyer' });
+  i18n.addDict('es', { 'pass chosen': 'pase elegido', 'best option': 'mejor opción', 'ready to send': 'listo para enviar' });
+  i18n.addDict('pt', { 'pass chosen': 'passe escolhido', 'best option': 'melhor opção', 'ready to send': 'pronto a enviar' });
+  i18n.addDict('de', { 'pass chosen': 'Pass gewählt', 'best option': 'beste Option', 'ready to send': 'bereit zum Senden' });
+  i18n.addDict('it', { 'pass chosen': 'passaggio scelto', 'best option': 'opzione migliore', 'ready to send': 'pronto a inviare' });
+  i18n.addDict('tr', { 'pass chosen': 'seçilen pas', 'best option': 'en iyi seçenek', 'ready to send': 'göndermeye hazır' });
+})();
