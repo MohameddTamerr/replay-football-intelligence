@@ -29,6 +29,23 @@
      content reflows rather than scaling. */
   if (!mobile && window.innerWidth <= 760) document.body.dataset.layout = 'mobile';
   const prefix = mobile ? 'm-' : 'web-';
+  /* A phone in "Request Desktop Site" mode ignores the viewport meta and lays the
+     page out at about 980px, which crops it on a 390px screen. The screen still
+     reports its real width, so a layout viewport far wider than the screen means
+     exactly that, and the shell switches itself to the phone layout instead of
+     letting the page be cropped. */
+  (function narrowGuard() {
+    try {
+      const screenW = window.screen && window.screen.width ? window.screen.width : 0;
+      if (screenW && screenW <= 480 && window.innerWidth > screenW * 1.3) {
+        document.body.dataset.layout = 'mobile';
+        document.documentElement.classList.add('is-desktop-mode');
+        document.addEventListener('DOMContentLoaded', () => { document.body.dataset.layout = 'mobile'; });
+        window.addEventListener('load', () => { document.body.dataset.layout = 'mobile'; });
+      }
+    } catch (err) { /* nothing to guard */ }
+  })();
+
   const routes = ['home', 'teams', 'matches', 'analysis', 'coach', 'clips', 'more'];
   const subRoutes = { 'coach-analysis': 'coach', 'coach-player': 'coach' };
   const match = window.replaySampleMatch;

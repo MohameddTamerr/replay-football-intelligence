@@ -1055,3 +1055,8 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 .ch-form-ha{font-weight:800;font-size:10px;letter-spacing:.06em;color:var(--muted)}
 .ch-form-score{font-weight:800;font-variant-numeric:tabular-nums}
 @media (max-width:520px){.ch-form-row{grid-template-columns:18px 44px 1fr auto;font-size:11px}.ch-form-comp{display:none}.ch-form-ha{display:none}}
+/* a hard guard: no child may widen the page past the screen, so a phone cannot
+   end up cropped even when something inside is wider than it should be */
+html,body{max-width:100%;overflow-x:hidden}
+.site-pages,#role-stage,.site-header,.ch-row,.ch-card,.ch-table-scroll{max-width:100%}
+.ch-table-scroll{overflow-x:hidden}
