@@ -1,0 +1,11 @@
+{
+  "about": "Which API-Football team each RE:PLAY club is, so the header can greet that club's coach. Match is by the club row's slug first, then by one of its 'names'. Add a row to cover another club: no code changes needed. Team ids were checked against https://media.api-sports.io/football/teams/<id>.png on 2026-12-29.",
+  "clubs": [
+    { "slug": "tottenham", "teamId": 47, "names": ["Tottenham Hotspur", "Tottenham"] },
+    { "slug": "al-ahly", "teamId": 1029, "names": ["Al Ahly SC", "Al Ahly", "الأهلي"] },
+    { "slug": "real-madrid", "teamId": 541, "names": ["Real Madrid", "Real Madrid CF"] },
+    { "slug": "barcelona", "teamId": 529, "names": ["FC Barcelona", "Barcelona"] },
+    { "slug": "arsenal", "teamId": 42, "names": ["Arsenal", "Arsenal FC"] },
+    { "slug": "liverpool", "teamId": 40, "names": ["Liverpool", "Liverpool FC"] }
+  ]
+}
