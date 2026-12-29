@@ -532,8 +532,22 @@
     const key = String(raw || '').trim();
     if (!key) return raw;
     const hit = D[key] || D[key.toUpperCase()] || D[key.toLowerCase()];
-    if (!hit) return raw;
-    return raw.replace(key, hit);
+    if (hit) return raw.replace(key, hit);
+    /* a label the page builds at runtime - "NEXT MATCH · English Premier League",
+       "Their last four results →" - is translated piece by piece, so the words
+       around the data still speak the chosen language */
+    for (const joiner of [' · ', ' → ', ' — ']) {
+      const parts = key.split(joiner);
+      if (parts.length < 2) continue;
+      const mapped = parts.map(part => {
+        const trimmed = part.trim();
+        return D[trimmed] || D[trimmed.toUpperCase()] || trimmed;
+      });
+      if (mapped.some((part, index) => part !== parts[index].trim())) {
+        return raw.replace(key, mapped.join(joiner));
+      }
+    }
+    return raw;
   }
 
   function translateWords(raw) {
