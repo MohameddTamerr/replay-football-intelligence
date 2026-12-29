@@ -55,6 +55,59 @@
      club, so the row is matched on slug, then on name, then on one name
      containing the other */
   const norm = value => String(value || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+  /* every club crest the site already has, from assets/directory.json: the
+     name the table prints is not always the name the list carries, so the lookup
+     is as forgiving as the club-row match */
+  let crestPromise = null;
+  function crestIndex() {
+    if (!crestPromise) {
+      const dir = window.ReplayClubDirectory && window.ReplayClubDirectory.load
+        ? window.ReplayClubDirectory.load()
+        : Promise.resolve(null);
+      crestPromise = dir.then(data => {
+        const map = new Map();
+        ((data && data.countries) || []).forEach(country => {
+          (country.leagues || []).forEach(league => {
+            (league.clubs || []).forEach(club => {
+              if (club.crest) map.set(norm(club.name), club.crest);
+            });
+          });
+        });
+        return map;
+      }).catch(() => new Map());
+    }
+    return crestPromise;
+  }
+
+  function crestFor(map, name) {
+    const key = norm(name);
+    if (!key) return '';
+    if (map.has(key)) return map.get(key);
+    for (const [candidate, crest] of map) {
+      if (candidate.length >= 5 && (candidate.includes(key) || key.includes(candidate))) return crest;
+    }
+    return '';
+  }
+
+  const MONO_COLOURS = ['#0B1226', '#8C1D2E', '#1F5F4B', '#4C5B8C', '#7A4A1E', '#3A3A3A'];
+  function monogram(name) {
+    const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+    const letters = words.length > 1
+      ? (words[0][0] + words[words.length - 1][0])
+      : (words[0] || '?').slice(0, 2);
+    let hash = 0;
+    for (const ch of String(name || '')) hash = (hash * 31 + ch.charCodeAt(0)) % 997;
+    return `<span class="ch-mono" style="background:${MONO_COLOURS[hash % MONO_COLOURS.length]}" aria-hidden="true">${esc(letters.toUpperCase())}</span>`;
+  }
+
+  /* the crest when the list has one, a monogram tile when it does not: never a
+     broken image and never an empty gap */
+  function crestTag(map, name, size) {
+    const crest = map ? crestFor(map, name) : '';
+    if (crest) return `<img class="ch-crest${size === 'lg' ? ' is-lg' : ''}" src="${esc(crest)}" alt="" loading="lazy" decoding="async">`;
+    return monogram(name);
+  }
+
   function sameClub(row, club, team) {
     const rowSlug = String(cell(row, 'slug') || '').toLowerCase();
     const rowName = norm(cell(row, 'team'));
@@ -98,7 +151,7 @@
     return `${day} · ${time}${zone ? ' ' + zone : ''}`;
   }
 
-  function matchCard(match, team, club) {
+  function matchCard(match, team, club, crests) {
     if (!match) {
       return `<article class="ch-card ch-empty" data-ch-next>
         <p class="ch-tag">${T('NEXT MATCH', '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u0642\u0627\u062f\u0645\u0629')}</p>
@@ -110,16 +163,17 @@
     const homeSlug = String(match.homeSlug || match.home_slug || '').toLowerCase();
     const atHome = ours ? homeSlug === ours : false;
     const opponent = atHome ? match.away : match.home;
-    return `<article class="ch-card" data-ch-next>
+    return `<article class="ch-card ch-clickable" data-ch-next role="button" tabindex="0" aria-haspopup="dialog">
       <p class="ch-tag">${T('NEXT MATCH', '\u0627\u0644\u0645\u0628\u0627\u0631\u0627\u0629 \u0627\u0644\u0642\u0627\u062f\u0645\u0629')}${match.competition ? ` · ${esc(match.competition)}` : ''}</p>
-      <h3 class="ch-opponent">${esc(opponent || T('Opponent', '\u0627\u0644\u0645\u0646\u0627\u0641\u0633'))}</h3>
+      <h3 class="ch-opponent">${crestTag(crests, opponent, 'lg')}<span>${esc(opponent || T('Opponent', '\u0627\u0644\u0645\u0646\u0627\u0641\u0633'))}</span></h3>
       <p class="ch-where">${atHome ? T('HOME', '\u0623\u0631\u0636\u0646\u0627') : T('AWAY', '\u062e\u0627\u0631\u062c \u0623\u0631\u0636\u0646\u0627')}${match.venue ? ` · ${esc(match.venue)}` : ''}</p>
       <p class="ch-kick">${esc(kickoffText(match.time))}</p>
       <p class="ch-count" data-ch-countdown>${esc(countdownText(match.time))}</p>
+      <p class="ch-more">${T('Their last four results', '\u0622\u062e\u0631 \u0664 \u0646\u062a\u0627\u064a\u062c \u0644\u064a\u0647\u0645')} \u2192</p>
     </article>`;
   }
 
-  function tableCard(table, club, team) {
+  function tableCard(table, club, team, crests) {
     const groups = groupsOf(table);
     if (!groups.length) {
       return `<article class="ch-card ch-empty" data-ch-table>
@@ -134,7 +188,7 @@
       const ours = sameClub(row, club, team);
       return `<tr${ours ? ' class="is-club" data-ch-club-row' : ''}>
         <td>${esc(cell(row, 'pos'))}</td>
-        <td class="ch-team">${esc(cell(row, 'team'))}</td>
+        <td class="ch-team">${crestTag(crests, cell(row, 'team'))}<span>${esc(cell(row, 'team'))}</span></td>
         <td>${esc(cell(row, 'p'))}</td>
         <td>${esc(cell(row, 'gd'))}</td>
         <td><b>${esc(cell(row, 'pts'))}</b></td>
@@ -152,6 +206,135 @@
         </table>
       </div>
     </article>`;
+  }
+
+
+  /* ---- the form panel: the card opens it, nothing navigates ---- */
+
+  function resultOf(match, sideSlug) {
+    const home = String(match.homeSlug || match.home_slug || '').toLowerCase();
+    const ours = String(sideSlug || '').toLowerCase();
+    const hs = match.homeScore === null || match.homeScore === undefined ? null : Number(match.homeScore);
+    const as = match.awayScore === null || match.awayScore === undefined ? null : Number(match.awayScore);
+    if (hs === null || as === null || isNaN(hs) || isNaN(as)) return { letter: '-', cls: 'n', score: '' };
+    const atHome = home === ours;
+    const mine = atHome ? hs : as;
+    const theirs = atHome ? as : hs;
+    const letter = mine > theirs ? 'W' : mine < theirs ? 'L' : 'D';
+    return { letter, cls: letter.toLowerCase(), score: `${hs}\u2013${as}`, atHome };
+  }
+
+  function formRows(list, side, sideSlug, opponentName, opponentSlug) {
+    const played = (list || []).filter(m => m && m.time && new Date(m.time).getTime() <= Date.now());
+    const last = played.slice(-4).reverse();
+    if (!last.length) {
+      return { html: `<p class="ch-sub">${T('No earlier matches on file for this club yet.', '\u0645\u0641\u064a\u0634 \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0633\u0627\u0628\u0642\u0629 \u0644\u0644\u0646\u0627\u062f\u064a \u062f\u0647 \u0644\u0633\u0647.')}</p>`, strip: '' };
+    }
+    const rows = last.map(match => {
+      const result = resultOf(match, sideSlug);
+      const home = String(match.homeSlug || match.home_slug || '').toLowerCase();
+      const atHome = home === String(sideSlug || '').toLowerCase();
+      const rival = atHome ? match.away : match.home;
+      const rivalSlug = String(atHome ? (match.awaySlug || match.away_slug || '') : (match.homeSlug || match.home_slug || '')).toLowerCase();
+      const headToHead = opponentSlug && rivalSlug && rivalSlug === String(opponentSlug).toLowerCase();
+      return `<li class="ch-form-row${headToHead ? ' is-h2h' : ''}">
+        <span class="ch-form-badge is-${result.cls}">${result.letter}</span>
+        <span class="ch-form-date">${esc(kickoffText(match.time).split(' \u00b7 ')[0] || '')}</span>
+        <span class="ch-form-rival">${esc(rival || '')}${headToHead ? ` <em>${T('vs us', '\u0636\u062f\u0646\u0627')}</em>` : ''}</span>
+        <span class="ch-form-comp">${esc(match.competition || '')}</span>
+        <span class="ch-form-ha">${atHome ? T('H', '\u0623\u0631\u0636') : T('A', '\u062e\u0627\u0631\u062c')}</span>
+        <span class="ch-form-score">${esc(result.score)}</span>
+      </li>`;
+    }).join('');
+    const strip = last.map(match => {
+      const result = resultOf(match, sideSlug);
+      return `<i class="ch-dot is-${result.cls}" title="${result.letter}"></i>`;
+    }).join('');
+    const note = last.length < 4
+      ? `<p class="ch-sub">${T(`Only ${last.length} earlier ${last.length === 1 ? 'match' : 'matches'} on file for this club.`, `\u0641\u064a ${last.length} \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0633\u0627\u0628\u0642\u0629 \u0628\u0633 \u0644\u0644\u0646\u0627\u062f\u064a \u062f\u0647.`)}</p>`
+      : '';
+    return { html: `<ul class="ch-form-list">${rows}</ul>${note}`, strip };
+  }
+
+  let openModal = null;
+  function closeFormPanel() {
+    if (!openModal) return;
+    const { scrim, panel, lastFocus } = openModal;
+    openModal = null;
+    const done = () => { scrim.remove(); panel.remove(); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    const m = window.ReplayMotion;
+    if (m) m.sheetOut(panel).addEventListener('finish', done, { once: true });
+    else done();
+    scrim.classList.remove('is-open');
+    document.removeEventListener('keydown', onPanelKey, true);
+  }
+
+  function onPanelKey(event) {
+    if (!openModal) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeFormPanel(); return; }
+    if (event.key !== 'Tab') return;
+    const focusables = openModal.panel.querySelectorAll('button, [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+
+  async function openFormPanel(options) {
+    if (openModal) return;
+    const { opponent, opponentSlug, ownMatches, ownTeam, crests } = options;
+    const scrim = document.createElement('div');
+    scrim.className = 'ch-scrim';
+    const panel = document.createElement('div');
+    panel.className = 'ch-modal';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', T('Recent form', '\u0627\u0644\u062d\u0627\u0644\u0629 \u0627\u0644\u0623\u062e\u064a\u0631\u0629'));
+    panel.innerHTML = `
+      <div class="ch-modal-head">
+        <div>
+          <p class="ch-tag">${T('RECENT FORM', '\u0627\u0644\u062d\u0627\u0644\u0629 \u0627\u0644\u0623\u062e\u064a\u0631\u0629')}</p>
+          <h3 class="ch-modal-title">${crestTag(crests, opponent, 'lg')}<span>${esc(opponent || '')}</span></h3>
+        </div>
+        <button type="button" class="ch-close">${T('CLOSE', '\u0625\u063a\u0644\u0627\u0642')}</button>
+      </div>
+      <div class="ch-modal-body">
+        <section class="ch-form-side" data-ch-side="them">
+          <p class="ch-sub">${T('Reading their last matches…', '\u0628\u0642\u0631\u0623 \u0645\u0628\u0627\u0631\u064a\u0627\u062a\u0647\u0645 \u0627\u0644\u0623\u062e\u064a\u0631\u0629…')}</p>
+        </section>
+        <section class="ch-form-side" data-ch-side="us">
+          <h4 class="ch-form-title">${T('OUR FORM', '\u062d\u0627\u0644\u062a\u0646\u0627')}</h4>
+        </section>
+      </div>`;
+    document.body.append(scrim, panel);
+    openModal = { scrim, panel, lastFocus: options.field || document.activeElement };
+    scrim.classList.add('is-open');
+    const m = window.ReplayMotion;
+    if (m) m.sheetIn(panel);
+    panel.querySelector('.ch-close').addEventListener('click', closeFormPanel);
+    scrim.addEventListener('click', closeFormPanel);
+    document.addEventListener('keydown', onPanelKey, true);
+    setTimeout(() => { const b = panel.querySelector('.ch-close'); if (b) b.focus(); }, 60);
+
+    /* our own side first: the data is already in hand */
+    const us = formRows(ownMatches, ownTeam && ownTeam.name, ownTeam && ownTeam.slug, opponent, opponentSlug);
+    const usBox = panel.querySelector('[data-ch-side="us"]');
+    usBox.innerHTML = `<h4 class="ch-form-title">${T('OUR FORM', '\u062d\u0627\u0644\u062a\u0646\u0627')}${us.strip ? `<span class="ch-strip">${us.strip}</span>` : ''}</h4>${us.html}`;
+
+    /* their side needs one look at their own fixture list */
+    const themBox = panel.querySelector('[data-ch-side="them"]');
+    let theirMatches = [];
+    try {
+      if (window.ReplayFixtures && window.ReplayFixtures.schedule) {
+        const pulled = await window.ReplayFixtures.schedule({ name: opponent, slug: opponentSlug });
+        theirMatches = (pulled && pulled.matches) || [];
+      }
+    } catch (err) { theirMatches = []; }
+    if (!openModal) return;
+    const them = formRows(theirMatches, opponent, opponentSlug, ownTeam && ownTeam.name, ownTeam && ownTeam.slug);
+    themBox.innerHTML = `<h4 class="ch-form-title">${T('THEIR FORM', '\u062d\u0627\u0644\u062a\u0647\u0645')}${them.strip ? `<span class="ch-strip">${them.strip}</span>` : ''}</h4>${them.html}`;
+    if (window.ReplayMotion) window.ReplayMotion.rise(themBox, 1);
   }
 
   function skeleton() {
@@ -209,7 +392,8 @@
       try { table = await fx.standings(slug); } catch (err) { table = null; }
     }
 
-    block.innerHTML = matchCard(next, team, club) + tableCard(table, club, team);
+    const crests = await crestIndex();
+    block.innerHTML = matchCard(next, team, club, crests) + tableCard(table, club, team, crests);
     block.dataset.done = '1';
     if (window.ReplayMotion) {
       const cards = block.querySelectorAll('.ch-card');
@@ -224,6 +408,25 @@
         const offset = mine.offsetTop - scroller.clientHeight / 2 + mine.clientHeight / 2;
         scroller.scrollTop = Math.max(0, offset);
       }
+    }
+
+    /* the card opens the form panel in place: no navigation, no page change */
+    const card = block.querySelector('[data-ch-next]');
+    if (card && next) {
+      const openPanel = () => openFormPanel({
+        opponent: card.querySelector('.ch-opponent span') ? card.querySelector('.ch-opponent span').textContent : '',
+        opponentSlug: String(next.homeSlug || next.home_slug || '').toLowerCase() === String((team && team.slug) || '').toLowerCase()
+          ? String(next.awaySlug || next.away_slug || '')
+          : String(next.homeSlug || next.home_slug || ''),
+        ownMatches: matches.concat(((data && data.matches) || []).filter(m => m && m.time && new Date(m.time).getTime() <= Date.now())),
+        ownTeam: team,
+        crests,
+        field: card,
+      });
+      card.addEventListener('click', openPanel);
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPanel(); }
+      });
     }
 
     /* one countdown, replaced rather than stacked on every repaint */
