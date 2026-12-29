@@ -455,17 +455,16 @@
           <label>Full name<input name="name" autocomplete="name" required/></label>
           <div class="auth-apply-wide dir-field">
             <div class="dir-pickers">
-              <label>Country<span class="dir-pick"><select data-dir-country disabled><option>Loading the list…</option></select><img data-dir-flag alt="" hidden/></span></label>
-              <label>League<span class="dir-pick"><select data-dir-league disabled><option>Pick a country first</option></select><img data-dir-logo alt="" hidden/></span></label>
+              <label>Country<span data-dir-country></span></label>
+              <label>League<span data-dir-league></span></label>
             </div>
             <label class="dir-club">Club
-              <input type="search" data-dir-search placeholder="Search a club by name" autocomplete="off" disabled/>
-              <ul class="dir-clubs" data-dir-clubs role="listbox" aria-label="Clubs"></ul>
+              <span data-dir-club></span>
               <input type="text" name="club" data-dir-value readonly required placeholder="Pick a club above"/>
             </label>
             <label class="dir-notlisted"><input type="checkbox" data-dir-notlisted/> My club is not listed — type its name</label>
           </div>
-          <label>Your role<select name="role">${APPLY_ROLES.map(r => `<option value="${r.id}">${r.label}</option>`).join('')}</select></label>
+          <label>Your role<span data-role-field data-role-items='${JSON.stringify(APPLY_ROLES.map(r => ({ value: r.id, label: r.label })))}'></span><input type="hidden" name="role" value="${APPLY_ROLES[0].id}"/></label>
           <label>Work email<input type="email" name="email" autocomplete="email" required/></label>
           <label>Password<input type="password" name="password" autocomplete="new-password" minlength="6" required/></label>
           <label class="auth-apply-wide">Why do you need access?<textarea name="reason" rows="3" required></textarea></label>

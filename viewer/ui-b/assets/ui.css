@@ -946,3 +946,35 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 /* the counted numbers stay on one line inside the flagged card */
 .auth-flag-body .c b{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.auth-ball{display:none}}
+
+/* the picker sheet: the RE:PLAY answer to a native select. The field looks like
+   the inputs around it; the sheet arrives from the bottom on the shared spring
+   and scrolls inside itself so the form never moves. */
+.pk-field-wrap{display:block}
+.pk-field{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pk-field:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.pk-field.is-disabled{opacity:.55;cursor:not-allowed}
+.pk-field-img{width:22px;height:22px;max-width:22px;max-height:22px;object-fit:contain;flex:0 0 auto;border-radius:3px}
+.pk-field-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.pk-field-text.is-placeholder{color:var(--muted)}
+.pk-field-caret{flex:0 0 auto;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor;opacity:.6}
+.pk-scrim{position:fixed;inset:0;background:rgba(11,18,38,.42);opacity:0;transition:opacity var(--motion-card-ms,320ms) ease;z-index:60}
+.pk-scrim.is-open{opacity:1}
+.pk-sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:78vh;display:flex;flex-direction:column;background:var(--card-solid,#fff);border-top:3px solid var(--yellow);border-radius:18px 18px 0 0;box-shadow:0 -18px 50px rgba(11,18,38,.28);transform:translate3d(0,100%,0);padding-bottom:env(safe-area-inset-bottom)}
+.pk-head{position:relative;display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.pk-grip{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:99px;background:var(--line);cursor:grab;touch-action:none}
+.pk-title{flex:1 1 auto;margin:0;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pk-close{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:transparent;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:inherit}
+.pk-search{padding:0 16px 8px}
+.pk-search input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--page);font:inherit;font-size:14px}
+.pk-list{list-style:none;margin:0;padding:0 8px 16px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pk-row{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;cursor:pointer}
+.pk-row+.pk-row{border-top:1px solid var(--line)}
+.pk-row:hover,.pk-row:focus-visible{background:rgba(11,18,38,.06);outline:none}
+.pk-row[aria-selected='true']{font-weight:800}
+.pk-row-img{width:22px;height:22px;max-width:22px;max-height:22px;object-fit:contain;flex:0 0 auto}
+.pk-row-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.pk-row-hint{flex:0 0 auto;font-size:12px;color:var(--muted)}
+.pk-empty{padding:16px 10px;color:var(--muted);font-size:14px}
+@media (min-width:900px){.pk-sheet{left:50%;right:auto;transform:translate3d(-50%,100%,0);width:520px;border-radius:18px 18px 0 0}.pk-sheet.pk-open-desktop{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion: reduce){.pk-scrim{transition:none}}
