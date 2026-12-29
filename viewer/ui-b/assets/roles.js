@@ -92,6 +92,15 @@
     return (i18n && i18n.lang === 'ar' && c.nameAr) ? c.nameAr : c.name;
   };
   const clubName = () => clubProper().toUpperCase();
+  /* the hero reads "<club> IS / IMPROVING" in English, and each language puts
+     that sentence together its own way: German and Turkish have no verb there,
+     French and Spanish do. So the verb is per language, not one shared "IS". */
+  const HERO_VERB = { en: 'IS', fr: 'EST EN', es: 'ESTÁ', pt: 'ESTÁ A', it: 'STA', de: '', tr: '', ar: '' };
+  const heroTitle = () => {
+    const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
+    const verb = HERO_VERB[lang];
+    return verb ? `${clubName()} ${verb}` : clubName();
+  };
   const isArabic = () => Boolean(window.ReplayI18n && window.ReplayI18n.lang === 'ar');
   const pick = (en, ar) => (isArabic() ? ar : en);
 
@@ -644,7 +653,7 @@
         home: renderPitchHome({
           id: 'club-home',
           eyebrow: 'CLUB · DASHBOARD',
-          title: pick(`${clubName()} IS`, ''),
+          title: pick(heroTitle(), ''),
           em: pick('IMPROVING', 'في تحسّن'),
           empty: noMatchData,
           stats: [

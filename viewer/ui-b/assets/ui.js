@@ -392,7 +392,8 @@
       return;
     }
     body.dataset.club = club.slug || club.id;
-    if (club.nameAr) body.dataset.clubAr = '1'; else delete body.dataset.clubAr;
+    const arabicView = Boolean(window.ReplayI18n && window.ReplayI18n.lang === 'ar');
+    if (arabicView && club.nameAr) body.dataset.clubAr = '1'; else delete body.dataset.clubAr;
     /* the club's own pattern, drawn from the kit: a club should read as itself
        before a single number is read. Kept as gradients so it costs no request. */
     const CLUB_PATTERNS = {
@@ -404,8 +405,8 @@
     const el = old || document.createElement('style');
     el.id = 'club-theme';
     el.textContent = [
-      `body[data-club].light{--nav-club-ink:${inkOn(club.primary)};--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifLight ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
-      `body[data-club].dark{--nav-club-ink:${inkOn(club.primaryDark)};--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify(club.nameAr || '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifDark ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
+      `body[data-club].light{--nav-club-ink:${inkOn(club.primary)};--red:${club.primary};--accent:${club.primary};--yellow:${club.accent};--green:${club.support};--club-ar:${JSON.stringify((window.ReplayI18n && window.ReplayI18n.lang === 'ar') ? (club.nameAr || '') : '')};--club-motif:${club.motifLight ? `url('${new URL(club.motifLight, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifLight ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
+      `body[data-club].dark{--nav-club-ink:${inkOn(club.primaryDark)};--red:${club.primaryDark};--accent:${club.primaryDark};--yellow:${club.accentDark};--green:${club.supportDark};--club-ar:${JSON.stringify((window.ReplayI18n && window.ReplayI18n.lang === 'ar') ? (club.nameAr || '') : '')};--club-motif:${club.motifDark ? `url('${new URL(club.motifDark, document.baseURI).href}')` : 'none'};--club-pattern:${pattern};--club-crest:${club.motifDark ? '""' : `'${(club.crest || '').replace(/'/g, '')}'`}}`,
     ].join('\n');
     if (!old) document.head.appendChild(el);
   }
@@ -542,7 +543,7 @@
     if (rolesApi && !mobile && !window.replayClub) {
       const ct = rolesApi.CLUB_THEMES[clubTheme] || rolesApi.CLUB_THEMES.default;
       const h1 = root('home').querySelector('.hero-title h1');
-      if (h1) h1.innerHTML = `${ct.headline}<br/><em>${ct.em}</em>`;
+      if (h1) h1.innerHTML = `${ct.headline} <br/><em>${ct.em}</em>`;
     }
     root('more').querySelector('[data-other-layout]').search = buildQuery();
     syncRoleButtons();
