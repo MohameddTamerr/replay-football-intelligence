@@ -50,12 +50,23 @@
     return groups.filter(g => Array.isArray(g.rows) && g.rows.length);
   }
 
-  function sameClub(row, club) {
-    if (!club) return false;
-    const slug = String(cell(row, 'slug') || '');
-    const name = String(cell(row, 'team') || '').trim().toLowerCase();
-    return (club.slug && slug === String(club.slug))
-      || (club.name && name === String(club.name).trim().toLowerCase());
+  /* the club row in Supabase says "Tottenham", the table says "Tottenham
+     Hotspur", and the fixture feed has its own slug: all three name the same
+     club, so the row is matched on slug, then on name, then on one name
+     containing the other */
+  const norm = value => String(value || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+  function sameClub(row, club, team) {
+    const rowSlug = String(cell(row, 'slug') || '').toLowerCase();
+    const rowName = norm(cell(row, 'team'));
+    const candidates = [club, team].filter(Boolean);
+    for (const candidate of candidates) {
+      const slug = String(candidate.slug || '').toLowerCase();
+      const name = norm(candidate.name);
+      if (slug && rowSlug && slug === rowSlug) return true;
+      if (name && rowName && name === rowName) return true;
+      if (name.length >= 5 && rowName && (rowName.includes(name) || name.includes(rowName))) return true;
+    }
+    return false;
   }
 
   function minutesTo(iso) {
@@ -108,7 +119,7 @@
     </article>`;
   }
 
-  function tableCard(table, club) {
+  function tableCard(table, club, team) {
     const groups = groupsOf(table);
     if (!groups.length) {
       return `<article class="ch-card ch-empty" data-ch-table>
@@ -118,9 +129,9 @@
       </article>`;
     }
     const rows = groups[0].rows;
-    const mine = rows.find(row => sameClub(row, club)) || null;
+    const mine = rows.find(row => sameClub(row, club, team)) || null;
     const body = rows.map(row => {
-      const ours = sameClub(row, club);
+      const ours = sameClub(row, club, team);
       return `<tr${ours ? ' class="is-club" data-ch-club-row' : ''}>
         <td>${esc(cell(row, 'pos'))}</td>
         <td class="ch-team">${esc(cell(row, 'team'))}</td>
@@ -198,7 +209,7 @@
       try { table = await fx.standings(slug); } catch (err) { table = null; }
     }
 
-    block.innerHTML = matchCard(next, team, club) + tableCard(table, club);
+    block.innerHTML = matchCard(next, team, club) + tableCard(table, club, team);
     block.dataset.done = '1';
     if (window.ReplayMotion) {
       const cards = block.querySelectorAll('.ch-card');
