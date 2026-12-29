@@ -978,3 +978,29 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 .pk-empty{padding:16px 10px;color:var(--muted);font-size:14px}
 @media (min-width:900px){.pk-sheet{left:50%;right:auto;transform:translate3d(-50%,100%,0);width:520px;border-radius:18px 18px 0 0}.pk-sheet.pk-open-desktop{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion: reduce){.pk-scrim{transition:none}}
+
+/* the coach's next match and league table, at the top of his home */
+.ch-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px;align-items:start}
+@media (max-width:900px){.ch-row{grid-template-columns:1fr}}
+.ch-card{position:relative;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;overflow:hidden}
+.ch-card::after{content:'';position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(11,18,38,.06),transparent 70%);pointer-events:none}
+.ch-tag{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ch-opponent{margin:0;font-size:26px;line-height:1.05;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.ch-where{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.ch-kick{margin:10px 0 0;font-size:14px;font-weight:600}
+.ch-count{margin:8px 0 0;display:inline-block;padding:5px 12px;border-radius:99px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em}
+.ch-sub{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.ch-empty h3{margin:0;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.ch-table-card{padding-bottom:8px}
+.ch-table-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ch-standing{display:flex;align-items:baseline;gap:4px;margin:0;white-space:nowrap}
+.ch-standing b{font-size:18px;font-weight:800}
+.ch-standing span{margin-right:8px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.ch-table-scroll{max-height:220px;overflow:auto;overscroll-behavior:contain;margin-top:8px}
+.ch-table{width:100%;font-size:13px}
+.ch-table th{position:sticky;top:0;background:var(--card);z-index:1;text-align:left;font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.ch-table td{padding:7px 6px;border-top:1px solid var(--line)}
+.ch-table .ch-team{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-table tr.is-club{background:rgba(11,18,38,.07);font-weight:800}
+.ch-table tr.is-club td:first-child{box-shadow:inset 3px 0 0 var(--yellow)}
+.ch-card.is-loading h3{opacity:.35}
