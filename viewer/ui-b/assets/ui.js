@@ -842,6 +842,12 @@
     go(activeRoute || 'home', 'replace');
   }
 
+  /* Settings replaces the language button in the bar; the old button is kept
+     hidden by the panel itself so the route that used it still works */
+  function mountSettings() {
+    if (window.ReplaySettings) window.ReplaySettings.mount();
+  }
+
   function mountLangToggle() {
     if (document.getElementById('lang-toggle')) return;
     const btn = document.createElement('button');
@@ -1110,6 +1116,7 @@
     const queryLang = new URLSearchParams(location.search).get('lang');
     if (queryLang && window.ReplayI18n) window.ReplayI18n.setLang(queryLang);
     mountLangToggle();
+    mountSettings();
     setupHome();
     setupAnalysis();
     updateTeamTotals();

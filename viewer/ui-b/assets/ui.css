@@ -1060,3 +1060,20 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 html,body{max-width:100%;overflow-x:hidden}
 .site-pages,#role-stage,.site-header,.ch-row,.ch-card,.ch-table-scroll{max-width:100%}
 .ch-table-scroll{overflow-x:hidden}
+
+/* Settings: the sheet the top bar opens, with the theme and the language */
+.settings-open{order:-1;margin-right:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;font:inherit;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:inherit;cursor:pointer;white-space:nowrap}
+.settings-open:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.st-scrim{position:fixed;inset:0;background:rgba(11,18,38,.42);opacity:0;transition:opacity var(--motion-card-ms,320ms) ease;z-index:80}
+.st-scrim.is-open{opacity:1}
+.st-sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(520px,100%);max-height:80vh;overflow:auto;z-index:81;background:var(--card-solid,#fff);border-top:3px solid var(--yellow);border-radius:18px 18px 0 0;box-shadow:0 -18px 50px rgba(11,18,38,.28);padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
+.st-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
+.st-grip{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:44px;height:4px;border-radius:99px;background:var(--line)}
+.st-title{margin:0;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.st-close{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;font:inherit;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:inherit;cursor:pointer}
+.st-body{display:grid;gap:16px;margin-top:14px}
+.st-label{margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.st-themes{display:flex;flex-wrap:wrap;gap:8px}
+.st-themes button{padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);font:inherit;font-size:13px;font-weight:600;color:inherit;cursor:pointer}
+.st-themes button[aria-pressed='true']{background:var(--navy);color:#fff;border-color:var(--navy)}
+[dir='rtl'] .settings-open{margin-right:0;margin-left:8px}

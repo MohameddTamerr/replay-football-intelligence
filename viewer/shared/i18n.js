@@ -502,6 +502,19 @@
     Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو',
     Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' };
 
+  /* every language lives in this map; Arabic is the one that was here first and
+     keeps its word-level patterns, the rest are phrase dictionaries registered
+     by shared/i18n-langs.js */
+  const DICTS = { ar: AR };
+  const RTL = { ar: true };
+  const META = { en: { name: 'English', english: 'English', flag: 'gb-eng' }, ar: { name: 'العربية', english: 'Arabic', flag: 'eg' } };
+
+  function addDict(code, dict, meta) {
+    if (!code || code === 'en') return;
+    DICTS[code] = Object.assign(DICTS[code] || {}, dict || {});
+    if (meta) META[code] = Object.assign(META[code] || {}, meta);
+  }
+
   let lang = 'en';
 
   const SHELL_NAMES = ['NILE FC', 'Nile FC'];
@@ -512,8 +525,15 @@
   const isolate = (s) => s.replace(BIDI, (m) => `\u2066${m}\u2069`);
 
   function translate(raw) {
-    if (lang !== 'ar') return raw;
-    return isolate(translateWords(raw));
+    if (lang === 'en') return raw;
+    if (lang === 'ar') return isolate(translateWords(raw));
+    const D = DICTS[lang];
+    if (!D) return raw;
+    const key = String(raw || '').trim();
+    if (!key) return raw;
+    const hit = D[key] || D[key.toUpperCase()] || D[key.toLowerCase()];
+    if (!hit) return raw;
+    return raw.replace(key, hit);
   }
 
   function translateWords(raw) {
@@ -555,7 +575,7 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const n of nodes) {
       if (n.__en === undefined) n.__en = n.nodeValue;
-      n.nodeValue = lang === 'ar' ? translate(n.__en) : n.__en;
+      n.nodeValue = lang === 'en' ? n.__en : translate(n.__en);
     }
     host.querySelectorAll('[placeholder],[title],[aria-label]').forEach((el) => {
       ATTRS.forEach((a) => {
@@ -564,7 +584,7 @@
         let store = ATTR_EN.get(el);
         if (!store) { store = {}; ATTR_EN.set(el, store); }
         if (store[a] === undefined) store[a] = v;
-        el.setAttribute(a, lang === 'ar' ? translate(store[a]) : store[a]);
+        el.setAttribute(a, lang === 'en' ? store[a] : translate(store[a]));
       });
     });
   }
@@ -578,7 +598,7 @@
     if (watching || typeof MutationObserver === 'undefined') return;
     watching = true;
     const observer = new MutationObserver(records => {
-      if (lang !== 'ar') return;
+      if (lang === 'en') return;
       if (!records.some(record => record.addedNodes.length || record.type === 'childList')) return;
       cancelAnimationFrame(queued);
       queued = requestAnimationFrame(() => { try { apply(document.body); } catch { /* next render */ } });
@@ -587,9 +607,9 @@
   }
 
   function setLang(next, keep) {
-    lang = next === 'ar' ? 'ar' : 'en';
+    lang = (next && (next === 'en' || DICTS[next])) ? next : 'en';
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
     document.body.dataset.lang = lang;
     if (!keep) { try { localStorage.setItem('replay.lang', lang); } catch { /* this visit */ } }
     try { apply(document.body); } catch (err) { if (window.console) console.warn('i18n apply', err); }
@@ -598,18 +618,25 @@
   }
 
   function stored() {
-    try { return localStorage.getItem('replay.lang') === 'ar' ? 'ar' : 'en'; } catch { return 'en'; }
+    try {
+      const saved = localStorage.getItem('replay.lang');
+      return saved && (saved === 'en' || DICTS[saved]) ? saved : 'en';
+    } catch { return 'en'; }
   }
 
   window.ReplayI18n = {
     get lang() { return lang; },
+    get langs() { return Object.keys(DICTS).concat('en').filter((c, i, all) => all.indexOf(c) === i); },
+    get meta() { return META; },
+    addDict, has: code => Boolean(code === 'en' || DICTS[code]),
     setLang, apply, translate, watch,
     toggle: () => setLang(lang === 'ar' ? 'en' : 'ar'),
     name: (latin, arabic) => (lang === 'ar' ? (arabic || latin) : latin),
   };
 
-  if (stored() === 'ar') {
-    const start = () => setLang('ar', true);
+  const boot = stored();
+  if (boot !== 'en') {
+    const start = () => setLang(boot, true);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
   }
