@@ -188,7 +188,7 @@
       const ours = sameClub(row, club, team);
       return `<tr${ours ? ' class="is-club" data-ch-club-row' : ''}>
         <td>${esc(cell(row, 'pos'))}</td>
-        <td class="ch-team">${crestTag(crests, cell(row, 'team'))}<span>${esc(cell(row, 'team'))}</span></td>
+        <td class="ch-team"><span class="ch-cell">${crestTag(crests, cell(row, 'team'))}<span class="ch-name">${esc(cell(row, 'team'))}</span></span></td>
         <td>${esc(cell(row, 'p'))}</td>
         <td>${esc(cell(row, 'gd'))}</td>
         <td><b>${esc(cell(row, 'pts'))}</b></td>
@@ -201,6 +201,7 @@
       </div>
       <div class="ch-table-scroll">
         <table class="table ch-table">
+          <colgroup><col class="c-pos"><col class="c-team"><col class="c-p"><col class="c-gd"><col class="c-pts"></colgroup>
           <thead><tr><th>#</th><th>${T('Team', '\u0627\u0644\u0641\u0631\u064a\u0642')}</th><th>P</th><th>GD</th><th>Pts</th></tr></thead>
           <tbody>${body}</tbody>
         </table>
