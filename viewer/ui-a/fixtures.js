@@ -102,15 +102,58 @@
     return `<div class="fx-lineups">${side(home, home?.name || 'Home')}${side(away, away?.name || 'Away')}</div>`;
   }
 
-  function standingsTable(rows) {
-    const list = (rows || []).slice(0, 12);
-    if (!list.length) return '<p class="fine">SportScore has no table for this competition.</p>';
-    return `<table class="table fx-table"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
-      <tbody>${list.map(row => `<tr><td>${esc(row.position ?? row.rank ?? '')}</td>
-        <td>${crest(row.logo, row.name)}${esc(row.name || row.team || '')}</td>
-        <td>${esc(row.played ?? row.games ?? '')}</td><td>${esc(row.won ?? row.wins ?? '')}</td>
-        <td>${esc(row.drawn ?? row.draws ?? '')}</td><td>${esc(row.lost ?? row.losses ?? '')}</td>
-        <td><b>${esc(row.points ?? '')}</b></td></tr>`).join('')}</tbody></table>`;
+  /* SportScore answers a competition with tables[] - one per group - and each
+     table holds rows[]: pos, team, team_logo, team_slug, p, w, d, l, gf, ga, gd,
+     pts. Those are the names read here. The older spellings stay as fallbacks so
+     a table cached by an earlier build cannot come back blank. */
+  const ROW_FIELDS = {
+    pos: ['pos', 'position', 'rank'],
+    team: ['team', 'name'],
+    logo: ['team_logo', 'logo'],
+    slug: ['team_slug', 'slug'],
+    p: ['p', 'played', 'games'],
+    w: ['w', 'won', 'wins'],
+    d: ['d', 'drawn', 'draws'],
+    l: ['l', 'lost', 'losses'],
+    gd: ['gd', 'goal_difference'],
+    pts: ['pts', 'points'],
+  };
+
+  function cell(row, field) {
+    for (const key of ROW_FIELDS[field]) {
+      const value = row[key];
+      if (value !== null && value !== undefined && value !== '') return value;
+    }
+    return '';
+  }
+
+  /* every group that actually carries rows, so a cup with two groups shows both
+     instead of silently dropping the second one */
+  function standingsGroups(table) {
+    if (!table) return [];
+    const groups = Array.isArray(table.tables)
+      ? table.tables.map(entry => ({ group: (entry && entry.group) || '', rows: (entry && Array.isArray(entry.rows)) ? entry.rows : [] }))
+      : [{ group: '', rows: table.standings || table.table || table.rows }];
+    return groups.filter(entry => Array.isArray(entry.rows) && entry.rows.length);
+  }
+
+  function standingsTable(table) {
+    const groups = standingsGroups(table);
+    if (!groups.length) return '<p class="fine">SportScore has no table for this competition.</p>';
+    const club = window.replayClub || null;
+    const ours = row => Boolean(club) && (
+      (club.slug && String(cell(row, 'slug')) === String(club.slug))
+      || (club.name && String(cell(row, 'team')).trim().toLowerCase() === String(club.name).trim().toLowerCase()));
+    const competition = (table && table.competition) || '';
+    return groups.map(entry => `${groups.length > 1 && entry.group ? `<h4 class="fx-group">${esc(entry.group)}</h4>` : ''}
+      <table class="table fx-table"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
+      <tbody>${entry.rows.map(row => `<tr${ours(row) ? ' class="is-club"' : ''}>
+        <td>${esc(cell(row, 'pos'))}</td>
+        <td>${crest(cell(row, 'logo'), cell(row, 'team'))}${esc(cell(row, 'team'))}</td>
+        <td>${esc(cell(row, 'p'))}</td><td>${esc(cell(row, 'w'))}</td>
+        <td>${esc(cell(row, 'd'))}</td><td>${esc(cell(row, 'l'))}</td>
+        <td>${esc(cell(row, 'gd'))}</td><td><b>${esc(cell(row, 'pts'))}</b></td></tr>`).join('')}</tbody></table>`).join('')
+      + (competition ? `<p class="fine">${esc(competition)}</p>` : '');
   }
 
   function h2hList(meetings) {
@@ -138,7 +181,6 @@
         fixtures.standings(match.competitionSlug || (match.competition || '').toLowerCase().replace(/\s+/g, '-')),
         fixtures.headToHead(match.homeSlug, match.awaySlug),
       ]);
-      const rows = (table && (table.standings || table.table || table.rows)) || [];
       const meetings = (h2h && (h2h.matches || h2h.meetings || h2h.results)) || [];
       dialog.innerHTML = `<div class="fx-view-head">
           <div><p class="eyebrow">${esc(match.competition || 'Match')}${match.round ? ` · ${esc(match.round)}` : ''}</p>
@@ -147,7 +189,7 @@
           <button type="button" class="btn ghost" data-fx-close>Close</button></div>
         <div class="fx-view-grid">
           <section><h3>Line-up</h3>${lineupTable(match.lineups)}</section>
-          <section><h3>Table</h3>${standingsTable(rows)}</section>
+          <section><h3>Table</h3>${standingsTable(table)}</section>
           <section><h3>Head to head</h3>${h2hList(meetings)}</section>
         </div>`;
       dialog.querySelector('[data-fx-close]').addEventListener('click', () => dialog.close());
@@ -169,5 +211,5 @@
     return () => host.removeEventListener('click', onClick);
   }
 
-  window.ReplayUiAFixtures = { paint, openMatch, schedule };
+  window.ReplayUiAFixtures = { paint, openMatch, schedule, standingsGroups, standingsTable };
 })();

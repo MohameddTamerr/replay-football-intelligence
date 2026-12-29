@@ -1,0 +1,29 @@
+{
+  "get": "coachs",
+  "parameters": { "team": "47" },
+  "errors": [],
+  "results": 2,
+  "paging": { "current": 1, "total": 1 },
+  "response": [
+    {
+      "id": 9001,
+      "name": "Anton Berg",
+      "firstname": "Anton",
+      "lastname": "Berg",
+      "photo": "https://media.api-sports.io/football/coachs/9001.png",
+      "career": [
+        { "team": { "id": 47, "name": "Tottenham", "logo": "" }, "start": "2021-07-01", "end": "2025-06-30" }
+      ]
+    },
+    {
+      "id": 9002,
+      "name": "Victor Hale",
+      "firstname": "Victor",
+      "lastname": "Hale",
+      "photo": "https://media.api-sports.io/football/coachs/9002.png",
+      "career": [
+        { "team": { "id": 47, "name": "Tottenham", "logo": "" }, "start": "2025-07-01", "end": null }
+      ]
+    }
+  ]
+}

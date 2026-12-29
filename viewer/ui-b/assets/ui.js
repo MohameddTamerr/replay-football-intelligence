@@ -458,7 +458,11 @@
         ? `Signed in as ${sessionUser.name} · ${sessionUser.email} · ${sessionUser.role}`
         : 'Signed out';
     }
-    if (isAuth) return;
+    if (isAuth) {
+      /* signing out drops the coach's name and face with the session */
+      if (window.ReplayCoachIdentity) window.ReplayCoachIdentity.syncHeader({ role: 'login' });
+      return;
+    }
     const cfg = rolesApi.ROLES[role];
     const avatarEl = document.querySelector('.site-header .avatar');
     if (avatarEl) avatarEl.textContent = cfg.badge;
@@ -473,6 +477,11 @@
         const requests = navEl.querySelector('[data-page="applications"]');
         if (requests) requests.insertAdjacentHTML('beforeend', `<i class="nav-badge">${store.pendingCount()}</i>`);
       }
+    }
+    /* the coach workspace greets its coach by name, with his photo where
+       API-Football has one: painted from cache first, refreshed in the background */
+    if (window.ReplayCoachIdentity) {
+      window.ReplayCoachIdentity.syncHeader({ role, club: window.replayClub || null });
     }
   }
 
@@ -545,6 +554,11 @@
       renderNavForRole();
       for (const screen of screens) screen.hidden = screen !== roleStage;
       roleStage.innerHTML = rolesApi.renderAuthScreen(authScreen);
+      /* the account request's country -> league -> club list is data, mounted
+         here so the desktop and the phone shell both get it */
+      if (window.ReplayClubDirectory) window.ReplayClubDirectory.mount(roleStage);
+      /* the pitch beside the request form plays a short loop of the idea itself */
+      if (window.ReplayAuthPitch) window.ReplayAuthPitch.mount(roleStage);
       const wanted = `${buildQuery()}#${authScreen}`;
       if (location.search + location.hash !== wanted) history[`${update}State`](null, '', location.pathname + wanted);
       window.dispatchEvent(new CustomEvent('replay-ui-route', { detail: 'login' }));

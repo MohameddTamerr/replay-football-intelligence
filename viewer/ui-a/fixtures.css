@@ -28,7 +28,7 @@
 .fx-score { font-size: 15px; letter-spacing: .04em; }
 
 .fx-view { width: min(1100px, 94vw); max-height: 88vh; overflow: auto; padding: 0; border: 1px solid var(--line);
-  border-radius: 18px; background: var(--panel); color: var(--text); }
+  border-radius: 18px; background: var(--card-solid); color: var(--text); }
 .fx-view::backdrop { background: rgba(4, 10, 18, .66); }
 .fx-view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px 12px; }
 .fx-view-head h2 { font-size: 24px; margin: 4px 0; }
@@ -39,6 +39,9 @@
 .fx-num, .fx-pos { color: var(--muted); font-variant-numeric: tabular-nums; }
 .fx-table td, .fx-table th { white-space: nowrap; }
 .fx-table .fx-crest { width: 18px; height: 18px; margin-inline-end: 6px; vertical-align: middle; }
+/* the signed-in club's own row, so a coach finds it in twenty lines */
+.fx-table tr.is-club td { background: color-mix(in srgb, var(--accent, #FFD200) 14%, transparent); font-weight: 700; }
+.fx-group { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 10px 0 6px; }
 .fx-h2h { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
 .fx-h2h li { display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
 .fx-h2h li span:first-child, .fx-h2h li span:last-child { color: var(--muted); font-size: 12px; }
