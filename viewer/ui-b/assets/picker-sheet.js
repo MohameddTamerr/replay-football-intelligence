@@ -52,6 +52,7 @@
     let items = [];
     let onPick = null;
     let lastFocus = null;
+    let parkedBelow = [];
 
     function build() {
       scrim = el('div', 'pk-scrim');
@@ -153,12 +154,37 @@
         panelNow.remove();
         scrimNow.remove();
         panelNow.style.transform = '';
+        unpark(parkedBelow);
+        parkedBelow = [];
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       };
       const m = motion();
       if (m) m.sheetOut(panelNow).addEventListener('finish', finish, { once: true });
       else finish();
       scrimNow.classList.remove('is-open');
+    }
+
+    /* only one sheet may be on screen: a picker opened from inside another sheet
+       (the language list inside Settings, a club list inside a form) parks the
+       one below it and brings it back when it closes, so the stack reads as one
+       level deeper and one level back instead of two sheets and two scrims */
+    function parkBelow() {
+      const parked = [];
+      document.querySelectorAll('.st-sheet, .ch-modal, .st-scrim, .ch-scrim').forEach(node => {
+        if (node.hidden) return;
+        node.dataset.parked = '1';
+        node.hidden = true;
+        parked.push(node);
+      });
+      return parked;
+    }
+
+    function unpark(parked) {
+      (parked || []).forEach(node => {
+        if (!node.isConnected) return;
+        node.hidden = false;
+        delete node.dataset.parked;
+      });
     }
 
     return function open(options) {
@@ -170,6 +196,7 @@
       searchWrap.hidden = !options.searchable;
       searchInput.value = '';
       lastFocus = options.field || document.activeElement;
+      parkedBelow = parkBelow();
       paint();
       document.body.append(scrim, panel);
       scrim.classList.add('is-open');
