@@ -1004,3 +1004,44 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 .ch-table tr.is-club{background:rgba(11,18,38,.07);font-weight:800}
 .ch-table tr.is-club td:first-child{box-shadow:inset 3px 0 0 var(--yellow)}
 .ch-card.is-loading h3{opacity:.35}
+
+/* club crests beside the names: sharp at any size, and a monogram tile in the
+   club colours when the list has no badge for that club */
+.ch-crest{width:18px;height:18px;max-width:18px;max-height:18px;object-fit:contain;flex:0 0 auto;display:inline-block;vertical-align:middle;margin-right:8px;image-rendering:auto}
+.ch-crest.is-lg{width:30px;height:30px;max-width:30px;max-height:30px;margin-right:10px;vertical-align:-6px}
+.ch-mono{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;margin-right:8px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.02em;vertical-align:middle}
+.ch-opponent{display:flex;align-items:center;gap:0}
+.ch-opponent .ch-mono{width:30px;height:30px;border-radius:6px;font-size:12px;margin-right:10px}
+.ch-table .ch-team{display:flex;align-items:center;min-width:0}
+.ch-table .ch-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:520px){.ch-crest{width:16px;height:16px;max-width:16px;max-height:16px;margin-right:6px}.ch-table td{padding:6px 4px;font-size:12px}}
+
+/* the form panel: opens over the coach home, never a new page */
+.ch-clickable{cursor:pointer}
+.ch-clickable:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.ch-more{margin:12px 0 0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ch-scrim{position:fixed;inset:0;background:rgba(11,18,38,.42);opacity:0;transition:opacity var(--motion-card-ms,320ms) ease;z-index:70}
+.ch-scrim.is-open{opacity:1}
+.ch-modal{position:fixed;left:0;right:0;margin:0 auto;bottom:0;width:min(720px,100%);max-height:82vh;overflow:auto;z-index:71;background:var(--card-solid,#fff);border-top:3px solid var(--yellow);border-radius:18px 18px 0 0;box-shadow:0 -18px 50px rgba(11,18,38,.3);padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.ch-modal{width:min(760px,92vw);bottom:auto;top:50%;border-radius:18px;margin-top:-220px}}
+.ch-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ch-modal-title{display:flex;align-items:center;margin:0;font-size:22px;font-weight:800;text-transform:uppercase}
+.ch-close{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;font:inherit;font-size:11px;font-weight:800;letter-spacing:.06em;cursor:pointer;color:inherit}
+.ch-modal-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+@media (max-width:760px){.ch-modal-body{grid-template-columns:1fr}}
+.ch-form-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ch-strip{display:inline-flex;gap:4px}
+.ch-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--line)}
+.ch-dot.is-w{background:#1F7A4B}.ch-dot.is-d{background:#B08A1E}.ch-dot.is-l{background:#8C1D2E}
+.ch-form-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ch-form-row{display:grid;grid-template-columns:20px 52px 1fr auto auto auto;align-items:center;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}
+.ch-form-row.is-h2h{border-color:var(--yellow);box-shadow:inset 3px 0 0 var(--yellow)}
+.ch-form-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;color:#fff;font-size:10px;font-weight:800}
+.ch-form-badge.is-w{background:#1F7A4B}.ch-form-badge.is-d{background:#B08A1E}.ch-form-badge.is-l{background:#8C1D2E}.ch-form-badge.is-n{background:var(--muted)}
+.ch-form-date{color:var(--muted)}
+.ch-form-rival{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ch-form-rival em{font-style:normal;font-weight:800;color:var(--red);font-size:10px;letter-spacing:.04em}
+.ch-form-comp{color:var(--muted);font-size:11px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-form-ha{font-weight:800;font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.ch-form-score{font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.ch-form-row{grid-template-columns:18px 44px 1fr auto;font-size:11px}.ch-form-comp{display:none}.ch-form-ha{display:none}}
