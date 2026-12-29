@@ -416,6 +416,11 @@
      the Arabic name stayed on a German or Turkish screen */
   window.addEventListener('replay-lang', () => {
     if (window.replayClub) { try { syncClubTheme(); } catch (err) { /* keep the page */ } }
+    /* most of a screen's text is put together once, when it is built: the hero,
+       the stat labels, the clip strip. Changing the language has to rebuild the
+       screen, otherwise those lines stay in the language they were built in and
+       one page ends up in two languages */
+    try { go(activeRoute || 'home', 'replace'); } catch (err) { /* keep the page */ }
   });
 
   function syncClubTheme() {

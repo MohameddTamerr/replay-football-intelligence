@@ -103,6 +103,17 @@
   };
   const isArabic = () => Boolean(window.ReplayI18n && window.ReplayI18n.lang === 'ar');
   const pick = (en, ar) => (isArabic() ? ar : en);
+  /* a trend line is a number plus a phrase, so it cannot live in a word list:
+     the phrase is per language and the number stays as written */
+  const VS_LAST_WEEK = {
+    en: 'vs last week', ar: 'مقارنة بالأسبوع الماضي', fr: 'vs la semaine dernière',
+    es: 'vs la semana pasada', pt: 'vs a semana passada', de: 'ggü. Vorwoche',
+    it: 'vs settimana scorsa', tr: 'geçen haftaya göre',
+  };
+  const trend = (delta) => {
+    const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
+    return `${delta} ${VS_LAST_WEEK[lang] || VS_LAST_WEEK.en}`;
+  };
 
   function sparkBars(values, cls = '') {
     /* the bar carries its own value so a pointer, a finger or the keyboard can
@@ -675,7 +686,7 @@
           ],
           trendLabel: 'MISTAKES FOUND',
           trendValue: noMatchData ? '' : '342',
-          trendDelta: noMatchData ? emptyPanels.delta : '+18% vs last week',
+          trendDelta: noMatchData ? emptyPanels.delta : trend('+18%'),
           trendSub: noMatchData ? '' : undefined,
           feed: noMatchData ? [emptyPanels.feed] : [
             { title: 'Wrong pass chosen', sub: '#10 · First team', tag: '32:36', tc: 'red', color: 'red' },
@@ -787,7 +798,7 @@
         ],
         trendLabel: 'MISTAKES THIS WEEK',
         trendValue: '27',
-        trendDelta: '-14% vs last week',
+        trendDelta: trend('-14%'),
         feed: [
           { title: 'Wrong pass chosen', sub: 'Omar #10 · 32:36', tag: 'SEND', tc: 'red', color: 'red' },
           { title: 'Late press', sub: 'Karim #6 · 28:12', tag: 'SEND', tc: 'yellow' },
