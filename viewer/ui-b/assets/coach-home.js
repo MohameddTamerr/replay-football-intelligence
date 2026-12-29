@@ -336,6 +336,7 @@
     const them = formRows(theirMatches, opponent, opponentSlug, ownTeam && ownTeam.name, ownTeam && ownTeam.slug);
     themBox.innerHTML = `<h4 class="ch-form-title">${T('THEIR FORM', '\u062d\u0627\u0644\u062a\u0647\u0645')}${them.strip ? `<span class="ch-strip">${them.strip}</span>` : ''}</h4>${them.html}`;
     if (window.ReplayMotion) window.ReplayMotion.rise(themBox, 1);
+    if (window.ReplayI18n && window.ReplayI18n.apply) window.ReplayI18n.apply(panel);
   }
 
   function skeleton() {
@@ -396,6 +397,9 @@
     const crests = await crestIndex();
     block.innerHTML = matchCard(next, team, club, crests) + tableCard(table, club, team, crests);
     block.dataset.done = '1';
+    /* the card prints the page's own English: translate it in place, so the
+       chosen language reaches content that arrives after the page settled */
+    if (window.ReplayI18n && window.ReplayI18n.apply) window.ReplayI18n.apply(block);
     if (window.ReplayMotion) {
       const cards = block.querySelectorAll('.ch-card');
       cards.forEach((card, index) => window.ReplayMotion.rise(card, index));
