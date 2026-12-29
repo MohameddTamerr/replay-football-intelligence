@@ -447,9 +447,12 @@ body[data-layout='mobile'] .workspace-page{margin-top:14px}
   .site-header .logo{width:96px}
   .site-header .role-select{max-width:112px;font-size:11px}
   .site-header .right{gap:6px;min-width:0;flex-wrap:nowrap}
-  .site-header .settings-open{padding:6px 10px;font-size:10px;letter-spacing:.04em}
+  /* the pill and the avatar keep their size; the role select gives way, so the
+     avatar circle is never squashed or pushed past the edge in a long language */
+  .site-header .settings-open{flex:0 0 auto;padding:6px 10px;font-size:10px;letter-spacing:.04em}
   .site-header .live{display:none}
-  .site-header .avatar{width:30px;height:30px;font-size:11px}
+  .site-header .avatar{flex:0 0 30px;width:30px;height:30px;font-size:11px}
+  .site-header .role-select{flex:1 1 auto;min-width:0}
 }
 @media(max-width:800px){
   #web-teams .detail .open{height:40px;width:150px}
