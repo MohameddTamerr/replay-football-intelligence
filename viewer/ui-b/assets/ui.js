@@ -603,6 +603,8 @@
       fitRoleStage();
       /* the fixture strip fills itself in the background; the screen is already usable */
       if (window.ReplayFixtures) window.ReplayFixtures.hydrate(roleStage);
+      /* the coach opens on his next match and his league table, above the rest */
+      if (window.ReplayCoachHome) window.ReplayCoachHome.mount(roleStage, role, route);
     } else {
       for (const screen of screens) screen.hidden = screen !== root(route);
     }
