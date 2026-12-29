@@ -605,6 +605,9 @@
       if (window.ReplayFixtures) window.ReplayFixtures.hydrate(roleStage);
       /* the coach opens on his next match and his league table, above the rest */
       if (window.ReplayCoachHome) window.ReplayCoachHome.mount(roleStage, role, route);
+      /* every screen change lands on the shared spring, so a route or tab switch
+         feels like the sheets and the cards rather than a hard cut */
+      if (window.ReplayMotion) window.ReplayMotion.screen(roleStage);
     } else {
       for (const screen of screens) screen.hidden = screen !== root(route);
     }
