@@ -14,6 +14,11 @@
     club: { email: 'club@nilefc.com', password: 'replay123' },
   };
 
+  /* the public half of the project, for the other modules that talk to it: the
+     coach greeting calls the project's own coach function, which holds the
+     API-Football key as a secret. Both values here are public already. */
+  window.ReplaySupabase = { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY };
+
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
   });
