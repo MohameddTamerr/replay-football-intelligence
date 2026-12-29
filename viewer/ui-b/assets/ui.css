@@ -997,7 +997,17 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 .ch-standing b{font-size:18px;font-weight:800}
 .ch-standing span{margin-right:8px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
 .ch-table-scroll{max-height:220px;overflow:auto;overscroll-behavior:contain;margin-top:8px}
-.ch-table{width:100%;font-size:13px}
+.ch-table{width:100%;font-size:13px;table-layout:fixed;border-collapse:collapse}
+/* the team cell stays a table cell: turning it into a flex box collapses the
+   column and leaves the blank band he saw on his phone. The flex lives on the
+   span inside it instead. */
+.ch-table col.c-pos{width:30px}
+.ch-table col.c-team{width:auto}
+.ch-table col.c-p{width:30px}
+.ch-table col.c-gd{width:38px}
+.ch-table col.c-pts{width:42px}
+.ch-cell{display:flex;align-items:center;min-width:0}
+.ch-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch-table th{position:sticky;top:0;background:var(--card);z-index:1;text-align:left;font-size:10px;letter-spacing:.08em;color:var(--muted)}
 .ch-table td{padding:7px 6px;border-top:1px solid var(--line)}
 .ch-table .ch-team{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1012,9 +1022,9 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 .ch-mono{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;margin-right:8px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.02em;vertical-align:middle}
 .ch-opponent{display:flex;align-items:center;gap:0}
 .ch-opponent .ch-mono{width:30px;height:30px;border-radius:6px;font-size:12px;margin-right:10px}
-.ch-table .ch-team{display:flex;align-items:center;min-width:0}
-.ch-table .ch-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:520px){.ch-crest{width:16px;height:16px;max-width:16px;max-height:16px;margin-right:6px}.ch-table td{padding:6px 4px;font-size:12px}}
+.ch-table .ch-team{padding-right:4px}
+@media (max-width:520px){.ch-crest{width:16px;height:16px;max-width:16px;max-height:16px;margin-right:6px}.ch-table td{padding:6px 3px;font-size:12px}.ch-table th{font-size:9px}.ch-table col.c-pos{width:24px}.ch-table col.c-p{width:0}}
+@media (max-width:520px){.ch-table th:nth-child(3),.ch-table td:nth-child(3){display:none}}
 
 /* the form panel: opens over the coach home, never a new page */
 .ch-clickable{cursor:pointer}
