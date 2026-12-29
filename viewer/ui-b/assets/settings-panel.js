@@ -157,10 +157,17 @@
      kept but hidden so nothing that looks it up breaks */
   function mount() {
     if (document.getElementById('settings-open')) return;
-    const host = document.querySelector('.site-header .right') || document.querySelector('.mtop');
-    if (!host) return;
     const old = document.getElementById('lang-toggle');
     if (old) old.hidden = true;
+    /* the bar's own nav is the row that actually lays out on every shell, so
+       Settings sits in it like the other items instead of in a zero-width slot */
+    /* the header's right cluster is where the language button lived and the only
+       slot that is laid out once a workspace is open; the nav and the mobile top
+       bar are the fallbacks for the shells that hide that cluster */
+    const host = document.querySelector('.site-header .right')
+      || document.querySelector('.mtop')
+      || document.querySelector('.site-header');
+    if (!host) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.id = 'settings-open';
@@ -169,7 +176,7 @@
     button.textContent = T('SETTINGS', '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a');
     button.addEventListener('click', open);
     if (old && old.parentElement === host) host.insertBefore(button, old);
-    else host.insertBefore(button, host.firstChild);
+    else host.prepend(button);
     window.addEventListener('replay-lang', () => {
       button.textContent = T('SETTINGS', '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a');
     });
