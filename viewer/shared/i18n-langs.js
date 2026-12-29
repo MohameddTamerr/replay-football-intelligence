@@ -914,3 +914,15 @@
   i18n.addDict('it', { 'pass chosen': 'passaggio scelto', 'best option': 'opzione migliore', 'ready to send': 'pronto a inviare' });
   i18n.addDict('tr', { 'pass chosen': 'seçilen pas', 'best option': 'en iyi seçenek', 'ready to send': 'göndermeye hazır' });
 })();
+
+  /* the role list's one label that had no translation */
+  (function () {
+    const i18n = window.ReplayI18n;
+    if (!i18n || !i18n.addDict) return;
+    i18n.addDict('fr', { 'Analyst': 'Analyste' });
+    i18n.addDict('es', { 'Analyst': 'Analista' });
+    i18n.addDict('pt', { 'Analyst': 'Analista' });
+    i18n.addDict('de', { 'Analyst': 'Analyst' });
+    i18n.addDict('it', { 'Analyst': 'Analista' });
+    i18n.addDict('tr', { 'Analyst': 'Analist' });
+  })();
