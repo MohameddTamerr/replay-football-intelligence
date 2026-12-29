@@ -421,10 +421,10 @@ body{min-height:100dvh;display:flex;flex-direction:column;--site-gutter:clamp(16
 #web-analysis .finding .n{width:clamp(25px,3.6vw,54px)}
 #web-analysis .finding b{margin-left:auto;padding-left:8px}
 
-body[data-layout='mobile'] .site-header{padding-inline:16px}
+body[data-layout='mobile'] .site-header{padding-inline:16px;position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:30}
 body[data-layout='mobile'] .site-pages .stage{display:flex;flex-direction:column}
 body[data-layout='mobile'] .mbody{position:static;width:auto;height:auto;flex:1;overflow:visible;padding:20px 16px calc(66px + env(safe-area-inset-bottom, 0px))}
-body[data-layout='mobile'] .mtabs{position:sticky;left:0;top:auto;bottom:0;width:100%;flex:none;z-index:20}
+body[data-layout='mobile'] .mtabs{position:sticky;left:0;top:auto;bottom:0;width:100%;flex:none;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
 body[data-layout='mobile'] .workspace-page{margin-top:14px}
 .chart[data-has-selection] .day-bar[aria-pressed='false']::before,.minchart[data-has-selection] .bucket[aria-pressed='false'] i{opacity:.34}
 .chart .day-bar::before,.minchart .bucket i{transition:opacity .15s ease}
@@ -441,10 +441,15 @@ body[data-layout='mobile'] .workspace-page{margin-top:14px}
   .site-header .role-select{max-width:150px}
 }
 @media(max-width:480px){
-  /* phone header: logo, role select and the live/avatar cluster on one line, nothing off-screen */
-  .site-header .logo{width:104px}
-  .site-header .role-select{max-width:136px}
-  .site-header .right{gap:8px}
+  /* phone header: logo, settings, role select and the avatar cluster on one line,
+     nothing off-screen. German and Turkish words are long, so the pill and the
+     select give way before the row does. */
+  .site-header .logo{width:96px}
+  .site-header .role-select{max-width:112px;font-size:11px}
+  .site-header .right{gap:6px;min-width:0;flex-wrap:nowrap}
+  .site-header .settings-open{padding:6px 10px;font-size:10px;letter-spacing:.04em}
+  .site-header .live{display:none}
+  .site-header .avatar{width:30px;height:30px;font-size:11px}
 }
 @media(max-width:800px){
   #web-teams .detail .open{height:40px;width:150px}
@@ -1057,7 +1062,7 @@ html[data-uitext="small"] .site-header.wnav .right { font-size: 9px; }
 @media (max-width:520px){.ch-form-row{grid-template-columns:18px 44px 1fr auto;font-size:11px}.ch-form-comp{display:none}.ch-form-ha{display:none}}
 /* a hard guard: no child may widen the page past the screen, so a phone cannot
    end up cropped even when something inside is wider than it should be */
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 .site-pages,#role-stage,.site-header,.ch-row,.ch-card,.ch-table-scroll{max-width:100%}
 .ch-table-scroll{overflow-x:hidden}
 

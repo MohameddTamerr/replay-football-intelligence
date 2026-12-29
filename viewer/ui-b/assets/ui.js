@@ -434,11 +434,12 @@
        The word list can only hold one, so the page word is set here and the
        venue keeps the word list's own */
     const NAV_HOME = { en: 'HOME', ar: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', fr: 'ACCUEIL', es: 'INICIO', pt: 'IN\u00cdCIO', de: 'START', it: 'HOME', tr: 'ANA SAYFA' };
-    const homeLink = document.querySelector('.wnav nav [data-page="home"]');
-    if (homeLink) {
-      const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
-      homeLink.textContent = NAV_HOME[lang] || NAV_HOME.en;
-    }
+    const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
+    document.querySelectorAll('.wnav nav [data-page="home"], .mtabs [data-page="home"]').forEach(homeLink => {
+      const span = homeLink.querySelector('span');
+      if (span) span.textContent = NAV_HOME[lang] || NAV_HOME.en;
+      else homeLink.textContent = NAV_HOME[lang] || NAV_HOME.en;
+    });
     if (rolesApi) {
       roleSelect.innerHTML = `${Object.entries(rolesApi.ROLES).map(([id, r]) => `<option value="${id}">${r.label}</option>`).join('')}<option value="login">Login & Onboarding</option>`;
       roleSelect.value = role;
