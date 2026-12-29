@@ -421,7 +421,30 @@
        screen, otherwise those lines stay in the language they were built in and
        one page ends up in two languages */
     try { go(activeRoute || 'home', 'replace'); } catch (err) { /* keep the page */ }
+    refreshChromeText();
   });
+
+  /* the header chrome is built once and its labels are translated where they
+     stand, so a language change has to put the source words back: the demo chip
+     and the role list otherwise keep whatever language they were built in */
+  function refreshChromeText() {
+    const chip = document.querySelector('.site-header .live');
+    if (chip) chip.innerHTML = '<i></i>DEMO';
+    /* "HOME" is two words in most languages: the page, and the venue of a match.
+       The word list can only hold one, so the page word is set here and the
+       venue keeps the word list's own */
+    const NAV_HOME = { en: 'HOME', ar: '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629', fr: 'ACCUEIL', es: 'INICIO', pt: 'IN\u00cdCIO', de: 'START', it: 'HOME', tr: 'ANA SAYFA' };
+    const homeLink = document.querySelector('.wnav nav [data-page="home"]');
+    if (homeLink) {
+      const lang = (window.ReplayI18n && window.ReplayI18n.lang) || 'en';
+      homeLink.textContent = NAV_HOME[lang] || NAV_HOME.en;
+    }
+    if (rolesApi) {
+      roleSelect.innerHTML = `${Object.entries(rolesApi.ROLES).map(([id, r]) => `<option value="${id}">${r.label}</option>`).join('')}<option value="login">Login & Onboarding</option>`;
+      roleSelect.value = role;
+    }
+    window.ReplayI18n && window.ReplayI18n.apply && window.ReplayI18n.apply(document.body);
+  }
 
   function syncClubTheme() {
     /* the club belongs to the session, not to the demo role preview: a signed-in
