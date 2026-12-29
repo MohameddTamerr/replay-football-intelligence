@@ -172,13 +172,15 @@
     button.type = 'button';
     button.id = 'settings-open';
     button.className = 'settings-open';
-    button.setAttribute('data-no-i18n', '1');
-    button.textContent = T('SETTINGS', '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a');
+    /* the label is the English source word, so the translator can reach it in
+       every language: pinning it with data-no-i18n left it reading SETTINGS on
+       a German or Turkish screen */
+    button.textContent = 'SETTINGS';
     button.addEventListener('click', open);
     if (old && old.parentElement === host) host.insertBefore(button, old);
     else host.prepend(button);
     window.addEventListener('replay-lang', () => {
-      button.textContent = T('SETTINGS', '\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a');
+      button.textContent = 'SETTINGS';
     });
   }
 
