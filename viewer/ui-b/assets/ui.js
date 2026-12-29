@@ -411,6 +411,13 @@
     if (!old) document.head.appendChild(el);
   }
 
+  /* the club's Arabic name and crest are painted as CSS variables at render
+     time, so switching language mid-session has to repaint them: without this
+     the Arabic name stayed on a German or Turkish screen */
+  window.addEventListener('replay-lang', () => {
+    if (window.replayClub) { try { syncClubTheme(); } catch (err) { /* keep the page */ } }
+  });
+
   function syncClubTheme() {
     /* the club belongs to the session, not to the demo role preview: a signed-in
        club account keeps its colours through a refresh, a shared link and a
