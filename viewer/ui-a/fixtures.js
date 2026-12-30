@@ -45,6 +45,10 @@
     return { club: clubs[0] || null, team: null, matches: [], reason: 'no_team' };
   }
 
+  /* SportScore asks for one visible credit wherever its data is drawn. UI A
+     reads the same source as UI B, so its cards carry the same quiet line. */
+  const credit = '<p class="fine fx-credit"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p>';
+
   const upcoming = matches => matches.filter(m => m.status === 'upcoming')
     .sort((a, b) => new Date(a.time) - new Date(b.time));
   const played = matches => matches.filter(m => m.status !== 'upcoming' && m.homeScore !== null && m.homeScore !== undefined)
@@ -67,6 +71,7 @@
         <span class="fx-side">${crest(next.awayLogo, next.away)}<b>${esc(next.away)}</b></span>
       </div>
       <p class="fine">From SportScore, the same source UI B reads. Times are Cairo time.</p>
+      ${credit}
     </section>`;
   }
 
@@ -82,7 +87,7 @@
           <span class="fx-team away">${esc(match.away)}${crest(match.awayLogo, match.away)}</span>
           <span class="fx-comp">${esc(match.competition || '')}</span>
         </button></li>`).join('')}</ul>
-      <p class="fine">Open a result for the line-up, the table and the head-to-head.</p></section>`;
+      <p class="fine">Open a result for the line-up, the table and the head-to-head.</p>${credit}</section>`;
   }
 
   /* -- the match view ------------------------------------------------------- */
@@ -191,7 +196,7 @@
           <section><h3>Line-up</h3>${lineupTable(match.lineups)}</section>
           <section><h3>Table</h3>${standingsTable(table)}</section>
           <section><h3>Head to head</h3>${h2hList(meetings)}</section>
-        </div>`;
+        </div>${credit}`;
       dialog.querySelector('[data-fx-close]').addEventListener('click', () => dialog.close());
     } catch (error) {
       dialog.querySelector('[role=status]').textContent = `SportScore did not answer. ${error.message}`;
@@ -202,7 +207,9 @@
   async function paint(app, host, which) {
     if (!host) return () => {};
     const data = await schedule(app);
-    host.innerHTML = which === 'home' ? `${nextCard(data)}${resultsCard(data)}` : `${nextCard(data)}${resultsCard(data)}`;
+    /* the credit is on the section, not on one card: every page that draws
+       SportScore data carries it, including the ones with nothing to draw */
+    host.innerHTML = `${nextCard(data)}${resultsCard(data)}${credit}`;
     const onClick = event => {
       const button = event.target.closest('[data-fx-match]');
       if (button) openMatch(app, button.dataset.fxMatch);
