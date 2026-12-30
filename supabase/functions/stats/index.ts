@@ -152,19 +152,30 @@ Deno.serve(async (req: Request) => {
 
       if (!teamId) return json({ available: false, reason: 'team_not_found' }, 200, origin);
 
-      const found = await cached(`fixture:${teamId}:${seasonParam}:${dateParam}`, MAP_TTL_MS, async () => {
-        const body = await ask(`/fixtures?team=${teamId}&season=${seasonParam}&date=${dateParam}`, key);
+      /* One call per team and season, not per match. A free plan refuses a date
+         outside the current day ("try from 2026-12-29 to 2026-12-31") but does
+         answer for a whole season, so the season comes down once and every date
+         in it is matched here, on this side. */
+      const found = await cached(`season:${teamId}:${seasonParam}`, MAP_TTL_MS, async () => {
+        const body = await ask(`/fixtures?team=${teamId}&season=${seasonParam}`, key);
         const reason = planReason(body.errors);
         if (reason) return { reason };
-        const rows = body.response as Array<{ fixture?: { id?: number } }>;
-        const id = rows && rows.length ? rows[0].fixture?.id : null;
-        return { id: id ? Number(id) : 0 };
+        const rows = (body.response || []) as Array<{ fixture?: { id?: number; date?: string } }>;
+        const byDate: Record<string, number> = {};
+        rows.forEach((row) => {
+          const iso = row.fixture?.date || '';
+          const day = iso.slice(0, 10);
+          const id = row.fixture?.id;
+          if (day && id) byDate[day] = Number(id);
+        });
+        return { byDate };
       });
 
       if ('reason' in found && found.reason) {
         return json({ available: false, reason: 'season_not_in_plan', detail: found.reason }, 200, origin);
       }
-      fixtureId = Number((found as { id?: number }).id || 0);
+      const byDate = (found as { byDate?: Record<string, number> }).byDate || {};
+      fixtureId = byDate[dateParam] || 0;
       if (!fixtureId) return json({ available: false, reason: 'fixture_not_found' }, 200, origin);
       resolved = 'mapped';
     }
