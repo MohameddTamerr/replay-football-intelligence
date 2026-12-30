@@ -3,6 +3,8 @@ name: Build RE:PLAY app
 # Builds the phone app from the app/ folder: an Android release APK to install
 # on a phone, and an unsigned iOS app for the sideload / App Store route.
 # Nothing is published to a store and no build output is committed.
+# The Android job is what the demo needs; the iOS job builds the same code on a
+# macOS runner so an iPhone build exists without owning a Mac.
 on:
   push:
     branches: [main]
