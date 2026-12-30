@@ -308,6 +308,7 @@
           <h4 class="ch-form-title">${T('OUR FORM', '\u062d\u0627\u0644\u062a\u0646\u0627')}</h4>
         </section>
       </div>`;
+    panel.insertAdjacentHTML('beforeend', credit());
     document.body.append(scrim, panel);
     openModal = { scrim, panel, lastFocus: options.field || document.activeElement };
     scrim.classList.add('is-open');
@@ -337,6 +338,14 @@
     themBox.innerHTML = `<h4 class="ch-form-title">${T('THEIR FORM', '\u062d\u0627\u0644\u062a\u0647\u0645')}${them.strip ? `<span class="ch-strip">${them.strip}</span>` : ''}</h4>${them.html}`;
     if (window.ReplayMotion) window.ReplayMotion.rise(themBox, 1);
     if (window.ReplayI18n && window.ReplayI18n.apply) window.ReplayI18n.apply(panel);
+  }
+
+  /* SportScore asks for one visible credit on every page that renders its data.
+     The fixtures strip and the match view carry one; the coach home reads the
+     same source for the next match, the table and the form, so it carries one
+     too - quiet, in the same small-caps line as the rest of the page. */
+  function credit() {
+    return `<p class="ch-credit"><a href="https://sportscore.com/" target="_blank" rel="dofollow">Powered by SportScore</a></p>`;
   }
 
   function skeleton() {
@@ -395,7 +404,7 @@
     }
 
     const crests = await crestIndex();
-    block.innerHTML = matchCard(next, team, club, crests) + tableCard(table, club, team, crests);
+    block.innerHTML = matchCard(next, team, club, crests) + tableCard(table, club, team, crests) + credit();
     block.dataset.done = '1';
     /* the card prints the page's own English: translate it in place, so the
        chosen language reaches content that arrives after the page settled */
