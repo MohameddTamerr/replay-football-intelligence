@@ -328,7 +328,7 @@
                 <b class="${it.color || ''}" ${it.toggleRead ? 'data-toggle-read style="cursor:pointer"' : ''}>${it.right}</b>
               </div>`).join(''))}
           </div>
-          ${cfg.fixtures ? fixtureStrip() : ''}
+          ${cfg.fixtures ? matchCalendar() + fixtureStrip() : ''}
         </div>
       </div>
       <div class="statusbar"><span class="match">RE:PLAY · ${cfg.eyebrow}</span><span class="right">${cfg.fixtures || cfg.results ? 'Live fixtures' : 'Sample data'}</span></div>`;
@@ -336,6 +336,24 @@
 
   /* the upcoming strip: played matches stay where they are, this sits under
      them, quiet, and fills itself from SportScore once the page is up */
+  /* the month calendar: every month is reachable, and a month with no match
+     says so instead of disappearing - an empty month is information */
+  function matchCalendar() {
+    return `<section class="fx-cal" data-fixture-cal hidden>
+      <div class="fx-cal-head">
+        <span class="eyebrow" data-fx-cal-eyebrow><i class="sq"></i>CALENDAR</span>
+        <div class="fx-cal-nav">
+          <button type="button" class="fx-cal-step" data-fx-cal-prev aria-label="${pick('Previous month', 'الشهر السابق')}">&#8249;</button>
+          <b class="fx-cal-month" data-fx-cal-month aria-live="polite"></b>
+          <button type="button" class="fx-cal-step" data-fx-cal-next aria-label="${pick('Next month', 'الشهر التالي')}">&#8250;</button>
+        </div>
+        <span class="fx-note" data-fx-cal-note></span>
+      </div>
+      <div class="fx-cal-week" data-fx-cal-week></div>
+      <div class="fx-cal-grid" data-fx-cal-grid></div>
+    </section>`;
+  }
+
   function fixtureStrip() {
     return `<section class="fixture-strip" data-fixture-strip hidden>
       <div class="fx-head">
