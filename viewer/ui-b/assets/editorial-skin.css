@@ -594,7 +594,7 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
 .fx-cal-cell.is-today .fx-cal-day{color:var(--navy);font-weight:800}
 .fx-cal-cell.is-today .fx-cal-day::before{content:"";position:absolute;left:-5px;right:-5px;top:-3px;bottom:-3px;background:var(--yellow);transform:skewX(-10deg);z-index:-1}
 .fx-cal-chips{display:flex;flex-direction:column;gap:2px;min-width:0}
-.fx-cal-chip{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:4px;background:transparent;border:0;
+.fx-cal-chip{display:grid;grid-template-columns:14px auto minmax(0,1fr) auto;align-items:center;gap:4px;background:transparent;border:0;
   padding:1px 0;text-align:start;cursor:pointer;color:var(--ink);font:700 10.5px/1.25 Inter,sans-serif;min-width:0}
 .fx-cal-chip:hover .fx-cal-opp,.fx-cal-chip:focus-visible .fx-cal-opp{color:var(--accent);text-decoration:underline}
 .fx-cal-crest{width:14px;height:14px;object-fit:contain;filter:grayscale(.15)}
@@ -606,6 +606,9 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
 /* the code is for the phone, where the opponent name has no room: quiet, small,
    beside the badge */
 .fx-cal-code{display:none;font:700 8.5px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--muted)}
+/* home or away, quiet enough to sit beside the badge: the reader should be able
+   to tell a trip from a home game without opening the match */
+.fx-cal-ha{font:800 8.5px/1 Inter,sans-serif;letter-spacing:.04em;color:var(--dim);font-style:normal;width:7px;text-align:center}
 @media (max-width:899px){
   /* the month header on a phone: the arrows are the one control that has to be
      found with a thumb, so they get their own row, 44px square, either side of
@@ -617,12 +620,12 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
   .fx-cal-note,.fx-cal-head .fx-note{width:100%}
   .fx-cal-cell{min-height:62px;padding:3px}
   .fx-cal-opp{display:none}
-  .fx-cal-code{display:block}
-  /* badge and code on one line, the time under them: a 48px cell cannot hold
-     three columns without clipping the kickoff time */
-  .fx-cal-chip{display:grid;grid-template-columns:12px auto;grid-template-areas:"crest code" "score score";gap:1px 3px;justify-items:start}
+  /* a 48px cell holds the badge, H/A and the time; the three-letter code is what
+     gives way, so nothing is clipped */
+  .fx-cal-code{display:none}
+  .fx-cal-chip{display:grid;grid-template-columns:12px auto;grid-template-areas:"crest ha" "score score";gap:1px 3px;justify-items:start}
   .fx-cal-crest{grid-area:crest}
-  .fx-cal-code{grid-area:code}
+  .fx-cal-ha{grid-area:ha;width:auto}
   .fx-cal-score{grid-area:score;font-size:10px}
   .fx-cal-crest,.fx-cal-crest.is-empty{width:12px;height:12px}
 }
