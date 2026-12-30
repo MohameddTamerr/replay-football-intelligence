@@ -177,6 +177,13 @@ class GameStateReconstructor:
         with open(p, "r", encoding="utf-8") as f:
             raw_calib_list = json.load(f)
 
+        from replay.calibration.explicit_timeline import explicit_calibration_index
+        explicit = explicit_calibration_index(raw_calib_list, total_frames)
+        if explicit is not None:
+            for calibration in explicit.values():
+                calibration["mode"] = CalibrationMode(calibration["mode"])
+            return explicit
+
         if total_frames is None:
             max_f = max((entry.get("frame_id", -1) for entry in raw_calib_list if isinstance(entry, dict)), default=-1)
             total_frames = max_f + 1 if max_f >= 0 else 750
@@ -563,6 +570,14 @@ class GameStateReconstructor:
             for fid in sorted_fids:
                 item = frame_dict[fid]
                 t_ms = item["timestamp_ms"]
+                if prev_valid_fid is not None:
+                    previous = calib_index[prev_valid_fid]
+                    current = calib_index[fid]
+                    if (previous.get("shot_id"), previous.get("registration_chain")) != (
+                            current.get("shot_id"), current.get("registration_chain")):
+                        prev_valid_raw_pt = prev_valid_filt_pt = None
+                        prev_valid_fid = prev_valid_t = None
+                        smooth_x = smooth_y = None
                 raw_px = item["pitch_x_raw"]
                 raw_py = item["pitch_y_raw"]
                 status = item["projection_status"]
@@ -974,7 +989,7 @@ class GameStateReconstructor:
                 schema_version="2.0.0",
                 frame_id=f,
                 timestamp_ms=t_ms,
-                shot_id=0,
+                shot_id=calib.get("shot_id", 0),
                 calibration_status=calib_status,
                 calibration_source=calib_source,
                 calibration_mode=calib_mode,

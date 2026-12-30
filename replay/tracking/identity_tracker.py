@@ -378,12 +378,14 @@ class IdentityAwareTracker(BaseTracker):
                     # Hard Gate 1b: Goalkeeper Spatial Confinement
                     # A goalkeeper can NEVER teleport to midfield, and an outfield player in midfield cannot teleport to goal!
                     d_pitch = dets_pitch.get(d.detection_id)
+                    previous_pitch = (s.pitch_pos if self.pitch_gater.allows_pitch_association(s.frame_id, frame_id)
+                                      else None)
                     if s.class_name == "goalkeeper":
                         if d_pitch is not None and abs(d_pitch[0]) < 28.0:
                             cost_matrix[ti, di] = 1.0
                             continue
                     elif s.class_name == "player":
-                        if s.pitch_pos is not None and abs(s.pitch_pos[0]) < 25.0:
+                        if previous_pitch is not None and abs(previous_pitch[0]) < 25.0:
                             if d_pitch is not None and abs(d_pitch[0]) >= 34.0:
                                 cost_matrix[ti, di] = 1.0
                                 continue
@@ -400,7 +402,7 @@ class IdentityAwareTracker(BaseTracker):
 
                     # Hard Gate 3: Pitch-Coordinate Physical Feasibility
                     frame_gap = max(1, frame_id - s.frame_id)
-                    if not self.pitch_gater.is_displacement_physically_possible(s.pitch_pos, d_pitch, frame_gap=frame_gap):
+                    if not self.pitch_gater.is_displacement_physically_possible(previous_pitch, d_pitch, frame_gap=frame_gap):
                         # FORBIDDEN MATCH: physically impossible teleportation rejected!
                         cost_matrix[ti, di] = 1.0
                         continue

@@ -24,6 +24,7 @@ class PitchMotionGater:
         self.max_physical_speed_mps = max_physical_speed_mps
         self.max_jump_meters = max_jump_meters_per_frame
         self.homographies_by_frame: Dict[int, np.ndarray] = {}
+        self.registration_chain_by_frame: Dict[int, int] | None = None
         if calibration_json_path:
             self.load_calibration(calibration_json_path)
 
@@ -37,6 +38,15 @@ class PitchMotionGater:
         try:
             with open(p, "r", encoding="utf-8") as f:
                 data = json.load(f)
+            from replay.calibration.explicit_timeline import explicit_calibration_index
+            self.registration_chain_by_frame = None
+            self.homographies_by_frame.clear()
+            explicit = explicit_calibration_index(data)
+            if explicit is not None:
+                self.registration_chain_by_frame = {fid: entry["registration_chain"] for fid, entry in explicit.items()}
+                self.homographies_by_frame = {fid: entry["homography_i2p"] for fid, entry in explicit.items()
+                                              if entry["homography_i2p"] is not None}
+                return len(self.homographies_by_frame)
             count = 0
             for item in data:
                 f_id = item.get("frame_id")
@@ -59,13 +69,18 @@ class PitchMotionGater:
         """Get homography for frame, falling back to nearest calibrated frame within max_frame_dist."""
         if frame_id in self.homographies_by_frame:
             return self.homographies_by_frame[frame_id]
-        if not self.homographies_by_frame:
+        if self.registration_chain_by_frame is not None or not self.homographies_by_frame:
             return None
         # Find nearest frame
         nearest_f = min(self.homographies_by_frame.keys(), key=lambda f: abs(f - frame_id))
         if abs(nearest_f - frame_id) <= max_frame_dist:
             return self.homographies_by_frame[nearest_f]
         return None
+
+    def allows_pitch_association(self, prior_frame: int, frame: int) -> bool:
+        chains = self.registration_chain_by_frame
+        return chains is None or (prior_frame in self.homographies_by_frame and frame in self.homographies_by_frame
+                                  and chains[prior_frame] == chains[frame])
 
     def project_bottom_center_to_pitch(
         self,

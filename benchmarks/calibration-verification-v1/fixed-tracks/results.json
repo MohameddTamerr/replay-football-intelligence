@@ -1,0 +1,2072 @@
+{
+  "scope": "phase2a_calibration_only_tracking_and_identity_frozen",
+  "provenance": {
+    "freeze": {
+      "commit": "bcc30b1adcbe461ec5e3600036bd78cb676a6fbf",
+      "config": {
+        "baseline_commit": "bcc30b1adcbe461ec5e3600036bd78cb676a6fbf",
+        "evaluator_commit": "9c25232f6f2b56c9f203f1eb55784ff1e97df683",
+        "dataset": "SoccerNet/SN-GSR-2024",
+        "dataset_revision": "3cc710eb6d53a23350a3d2863311c1c0a2e645d7",
+        "label_version": "1.3",
+        "validation_count": 59,
+        "pilot": [
+          "SNGS-021",
+          "SNGS-030",
+          "SNGS-042",
+          "SNGS-080",
+          "SNGS-094"
+        ],
+        "calibration_hz": 2,
+        "detection_stride": 1,
+        "jersey_crops": 6,
+        "weight_paths": [
+          "models/calibration/yolo_pitch_detection.pt",
+          "models/detection/yolo_football_player_detection.pt",
+          "models/tracking/osnet_x0_25_msmt17.pth",
+          "models/tracking/reid_mobilenet_v3_small.pth",
+          "models/actions/SoccerNetTeamBall_baseline.pt"
+        ]
+      },
+      "sha256": {
+        "configs/default.yaml": "b94294ae70878646415afc462d8a6e14a2a17c37f55a26e6f8ad15e3581ecc7c",
+        "outputs/validation/stage_02/validation.json": "3cfe6bee375c6e67dc97460faafdefbcb71a77d2c9fc3298f4e7e698e6d052c7",
+        "outputs/validation/stage_04/validation.json": "b5571f79965e1df28bfd2499065639d74c4c6460e2b5a3d528e00286425d8d4a",
+        "models/calibration/yolo_pitch_detection.pt": "06623b51f77f51695cde731da146596e6df73c95a5b4776f6afe7094389ed209",
+        "models/detection/yolo_football_player_detection.pt": "69c652bfa9814ef882c439617f04b8fd5749b6b8455aaa3c36110bc2e802aadd",
+        "models/tracking/osnet_x0_25_msmt17.pth": "cf55163d78fc44c62c82f85ab62d39f10438679b5abe8c698ae08cfa84aa6e18",
+        "models/tracking/reid_mobilenet_v3_small.pth": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+        "models/actions/SoccerNetTeamBall_baseline.pt": "ed7c558d575eba1918be8f67813571723962eeff807dba68a12a2d794dd1c72a"
+      },
+      "benchmark_code_sha256": {
+        "runner.py": "5c13bc8dfe0c2b0a70815f88d7226af471f4df00c07bf379585c370be4610e0a",
+        "fetch.py": "fc3503959df87ccbe1099ff2cb8f7d16d58e801c8ca71fb44332ae03922551b5"
+      },
+      "environments": {
+        "C:\\Users\\user\\Downloads\\REPLAY\\.venv\\Scripts\\python.exe": [
+          "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+          "PyYAML==6.0.3",
+          "Pygments==2.21.0",
+          "annotated-types==0.8.0",
+          "colorama==0.4.6",
+          "coverage==7.16.2",
+          "iniconfig==2.3.0",
+          "numpy==1.26.4",
+          "opencv-python-headless==4.10.0.84",
+          "packaging==26.3",
+          "pip==26.2.1",
+          "pluggy==1.6.0",
+          "psutil==7.2.2",
+          "pydantic==2.13.5",
+          "pydantic_core==2.46.5",
+          "pytest-cov==7.1.0",
+          "pytest==9.1.1",
+          "scipy==1.15.3",
+          "setuptools==84.0.0",
+          "typing-inspection==0.4.4",
+          "typing_extensions==4.16.0"
+        ],
+        "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-det\\Scripts\\python.exe": [
+          "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+          "ImageIO==2.38.0",
+          "Jinja2==3.1.6",
+          "MarkupSafe==3.0.4",
+          "PySocks==1.7.1",
+          "PyYAML==6.0.3",
+          "annotated-types==0.8.0",
+          "anyio==4.15.1",
+          "beautifulsoup4==4.15.0",
+          "certifi==2026.7.22",
+          "charset-normalizer==3.5.2",
+          "click==8.5.0",
+          "colorama==0.4.6",
+          "contourpy==1.3.3",
+          "cycler==0.12.1",
+          "easyocr==1.7.2",
+          "filelock==4.0.11",
+          "fonttools==4.66.1",
+          "fsspec==2026.9.0",
+          "gdown==6.4.1",
+          "h11==0.16.0",
+          "hf-xet==1.6.0",
+          "httpcore2==2.13.1",
+          "httpcore==1.0.9",
+          "httpx2==2.13.1",
+          "httpx==0.28.1",
+          "huggingface_hub==2.1.1",
+          "idna==3.20",
+          "kiwisolver==1.5.1",
+          "lazy-loader==0.6",
+          "matplotlib==3.11.2",
+          "mpmath==1.3.0",
+          "networkx==3.6.1",
+          "ninja==1.13.2",
+          "numpy==2.4.6",
+          "nvidia-ml-py==13.615.71",
+          "opencv-python==4.10.0.84",
+          "packaging==26.3",
+          "pillow==12.3.0",
+          "pip==26.2.1",
+          "polars-runtime-32==1.44.2",
+          "polars==1.44.2",
+          "psutil==7.2.2",
+          "pyclipper==1.4.0",
+          "pydantic==2.14.1",
+          "pydantic_core==2.50.1",
+          "pyparsing==3.3.3",
+          "python-bidi==0.6.11",
+          "python-dateutil==2.9.0.post0",
+          "requests==2.34.2",
+          "safetensors==0.8.0",
+          "scikit-image==0.26.0",
+          "scipy==1.17.1",
+          "setuptools==84.0.0",
+          "shapely==2.1.2",
+          "six==1.17.0",
+          "soupsieve==2.10",
+          "sympy==1.13.1",
+          "tifffile==2026.3.3",
+          "timm==1.0.30",
+          "torch==2.6.0+cu124",
+          "torchvision==0.21.0+cu124",
+          "tqdm==4.70.1",
+          "truststore==0.10.4",
+          "typing-inspection==0.4.4",
+          "typing_extensions==4.16.0",
+          "ultralytics-platform==0.1.80",
+          "ultralytics-thop==2.2.2",
+          "ultralytics==8.4.173",
+          "urllib3==2.8.0"
+        ],
+        "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-calib\\Scripts\\python.exe": [
+          "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+          "Jinja2==3.1.6",
+          "MarkupSafe==3.0.4",
+          "PyYAML==6.0.3",
+          "annotated-types==0.8.0",
+          "anyio==4.15.1",
+          "certifi==2026.7.22",
+          "charset-normalizer==3.5.2",
+          "contourpy==1.3.3",
+          "cycler==0.12.1",
+          "filelock==4.0.11",
+          "fonttools==4.66.1",
+          "fsspec==2026.9.0",
+          "h11==0.16.0",
+          "httpcore==1.0.9",
+          "httpx==0.28.1",
+          "idna==3.20",
+          "kiwisolver==1.5.1",
+          "matplotlib==3.11.2",
+          "mpmath==1.3.0",
+          "networkx==3.6.1",
+          "numpy==2.4.6",
+          "nvidia-ml-py==13.615.71",
+          "opencv-python==5.0.0.93",
+          "packaging==26.3",
+          "pillow==12.3.0",
+          "pip==26.2.1",
+          "polars-runtime-32==1.44.2",
+          "polars==1.44.2",
+          "psutil==7.2.2",
+          "pydantic==2.13.5",
+          "pydantic_core==2.46.5",
+          "pyparsing==3.3.3",
+          "python-dateutil==2.9.0.post0",
+          "requests==2.34.2",
+          "setuptools==84.0.0",
+          "six==1.17.0",
+          "sympy==1.14.0",
+          "torch==2.14.1",
+          "torchvision==0.29.1",
+          "typing-inspection==0.4.4",
+          "typing_extensions==4.16.0",
+          "ultralytics-platform==0.1.80",
+          "ultralytics-thop==2.2.2",
+          "ultralytics==8.4.173",
+          "urllib3==2.8.0"
+        ],
+        "C:\\Users\\user\\Downloads\\REPLAY\\external\\replay-track\\Scripts\\python.exe": [
+          "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+          "ImageIO==2.38.0",
+          "Jinja2==3.1.6",
+          "MarkupSafe==3.0.4",
+          "PySocks==1.7.1",
+          "PyYAML==6.0.3",
+          "annotated-types==0.8.0",
+          "anyio==4.15.1",
+          "beautifulsoup4==4.15.0",
+          "certifi==2026.7.22",
+          "charset-normalizer==3.5.2",
+          "click==8.5.0",
+          "colorama==0.4.6",
+          "contourpy==1.3.3",
+          "cycler==0.12.1",
+          "easyocr==1.7.2",
+          "filelock==4.0.11",
+          "fonttools==4.66.1",
+          "fsspec==2026.9.0",
+          "gdown==6.4.1",
+          "h11==0.16.0",
+          "hf-xet==1.6.0",
+          "httpcore2==2.13.1",
+          "httpcore==1.0.9",
+          "httpx2==2.13.1",
+          "httpx==0.28.1",
+          "huggingface_hub==2.1.1",
+          "idna==3.20",
+          "kiwisolver==1.5.1",
+          "lazy-loader==0.6",
+          "matplotlib==3.11.2",
+          "mpmath==1.3.0",
+          "networkx==3.6.1",
+          "ninja==1.13.2",
+          "numpy==2.4.6",
+          "nvidia-ml-py==13.615.71",
+          "opencv-python==4.10.0.84",
+          "packaging==26.3",
+          "pillow==12.3.0",
+          "pip==26.2.1",
+          "polars-runtime-32==1.44.2",
+          "polars==1.44.2",
+          "psutil==7.2.2",
+          "pyclipper==1.4.0",
+          "pydantic==2.14.1",
+          "pydantic_core==2.50.1",
+          "pyparsing==3.3.3",
+          "python-bidi==0.6.11",
+          "python-dateutil==2.9.0.post0",
+          "requests==2.34.2",
+          "safetensors==0.8.0",
+          "scikit-image==0.26.0",
+          "scipy==1.17.1",
+          "setuptools==84.0.0",
+          "shapely==2.1.2",
+          "six==1.17.0",
+          "soupsieve==2.10",
+          "sympy==1.13.1",
+          "tifffile==2026.3.3",
+          "timm==1.0.30",
+          "torch==2.6.0+cu124",
+          "torchvision==0.21.0+cu124",
+          "tqdm==4.70.1",
+          "truststore==0.10.4",
+          "typing-inspection==0.4.4",
+          "typing_extensions==4.16.0",
+          "ultralytics-platform==0.1.80",
+          "ultralytics-thop==2.2.2",
+          "ultralytics==8.4.173",
+          "urllib3==2.8.0"
+        ]
+      },
+      "worker_override_variables": []
+    },
+    "scope": "frozen_stage_3_to_5_and_recomputed_stage_6",
+    "baseline_scores_sha256": "f85259c527f1e2c2e0977a94f406c3e1a1618d73c7e3746a566b219797145c39",
+    "phase2a_frozen_tracks_scores_sha256": "abac8edb40bc46d775c95d7cde46832f739fc12182b35d6065a34bdf5aed0868",
+    "locked_split_sha256": "0b39c0dbfecff52a7111ee9fc429b98c350b0ecf25f1e725295e7fae654023b6",
+    "pilot_candidate_checksums": {
+      "SNGS-021": "e6a885fe2f3cc885a8dac9c16ac9ffae4bbcf85b11c8c1fc3a54dc39b0e78876",
+      "SNGS-030": "1c9affacd04240ce0a6046f4151a4dc75aeecd2fec97293b92c8560e0f5f9598",
+      "SNGS-042": "39076e02b2f824f1ff648957dcbe6284e36a3c6415635f568b3430e15d5fddc4",
+      "SNGS-080": "a047d834ab5bd8c749d420880b74574f29448ddbbb4d2fe67c295076dac2031a",
+      "SNGS-094": "a20892a29a42a6976035e2ed209cff3a14089a22f240881da58f491f4283d6e5"
+    },
+    "scorer_sha256": "2f74395a8fe1ed61297c31265beadd9ae14cebde3a79cda960320e1b1f632dd4"
+  },
+  "clips": {
+    "SNGS-021": {
+      "counts": {
+        "official_trackeval_labeled_frames": 748,
+        "frames_with_annotated_ball_box": 750,
+        "ball_box_references": 752,
+        "ball_tracker_frames_with_output": 387,
+        "ball_tracker_box_matches": 166,
+        "ball_tracker_inferred_matches": 24,
+        "person_labeled_frames": 750,
+        "gt_humans": 11926,
+        "detection_box_matches": 10601,
+        "gamestate_box_matches": 10438,
+        "tracker_inferred_rows": 3801,
+        "frames_calibration_unavailable": 715,
+        "gamestate_human_rows": 14729,
+        "gamestate_inferred_rows": 3801,
+        "gamestate_unprojectable_rows": 13935,
+        "team_cluster_without_resolved_side": 9402,
+        "jersey_status_unknown": 7379,
+        "localization_references": 11894,
+        "calibration_references": 11894,
+        "calibration_references_unavailable": 11311,
+        "jersey_status_low_confidence": 944,
+        "jersey_status_conflicting": 727,
+        "team_cluster_unknown": 31,
+        "frames_calibration_held": 33,
+        "calibration_references_held": 549,
+        "calibration_over_5m": 388,
+        "localization_over_5m": 260,
+        "calibration_scored_end_zone_reference": 88,
+        "frames_calibration_direct": 2,
+        "calibration_references_direct": 34
+      },
+      "person_box_match_overlap": {
+        "detected_True_matched": 10284,
+        "detected_False_no_gamestate_box": 1171,
+        "detected_False_matched": 154,
+        "detected_True_no_gamestate_box": 317
+      },
+      "detection": {
+        "map50": 0.5162249377471361,
+        "map50_95": 0.29187778694459393,
+        "micro_precision50": 0.8238978162340338,
+        "micro_recall50": 0.7886101908818426,
+        "gt": 12678,
+        "predictions": 12135,
+        "tp50": 9998,
+        "classes": {
+          "ball": {
+            "gt": 752,
+            "ap50": 0.11275083408980949,
+            "predictions": 278,
+            "tp50": 142,
+            "precision50": 0.5107913669064749,
+            "recall50": 0.18882978723404256,
+            "ap50_95": 0.04231771491102344
+          },
+          "goalkeeper": {
+            "gt": 397,
+            "ap50": 0.9773043471446939,
+            "predictions": 405,
+            "tp50": 392,
+            "precision50": 0.9679012345679012,
+            "recall50": 0.9874055415617129,
+            "ap50_95": 0.5673346802109913
+          },
+          "player": {
+            "gt": 10338,
+            "ap50": 0.7774682796401582,
+            "predictions": 11044,
+            "tp50": 9174,
+            "precision50": 0.8306772908366534,
+            "recall50": 0.8874056877539176,
+            "ap50_95": 0.46700182887584674
+          },
+          "referee": {
+            "gt": 1191,
+            "ap50": 0.19737629011388266,
+            "predictions": 408,
+            "tp50": 290,
+            "precision50": 0.7107843137254902,
+            "recall50": 0.2434928631402183,
+            "ap50_95": 0.09085692378051417
+          }
+        }
+      },
+      "ball_tracking_2d": {
+        "annotated_box_recall_iou50": 0.22074468085106383,
+        "output_frame_coverage": 0.516,
+        "inferred_matches": 24
+      },
+      "calibration": {
+        "scored": 583,
+        "reference_count": 11894,
+        "coverage": 0.0490163107449134,
+        "median_m": 6.051549449198582,
+        "p90_m": 8.19643006869845
+      },
+      "coordinate_audit": {
+        "median_error_m_if_y_sign_conversion_omitted": 26.025063537563653
+      },
+      "calibration_by_mode": {
+        "direct": {
+          "scored": 34,
+          "reference_count": 34,
+          "coverage": 1.0,
+          "median_m": 6.099137312520915,
+          "p90_m": 8.29478835605192
+        },
+        "interpolated": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "held": {
+          "scored": 549,
+          "reference_count": 549,
+          "coverage": 1.0,
+          "median_m": 6.051549449198582,
+          "p90_m": 8.152693988070775
+        },
+        "unavailable": {
+          "scored": 0,
+          "reference_count": 11311,
+          "coverage": 0.0,
+          "median_m": null,
+          "p90_m": null
+        }
+      },
+      "localization": {
+        "scored": 382,
+        "reference_count": 11894,
+        "coverage": 0.03211703379855389,
+        "median_m": 5.9396107480087625,
+        "p90_m": 7.797102966006145
+      },
+      "attributes": {
+        "role": {
+          "counts": {
+            "labeled": 11926,
+            "matched": 10438,
+            "unmatched": 1488,
+            "known": 10438,
+            "unknown": 0,
+            "correct": 9716
+          },
+          "accuracy_on_known": 0.9308296608545699,
+          "accuracy_on_matches": 0.9308296608545699,
+          "end_to_end_accuracy": 0.8146905919839007,
+          "unknown_rate_on_matches": 0.0
+        },
+        "team": {
+          "counts": {
+            "labeled": 10735,
+            "matched": 9433,
+            "unmatched": 1302,
+            "known": 0,
+            "unknown": 9433,
+            "correct": 0
+          },
+          "accuracy_on_known": null,
+          "accuracy_on_matches": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "unknown_rate_on_matches": 1.0
+        },
+        "jersey": {
+          "counts": {
+            "labeled": 5125,
+            "matched": 4335,
+            "unmatched": 790,
+            "known": 355,
+            "unknown": 3980,
+            "correct": 354
+          },
+          "accuracy_on_known": 0.9971830985915493,
+          "accuracy_on_matches": 0.08166089965397924,
+          "end_to_end_accuracy": 0.06907317073170732,
+          "unknown_rate_on_matches": 0.9181084198385236
+        }
+      },
+      "frame_alignment": {
+        "sha256_verified_jpeg_packets": 750,
+        "first_image_id": "2021000001",
+        "last_image_id": "2021000750",
+        "time_range_s": [
+          0.0,
+          29.96
+        ]
+      },
+      "failure_examples": [
+        {
+          "source_frame_index": 305,
+          "diagnostic": "Missed boxes   missed 13   max error 8.1 m",
+          "overlay": "SNGS-021/overlays/01-frame-000306.jpg",
+          "pitch_overlay": "SNGS-021/overlays/01-frame-000306-pitch.png"
+        },
+        {
+          "source_frame_index": 304,
+          "diagnostic": "Missed boxes   missed 12   max error 7.0 m",
+          "overlay": "SNGS-021/overlays/02-frame-000305.jpg",
+          "pitch_overlay": "SNGS-021/overlays/02-frame-000305-pitch.png"
+        },
+        {
+          "source_frame_index": 308,
+          "diagnostic": "Missed boxes   missed 12   max error 8.1 m",
+          "overlay": "SNGS-021/overlays/03-frame-000309.jpg",
+          "pitch_overlay": "SNGS-021/overlays/03-frame-000309-pitch.png"
+        },
+        {
+          "source_frame_index": 303,
+          "diagnostic": "Missed boxes   missed 11   max error 9.1 m",
+          "overlay": "SNGS-021/overlays/04-frame-000304.jpg",
+          "pitch_overlay": "SNGS-021/overlays/04-frame-000304-pitch.png"
+        },
+        {
+          "source_frame_index": 329,
+          "diagnostic": "Max localization error   missed 0   max error 10.4 m",
+          "overlay": "SNGS-021/overlays/05-frame-000330.jpg",
+          "pitch_overlay": "SNGS-021/overlays/05-frame-000330-pitch.png"
+        },
+        {
+          "source_frame_index": 331,
+          "diagnostic": "Max localization error   missed 3   max error 9.8 m",
+          "overlay": "SNGS-021/overlays/06-frame-000332.jpg",
+          "pitch_overlay": "SNGS-021/overlays/06-frame-000332-pitch.png"
+        },
+        {
+          "source_frame_index": 324,
+          "diagnostic": "Max localization error   missed 1   max error 9.4 m",
+          "overlay": "SNGS-021/overlays/07-frame-000325.jpg",
+          "pitch_overlay": "SNGS-021/overlays/07-frame-000325-pitch.png"
+        },
+        {
+          "source_frame_index": 317,
+          "diagnostic": "Max localization error   missed 4   max error 9.3 m",
+          "overlay": "SNGS-021/overlays/08-frame-000318.jpg",
+          "pitch_overlay": "SNGS-021/overlays/08-frame-000318-pitch.png"
+        }
+      ],
+      "gamestate": {
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "LocA": 1.0,
+        "DetPr": 0.0,
+        "DetRe": 0.0,
+        "AssPr": 0.0,
+        "AssRe": 0.0,
+        "counts": {
+          "Dets": 794,
+          "GT_Dets": 11894,
+          "IDs": 49,
+          "GT_IDs": 23
+        },
+        "GS-HOTA": 0.0
+      },
+      "tracking": {
+        "HOTA": 0.2654746223495364,
+        "DetA": 0.5296442058587205,
+        "AssA": 0.13401224434394354,
+        "LocA": 0.8333062216394093,
+        "DetPr": 0.5986600133353409,
+        "DetRe": 0.738988255909658,
+        "AssPr": 0.5148251946289013,
+        "AssRe": 0.15088427919687106,
+        "counts": {
+          "Dets": 14682,
+          "GT_Dets": 11894,
+          "IDs": 180,
+          "GT_IDs": 23
+        },
+        "IDF1": 0.24751655629139072,
+        "IDSW": 592
+      },
+      "runtime": {
+        "inputs": {
+          "seconds": 0.2563767999818083,
+          "peak_tree_rss_mib_sampled": 86.53515625,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 1,
+          "details": {
+            "reused": [
+              "source.avi",
+              "outputs/sample_match/detections/detections.jsonl",
+              "outputs/sample_match/detections/detection_run.json",
+              "outputs/sample_match/tracking/tracks.jsonl",
+              "outputs/sample_match/tracking/tracklets.json",
+              "outputs/sample_match/tracking/tracking_run.json",
+              "outputs/sample_match/identity/track_attributes.json"
+            ]
+          },
+          "artifacts": {
+            "source.avi": "9689eea29eaae7f3d64d0a2faa3149fea425b2b1bb226f14785158eba3490be8",
+            "outputs/sample_match/detections/detections.jsonl": "f7f6c05d67d39008f8a71d6a998ed0016479e5d542a6514648973af324d0a78d",
+            "outputs/sample_match/detections/detection_run.json": "d57eb17d214356ff94492809100a849f7be7548de885e38151d326ba1bf09b2e",
+            "outputs/sample_match/tracking/tracks.jsonl": "1e40f95840038a536ef53f536f3646723b21aa638cafaf6ad48d1a9a1a799f21",
+            "outputs/sample_match/tracking/tracklets.json": "b31fdd69cf61fd414b996746787b23dc9757ad9ce193b9659f828c60a1d0b4dc",
+            "outputs/sample_match/tracking/tracking_run.json": "2e4e1c7d645da2b550672a3c1e276933a31996b50e93071ad72226070123a25c",
+            "outputs/sample_match/identity/track_attributes.json": "f598d3bb9975cc0a2f6c51ab8148e54e92b84053bb3e40fdbf89b509efdde5fc",
+            "outputs/validation/stage_02/calibration.json": "e6a885fe2f3cc885a8dac9c16ac9ffae4bbcf85b11c8c1fc3a54dc39b0e78876",
+            "outputs/validation/stage_02/validation.json": "3cfe6bee375c6e67dc97460faafdefbcb71a77d2c9fc3298f4e7e698e6d052c7",
+            "outputs/validation/stage_04/validation.json": "b5571f79965e1df28bfd2499065639d74c4c6460e2b5a3d528e00286425d8d4a"
+          }
+        },
+        "gamestate": {
+          "seconds": 2.3262995000113733,
+          "peak_tree_rss_mib_sampled": 166.171875,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 2,
+          "details": {
+            "total_runtime_seconds": 1.514,
+            "average_ms_per_frame": 2.02
+          },
+          "artifacts": {
+            "outputs/sample_match/gamestate/game_state.jsonl": "28f5af52f0eefcf357e868a4e878cac44650eea669cee635706fbbf0062246d6",
+            "outputs/sample_match/gamestate/game_state_run.json": "8b3f2fa7f0e9a5109a406eb8077df829b8dc6fe466a7063823cd9484d07c9940"
+          }
+        }
+      }
+    },
+    "SNGS-030": {
+      "counts": {
+        "official_trackeval_labeled_frames": 749,
+        "frames_with_annotated_ball_box": 750,
+        "ball_box_references": 750,
+        "ball_tracker_frames_with_output": 216,
+        "ball_tracker_box_matches": 156,
+        "ball_tracker_inferred_matches": 52,
+        "person_labeled_frames": 750,
+        "gt_humans": 10694,
+        "detection_box_matches": 6559,
+        "gamestate_box_matches": 6430,
+        "tracker_inferred_rows": 2964,
+        "frames_calibration_unavailable": 750,
+        "gamestate_human_rows": 9505,
+        "gamestate_inferred_rows": 2964,
+        "gamestate_unprojectable_rows": 9505,
+        "localization_references": 10674,
+        "calibration_references": 10674,
+        "calibration_references_unavailable": 10674,
+        "team_cluster_without_resolved_side": 6006,
+        "jersey_status_unknown": 4880,
+        "jersey_status_low_confidence": 272,
+        "team_cluster_unknown": 74,
+        "jersey_status_conflicting": 709
+      },
+      "person_box_match_overlap": {
+        "detected_True_no_gamestate_box": 515,
+        "detected_False_no_gamestate_box": 3749,
+        "detected_True_matched": 6044,
+        "detected_False_matched": 386
+      },
+      "detection": {
+        "map50": 0.30977617861886986,
+        "map50_95": 0.14873995720850444,
+        "micro_precision50": 0.7850571854798608,
+        "micro_recall50": 0.5518175463124781,
+        "gt": 11444,
+        "predictions": 8044,
+        "tp50": 6315,
+        "classes": {
+          "ball": {
+            "gt": 750,
+            "ap50": 0.12798619311472434,
+            "predictions": 114,
+            "tp50": 104,
+            "precision50": 0.9122807017543859,
+            "recall50": 0.13866666666666666,
+            "ap50_95": 0.03677545295198599
+          },
+          "goalkeeper": {
+            "gt": 750,
+            "ap50": 0.4879780936666537,
+            "predictions": 455,
+            "tp50": 384,
+            "precision50": 0.843956043956044,
+            "recall50": 0.512,
+            "ap50_95": 0.2642399724695933
+          },
+          "player": {
+            "gt": 9536,
+            "ap50": 0.5442419128426164,
+            "predictions": 7441,
+            "tp50": 5795,
+            "precision50": 0.7787931729606236,
+            "recall50": 0.6076971476510067,
+            "ap50_95": 0.26426556543060115
+          },
+          "referee": {
+            "gt": 408,
+            "ap50": 0.07889851485148515,
+            "predictions": 34,
+            "tp50": 32,
+            "precision50": 0.9411764705882353,
+            "recall50": 0.0784313725490196,
+            "ap50_95": 0.029678837981837396
+          }
+        }
+      },
+      "ball_tracking_2d": {
+        "annotated_box_recall_iou50": 0.208,
+        "output_frame_coverage": 0.288,
+        "inferred_matches": 52
+      },
+      "calibration": {
+        "scored": 0,
+        "reference_count": 10674,
+        "coverage": 0.0,
+        "median_m": null,
+        "p90_m": null
+      },
+      "coordinate_audit": {
+        "median_error_m_if_y_sign_conversion_omitted": null
+      },
+      "calibration_by_mode": {
+        "direct": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "interpolated": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "held": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "unavailable": {
+          "scored": 0,
+          "reference_count": 10674,
+          "coverage": 0.0,
+          "median_m": null,
+          "p90_m": null
+        }
+      },
+      "localization": {
+        "scored": 0,
+        "reference_count": 10674,
+        "coverage": 0.0,
+        "median_m": null,
+        "p90_m": null
+      },
+      "attributes": {
+        "role": {
+          "counts": {
+            "labeled": 10694,
+            "matched": 6430,
+            "unmatched": 4264,
+            "known": 6430,
+            "unknown": 0,
+            "correct": 6034
+          },
+          "accuracy_on_known": 0.9384136858475894,
+          "accuracy_on_matches": 0.9384136858475894,
+          "end_to_end_accuracy": 0.5642416308210211,
+          "unknown_rate_on_matches": 0.0
+        },
+        "team": {
+          "counts": {
+            "labeled": 10286,
+            "matched": 6080,
+            "unmatched": 4206,
+            "known": 0,
+            "unknown": 6080,
+            "correct": 0
+          },
+          "accuracy_on_known": null,
+          "accuracy_on_matches": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "unknown_rate_on_matches": 1.0
+        },
+        "jersey": {
+          "counts": {
+            "labeled": 8420,
+            "matched": 4864,
+            "unmatched": 3556,
+            "known": 210,
+            "unknown": 4654,
+            "correct": 89
+          },
+          "accuracy_on_known": 0.4238095238095238,
+          "accuracy_on_matches": 0.018297697368421052,
+          "end_to_end_accuracy": 0.010570071258907363,
+          "unknown_rate_on_matches": 0.9568256578947368
+        }
+      },
+      "frame_alignment": {
+        "sha256_verified_jpeg_packets": 750,
+        "first_image_id": "2030000001",
+        "last_image_id": "2030000750",
+        "time_range_s": [
+          0.0,
+          29.96
+        ]
+      },
+      "failure_examples": [
+        {
+          "source_frame_index": 33,
+          "diagnostic": "Missed boxes   missed 16   max error unavailable",
+          "overlay": "SNGS-030/overlays/01-frame-000034.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 97,
+          "diagnostic": "Missed boxes   missed 16   max error unavailable",
+          "overlay": "SNGS-030/overlays/02-frame-000098.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 98,
+          "diagnostic": "Missed boxes   missed 16   max error unavailable",
+          "overlay": "SNGS-030/overlays/03-frame-000099.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 257,
+          "diagnostic": "Missed boxes   missed 16   max error unavailable",
+          "overlay": "SNGS-030/overlays/04-frame-000258.jpg",
+          "pitch_overlay": null
+        }
+      ],
+      "gamestate": {
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "LocA": 1.0,
+        "DetPr": 0.0,
+        "DetRe": 0.0,
+        "AssPr": 0.0,
+        "AssRe": 0.0,
+        "counts": {
+          "Dets": 0,
+          "GT_Dets": 10674,
+          "IDs": 0,
+          "GT_IDs": 21
+        },
+        "GS-HOTA": 0.0
+      },
+      "tracking": {
+        "HOTA": 0.20598037483873272,
+        "DetA": 0.37222899526769143,
+        "AssA": 0.11527560057403578,
+        "LocA": 0.7921221856302862,
+        "DetPr": 0.5457402060484475,
+        "DetRe": 0.4855625573207893,
+        "AssPr": 0.47817160185739943,
+        "AssRe": 0.12518941339698939,
+        "counts": {
+          "Dets": 9497,
+          "GT_Dets": 10674,
+          "IDs": 160,
+          "GT_IDs": 21
+        },
+        "IDF1": 0.2381637003619057,
+        "IDSW": 592
+      },
+      "runtime": {
+        "inputs": {
+          "seconds": 0.3102475999912713,
+          "peak_tree_rss_mib_sampled": 104.609375,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 1,
+          "details": {
+            "reused": [
+              "source.avi",
+              "outputs/sample_match/detections/detections.jsonl",
+              "outputs/sample_match/detections/detection_run.json",
+              "outputs/sample_match/tracking/tracks.jsonl",
+              "outputs/sample_match/tracking/tracklets.json",
+              "outputs/sample_match/tracking/tracking_run.json",
+              "outputs/sample_match/identity/track_attributes.json"
+            ]
+          },
+          "artifacts": {
+            "source.avi": "a93076cab700441250e12927ae644bae79416adfad800260ee2291299dcfa54e",
+            "outputs/sample_match/detections/detections.jsonl": "a77fe7cd3fd539a2d98e91a1455cb05bf716710b22ae210e23dfd4a6f84784c5",
+            "outputs/sample_match/detections/detection_run.json": "1e9355414b88c2c06f2ca3539095bc225d02962ac59e7a065ff11af33e4763aa",
+            "outputs/sample_match/tracking/tracks.jsonl": "b92d8c40b83ce0b147054a6fb5efbe27e55e02021bc5d5d513cfe77c8341ca3c",
+            "outputs/sample_match/tracking/tracklets.json": "a32b94e2cba9c3394a1bbf4adaca4a112b0e4ff93eccc4c71986088bf4b13141",
+            "outputs/sample_match/tracking/tracking_run.json": "05f644510eedc56acdb4dac0b051cbc80a6e37520a1f7892782c6ec3a4f484a6",
+            "outputs/sample_match/identity/track_attributes.json": "164c0010893401012cead10a8456182efa505a291de307af1b47781469bf43ae",
+            "outputs/validation/stage_02/calibration.json": "1c9affacd04240ce0a6046f4151a4dc75aeecd2fec97293b92c8560e0f5f9598",
+            "outputs/validation/stage_02/validation.json": "3cfe6bee375c6e67dc97460faafdefbcb71a77d2c9fc3298f4e7e698e6d052c7",
+            "outputs/validation/stage_04/validation.json": "b5571f79965e1df28bfd2499065639d74c4c6460e2b5a3d528e00286425d8d4a"
+          }
+        },
+        "gamestate": {
+          "seconds": 1.385320800007321,
+          "peak_tree_rss_mib_sampled": 164.36328125,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 2,
+          "details": {
+            "total_runtime_seconds": 0.803,
+            "average_ms_per_frame": 1.07
+          },
+          "artifacts": {
+            "outputs/sample_match/gamestate/game_state.jsonl": "7d5ce37f4703e38e0af2eea78763ca2f5e90d620ebd80c20f0b34667ad2e4993",
+            "outputs/sample_match/gamestate/game_state_run.json": "29a67e069538f158ee38d38c691ee25e22f208e0657bcd1b2c4ef9ef00733438"
+          }
+        }
+      }
+    },
+    "SNGS-042": {
+      "counts": {
+        "official_trackeval_labeled_frames": 750,
+        "frames_with_annotated_ball_box": 750,
+        "ball_box_references": 1069,
+        "ball_tracker_frames_with_output": 496,
+        "ball_tracker_box_matches": 121,
+        "ball_tracker_inferred_matches": 42,
+        "person_labeled_frames": 750,
+        "gt_humans": 14317,
+        "detection_box_matches": 12531,
+        "gamestate_box_matches": 12154,
+        "tracker_inferred_rows": 4328,
+        "frames_calibration_direct": 42,
+        "gamestate_human_rows": 18137,
+        "gamestate_inferred_rows": 4328,
+        "localization_references": 14317,
+        "localization_over_5m": 2273,
+        "calibration_references": 14317,
+        "calibration_references_direct": 852,
+        "calibration_over_5m": 3040,
+        "calibration_scored_end_zone_reference": 9017,
+        "calibration_opposite_end": 2016,
+        "jersey_status_unknown": 10819,
+        "team_cluster_unknown": 28,
+        "frames_calibration_held": 517,
+        "gamestate_unprojectable_rows": 4511,
+        "calibration_references_held": 10252,
+        "jersey_status_low_confidence": 298,
+        "frames_calibration_unavailable": 191,
+        "calibration_references_unavailable": 3213,
+        "jersey_status_conflicting": 375
+      },
+      "person_box_match_overlap": {
+        "detected_True_matched": 11886,
+        "detected_False_no_gamestate_box": 1518,
+        "detected_True_no_gamestate_box": 645,
+        "detected_False_matched": 268
+      },
+      "detection": {
+        "map50": 0.3522930983419213,
+        "map50_95": 0.19066260414589747,
+        "micro_precision50": 0.6984870958172649,
+        "micro_recall50": 0.7651761341479267,
+        "gt": 15386,
+        "predictions": 16855,
+        "tp50": 11773,
+        "classes": {
+          "ball": {
+            "gt": 1069,
+            "ap50": 0.04153009279091972,
+            "predictions": 167,
+            "tp50": 80,
+            "precision50": 0.47904191616766467,
+            "recall50": 0.07483629560336763,
+            "ap50_95": 0.014275604862225549
+          },
+          "goalkeeper": {
+            "gt": 726,
+            "ap50": 0.11847302933635656,
+            "predictions": 126,
+            "tp50": 96,
+            "precision50": 0.7619047619047619,
+            "recall50": 0.1322314049586777,
+            "ap50_95": 0.07512443803488858
+          },
+          "player": {
+            "gt": 12746,
+            "ap50": 0.8099816115045125,
+            "predictions": 16071,
+            "tp50": 11214,
+            "precision50": 0.6977786074295315,
+            "recall50": 0.8798054291542444,
+            "ap50_95": 0.4410967295704259
+          },
+          "referee": {
+            "gt": 845,
+            "ap50": 0.4391876597358964,
+            "predictions": 491,
+            "tp50": 383,
+            "precision50": 0.780040733197556,
+            "recall50": 0.4532544378698225,
+            "ap50_95": 0.23215364411604994
+          }
+        }
+      },
+      "ball_tracking_2d": {
+        "annotated_box_recall_iou50": 0.11318989710009354,
+        "output_frame_coverage": 0.6613333333333333,
+        "inferred_matches": 42
+      },
+      "calibration": {
+        "scored": 11104,
+        "reference_count": 14317,
+        "coverage": 0.7755814765663197,
+        "median_m": 3.040259864325167,
+        "p90_m": 91.0421503905804
+      },
+      "coordinate_audit": {
+        "median_error_m_if_y_sign_conversion_omitted": 16.124516223804186
+      },
+      "calibration_by_mode": {
+        "direct": {
+          "scored": 852,
+          "reference_count": 852,
+          "coverage": 1.0,
+          "median_m": 3.155034354472333,
+          "p90_m": 91.83332250736291
+        },
+        "interpolated": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "held": {
+          "scored": 10252,
+          "reference_count": 10252,
+          "coverage": 1.0,
+          "median_m": 3.0289145332950715,
+          "p90_m": 90.97083604355286
+        },
+        "unavailable": {
+          "scored": 0,
+          "reference_count": 3213,
+          "coverage": 0.0,
+          "median_m": null,
+          "p90_m": null
+        }
+      },
+      "localization": {
+        "scored": 9116,
+        "reference_count": 14317,
+        "coverage": 0.6367255709995111,
+        "median_m": 2.5981290227672877,
+        "p90_m": 88.53358583731392
+      },
+      "attributes": {
+        "role": {
+          "counts": {
+            "labeled": 14317,
+            "matched": 12154,
+            "unmatched": 2163,
+            "known": 12154,
+            "unknown": 0,
+            "correct": 11238
+          },
+          "accuracy_on_known": 0.924633865394109,
+          "accuracy_on_matches": 0.924633865394109,
+          "end_to_end_accuracy": 0.7849409792554306,
+          "unknown_rate_on_matches": 0.0
+        },
+        "team": {
+          "counts": {
+            "labeled": 13472,
+            "matched": 11492,
+            "unmatched": 1980,
+            "known": 11464,
+            "unknown": 28,
+            "correct": 10551
+          },
+          "accuracy_on_known": 0.9203593859036985,
+          "accuracy_on_matches": 0.9181169509223808,
+          "end_to_end_accuracy": 0.7831799287410927,
+          "unknown_rate_on_matches": 0.0024364775495997215
+        },
+        "jersey": {
+          "counts": {
+            "labeled": 10809,
+            "matched": 9240,
+            "unmatched": 1569,
+            "known": 0,
+            "unknown": 9240,
+            "correct": 0
+          },
+          "accuracy_on_known": null,
+          "accuracy_on_matches": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "unknown_rate_on_matches": 1.0
+        }
+      },
+      "frame_alignment": {
+        "sha256_verified_jpeg_packets": 750,
+        "first_image_id": "2042000001",
+        "last_image_id": "2042000750",
+        "time_range_s": [
+          0.0,
+          29.96
+        ]
+      },
+      "failure_examples": [
+        {
+          "source_frame_index": 178,
+          "diagnostic": "Missed boxes   missed 14   max error 5.6 m",
+          "overlay": "SNGS-042/overlays/01-frame-000179.jpg",
+          "pitch_overlay": "SNGS-042/overlays/01-frame-000179-pitch.png"
+        },
+        {
+          "source_frame_index": 184,
+          "diagnostic": "Missed boxes   missed 14   max error 4.4 m",
+          "overlay": "SNGS-042/overlays/02-frame-000185.jpg",
+          "pitch_overlay": "SNGS-042/overlays/02-frame-000185-pitch.png"
+        },
+        {
+          "source_frame_index": 179,
+          "diagnostic": "Missed boxes   missed 13   max error 5.1 m",
+          "overlay": "SNGS-042/overlays/03-frame-000180.jpg",
+          "pitch_overlay": "SNGS-042/overlays/03-frame-000180-pitch.png"
+        },
+        {
+          "source_frame_index": 182,
+          "diagnostic": "Missed boxes   missed 12   max error 4.4 m",
+          "overlay": "SNGS-042/overlays/04-frame-000183.jpg",
+          "pitch_overlay": "SNGS-042/overlays/04-frame-000183-pitch.png"
+        },
+        {
+          "source_frame_index": 2,
+          "diagnostic": "Max localization error   missed 6   max error 100.5 m",
+          "overlay": "SNGS-042/overlays/05-frame-000003.jpg",
+          "pitch_overlay": "SNGS-042/overlays/05-frame-000003-pitch.png"
+        },
+        {
+          "source_frame_index": 3,
+          "diagnostic": "Max localization error   missed 5   max error 100.4 m",
+          "overlay": "SNGS-042/overlays/06-frame-000004.jpg",
+          "pitch_overlay": "SNGS-042/overlays/06-frame-000004-pitch.png"
+        },
+        {
+          "source_frame_index": 1,
+          "diagnostic": "Max localization error   missed 5   max error 100.4 m",
+          "overlay": "SNGS-042/overlays/07-frame-000002.jpg",
+          "pitch_overlay": "SNGS-042/overlays/07-frame-000002-pitch.png"
+        },
+        {
+          "source_frame_index": 4,
+          "diagnostic": "Max localization error   missed 4   max error 100.4 m",
+          "overlay": "SNGS-042/overlays/08-frame-000005.jpg",
+          "pitch_overlay": "SNGS-042/overlays/08-frame-000005-pitch.png"
+        }
+      ],
+      "gamestate": {
+        "DetA": 0.027442419611574093,
+        "AssA": 0.12590554867360754,
+        "LocA": 0.7676366215008228,
+        "DetPr": 0.054416093072840614,
+        "DetRe": 0.05178973836771156,
+        "AssPr": 0.4844976697582905,
+        "AssRe": 0.1442234770776397,
+        "counts": {
+          "Dets": 13626,
+          "GT_Dets": 14317,
+          "IDs": 188,
+          "GT_IDs": 24
+        },
+        "GS-HOTA": 0.0586938137765032
+      },
+      "tracking": {
+        "HOTA": 0.23919892769360027,
+        "DetA": 0.4759313403875453,
+        "AssA": 0.12159317931961346,
+        "LocA": 0.8075952546354623,
+        "DetPr": 0.5455959466400466,
+        "DetRe": 0.6911694966969705,
+        "AssPr": 0.4512913235980064,
+        "AssRe": 0.13662515500410505,
+        "counts": {
+          "Dets": 18137,
+          "GT_Dets": 14317,
+          "IDs": 222,
+          "GT_IDs": 24
+        },
+        "IDF1": 0.2291859246934122,
+        "IDSW": 781
+      },
+      "runtime": {
+        "inputs": {
+          "seconds": 0.320731199986767,
+          "peak_tree_rss_mib_sampled": 113.44140625,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 1,
+          "details": {
+            "reused": [
+              "source.avi",
+              "outputs/sample_match/detections/detections.jsonl",
+              "outputs/sample_match/detections/detection_run.json",
+              "outputs/sample_match/tracking/tracks.jsonl",
+              "outputs/sample_match/tracking/tracklets.json",
+              "outputs/sample_match/tracking/tracking_run.json",
+              "outputs/sample_match/identity/track_attributes.json"
+            ]
+          },
+          "artifacts": {
+            "source.avi": "0585036ef53259d50fb4034f6df2150255cd284044a0f36eb21a86cab9bbb8fa",
+            "outputs/sample_match/detections/detections.jsonl": "3b4bc76f9f457b94e0b3a4fce3094d10279dfe7259c5013ebe3e838f6c8396ba",
+            "outputs/sample_match/detections/detection_run.json": "81360c7c6df247cf789b50e8cea43ff0322a13037e83ec3965e3c2b190d52db1",
+            "outputs/sample_match/tracking/tracks.jsonl": "ae2b498d205b22341da0666224fd5696a5fc11275eec369a03dc95a1e225e1ee",
+            "outputs/sample_match/tracking/tracklets.json": "509e627a07d9f9d9f21f89e8484bcb561a502a4b747946bfb14e61f95bad513f",
+            "outputs/sample_match/tracking/tracking_run.json": "c7a730cdedeec58184171817e5248bc38f94beefd4b963c3935cd79cd313e8d6",
+            "outputs/sample_match/identity/track_attributes.json": "e374691d3542c5b051a7e11f62ec48197db76eec76972e87477f57b563661ffd",
+            "outputs/validation/stage_02/calibration.json": "39076e02b2f824f1ff648957dcbe6284e36a3c6415635f568b3430e15d5fddc4",
+            "outputs/validation/stage_02/validation.json": "3cfe6bee375c6e67dc97460faafdefbcb71a77d2c9fc3298f4e7e698e6d052c7",
+            "outputs/validation/stage_04/validation.json": "b5571f79965e1df28bfd2499065639d74c4c6460e2b5a3d528e00286425d8d4a"
+          }
+        },
+        "gamestate": {
+          "seconds": 4.604325599997537,
+          "peak_tree_rss_mib_sampled": 241.48828125,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 4,
+          "details": {
+            "total_runtime_seconds": 3.039,
+            "average_ms_per_frame": 4.05
+          },
+          "artifacts": {
+            "outputs/sample_match/gamestate/game_state.jsonl": "96a090245e0914bfe18dac4c13bc52b871a7c9216c478c7d943be4efca6bdd47",
+            "outputs/sample_match/gamestate/game_state_run.json": "b8e83016f4a8bf932e359ea7538261a64a5a7d4f217e6d18b4ced8ec9e3d1121"
+          }
+        }
+      }
+    },
+    "SNGS-080": {
+      "counts": {
+        "official_trackeval_labeled_frames": 533,
+        "frames_with_annotated_ball_box": 549,
+        "ball_box_references": 549,
+        "ball_tracker_frames_with_output": 425,
+        "ball_tracker_box_matches": 162,
+        "ball_tracker_inferred_matches": 9,
+        "person_labeled_frames": 750,
+        "gt_humans": 10513,
+        "detection_box_matches": 7873,
+        "gamestate_box_matches": 7561,
+        "tracker_inferred_rows": 5068,
+        "frames_calibration_unavailable": 573,
+        "gamestate_human_rows": 13495,
+        "gamestate_inferred_rows": 5068,
+        "gamestate_unprojectable_rows": 10895,
+        "team_cluster_without_resolved_side": 6797,
+        "jersey_status_unknown": 5288,
+        "jersey_status_low_confidence": 537,
+        "jersey_status_conflicting": 1056,
+        "localization_references": 7868,
+        "calibration_references": 7868,
+        "calibration_references_unavailable": 5592,
+        "team_cluster_unknown": 317,
+        "frames_calibration_held": 165,
+        "localization_over_5m": 1281,
+        "calibration_references_held": 2126,
+        "calibration_over_5m": 1779,
+        "calibration_scored_end_zone_reference": 2270,
+        "calibration_opposite_end": 1490,
+        "frames_calibration_direct": 12,
+        "calibration_references_direct": 150
+      },
+      "person_box_match_overlap": {
+        "detected_False_no_gamestate_box": 2343,
+        "detected_True_matched": 7264,
+        "detected_False_matched": 297,
+        "detected_True_no_gamestate_box": 609
+      },
+      "detection": {
+        "map50": 0.24514860905134098,
+        "map50_95": 0.11948779785662565,
+        "micro_precision50": 0.660457690260777,
+        "micro_recall50": 0.6731151690471886,
+        "gt": 11062,
+        "predictions": 11274,
+        "tp50": 7446,
+        "classes": {
+          "ball": {
+            "gt": 549,
+            "ap50": 0.15367549922801857,
+            "predictions": 354,
+            "tp50": 153,
+            "precision50": 0.4322033898305085,
+            "recall50": 0.2786885245901639,
+            "ap50_95": 0.03555155990167769
+          },
+          "goalkeeper": {
+            "gt": 501,
+            "ap50": 0.13081583090923649,
+            "predictions": 106,
+            "tp50": 81,
+            "precision50": 0.7641509433962265,
+            "recall50": 0.16167664670658682,
+            "ap50_95": 0.0826629081748406
+          },
+          "player": {
+            "gt": 9386,
+            "ap50": 0.6605442560654615,
+            "predictions": 10785,
+            "tp50": 7192,
+            "precision50": 0.6668521094112193,
+            "recall50": 0.7662476028126998,
+            "ap50_95": 0.34040484919618236
+          },
+          "referee": {
+            "gt": 626,
+            "ap50": 0.03555885000264733,
+            "predictions": 29,
+            "tp50": 20,
+            "precision50": 0.6896551724137931,
+            "recall50": 0.03194888178913738,
+            "ap50_95": 0.019331874153801935
+          }
+        }
+      },
+      "ball_tracking_2d": {
+        "annotated_box_recall_iou50": 0.29508196721311475,
+        "output_frame_coverage": 0.7741347905282332,
+        "inferred_matches": 9
+      },
+      "calibration": {
+        "scored": 2276,
+        "reference_count": 7868,
+        "coverage": 0.28927300457549565,
+        "median_m": 82.28747164325206,
+        "p90_m": 96.5228670246585
+      },
+      "coordinate_audit": {
+        "median_error_m_if_y_sign_conversion_omitted": 82.90472986185546
+      },
+      "calibration_by_mode": {
+        "direct": {
+          "scored": 150,
+          "reference_count": 150,
+          "coverage": 1.0,
+          "median_m": 85.20085733637035,
+          "p90_m": 96.97267242094253
+        },
+        "interpolated": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "held": {
+          "scored": 2126,
+          "reference_count": 2126,
+          "coverage": 1.0,
+          "median_m": 81.89292528811148,
+          "p90_m": 96.47163941176535
+        },
+        "unavailable": {
+          "scored": 0,
+          "reference_count": 5592,
+          "coverage": 0.0,
+          "median_m": null,
+          "p90_m": null
+        }
+      },
+      "localization": {
+        "scored": 1700,
+        "reference_count": 7868,
+        "coverage": 0.21606507371631928,
+        "median_m": 81.55721206772807,
+        "p90_m": 96.03048227993803
+      },
+      "attributes": {
+        "role": {
+          "counts": {
+            "labeled": 10513,
+            "matched": 7561,
+            "unmatched": 2952,
+            "known": 7561,
+            "unknown": 0,
+            "correct": 6958
+          },
+          "accuracy_on_known": 0.9202486443592117,
+          "accuracy_on_matches": 0.9202486443592117,
+          "end_to_end_accuracy": 0.6618472367544944,
+          "unknown_rate_on_matches": 0.0
+        },
+        "team": {
+          "counts": {
+            "labeled": 9887,
+            "matched": 7114,
+            "unmatched": 2773,
+            "known": 0,
+            "unknown": 7114,
+            "correct": 0
+          },
+          "accuracy_on_known": null,
+          "accuracy_on_matches": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "unknown_rate_on_matches": 1.0
+        },
+        "jersey": {
+          "counts": {
+            "labeled": 9185,
+            "matched": 6723,
+            "unmatched": 2462,
+            "known": 233,
+            "unknown": 6490,
+            "correct": 119
+          },
+          "accuracy_on_known": 0.5107296137339056,
+          "accuracy_on_matches": 0.01770043135504983,
+          "end_to_end_accuracy": 0.012955906369080021,
+          "unknown_rate_on_matches": 0.9653428528930537
+        }
+      },
+      "frame_alignment": {
+        "sha256_verified_jpeg_packets": 750,
+        "first_image_id": "2080000001",
+        "last_image_id": "2080000750",
+        "time_range_s": [
+          0.0,
+          29.96
+        ]
+      },
+      "failure_examples": [
+        {
+          "source_frame_index": 718,
+          "diagnostic": "Missed boxes   missed 13   max error unavailable",
+          "overlay": "SNGS-080/overlays/01-frame-000719.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 726,
+          "diagnostic": "Missed boxes   missed 13   max error unavailable",
+          "overlay": "SNGS-080/overlays/02-frame-000727.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 738,
+          "diagnostic": "Missed boxes   missed 13   max error unavailable",
+          "overlay": "SNGS-080/overlays/03-frame-000739.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 739,
+          "diagnostic": "Missed boxes   missed 13   max error unavailable",
+          "overlay": "SNGS-080/overlays/04-frame-000740.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 286,
+          "diagnostic": "Max localization error   missed 4   max error 100.2 m",
+          "overlay": "SNGS-080/overlays/05-frame-000287.jpg",
+          "pitch_overlay": "SNGS-080/overlays/05-frame-000287-pitch.png"
+        },
+        {
+          "source_frame_index": 287,
+          "diagnostic": "Max localization error   missed 2   max error 100.1 m",
+          "overlay": "SNGS-080/overlays/06-frame-000288.jpg",
+          "pitch_overlay": "SNGS-080/overlays/06-frame-000288-pitch.png"
+        },
+        {
+          "source_frame_index": 288,
+          "diagnostic": "Max localization error   missed 2   max error 100.1 m",
+          "overlay": "SNGS-080/overlays/07-frame-000289.jpg",
+          "pitch_overlay": "SNGS-080/overlays/07-frame-000289-pitch.png"
+        },
+        {
+          "source_frame_index": 289,
+          "diagnostic": "Max localization error   missed 2   max error 100.0 m",
+          "overlay": "SNGS-080/overlays/08-frame-000290.jpg",
+          "pitch_overlay": "SNGS-080/overlays/08-frame-000290-pitch.png"
+        }
+      ],
+      "gamestate": {
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "LocA": 1.0,
+        "DetPr": 0.0,
+        "DetRe": 0.0,
+        "AssPr": 0.0,
+        "AssRe": 0.0,
+        "counts": {
+          "Dets": 2589,
+          "GT_Dets": 7868,
+          "IDs": 136,
+          "GT_IDs": 20
+        },
+        "GS-HOTA": 0.0
+      },
+      "tracking": {
+        "HOTA": 0.18249440484992493,
+        "DetA": 0.4372944898623384,
+        "AssA": 0.07665375506377255,
+        "LocA": 0.8101074489316558,
+        "DetPr": 0.5012311336750691,
+        "DetRe": 0.6822171086078185,
+        "AssPr": 0.4099750160981618,
+        "AssRe": 0.08539850825421207,
+        "counts": {
+          "Dets": 10709,
+          "GT_Dets": 7868,
+          "IDs": 229,
+          "GT_IDs": 20
+        },
+        "IDF1": 0.1592291543306239,
+        "IDSW": 703
+      },
+      "runtime": {
+        "inputs": {
+          "seconds": 0.2758634999918286,
+          "peak_tree_rss_mib_sampled": 137.37890625,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 1,
+          "details": {
+            "reused": [
+              "source.avi",
+              "outputs/sample_match/detections/detections.jsonl",
+              "outputs/sample_match/detections/detection_run.json",
+              "outputs/sample_match/tracking/tracks.jsonl",
+              "outputs/sample_match/tracking/tracklets.json",
+              "outputs/sample_match/tracking/tracking_run.json",
+              "outputs/sample_match/identity/track_attributes.json"
+            ]
+          },
+          "artifacts": {
+            "source.avi": "8350eee10781a2bd573987c181b7960640e5590d422bd91c3d0e6f04bfe5bdc9",
+            "outputs/sample_match/detections/detections.jsonl": "641b4e719f7d617198ab152d19485bd9af7da5bda4606e983e48dc70cd8ca0b7",
+            "outputs/sample_match/detections/detection_run.json": "38e50e0da580391c32f46347fc5d03fa6f10a0ad6375d7ecde3cd2aadf4ddf7e",
+            "outputs/sample_match/tracking/tracks.jsonl": "2fbf6cb0e444671f841e9b073ce8b2c954d6901bead0a6e76aba6900e73477e6",
+            "outputs/sample_match/tracking/tracklets.json": "21fe409561441b9dfd84dbee3334cf109a501e0c1145e97158648b9cccd7cea2",
+            "outputs/sample_match/tracking/tracking_run.json": "208fdf9f8ea041ed270a898c56a7a28b723b64392399c9fbf438b04475a43db2",
+            "outputs/sample_match/identity/track_attributes.json": "72cb419dfaa8ba3e9ed0b8b1699a15c171a9e468fe7c8d262242149a2f555338",
+            "outputs/validation/stage_02/calibration.json": "a047d834ab5bd8c749d420880b74574f29448ddbbb4d2fe67c295076dac2031a",
+            "outputs/validation/stage_02/validation.json": "3cfe6bee375c6e67dc97460faafdefbcb71a77d2c9fc3298f4e7e698e6d052c7",
+            "outputs/validation/stage_04/validation.json": "b5571f79965e1df28bfd2499065639d74c4c6460e2b5a3d528e00286425d8d4a"
+          }
+        },
+        "gamestate": {
+          "seconds": 2.3411823000060394,
+          "peak_tree_rss_mib_sampled": 140.10546875,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 2,
+          "details": {
+            "total_runtime_seconds": 1.624,
+            "average_ms_per_frame": 2.17
+          },
+          "artifacts": {
+            "outputs/sample_match/gamestate/game_state.jsonl": "b530df65f08def2a5e37778fd6b1584f7cd79146f4e1775720f5c6e2cdd2bbe0",
+            "outputs/sample_match/gamestate/game_state_run.json": "ba4e37137a29d6a1be1d2f68b185404ce78258585228775f3cb457e78fbfb3d8"
+          }
+        }
+      }
+    },
+    "SNGS-094": {
+      "counts": {
+        "official_trackeval_labeled_frames": 746,
+        "frames_with_annotated_ball_box": 703,
+        "ball_box_references": 703,
+        "ball_tracker_frames_with_output": 569,
+        "ball_tracker_box_matches": 231,
+        "ball_tracker_inferred_matches": 24,
+        "person_labeled_frames": 750,
+        "gt_humans": 12942,
+        "detection_box_matches": 12036,
+        "gamestate_box_matches": 11930,
+        "tracker_inferred_rows": 5511,
+        "frames_calibration_unavailable": 727,
+        "gamestate_human_rows": 17993,
+        "gamestate_inferred_rows": 5511,
+        "gamestate_unprojectable_rows": 17562,
+        "team_cluster_without_resolved_side": 10673,
+        "jersey_status_unknown": 6344,
+        "localization_references": 12872,
+        "calibration_references": 12872,
+        "calibration_references_unavailable": 12458,
+        "team_cluster_unknown": 160,
+        "jersey_status_low_confidence": 1570,
+        "jersey_status_conflicting": 2266,
+        "frames_calibration_held": 22,
+        "localization_over_5m": 155,
+        "calibration_references_held": 396,
+        "calibration_over_5m": 164,
+        "calibration_scored_end_zone_reference": 40,
+        "frames_calibration_direct": 1,
+        "calibration_references_direct": 18
+      },
+      "person_box_match_overlap": {
+        "detected_True_matched": 11771,
+        "detected_True_no_gamestate_box": 265,
+        "detected_False_no_gamestate_box": 747,
+        "detected_False_matched": 159
+      },
+      "detection": {
+        "map50": 0.4061629713083883,
+        "map50_95": 0.21705938906245897,
+        "micro_precision50": 0.7927497054134609,
+        "micro_recall50": 0.8381824844265299,
+        "gt": 13645,
+        "predictions": 14427,
+        "tp50": 11437,
+        "classes": {
+          "ball": {
+            "gt": 703,
+            "ap50": 0.1755989956305174,
+            "predictions": 435,
+            "tp50": 208,
+            "precision50": 0.4781609195402299,
+            "recall50": 0.2958748221906117,
+            "ap50_95": 0.039508011848945146
+          },
+          "goalkeeper": {
+            "gt": 253,
+            "ap50": 0.3050892732175164,
+            "predictions": 99,
+            "tp50": 82,
+            "precision50": 0.8282828282828283,
+            "recall50": 0.3241106719367589,
+            "ap50_95": 0.20918713310932407
+          },
+          "player": {
+            "gt": 11469,
+            "ap50": 0.8650011277605253,
+            "predictions": 13487,
+            "tp50": 10788,
+            "precision50": 0.7998813672425299,
+            "recall50": 0.940622547737379,
+            "ap50_95": 0.498238831637633
+          },
+          "referee": {
+            "gt": 1220,
+            "ap50": 0.27896248862499406,
+            "predictions": 406,
+            "tp50": 359,
+            "precision50": 0.8842364532019704,
+            "recall50": 0.2942622950819672,
+            "ap50_95": 0.12130357965393364
+          }
+        }
+      },
+      "ball_tracking_2d": {
+        "annotated_box_recall_iou50": 0.3285917496443812,
+        "output_frame_coverage": 0.8093883357041252,
+        "inferred_matches": 24
+      },
+      "calibration": {
+        "scored": 414,
+        "reference_count": 12872,
+        "coverage": 0.03216283405842138,
+        "median_m": 4.676510523569519,
+        "p90_m": 5.953730131163509
+      },
+      "coordinate_audit": {
+        "median_error_m_if_y_sign_conversion_omitted": 29.021526697771982
+      },
+      "calibration_by_mode": {
+        "direct": {
+          "scored": 18,
+          "reference_count": 18,
+          "coverage": 1.0,
+          "median_m": 4.492127850614993,
+          "p90_m": 5.782526633096982
+        },
+        "interpolated": {
+          "scored": 0,
+          "reference_count": 0,
+          "coverage": null,
+          "median_m": null,
+          "p90_m": null
+        },
+        "held": {
+          "scored": 396,
+          "reference_count": 396,
+          "coverage": 1.0,
+          "median_m": 4.678518597938389,
+          "p90_m": 5.948392180164926
+        },
+        "unavailable": {
+          "scored": 0,
+          "reference_count": 12458,
+          "coverage": 0.0,
+          "median_m": null,
+          "p90_m": null
+        }
+      },
+      "localization": {
+        "scored": 413,
+        "reference_count": 12872,
+        "coverage": 0.032085146053449344,
+        "median_m": 4.699531940273233,
+        "p90_m": 5.877072734743607
+      },
+      "attributes": {
+        "role": {
+          "counts": {
+            "labeled": 12942,
+            "matched": 11930,
+            "unmatched": 1012,
+            "known": 11930,
+            "unknown": 0,
+            "correct": 11102
+          },
+          "accuracy_on_known": 0.9305951383067896,
+          "accuracy_on_matches": 0.9305951383067896,
+          "end_to_end_accuracy": 0.8578272291763251,
+          "unknown_rate_on_matches": 0.0
+        },
+        "team": {
+          "counts": {
+            "labeled": 11722,
+            "matched": 10833,
+            "unmatched": 889,
+            "known": 0,
+            "unknown": 10833,
+            "correct": 0
+          },
+          "accuracy_on_known": null,
+          "accuracy_on_matches": 0.0,
+          "end_to_end_accuracy": 0.0,
+          "unknown_rate_on_matches": 1.0
+        },
+        "jersey": {
+          "counts": {
+            "labeled": 10265,
+            "matched": 9538,
+            "unmatched": 727,
+            "known": 599,
+            "unknown": 8939,
+            "correct": 191
+          },
+          "accuracy_on_known": 0.31886477462437396,
+          "accuracy_on_matches": 0.020025162507863285,
+          "end_to_end_accuracy": 0.01860691670725767,
+          "unknown_rate_on_matches": 0.9371985741245544
+        }
+      },
+      "frame_alignment": {
+        "sha256_verified_jpeg_packets": 750,
+        "first_image_id": "2094000001",
+        "last_image_id": "2094000750",
+        "time_range_s": [
+          0.0,
+          29.96
+        ]
+      },
+      "failure_examples": [
+        {
+          "source_frame_index": 38,
+          "diagnostic": "Missed boxes   missed 7   max error unavailable",
+          "overlay": "SNGS-094/overlays/01-frame-000039.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 41,
+          "diagnostic": "Missed boxes   missed 7   max error unavailable",
+          "overlay": "SNGS-094/overlays/02-frame-000042.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 36,
+          "diagnostic": "Missed boxes   missed 6   max error unavailable",
+          "overlay": "SNGS-094/overlays/03-frame-000037.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 39,
+          "diagnostic": "Missed boxes   missed 6   max error unavailable",
+          "overlay": "SNGS-094/overlays/04-frame-000040.jpg",
+          "pitch_overlay": null
+        },
+        {
+          "source_frame_index": 112,
+          "diagnostic": "Max localization error   missed 0   max error 7.3 m",
+          "overlay": "SNGS-094/overlays/05-frame-000113.jpg",
+          "pitch_overlay": "SNGS-094/overlays/05-frame-000113-pitch.png"
+        },
+        {
+          "source_frame_index": 113,
+          "diagnostic": "Max localization error   missed 0   max error 7.3 m",
+          "overlay": "SNGS-094/overlays/06-frame-000114.jpg",
+          "pitch_overlay": "SNGS-094/overlays/06-frame-000114-pitch.png"
+        },
+        {
+          "source_frame_index": 119,
+          "diagnostic": "Max localization error   missed 0   max error 7.3 m",
+          "overlay": "SNGS-094/overlays/07-frame-000120.jpg",
+          "pitch_overlay": "SNGS-094/overlays/07-frame-000120-pitch.png"
+        },
+        {
+          "source_frame_index": 111,
+          "diagnostic": "Max localization error   missed 0   max error 7.3 m",
+          "overlay": "SNGS-094/overlays/08-frame-000112.jpg",
+          "pitch_overlay": "SNGS-094/overlays/08-frame-000112-pitch.png"
+        }
+      ],
+      "gamestate": {
+        "DetA": 0.00033660545562993636,
+        "AssA": 0.009568081033847325,
+        "LocA": 0.7308562409052792,
+        "DetPr": 0.010379777750641105,
+        "DetRe": 0.00034755160119067096,
+        "AssPr": 0.31954887218045114,
+        "AssRe": 0.009600180709283939,
+        "counts": {
+          "Dets": 431,
+          "GT_Dets": 12872,
+          "IDs": 22,
+          "GT_IDs": 24
+        },
+        "GS-HOTA": 0.0017946110135781898
+      },
+      "tracking": {
+        "HOTA": 0.2345906051561039,
+        "DetA": 0.5010435120016776,
+        "AssA": 0.11057515066256725,
+        "LocA": 0.8269516942340208,
+        "DetPr": 0.5475846143423924,
+        "DetRe": 0.7601607732818685,
+        "AssPr": 0.4865131121351505,
+        "AssRe": 0.12071274002019503,
+        "counts": {
+          "Dets": 17869,
+          "GT_Dets": 12872,
+          "IDs": 312,
+          "GT_IDs": 24
+        },
+        "IDF1": 0.226863146937315,
+        "IDSW": 937
+      },
+      "runtime": {
+        "inputs": {
+          "seconds": 0.3067940000037197,
+          "peak_tree_rss_mib_sampled": 140.1171875,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 1,
+          "details": {
+            "reused": [
+              "source.avi",
+              "outputs/sample_match/detections/detections.jsonl",
+              "outputs/sample_match/detections/detection_run.json",
+              "outputs/sample_match/tracking/tracks.jsonl",
+              "outputs/sample_match/tracking/tracklets.json",
+              "outputs/sample_match/tracking/tracking_run.json",
+              "outputs/sample_match/identity/track_attributes.json"
+            ]
+          },
+          "artifacts": {
+            "source.avi": "a2453628a7165c777bb71e91bb893a3995625f74dc70f22fd5ba259ead4d29ac",
+            "outputs/sample_match/detections/detections.jsonl": "3e2f989fcafacf1c6560b7fdc74b7014bfece46d54fd8bf913e2e379a35c8eff",
+            "outputs/sample_match/detections/detection_run.json": "48c9f5af6c2bb1f2d648e47b3088ecbe5512a1825206c081121e85e5888b0e71",
+            "outputs/sample_match/tracking/tracks.jsonl": "9bb4b34d4d338c8b5f3135eab756ab6b1b9b85ce9c2770e4f761a6735f0b96e9",
+            "outputs/sample_match/tracking/tracklets.json": "e85687f781661288a60d9f432a67db4df15a526ac02003100966a65b4da390ea",
+            "outputs/sample_match/tracking/tracking_run.json": "7b85b939cf2cfa02d34401ae51382e931306f63ed5c7ddf40d1c5ebc05eb76a8",
+            "outputs/sample_match/identity/track_attributes.json": "aa5dcdf44db85d76a82926b1b083ef0f5e161d605c27e4144a5f55be8f514df1",
+            "outputs/validation/stage_02/calibration.json": "a20892a29a42a6976035e2ed209cff3a14089a22f240881da58f491f4283d6e5",
+            "outputs/validation/stage_02/validation.json": "3cfe6bee375c6e67dc97460faafdefbcb71a77d2c9fc3298f4e7e698e6d052c7",
+            "outputs/validation/stage_04/validation.json": "b5571f79965e1df28bfd2499065639d74c4c6460e2b5a3d528e00286425d8d4a"
+          }
+        },
+        "gamestate": {
+          "seconds": 2.5028059000032954,
+          "peak_tree_rss_mib_sampled": 156.04296875,
+          "peak_device_vram_mib_sampled": 0,
+          "samples": 2,
+          "details": {
+            "total_runtime_seconds": 1.814,
+            "average_ms_per_frame": 2.42
+          },
+          "artifacts": {
+            "outputs/sample_match/gamestate/game_state.jsonl": "0cd9b7fd9c2cafda2b771cc47bc170b2b96cef580cb7fbf63fe5b73de5efb4c4",
+            "outputs/sample_match/gamestate/game_state_run.json": "55098b13b1490451c72f059bc9d0c8c6821378d71cb2e9ffca6ee3efa9098501"
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "counts": {
+      "official_trackeval_labeled_frames": 3526,
+      "frames_with_annotated_ball_box": 3502,
+      "ball_box_references": 3823,
+      "ball_tracker_frames_with_output": 2093,
+      "ball_tracker_box_matches": 836,
+      "ball_tracker_inferred_matches": 151,
+      "person_labeled_frames": 3750,
+      "gt_humans": 60392,
+      "detection_box_matches": 49600,
+      "gamestate_box_matches": 48513,
+      "tracker_inferred_rows": 21672,
+      "frames_calibration_unavailable": 2956,
+      "gamestate_human_rows": 73859,
+      "gamestate_inferred_rows": 21672,
+      "gamestate_unprojectable_rows": 56408,
+      "team_cluster_without_resolved_side": 32878,
+      "jersey_status_unknown": 34710,
+      "localization_references": 57625,
+      "calibration_references": 57625,
+      "calibration_references_unavailable": 43248,
+      "jersey_status_low_confidence": 3621,
+      "jersey_status_conflicting": 5133,
+      "team_cluster_unknown": 610,
+      "frames_calibration_held": 737,
+      "calibration_references_held": 13323,
+      "calibration_over_5m": 5371,
+      "localization_over_5m": 3969,
+      "calibration_scored_end_zone_reference": 11415,
+      "frames_calibration_direct": 57,
+      "calibration_references_direct": 1054,
+      "calibration_opposite_end": 3506
+    },
+    "person_box_match_overlap": {
+      "detected_True_matched": 47249,
+      "detected_False_no_gamestate_box": 9528,
+      "detected_False_matched": 1264,
+      "detected_True_no_gamestate_box": 2351
+    },
+    "detection": {
+      "map50": 0.36361531893310595,
+      "map50_95": 0.19060151937554634,
+      "micro_precision50": 0.7486889296246114,
+      "micro_recall50": 0.7314334657011602,
+      "gt": 64215,
+      "predictions": 62735,
+      "tp50": 46969,
+      "classes": {
+        "ball": {
+          "gt": 3823,
+          "ap50": 0.10397668019477123,
+          "predictions": 1348,
+          "tp50": 687,
+          "precision50": 0.5096439169139466,
+          "recall50": 0.17970180486528903,
+          "ap50_95": 0.028134455438419293
+        },
+        "goalkeeper": {
+          "gt": 2627,
+          "ap50": 0.3816401365789851,
+          "predictions": 1191,
+          "tp50": 1035,
+          "precision50": 0.8690176322418136,
+          "recall50": 0.3939855348306053,
+          "ap50_95": 0.2184667453783955
+        },
+        "player": {
+          "gt": 53475,
+          "ap50": 0.7374961818442269,
+          "predictions": 58828,
+          "tp50": 44163,
+          "precision50": 0.7507139457401237,
+          "recall50": 0.8258625525946705,
+          "ap50_95": 0.4061372386458143
+        },
+        "referee": {
+          "gt": 4290,
+          "ap50": 0.23134827711444028,
+          "predictions": 1368,
+          "tp50": 1084,
+          "precision50": 0.7923976608187134,
+          "recall50": 0.2526806526806527,
+          "ap50_95": 0.10966763803955622
+        }
+      }
+    },
+    "ball_tracking_2d": {
+      "annotated_box_recall_iou50": 0.21867643212137064,
+      "output_frame_coverage": 0.5976584808680754,
+      "inferred_matches": 151
+    },
+    "calibration": {
+      "scored": 14377,
+      "reference_count": 57625,
+      "coverage": 0.24949240780911064,
+      "median_m": 3.5540750549582723,
+      "p90_m": 92.45101261315365
+    },
+    "coordinate_audit": {
+      "median_error_m_if_y_sign_conversion_omitted": 20.580814179330023
+    },
+    "calibration_by_mode": {
+      "direct": {
+        "scored": 1054,
+        "reference_count": 1054,
+        "coverage": 1.0,
+        "median_m": 3.591409350540842,
+        "p90_m": 93.13407481918107
+      },
+      "interpolated": {
+        "scored": 0,
+        "reference_count": 0,
+        "coverage": null,
+        "median_m": null,
+        "p90_m": null
+      },
+      "held": {
+        "scored": 13323,
+        "reference_count": 13323,
+        "coverage": 1.0,
+        "median_m": 3.551847564224669,
+        "p90_m": 92.4258197543636
+      },
+      "unavailable": {
+        "scored": 0,
+        "reference_count": 43248,
+        "coverage": 0.0,
+        "median_m": null,
+        "p90_m": null
+      }
+    },
+    "localization": {
+      "scored": 11611,
+      "reference_count": 57625,
+      "coverage": 0.20149240780911062,
+      "median_m": 3.206309457079151,
+      "p90_m": 90.97962534212805
+    },
+    "attributes": {
+      "role": {
+        "counts": {
+          "labeled": 60392,
+          "matched": 48513,
+          "unmatched": 11879,
+          "known": 48513,
+          "unknown": 0,
+          "correct": 45048
+        },
+        "accuracy_on_known": 0.9285758456496197,
+        "accuracy_on_matches": 0.9285758456496197,
+        "end_to_end_accuracy": 0.7459266127963968,
+        "unknown_rate_on_matches": 0.0
+      },
+      "team": {
+        "counts": {
+          "labeled": 56102,
+          "matched": 44952,
+          "unmatched": 11150,
+          "known": 11464,
+          "unknown": 33488,
+          "correct": 10551
+        },
+        "accuracy_on_known": 0.9203593859036985,
+        "accuracy_on_matches": 0.23471703150026696,
+        "end_to_end_accuracy": 0.18806816156286763,
+        "unknown_rate_on_matches": 0.7449724150204663
+      },
+      "jersey": {
+        "counts": {
+          "labeled": 43804,
+          "matched": 34700,
+          "unmatched": 9104,
+          "known": 1397,
+          "unknown": 33303,
+          "correct": 753
+        },
+        "accuracy_on_known": 0.5390121689334287,
+        "accuracy_on_matches": 0.02170028818443804,
+        "end_to_end_accuracy": 0.017190210939640217,
+        "unknown_rate_on_matches": 0.9597406340057637
+      }
+    },
+    "gamestate": {
+      "DetA": 0.01006202099608704,
+      "AssA": 0.12527994970841966,
+      "LocA": 0.7665110147435875,
+      "DetPr": 0.042772211492032836,
+      "DetRe": 0.012944856718803516,
+      "AssPr": 0.4853651731693329,
+      "AssRe": 0.14353606960870696,
+      "counts": {
+        "Dets": 17440,
+        "GT_Dets": 57625,
+        "IDs": 395,
+        "GT_IDs": 112
+      },
+      "GS-HOTA": 0.035452763835293444
+    },
+    "tracking": {
+      "HOTA": 0.23105433103581186,
+      "DetA": 0.4691769452682975,
+      "AssA": 0.1148313166448543,
+      "LocA": 0.816368252305425,
+      "DetPr": 0.5504043843068896,
+      "DetRe": 0.6771430528599155,
+      "AssPr": 0.473192146006221,
+      "AssRe": 0.12753262081688252,
+      "counts": {
+        "Dets": 70894,
+        "GT_Dets": 57625,
+        "IDs": 1103,
+        "GT_IDs": 112
+      },
+      "IDF1": 0.22371789385227087,
+      "IDSW": 3605
+    }
+  }
+}

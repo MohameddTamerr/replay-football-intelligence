@@ -1,0 +1,1 @@
+{"development":["SNGS-021","SNGS-030","SNGS-042","SNGS-080","SNGS-094","SNGS-027"],"locked":["SNGS-025","SNGS-050","SNGS-086"],"promote_only_if":"Locked full-cohort <=5m success improves, coverage is at least 95%, and no locked clip increases wrong-half count."}

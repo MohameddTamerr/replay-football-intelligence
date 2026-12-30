@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "bcc30b1adcbe461ec5e3600036bd78cb676a6fbf",
+  "evaluator_commit": "9c25232f6f2b56c9f203f1eb55784ff1e97df683",
+  "dataset": "SoccerNet/SN-GSR-2024",
+  "dataset_revision": "3cc710eb6d53a23350a3d2863311c1c0a2e645d7",
+  "label_version": "1.3",
+  "validation_count": 59,
+  "pilot": ["SNGS-021", "SNGS-030", "SNGS-042", "SNGS-080", "SNGS-094"],
+  "calibration_hz": 2,
+  "detection_stride": 1,
+  "jersey_crops": 6,
+  "weight_paths": [
+    "models/calibration/yolo_pitch_detection.pt",
+    "models/detection/yolo_football_player_detection.pt",
+    "models/tracking/osnet_x0_25_msmt17.pth",
+    "models/tracking/reid_mobilenet_v3_small.pth",
+    "models/actions/SoccerNetTeamBall_baseline.pt"
+  ]
+}
