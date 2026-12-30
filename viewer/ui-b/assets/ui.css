@@ -444,15 +444,15 @@ body[data-layout='mobile'] .workspace-page{margin-top:14px}
   /* phone header: logo, settings, role select and the avatar cluster on one line,
      nothing off-screen. German and Turkish words are long, so the pill and the
      select give way before the row does. */
-  .site-header .logo{width:96px}
-  .site-header .role-select{max-width:112px;font-size:11px}
+  .site-header .logo{width:84px}
   .site-header .right{gap:6px;min-width:0;flex-wrap:nowrap}
-  /* the pill and the avatar keep their size; the role select gives way, so the
-     avatar circle is never squashed or pushed past the edge in a long language */
-  .site-header .settings-open{flex:0 0 auto;padding:6px 10px;font-size:10px;letter-spacing:.04em}
+  /* the pill and the avatar keep their size; the role select gives way, but never
+     below the width its longest word needs, so German and Turkish keep VEREIN and
+     KULÜP instead of two letters */
+  .site-header .settings-open{flex:0 0 auto;padding:5px 8px;font-size:9.5px;letter-spacing:.03em}
   .site-header .live{display:none}
   .site-header .avatar{flex:0 0 30px;width:30px;height:30px;font-size:11px}
-  .site-header .role-select{flex:1 1 auto;min-width:0}
+  .site-header .role-select{flex:1 1 auto;min-width:86px;max-width:120px;font-size:11px}
 }
 @media(max-width:800px){
   #web-teams .detail .open{height:40px;width:150px}
