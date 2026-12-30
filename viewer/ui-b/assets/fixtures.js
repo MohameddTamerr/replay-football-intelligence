@@ -187,7 +187,11 @@
     return result;
   }
 
-  const LOCALE = () => (window.ReplayI18n && window.ReplayI18n.lang === 'ar' ? 'ar-EG' : 'en-GB');
+  /* every date the fixtures print is formatted in the interface's language, not
+     a fixed one: a German page was printing SUN 03 JAN under a German header */
+  const LOCALE = () => ({
+    en: 'en-GB', ar: 'ar-EG', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT', de: 'de-DE', it: 'it-IT', tr: 'tr-TR',
+  }[(window.ReplayI18n && window.ReplayI18n.lang) || 'en'] || 'en-GB');
   /* month and weekday names are language, not data: the calendar asks the
      interface's own language for them, so a German page does not print JANUARY */
   const UI_LOCALE = () => ({
@@ -425,7 +429,7 @@
       sumBox.innerHTML = `<span class="tag">${ar ? 'المصدر' : 'SOURCE'}</span>
         <h2 style="margin-top:12px;line-height:1">${all.length}</h2>
         <p style="font-weight:800;color:var(--navy);margin-top:8px">${ar ? 'مباراة مقروءة من SportScore' : 'matches read from SportScore'}</p>
-        <p class="fx-sum-line">${upcoming.length} ${ar ? 'قادمة' : 'upcoming'} \u00b7 ${results.length} ${ar ? 'نتيجة' : 'results'} \u00b7 ${ar ? 'نافذة 14 يوماً' : '14-day window'}</p>`;
+        <p class="fx-sum-line">${upcoming.length} ${ar ? 'قادمة' : 'upcoming'} \u00b7 ${results.length} ${ar ? 'نتيجة' : 'results'}${moreInCalendar(all, upcoming, results)}</p>`;
       sumBox.hidden = false;
     }
     const resultsBox = document.querySelector('[data-fx-results]');
@@ -459,15 +463,32 @@
      language work the rest of the page just got */
   const CAL_WORDS = {
     en: { cal: 'CALENDAR', month: (n) => `${n} ${n === 1 ? 'match' : 'matches'} this month`, none: 'No matches this month', played: 'played', toCome: 'to come' },
+    more: (n) => ` \u00b7 ${n} more in the calendar`,
     ar: { cal: '\u0627\u0644\u062a\u0642\u0648\u064a\u0645', month: (n) => `${n} \u0645\u0628\u0627\u0631\u0627\u0629 \u0641\u064a \u0627\u0644\u0634\u0647\u0631`, none: '\u0644\u0627 \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u0634\u0647\u0631', played: '\u0644\u0639\u0628\u062a', toCome: '\u0642\u0627\u062f\u0645\u0629' },
+    more: (n) => ` \u00b7 ${n} \u0623\u062e\u0631\u0649 \u0641\u064a \u0627\u0644\u062a\u0642\u0648\u064a\u0645`,
     fr: { cal: 'CALENDRIER', month: (n) => `${n} match${n > 1 ? 's' : ''} ce mois-ci`, none: 'Aucun match ce mois-ci', played: 'jou\u00e9s', toCome: '\u00e0 venir' },
+    more: (n) => ` \u00b7 ${n} de plus au calendrier`,
     es: { cal: 'CALENDARIO', month: (n) => `${n} partido${n > 1 ? 's' : ''} este mes`, none: 'Ning\u00fan partido este mes', played: 'jugados', toCome: 'por jugar' },
+    more: (n) => ` \u00b7 ${n} m\u00e1s en el calendario`,
     pt: { cal: 'CALEND\u00c1RIO', month: (n) => `${n} jogo${n > 1 ? 's' : ''} este m\u00eas`, none: 'Nenhum jogo este m\u00eas', played: 'jogados', toCome: 'por jogar' },
+    more: (n) => ` \u00b7 mais ${n} no calend\u00e1rio`,
     de: { cal: 'KALENDER', month: (n) => `${n} ${n === 1 ? 'Spiel' : 'Spiele'} in diesem Monat`, none: 'Keine Spiele in diesem Monat', played: 'gespielt', toCome: 'ausstehend' },
+    more: (n) => ` \u00b7 ${n} weitere im Kalender`,
     it: { cal: 'CALENDARIO', month: (n) => `${n} partit${n === 1 ? 'a' : 'e'} questo mese`, none: 'Nessuna partita questo mese', played: 'giocate', toCome: 'in arrivo' },
+    more: (n) => ` \u00b7 altre ${n} nel calendario`,
     tr: { cal: 'TAKV\u0130M', month: (n) => `Bu ay ${n} ma\u00e7`, none: 'Bu ay ma\u00e7 yok', played: 'oynand\u0131', toCome: 'yakla\u015fan' },
+    more: (n) => ` \u00b7 takvimde ${n} ma\u00e7 daha`,
   };
   const calWords = () => CAL_WORDS[(window.ReplayI18n && window.ReplayI18n.lang) || 'en'] || CAL_WORDS.en;
+
+  /* what the calendar adds beyond the two 14-day lists: the count that used to
+     be labelled "14-day window" even after the calendar made it untrue */
+  function moreInCalendar(all, upcoming, results) {
+    const rest = all.length - upcoming.length - results.length;
+    if (rest <= 0) return '';
+    const w = calWords();
+    return w.more ? w.more(rest) : ` \u00b7 ${rest} more in the calendar`;
+  }
 
   const monthStart = (d) => new Date(d.getFullYear(), d.getMonth(), 1);
   const monthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
@@ -486,6 +507,18 @@
     return new Intl.DateTimeFormat(UI_LOCALE(), { month: 'long', year: 'numeric' }).format(d).toUpperCase();
   }
 
+  /* a badge is not enough on a phone: the day cell carries a quiet three-letter
+     code as well, built from the club's own name (Manchester City -> MCI) */
+  function shortCode(name) {
+    const words = String(name || '').replace(/[^\p{L}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return '';
+    if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+    let code = words.map((w) => w[0]).join('');
+    const first = words[0];
+    for (let i = 1; code.length < 3 && i < first.length; i += 1) code += first[i];
+    return code.slice(0, 3).toUpperCase();
+  }
+
   function calChip(m, team) {
     const done = played(m);
     const id = matchId(m);
@@ -496,6 +529,7 @@
     return `<button type="button" class="fx-cal-chip${done ? ' is-done' : ''}" data-fx-match="${id}" title="${(opp || '').replace(/"/g, '')}">
       ${logo ? `<img class="fx-cal-crest" src="${logo}" alt="" loading="lazy">` : '<span class="fx-cal-crest is-empty"></span>'}
       <span class="fx-cal-opp">${opp || ''}</span>
+      <span class="fx-cal-code" aria-hidden="true">${shortCode(opp)}</span>
       <b class="fx-cal-score">${score}</b>
     </button>`;
   }
