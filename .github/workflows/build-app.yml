@@ -73,10 +73,17 @@ jobs:
           cp -r /tmp/scaffold/ios .
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
-      - name: Zip the app
-        run: cd build/ios/iphoneos && zip -r Runner.app.zip Runner.app
+      # Sideloadly and AltStore install an .ipa, not a bare .app: an .ipa is a
+      # zip whose top folder is Payload/Runner.app.
+      - name: Pack the app as an .ipa
+        run: |
+          cd build/ios/iphoneos
+          rm -rf Payload Runner.ipa
+          mkdir Payload
+          cp -r Runner.app Payload/
+          zip -r -y Runner.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: replay-ios-app
-          path: app/build/ios/iphoneos/Runner.app.zip
+          path: app/build/ios/iphoneos/Runner.ipa
           if-no-files-found: error
