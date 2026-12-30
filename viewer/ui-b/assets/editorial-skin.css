@@ -572,6 +572,46 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
   .fixture-strip .fx-foot{justify-content:flex-start}
 }
 
+/* ---------- the month calendar ----------
+   ruled like the rest of the editorial page: hairlines, a small uppercase label
+   and the display face for the numbers, so it reads as part of the page rather
+   than a widget dropped into it */
+.fx-cal{grid-column:1/-1;margin-top:18px;border-top:2px solid var(--ink);padding-top:14px;min-width:0}
+.fx-cal[hidden]{display:none}
+.fx-cal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fx-cal-nav{display:flex;align-items:center;gap:10px}
+.fx-cal-step{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--hair);background:transparent;
+  color:var(--ink);font:700 16px/1 Inter,sans-serif;cursor:pointer;padding:0;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.fx-cal-step:hover,.fx-cal-step:focus-visible{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.fx-cal-month{font-family:var(--display,Oswald),sans-serif;font-size:17px;letter-spacing:.06em;color:var(--ink);white-space:nowrap;min-width:11ch;text-align:center}
+.fx-cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-top:12px}
+.fx-cal-week span{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.12em;color:var(--muted);padding:0 0 6px}
+.fx-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.fx-cal-cell{background:var(--page);min-height:74px;padding:5px 6px 6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fx-cal-cell.is-blank{background:var(--page);border:0}
+.fx-cal-day{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--muted);position:relative;align-self:flex-start}
+.fx-cal-cell.has-match .fx-cal-day{color:var(--ink)}
+.fx-cal-cell.is-today .fx-cal-day{color:var(--navy);font-weight:800}
+.fx-cal-cell.is-today .fx-cal-day::before{content:"";position:absolute;left:-5px;right:-5px;top:-3px;bottom:-3px;background:var(--yellow);transform:skewX(-10deg);z-index:-1}
+.fx-cal-chips{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fx-cal-chip{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:4px;background:transparent;border:0;
+  padding:1px 0;text-align:start;cursor:pointer;color:var(--ink);font:700 10.5px/1.25 Inter,sans-serif;min-width:0}
+.fx-cal-chip:hover .fx-cal-opp,.fx-cal-chip:focus-visible .fx-cal-opp{color:var(--accent);text-decoration:underline}
+.fx-cal-crest{width:14px;height:14px;object-fit:contain;filter:grayscale(.15)}
+.fx-cal-crest.is-empty{display:block;width:14px;height:14px}
+.fx-cal-opp{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit}
+.fx-cal-score{font-family:var(--display,Oswald),sans-serif;font-size:11px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.fx-cal-chip.is-done .fx-cal-opp{color:var(--muted);font-weight:600}
+.fx-cal-more{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--dim)}
+@media (max-width:899px){
+  .fx-cal-cell{min-height:58px;padding:4px}
+  .fx-cal-opp{display:none}
+  .fx-cal-chip{grid-template-columns:12px auto;gap:3px;justify-content:start}
+  .fx-cal-crest,.fx-cal-crest.is-empty{width:12px;height:12px}
+  .fx-cal-month{font-size:15px;min-width:9ch}
+  .fx-cal-note,.fx-cal-head .fx-note{width:100%}
+}
+
 /* a club with no imported matches says so where the results would be, instead
    of printing another club's sample results */
 .finding-empty{padding:20px 0;border-bottom:1px solid var(--line)}
