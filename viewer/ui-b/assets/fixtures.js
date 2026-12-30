@@ -528,6 +528,7 @@
     const score = done ? `${home ? m.homeScore : m.awayScore}\u2013${home ? m.awayScore : m.homeScore}` : timeLabel(m.time);
     return `<button type="button" class="fx-cal-chip${done ? ' is-done' : ''}" data-fx-match="${id}" title="${(opp || '').replace(/"/g, '')}">
       ${logo ? `<img class="fx-cal-crest" src="${logo}" alt="" loading="lazy">` : '<span class="fx-cal-crest is-empty"></span>'}
+      <i class="fx-cal-ha" title="${home ? 'Home' : 'Away'}">${home ? 'H' : 'A'}</i>
       <span class="fx-cal-opp">${opp || ''}</span>
       <span class="fx-cal-code" aria-hidden="true">${shortCode(opp)}</span>
       <b class="fx-cal-score">${score}</b>
