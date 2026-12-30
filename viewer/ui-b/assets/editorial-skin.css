@@ -603,13 +603,28 @@ body[data-club] .mstage .mbody{background-image:var(--club-pattern, none)}
 .fx-cal-score{font-family:var(--display,Oswald),sans-serif;font-size:11px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
 .fx-cal-chip.is-done .fx-cal-opp{color:var(--muted);font-weight:600}
 .fx-cal-more{font:600 9.5px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--dim)}
+/* the code is for the phone, where the opponent name has no room: quiet, small,
+   beside the badge */
+.fx-cal-code{display:none;font:700 8.5px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--muted)}
 @media (max-width:899px){
-  .fx-cal-cell{min-height:58px;padding:4px}
-  .fx-cal-opp{display:none}
-  .fx-cal-chip{grid-template-columns:12px auto;gap:3px;justify-content:start}
-  .fx-cal-crest,.fx-cal-crest.is-empty{width:12px;height:12px}
-  .fx-cal-month{font-size:15px;min-width:9ch}
+  /* the month header on a phone: the arrows are the one control that has to be
+     found with a thumb, so they get their own row, 44px square, either side of
+     the month name */
+  .fx-cal-head{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .fx-cal-nav{width:100%;justify-content:space-between;gap:8px}
+  .fx-cal-step{width:44px;height:44px;font-size:20px;border-width:1.5px}
+  .fx-cal-month{flex:1 1 auto;font-size:15px;min-width:0;text-align:center}
   .fx-cal-note,.fx-cal-head .fx-note{width:100%}
+  .fx-cal-cell{min-height:62px;padding:3px}
+  .fx-cal-opp{display:none}
+  .fx-cal-code{display:block}
+  /* badge and code on one line, the time under them: a 48px cell cannot hold
+     three columns without clipping the kickoff time */
+  .fx-cal-chip{display:grid;grid-template-columns:12px auto;grid-template-areas:"crest code" "score score";gap:1px 3px;justify-items:start}
+  .fx-cal-crest{grid-area:crest}
+  .fx-cal-code{grid-area:code}
+  .fx-cal-score{grid-area:score;font-size:10px}
+  .fx-cal-crest,.fx-cal-crest.is-empty{width:12px;height:12px}
 }
 
 /* a club with no imported matches says so where the results would be, instead
