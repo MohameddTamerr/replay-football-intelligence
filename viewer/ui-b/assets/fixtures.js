@@ -188,6 +188,11 @@
   }
 
   const LOCALE = () => (window.ReplayI18n && window.ReplayI18n.lang === 'ar' ? 'ar-EG' : 'en-GB');
+  /* month and weekday names are language, not data: the calendar asks the
+     interface's own language for them, so a German page does not print JANUARY */
+  const UI_LOCALE = () => ({
+    en: 'en-GB', ar: 'ar-EG', fr: 'fr-FR', es: 'es-ES', pt: 'pt-PT', de: 'de-DE', it: 'it-IT', tr: 'tr-TR',
+  }[(window.ReplayI18n && window.ReplayI18n.lang) || 'en'] || 'en-GB');
   const isArabic = () => Boolean(window.ReplayI18n && window.ReplayI18n.lang === 'ar');
 
   function dayLabel(iso) {
@@ -397,6 +402,7 @@
     const results = all.filter((m) => played(m) && behind(m));
     CLUB_TEAM = team;
     all.forEach((m) => { const id = matchId(m); if (id) MATCHES[id] = m; });
+    paintCalendar(all, team);
 
     if (!upcoming.length && !results.length) {
       body.innerHTML = `<p class="fx-empty">${isArabic()
@@ -439,6 +445,144 @@
     }
     strip.hidden = false;
     openFromQuery();
+  }
+
+  /* ---------- the month calendar ----------
+     The club's own matches only, which is what the source actually returns.
+     Every month is reachable, including the empty ones: a month with no match
+     is a fact about the season, not something to hide. A day with a match is a
+     button, and the match opens the same view the lists open. */
+  const CAL = { month: null, all: [], team: null };
+
+  /* five words the calendar says, in the eight languages the interface has:
+     a date grid that prints English under a German header would undo the
+     language work the rest of the page just got */
+  const CAL_WORDS = {
+    en: { cal: 'CALENDAR', month: (n) => `${n} ${n === 1 ? 'match' : 'matches'} this month`, none: 'No matches this month', played: 'played', toCome: 'to come' },
+    ar: { cal: '\u0627\u0644\u062a\u0642\u0648\u064a\u0645', month: (n) => `${n} \u0645\u0628\u0627\u0631\u0627\u0629 \u0641\u064a \u0627\u0644\u0634\u0647\u0631`, none: '\u0644\u0627 \u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u0634\u0647\u0631', played: '\u0644\u0639\u0628\u062a', toCome: '\u0642\u0627\u062f\u0645\u0629' },
+    fr: { cal: 'CALENDRIER', month: (n) => `${n} match${n > 1 ? 's' : ''} ce mois-ci`, none: 'Aucun match ce mois-ci', played: 'jou\u00e9s', toCome: '\u00e0 venir' },
+    es: { cal: 'CALENDARIO', month: (n) => `${n} partido${n > 1 ? 's' : ''} este mes`, none: 'Ning\u00fan partido este mes', played: 'jugados', toCome: 'por jugar' },
+    pt: { cal: 'CALEND\u00c1RIO', month: (n) => `${n} jogo${n > 1 ? 's' : ''} este m\u00eas`, none: 'Nenhum jogo este m\u00eas', played: 'jogados', toCome: 'por jogar' },
+    de: { cal: 'KALENDER', month: (n) => `${n} ${n === 1 ? 'Spiel' : 'Spiele'} in diesem Monat`, none: 'Keine Spiele in diesem Monat', played: 'gespielt', toCome: 'ausstehend' },
+    it: { cal: 'CALENDARIO', month: (n) => `${n} partit${n === 1 ? 'a' : 'e'} questo mese`, none: 'Nessuna partita questo mese', played: 'giocate', toCome: 'in arrivo' },
+    tr: { cal: 'TAKV\u0130M', month: (n) => `Bu ay ${n} ma\u00e7`, none: 'Bu ay ma\u00e7 yok', played: 'oynand\u0131', toCome: 'yakla\u015fan' },
+  };
+  const calWords = () => CAL_WORDS[(window.ReplayI18n && window.ReplayI18n.lang) || 'en'] || CAL_WORDS.en;
+
+  const monthStart = (d) => new Date(d.getFullYear(), d.getMonth(), 1);
+  const monthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
+
+  function calIndex(all) {
+    const byDay = {};
+    all.forEach((m) => {
+      const k = dateKey(m.time);
+      if (!k) return;
+      (byDay[k] = byDay[k] || []).push(m);
+    });
+    return byDay;
+  }
+
+  function calMonthLabel(d) {
+    return new Intl.DateTimeFormat(UI_LOCALE(), { month: 'long', year: 'numeric' }).format(d).toUpperCase();
+  }
+
+  function calChip(m, team) {
+    const done = played(m);
+    const id = matchId(m);
+    const home = m.home === team.name || m.homeSlug === team.slug;
+    const opp = home ? m.away : m.home;
+    const logo = home ? m.awayLogo : m.homeLogo;
+    const score = done ? `${home ? m.homeScore : m.awayScore}\u2013${home ? m.awayScore : m.homeScore}` : timeLabel(m.time);
+    return `<button type="button" class="fx-cal-chip${done ? ' is-done' : ''}" data-fx-match="${id}" title="${(opp || '').replace(/"/g, '')}">
+      ${logo ? `<img class="fx-cal-crest" src="${logo}" alt="" loading="lazy">` : '<span class="fx-cal-crest is-empty"></span>'}
+      <span class="fx-cal-opp">${opp || ''}</span>
+      <b class="fx-cal-score">${score}</b>
+    </button>`;
+  }
+
+  function paintCalendar(all, team) {
+    const host = document.querySelector('[data-fixture-cal]');
+    if (!host) return;
+    CAL.all = all;
+    CAL.team = team;
+    if (!CAL.month) {
+      /* open on the month of the next match, so the calendar starts where the
+         season is, and fall back to this month when the club has no fixtures */
+      const now = Date.now();
+      const next = all
+        .map((m) => ({ m, t: new Date(m.time).getTime() }))
+        .filter((x) => !isNaN(x.t) && x.t >= now)
+        .sort((a, b) => a.t - b.t)[0];
+      CAL.month = monthStart(next ? new Date(next.m.time) : new Date());
+    }
+    calRender(host);
+  }
+
+  function calRender(host) {
+    const grid = host.querySelector('[data-fx-cal-grid]');
+    const week = host.querySelector('[data-fx-cal-week]');
+    const label = host.querySelector('[data-fx-cal-month]');
+    const note = host.querySelector('[data-fx-cal-note]');
+    if (!grid || !label) return;
+    host.hidden = false;
+
+    const month = CAL.month || monthStart(new Date());
+    const words = calWords();
+    label.textContent = calMonthLabel(month);
+    const eyebrow = host.querySelector('[data-fx-cal-eyebrow]');
+    if (eyebrow) eyebrow.innerHTML = `<i class="sq"></i>${words.cal}`;
+
+    if (week && !week.childElementCount) {
+      const fmt = new Intl.DateTimeFormat(UI_LOCALE(), { weekday: 'short' });
+      let html = '';
+      for (let i = 0; i < 7; i += 1) {
+        /* Monday first: a football week starts after the weekend's round */
+        const d = new Date(2024, 0, 1 + i); // 1 Jan 2024 was a Monday
+        html += `<span>${fmt.format(d).replace('.', '').toUpperCase()}</span>`;
+      }
+      week.innerHTML = html;
+    }
+
+    const byDay = calIndex(CAL.all);
+    const first = monthStart(month);
+    const startPad = (first.getDay() + 6) % 7; // Monday = 0
+    const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    const todayKey = dateKey(new Date().toISOString());
+    const shown = [];
+
+    let html = '';
+    for (let i = 0; i < startPad; i += 1) html += '<span class="fx-cal-cell is-blank" aria-hidden="true"></span>';
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const d = new Date(month.getFullYear(), month.getMonth(), day);
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const list = byDay[k] || [];
+      list.forEach((m) => shown.push(m));
+      const chips = list.slice(0, 2).map((m) => calChip(m, CAL.team || {})).join('');
+      const more = list.length > 2 ? `<span class="fx-cal-more">+${list.length - 2}</span>` : '';
+      html += `<div class="fx-cal-cell${k === todayKey ? ' is-today' : ''}${list.length ? ' has-match' : ''}">
+        <span class="fx-cal-day">${day}</span>
+        <div class="fx-cal-chips">${chips}${more}</div>
+      </div>`;
+    }
+    grid.innerHTML = html;
+
+    if (note) {
+      if (!shown.length) {
+        note.textContent = words.none;
+      } else {
+        /* a month with matches says how many are played and how many are to come */
+        const done = shown.filter(played).length;
+        const aheadCount = shown.length - done;
+        note.textContent = `${words.month(shown.length)} \u00b7 ${done} ${words.played} \u00b7 ${aheadCount} ${words.toCome}`;
+      }
+    }
+  }
+
+  function calStep(delta) {
+    const base = CAL.month || monthStart(new Date());
+    CAL.month = new Date(base.getFullYear(), base.getMonth() + delta, 1);
+    const host = document.querySelector('[data-fixture-cal]');
+    if (host) calRender(host);
   }
 
   /* the results column: the same card language as the fixtures, with the
@@ -931,6 +1075,12 @@
   }
 
   document.addEventListener('click', (event) => {
+    const step = event.target.closest ? event.target.closest('[data-fx-cal-prev], [data-fx-cal-next]') : null;
+    if (step) {
+      event.preventDefault();
+      calStep(step.hasAttribute('data-fx-cal-prev') ? -1 : 1);
+      return;
+    }
     const rowEl = event.target.closest ? event.target.closest('[data-fx-match]') : null;
     if (!rowEl) return;
     event.preventDefault();
@@ -1026,6 +1176,15 @@
   /* The data itself, for a screen that is not this one: UI A reads the same
      SportScore source, so a fixture, a result, a line-up, a table and a
      head-to-head come from one place in both interfaces. Nothing here renders. */
+  /* month names and weekday names are language, not data: repaint them */
+  window.addEventListener('replay-lang', () => {
+    const host = document.querySelector('[data-fixture-cal]');
+    if (!host || !CAL.all.length) return;
+    const week = host.querySelector('[data-fx-cal-week]');
+    if (week) week.innerHTML = '';
+    calRender(host);
+  });
+
   window.ReplayFixtures = {
     hydrate, pull, searchTerms, _key: key, repaint, zoneLabel, closeMatchView, openMatchView,
     hasMatchParam: () => Boolean(new URLSearchParams(window.location.search).get('match')),
