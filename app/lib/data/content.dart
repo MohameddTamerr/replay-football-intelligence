@@ -1,6 +1,6 @@
-/// Screen content, transcribed from the web build's role screens so the phone
-/// app says the same things in the same order. Numbers are the demo numbers the
-/// website shows until a club has its own imported matches.
+// Screen content, transcribed from the web build's role screens so the phone
+// app says the same things in the same order. Numbers are the demo numbers the
+// website shows until a club has its own imported matches.
 
 class Cell {
   const Cell(this.value, this.label, [this.tone = '']);
@@ -488,7 +488,7 @@ const Map<String, RoleSpec> kRoles = {
         heroTitle: 'AL AHLY SC vs EL SHAMS',
         heroNote: '5 days to kick off. Prep session and 3D match review ready.',
         ctaLabel: 'PREP SESSION',
-        rows: const [
+        rows: [
           ListRowSpec('W', 'Nile FC vs El Shams', 'First team · 4 – 1', '4-1', tone: 'green'),
           ListRowSpec('D', 'Nile FC vs Nasr', 'First team · 1 – 1', '1-1', tone: 'yellow'),
           ListRowSpec('W', 'Nile FC vs Maadi', 'First team · 3 – 0', '3-0', tone: 'green'),
@@ -646,7 +646,7 @@ const Map<String, RoleSpec> kRoles = {
         heroTitle: 'NILE FC vs EL SHAMS',
         heroNote: 'Lineup & 3D tactical review ready for squad walkthrough.',
         ctaLabel: 'OPEN LINEUP',
-        rows: const [
+        rows: [
           ListRowSpec('W', 'Nile FC vs El Shams', 'First team · 4 – 1', '4-1', tone: 'green'),
           ListRowSpec('D', 'Nile FC vs Nasr', 'First team · 1 – 1', '1-1', tone: 'yellow'),
           ListRowSpec('W', 'Nile FC vs Maadi', 'First team · 3 – 0', '3-0', tone: 'green'),
@@ -722,7 +722,7 @@ const Map<String, RoleSpec> kRoles = {
         heroTitle: 'NILE FC vs EL SHAMS',
         heroNote: '5 days to kick off. Prep session and 3D match review ready.',
         ctaLabel: 'PREP SESSION',
-        rows: const [
+        rows: [
           ListRowSpec('W', 'Nile FC vs El Shams', 'First team · 4 – 1', '4-1', tone: 'green'),
           ListRowSpec('D', 'Nile FC vs Nasr', 'First team · 1 – 1', '1-1', tone: 'yellow'),
           ListRowSpec('W', 'Nile FC vs Maadi', 'First team · 3 – 0', '3-0', tone: 'green'),
@@ -880,7 +880,7 @@ const Map<String, RoleSpec> kRoles = {
         heroTitle: 'NEXT UP: NILE FC · LOGIN PROBLEM',
         heroNote: '3 urgent tickets waiting for first response.',
         ctaLabel: 'OPEN TICKET',
-        rows: const [
+        rows: [
           ListRowSpec('#4821', 'Nile FC · Login problem', 'Coach cannot sign in · 2m ago', 'URGENT', tone: 'red'),
           ListRowSpec('#4819', 'El Shams · Add a coach', 'Seat upgrade · 14m ago', 'OPEN', tone: 'blue'),
           ListRowSpec('#4814', 'Nasr · Invoice copy', 'Billing PDF · 31m ago', 'OPEN', tone: 'blue'),
@@ -1004,7 +1004,7 @@ const Map<String, RoleSpec> kRoles = {
         heroTitle: 'API · STORAGE · LATENCY 120 MS',
         heroNote: '6 of 7 core services healthy. Storage experiencing elevated latency.',
         ctaLabel: 'RUN CHECK',
-        rows: const [
+        rows: [
           ListRowSpec('OK', 'Core API', '120 ms average latency', 'OK', tone: 'green'),
           ListRowSpec('OK', 'Database', '40 ms query p95', 'OK', tone: 'green'),
           ListRowSpec('SLOW', 'Storage', 'Backup bucket timeout warning', 'SLOW', tone: 'yellow'),
